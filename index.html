@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Drillbit &amp; Co. Wiki</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <button id="tool-nav-toggle" class="tool-nav-toggle" type="button" aria-haspopup="dialog" aria-label="Open tools menu">
+      <span></span><span></span><span></span>
+    </button>
+    <span class="tool-nav-toggle-label">Tool Menu</span>
+
+    <main class="wiki-frame">
+      <div class="wiki-topbar">
+        <div class="wiki-search" role="search">
+          <input type="search" id="wiki-search-input" placeholder="Search pages..." aria-label="Search the wiki" autocomplete="off" aria-controls="wiki-search-results" aria-expanded="false" />
+          <div id="wiki-search-results" class="wiki-search-results" role="listbox" hidden></div>
+        </div>
+      </div>
+
+      <div class="wiki-body">
+        <div class="wiki-main">
+          <!-- ===== Home view ===== -->
+          <div id="wiki-home-view" class="wiki-home-view">
+            <div class="wiki-hero">
+              <p class="wiki-hero-eyebrow">Welcome to the...</p>
+              <h1 class="wiki-hero-title">Drillbit &amp; Co. Wiki</h1>
+              <p class="wiki-hero-sub">A community wiki for <strong>Drillbit &amp; Co.</strong> Guides, items, mechanics, codes and everything else you need to dig deeper.</p>
+              <div class="wiki-hero-links">
+                <!-- TODO: replace "#" with the real links -->
+                <a class="wiki-hero-link" href="#" target="_blank" rel="noopener noreferrer">Play the Game</a>
+                <a class="wiki-hero-link" href="#" target="_blank" rel="noopener noreferrer">Roblox Group</a>
+                <a class="wiki-hero-link" href="#" target="_blank" rel="noopener noreferrer">Discord</a>
+              </div>
+            </div>
+
+            <h2 class="wiki-nav-heading">Navigate</h2>
+            <!-- Tiles are generated from WIKI_PAGES in wiki.js -->
+            <div id="wiki-nav-grid" class="wiki-nav-grid" aria-label="Wiki page categories"></div>
+
+            <div class="wiki-updates">
+              <div class="wiki-update-panel">
+                <h3>Game Updates</h3>
+                <div id="game-updates"><p class="wiki-update-placeholder">No updates yet.</p></div>
+              </div>
+              <div class="wiki-update-panel">
+                <h3>Wiki &amp; Tools Updates</h3>
+                <div id="wiki-tools-updates"><p class="wiki-update-placeholder">No updates yet.</p></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== Single page view ===== -->
+          <div id="wiki-page-view" class="wiki-page-view" hidden>
+            <button type="button" id="wiki-page-back" class="wiki-page-back">&larr; Back to Navigate</button>
+            <h2 id="wiki-page-title" class="wiki-page-title"></h2>
+            <div id="wiki-page-body" class="wiki-page-body"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <dialog id="tool-nav-menu" class="tool-nav-menu" aria-labelledby="tool-nav-menu-title">
+      <div class="tool-nav-card">
+        <div class="tool-nav-heading">
+          <div>
+            <p class="panel-label">Tools</p>
+            <h2 id="tool-nav-menu-title">Choose a tool</h2>
+          </div>
+          <button class="icon-button" type="button" data-tool-nav-action="close" aria-label="Close tools menu">&times;</button>
+        </div>
+        <div class="tool-nav-list" role="list">
+          <button type="button" class="tool-nav-item" data-tool="wiki" aria-current="true">
+            <strong>Wiki</strong>
+            <span>Browse the community wiki</span>
+          </button>
+          <!-- More tools go here later -->
+        </div>
+      </div>
+    </dialog>
+
+    <script src="data/updates.js"></script>
+    <script src="wiki.js"></script>
+  </body>
+</html>
