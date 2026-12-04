@@ -56,9 +56,9 @@ input[type="search"] { -webkit-text-fill-color: var(--text); }
   overflow: hidden;
   overflow: clip;
   background-color: #16222c;
-  /* Drop your background in at icons/wiki/background.png. Until then the
-     solid colour above shows. */
-  background-image: url('icons/wiki/background.png');
+  /* Background image: icons/wiki/background.webp. The colour above
+     shows while it loads. */
+  background-image: url('icons/wiki/background.webp');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
