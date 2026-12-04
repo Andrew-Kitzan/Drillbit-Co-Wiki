@@ -43,16 +43,41 @@
     grid.appendChild(tile);
   }
 
-  // ---- Routing (#/page-key) so pages can be linked and Back works ----
+  // ---- Routing (#/page-key) ----
+  // History is kept to at most [home, one page]: going home -> page adds an
+  // entry, page -> page replaces it. So however many pages someone opens or
+  // searches, the browser's Back button (and "Back to Navigate") always lands
+  // on the home page, never the previous page.
   const homeView = $('#wiki-home-view');
   const pageView = $('#wiki-page-view');
+  const homeUrl = () => location.pathname + location.search;
+  const currentKey = () => location.hash.replace(/^#\/?/, '');
+  const onPage = () => pageByKey.has(currentKey());
+  const pageAboveHome = () => !!(history.state && history.state.wikiPage);
 
   function navigate(key) {
-    location.hash = key ? `#/${key}` : '';
+    if (!key) {
+      // Step back onto the home entry we came from, if there is one.
+      if (onPage() && pageAboveHome()) { history.back(); return; }
+      history.replaceState(null, '', homeUrl());
+    } else if (onPage()) {
+      history.replaceState({ wikiPage: true }, '', `#/${key}`);
+    } else {
+      history.pushState({ wikiPage: true }, '', `#/${key}`);
+    }
+    render();
+  }
+
+  // Opened straight on a page (shared link): put the home page behind it so
+  // Back goes home instead of leaving the site.
+  if (onPage() && !pageAboveHome()) {
+    const key = currentKey();
+    history.replaceState(null, '', homeUrl());
+    history.pushState({ wikiPage: true }, '', `#/${key}`);
   }
 
   function render() {
-    const key = location.hash.replace(/^#\/?/, '');
+    const key = currentKey();
     const page = pageByKey.get(key);
     if (!page) {
       homeView.hidden = false;
@@ -71,7 +96,7 @@
   }
 
   $('#wiki-page-back').addEventListener('click', () => navigate(''));
-  window.addEventListener('hashchange', render);
+  window.addEventListener('popstate', render);
   render();
 
   // ---- Search ----
