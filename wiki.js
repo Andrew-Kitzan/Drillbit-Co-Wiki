@@ -12,16 +12,13 @@
   // These categories are placeholders: rename, add or remove freely.
   // ---------------------------------------------------------------------
   const WIKI_PAGES = [
-    { key: 'drills',       title: 'Drills',       accent: '#c9541f', accentHover: '#ffb066', keywords: 'drill bits tools' },
-    { key: 'ores',         title: 'Ores',         accent: '#2f8fd6', accentHover: '#8fd6ff', keywords: 'minerals gems resources' },
-    { key: 'upgrades',     title: 'Upgrades',     accent: '#3fae7a', accentHover: '#8ff0c0', keywords: 'upgrade boosts' },
-    { key: 'rebirth',      title: 'Rebirth',      accent: '#b8802f', accentHover: '#ffcf7e', keywords: 'prestige reset' },
-    { key: 'achievements', title: 'Achievements', accent: '#7a3fa8', accentHover: '#d9a6ff', keywords: 'badges quests' },
-    { key: 'events',       title: 'Events',       accent: '#8a5a2e', accentHover: '#e0a860', keywords: 'limited seasonal' },
+    { key: 'index',        title: 'Index',        accent: '#c9541f', accentHover: '#ffb066', keywords: 'all items list database' },
     { key: 'shop',         title: 'Shop',         accent: '#b81f1f', accentHover: '#ff7a7a', keywords: 'merchant buy store' },
-    { key: 'gamepasses',   title: 'Gamepasses',   accent: '#a03fd6', accentHover: '#e0a6ff', keywords: 'p2w robux passes' },
+    { key: 'p2w',          title: 'P2W',          accent: '#2f8fd6', accentHover: '#8fd6ff', keywords: 'pay to win robux gamepasses' },
+    { key: 'rebirth',      title: 'Rebirth',      accent: '#b8802f', accentHover: '#ffcf7e', keywords: 'prestige reset' },
+    { key: 'crates',       title: 'Crates',       accent: '#a03fd6', accentHover: '#e0a6ff', keywords: 'boxes unbox loot luck' },
+    { key: 'collectables', title: 'Collectables', accent: '#3fae7a', accentHover: '#8ff0c0', keywords: 'collectibles collection' },
     { key: 'codes',        title: 'Codes',        accent: '#d6337a', accentHover: '#ff85c0', keywords: 'redeem rewards free' },
-    { key: 'secrets',      title: 'Secrets',      accent: '#2fb8d6', accentHover: '#8fefff', keywords: 'hidden easter eggs' },
   ];
 
   const $ = (sel) => document.querySelector(sel);
