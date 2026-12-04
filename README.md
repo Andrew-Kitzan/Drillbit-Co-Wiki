@@ -13,7 +13,7 @@ A community wiki for Drillbit &amp; Co., hosted on GitHub Pages. Plain HTML/CSS/
 ## Editing
 
 - **Add/rename a category:** edit `WIKI_PAGES` in `wiki.js`. Add `image: 'icons/wiki/<name>.png'` for a tile picture.
-- **Hero links:** replace the `href="#"` values in `index.html`.
+- **Hero links:** the Play the Game, Roblox Group and Discord buttons are in `index.html`.
 - **Post an update:** add an entry at the top of the right list in `data/updates.js`.
 
 ## Hosting
