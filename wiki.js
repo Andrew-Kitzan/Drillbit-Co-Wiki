@@ -19,6 +19,7 @@
     { key: 'crates',       title: 'Crates',       accent: '#a03fd6', accentHover: '#e0a6ff', keywords: 'boxes unbox loot luck' },
     { key: 'collectables', title: 'Collectables', accent: '#3fae7a', accentHover: '#8ff0c0', keywords: 'collectibles collection' },
     { key: 'codes',        title: 'Codes',        accent: '#d6337a', accentHover: '#ff85c0', keywords: 'redeem rewards free' },
+    { key: 'decorations',  title: 'Decorations',  accent: '#c9a227', accentHover: '#ffe066', keywords: 'decoration decor cosmetics furniture' },
     { key: 'mystery',      title: '???',          accent: '#6b7480', accentHover: '#e7f0f3', keywords: 'secret mystery hidden question marks',
       image: 'icons/wiki/mystery-bg.png',
       body: '<p>maybe king cube has something to do with this...</p>' },
