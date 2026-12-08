@@ -17,7 +17,6 @@
     { key: 'p2w',          title: 'P2W',          accent: '#2f8fd6', accentHover: '#8fd6ff', keywords: 'pay to win robux gamepasses' },
     { key: 'rebirth',      title: 'Rebirth',      accent: '#b8802f', accentHover: '#ffcf7e', keywords: 'prestige reset' },
     { key: 'crates',       title: 'Crates',       accent: '#a03fd6', accentHover: '#e0a6ff', keywords: 'boxes unbox loot luck' },
-    { key: 'codes',        title: 'Codes',        accent: '#d6337a', accentHover: '#ff85c0', keywords: 'redeem rewards free' },
     { key: 'decorations',  title: 'Decorations',  accent: '#c9a227', accentHover: '#ffe066', keywords: 'decoration decor cosmetics furniture',
       image: 'icons/wiki/decorations-bg.webp' },
     { key: 'mystery',      title: '???',          accent: '#6b7480', accentHover: '#e7f0f3', keywords: 'secret mystery hidden question marks',
