@@ -300,3 +300,15 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 /* Tile pictures with their own text (e.g. Abbreviations): title at the bottom so it doesn't cover it */
 .wiki-nav-tile.is-label-bottom { align-items: flex-end; padding-bottom: 6px; background-color: #000; }
 .wiki-nav-tile.is-label-bottom::before { background: linear-gradient(180deg, transparent 55%, rgba(6,12,22,.75)); }
+
+/* ---- Crates page ---- */
+.crate-list { margin: 0 0 6px; padding-left: 20px; line-height: 1.7; }
+.crate-list a { color: var(--accent); }
+.crate-table th { text-align: center; }
+.crate-table td { min-width: 150px; }
+.crate-table td:first-child { min-width: 0; width: 1%; white-space: nowrap; }
+.crate-cost { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; }
+.crate-crystal { width: 22px; height: 22px; object-fit: contain; }
+.crate-odds { position: relative; display: flex; align-items: center; height: 24px; border: 1px solid var(--line); border-radius: 6px; background: rgba(8,14,18,.6); overflow: hidden; }
+.crate-bar { position: absolute; inset: 0 auto 0 0; background: color-mix(in srgb, var(--tier) 45%, transparent); }
+.crate-odds strong { position: relative; padding-left: 8px; font-size: .82rem; }
