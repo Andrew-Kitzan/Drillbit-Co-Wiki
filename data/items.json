@@ -685,7 +685,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who rebirthed before the revamp."
     },
     {
       "name": "Basic Upgrader",
@@ -1633,7 +1633,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to alpha players and select game testers."
     },
     {
       "name": "Castle Fortress",
@@ -2177,7 +2177,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who played for 12 hours before the revamp."
     },
     {
       "name": "Cupcake-inator",
@@ -2195,7 +2195,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who played after the release."
     },
     {
       "name": "Aether Gate",
@@ -2213,7 +2213,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who were on the leaderboards before the revamp."
     },
     {
       "name": "Basic Furnace",
