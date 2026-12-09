@@ -273,12 +273,7 @@
       "oreValue": 10000,
       "dropSpeed": 1,
       "oreSize": 1.4,
-      "extraInfo": {},
-      "cost": {
-        "currency": "gems",
-        "amount": null,
-        "display": null
-      }
+      "extraInfo": {}
     },
     {
       "name": "Gunium Dropper",
@@ -293,8 +288,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 200,
+        "display": "200uC"
       }
     },
     {
@@ -310,8 +305,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 600,
+        "display": "600uC"
       }
     },
     {
@@ -1175,12 +1170,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "gems",
-        "amount": null,
-        "display": null
-      }
+      "extraInfo": {}
     },
     {
       "name": "Hoarded Treasure",
@@ -1195,12 +1185,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "gems",
-        "amount": null,
-        "display": null
-      }
+      "extraInfo": {}
     },
     {
       "name": "Bling Upgrader",
@@ -1218,8 +1203,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 75,
+        "display": "75uC"
       }
     },
     {
@@ -1238,8 +1223,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 100,
+        "display": "100uC"
       }
     },
     {
@@ -1260,8 +1245,8 @@
       },
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 125,
+        "display": "125uC"
       }
     },
     {
@@ -1280,8 +1265,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 200,
+        "display": "200uC"
       }
     },
     {
@@ -2382,12 +2367,7 @@
       "description": null,
       "icon": "icons/items/vip-conveyor.png",
       "conveyorSpeed": 13.2,
-      "extraInfo": {},
-      "cost": {
-        "currency": "gems",
-        "amount": null,
-        "display": null
-      }
+      "extraInfo": {}
     },
     {
       "name": "Crystalline Conveyor",
@@ -2397,12 +2377,7 @@
       "description": null,
       "icon": "icons/items/crystalline-conveyor.png",
       "conveyorSpeed": 16.8,
-      "extraInfo": {},
-      "cost": {
-        "currency": "gems",
-        "amount": null,
-        "display": null
-      }
+      "extraInfo": {}
     },
     {
       "name": "Bling Conveyor",
@@ -2415,8 +2390,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 10,
+        "display": "10uC"
       }
     },
     {
@@ -2430,8 +2405,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 50,
+        "display": "50uC"
       }
     },
     {
@@ -2445,8 +2420,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 75,
+        "display": "75uC"
       }
     },
     {
@@ -2460,8 +2435,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 250,
+        "display": "250uC"
       }
     },
     {
@@ -2475,8 +2450,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 275,
+        "display": "275uC"
       }
     },
     {
@@ -2719,12 +2694,7 @@
       "size": "3x3",
       "description": "Increases walkspeed by 30, increases jump height by 10.",
       "icon": "icons/items/crystalline-infuser.png",
-      "extraInfo": {},
-      "cost": {
-        "currency": "gems",
-        "amount": null,
-        "display": null
-      }
+      "extraInfo": {}
     },
     {
       "name": "Super Infuser",
@@ -2736,8 +2706,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 100,
+        "display": "100uC"
       }
     },
     {
@@ -2750,8 +2720,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 200,
+        "display": "200uC"
       }
     },
     {
@@ -2764,8 +2734,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "gems",
-        "amount": null,
-        "display": null
+        "amount": 999,
+        "display": "999uC"
       }
     },
     {
