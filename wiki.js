@@ -29,7 +29,6 @@
   const WIKI_PAGES = [
     { key: 'index',        title: 'Index',        accent: '#c9541f', accentHover: '#ffb066', keywords: 'all items list database',
       image: 'icons/wiki/index-bg.webp' },
-    { key: 'shop',         title: 'Shop',         accent: '#b81f1f', accentHover: '#ff7a7a', keywords: 'merchant buy store' },
     { key: 'p2w',          title: 'P2W',          accent: '#2f8fd6', accentHover: '#8fd6ff', keywords: 'pay to win robux gamepasses' },
     { key: 'rebirth',      title: 'Rebirth',      accent: '#b8802f', accentHover: '#ffcf7e', keywords: 'prestige reset' },
     { key: 'crates',       title: 'Crates',       accent: '#a03fd6', accentHover: '#e0a6ff', keywords: 'boxes unbox loot luck' },
