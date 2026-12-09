@@ -263,6 +263,7 @@
       };
       const costCell = (p) => p.robux == null
         ? '<span class="muted">Coming soon</span>'
+        : typeof p.robux === 'string' ? `<span class="muted">${escapeHtml(p.robux)}</span>`
         : `<span class="p2w-robux"><img src="icons/wiki/robux-icon.png" alt="" width="34" height="34" /><span>R$${Number(p.robux).toLocaleString('en-US')}</span></span>`;
       const statusCell = (p) => p.obtainable
         ? '<span class="p2w-status is-yes">Obtainable</span>'
