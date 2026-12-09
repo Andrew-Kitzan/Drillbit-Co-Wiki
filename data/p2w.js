@@ -20,7 +20,7 @@ window.P2W_PRODUCTS = [
   { name: 'VIP Conveyor',         robux: null, obtainable: false, gives: ['VIP Conveyor'],         notes: null },
   { name: 'Crystalline Dropper',  robux: null, obtainable: true,  gives: ['Crystalline Dropper'],  notes: null },
   { name: 'MVP Upgrader',         robux: null, obtainable: true,  gives: ['MVP Upgrader'],         notes: null },
-  { name: 'Autumn Purifier',      robux: null, obtainable: true,  gives: ['Autumn Purifier'],      notes: null },
-  { name: 'Autumn Twister',       robux: null, obtainable: true,  gives: ['Autumn Twister'],       notes: null },
-  { name: 'Final Harvest',        robux: null, obtainable: true,  gives: ['Final Harvest'],        notes: null },
+  { name: 'Autumn Purifier',      robux: null, obtainable: true,  gives: ['Autumn Purifier'],      notes: 'Can also rarely be obtained from crates.' },
+  { name: 'Autumn Twister',       robux: null, obtainable: true,  gives: ['Autumn Twister'],       notes: 'Can also rarely be obtained from crates.' },
+  { name: 'Final Harvest',        robux: null, obtainable: true,  gives: ['Final Harvest'],        notes: 'Can also rarely be obtained from crates.' },
 ];

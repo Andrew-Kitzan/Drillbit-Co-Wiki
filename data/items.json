@@ -1561,7 +1561,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Bought with Robux (P2W). Can also rarely be obtained from crates."
     },
     {
       "name": "Autumn Twister",
@@ -1579,7 +1579,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Bought with Robux (P2W). Can also rarely be obtained from crates."
     },
     {
       "name": "Dojo Training Ground",
@@ -2373,7 +2373,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Bought with Robux (P2W). Can also rarely be obtained from crates."
     },
     {
       "name": "Nature's Touch",
