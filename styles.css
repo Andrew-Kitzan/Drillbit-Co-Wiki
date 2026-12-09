@@ -296,3 +296,7 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 .abbr-table { width: auto; min-width: 520px; }
 .abbr-table td { white-space: nowrap; }
 .abbr-cell { color: var(--accent); font-weight: 900; font-size: .95rem; }
+
+/* Small, wide tile pictures (e.g. Abbreviations): show the whole picture, title underneath */
+.wiki-nav-tile.is-banner { align-items: flex-end; padding-bottom: 8px; background-color: #1c2126; background-size: 88% auto; background-position: center 28%; background-repeat: no-repeat; }
+.wiki-nav-tile.is-banner::before { background: none; }

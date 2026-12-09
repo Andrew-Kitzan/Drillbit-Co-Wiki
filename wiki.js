@@ -7,6 +7,7 @@
   //   title     - tile + page heading
   //   accent    - tile border colour; accentHover - hover outline colour
   //   image     - optional tile background, e.g. 'icons/wiki/drills-bg.png'
+  //   imageFit  - 'banner' for a small, wide picture: shown whole near the top, title below
   //   keywords  - extra words the search box should match
   //   body      - page HTML (leave empty for a "coming soon" placeholder)
   // These categories are placeholders: rename, add or remove freely.
@@ -39,7 +40,8 @@
     { key: 'conveyor',     title: 'Conveyor',     accent: '#b83fa0', accentHover: '#ff8fe0', keywords: 'conveyors belts skins',
       image: 'icons/wiki/conveyor-bg.png' },
     { key: 'abbreviations', title: 'Abbreviations', accent: '#3f9e8a', accentHover: '#8ff0d6',
-      keywords: 'abbreviation abbreviations numbers suffix suffixes notation k m b t qd qn sx sp oc de derp' },
+      keywords: 'abbreviation abbreviations numbers suffix suffixes notation k m b t qd qn sx sp oc de derp',
+      image: 'icons/wiki/abbreviations-bg.png', imageFit: 'banner' },
     { key: 'father-time',  title: 'Father Time',  accent: '#a08a6a', accentHover: '#f3e6cf',
       keywords: 'escrow revamp old items unlock life 10 secret collectible limited premium exotic ' + FATHER_TIME_NAMES.join(' '),
       image: 'icons/wiki/father-time-bg.webp',
@@ -625,6 +627,7 @@
     if (page.accent) tile.style.setProperty('--tile-accent', page.accent);
     if (page.accentHover) tile.style.setProperty('--tile-accent-hover', page.accentHover);
     if (page.image) tile.style.backgroundImage = `url('${page.image}')`;
+    if (page.imageFit === 'banner') tile.classList.add('is-banner');
     tile.innerHTML = `<span>${escapeHtml(page.title)}</span>`;
     tile.addEventListener('click', () => navigate(page.key));
     grid.appendChild(tile);
