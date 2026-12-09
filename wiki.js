@@ -163,7 +163,7 @@
 
   const tierStyle = (tier) => `--tier: ${TIER_COLORS[tier] || '#93a8b1'}`;
   const tierChip = (tier) => `<span class="item-chip item-chip-tier" style="${tierStyle(tier)}">${escapeHtml(tier)}</span>`;
-  const LEGACY_NOTE = 'Legacy item: an old P2W item that can no longer be obtained.';
+  const LEGACY_NOTE = 'Legacy item: an old P2W item that can no longer be obtained. It may come back during very limited-time events, at the dev&#39;s discretion.';
   const legacyChip = (it) => it.legacy ? '<span class="item-chip item-chip-legacy">Legacy</span>' : '';
   const buyChip = (it) => it.buyable
     ? '<span class="item-chip item-chip-buy">Can be bought</span>'
@@ -249,6 +249,7 @@
     body.innerHTML = `
       <p>Real-money purchases: game passes and packs bought with Robux.</p>
       <p><strong>Robux prices shown are the base price.</strong> Roblox uses regional pricing, so what you pay can be lower depending on where you live, and <strong>Roblox Premium members pay less on top of that</strong>. Don't be surprised if your price is different from the one listed here.</p>
+      <p><strong>Unobtainable</strong> products are legacy items. They may come back during very limited-time events, at the dev's discretion.</p>
       <div class="item-table-wrap"><p class="muted">Loading...</p></div>`;
     const wrap = body.querySelector('.item-table-wrap');
     loadItems().then(() => {
