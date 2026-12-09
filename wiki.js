@@ -286,8 +286,10 @@
       wrap.innerHTML = `
         <h3 class="wiki-section-heading">Game Passes</h3>
         ${table(products.filter((p) => p.gamepass))}
+        <h3 class="wiki-section-heading">Crystal Packs</h3>
+        ${table(products.filter((p) => p.pack))}
         <h3 class="wiki-section-heading">Items</h3>
-        ${table(products.filter((p) => !p.gamepass))}`;
+        ${table(products.filter((p) => !p.gamepass && !p.pack))}`;
       wireCardGrid(wrap, currentKey());
     }).catch(() => {
       wrap.innerHTML = '<p class="muted">The P2W list could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';

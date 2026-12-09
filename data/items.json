@@ -418,7 +418,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Comes with the 8000 Crystal Pack (4,499 Robux, P2W)."
     },
     {
       "name": "Tolenium Dropper",
@@ -2682,7 +2682,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with Robux (P2W)."
+      "obtain": "Comes with the 500, 1250, 3000 and 8000 Crystal Packs (P2W)."
     },
     {
       "name": "Bling Conveyor",
@@ -3065,7 +3065,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with Robux (P2W)."
+      "obtain": "Comes with the 3000 and 8000 Crystal Packs (P2W)."
     },
     {
       "name": "Super Infuser",
