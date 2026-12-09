@@ -415,6 +415,8 @@
     ...Object.entries(it.extraInfo || {}).filter(([k]) => k !== 'Created by').map(([, v]) => v)]
     .filter(Boolean).join(' ').toLowerCase();
   const wordRegex = (w) => new RegExp(`(^|[^a-z0-9])${w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`);
+  // Effects (type 'Effect') that an item's text mentions, in the order of data/search-terms.js.
+  const itemEffects = (it) => TERMS.filter((t) => t.type === 'Effect' && t.words.some((w) => wordRegex(w).test(itemText(it))));
   function termItems(t) {
     const res = t.words.map(wordRegex);
     return ITEMS.filter((it) => (t.flag && it[t.flag]) || res.some((re) => re.test(itemText(it))));
@@ -697,6 +699,14 @@
         </div>
         ${it.obtain ? `<h3 class="wiki-section-heading">How to get</h3><p class="item-desc">${escapeHtml(it.obtain)}</p>` : ''}
         ${it.description ? `<h3 class="wiki-section-heading">Description</h3><p class="item-desc">${escapeHtml(it.description)}</p>` : ''}
+        ${(() => {
+          const effects = itemEffects(it);
+          return effects.length ? `<h3 class="wiki-section-heading">Effects</h3>
+            <div class="item-effects">${effects.map((t) => `
+              <div class="item-effect"><a class="item-effect-name" href="#/term/${t.slug}">${escapeHtml(t.term)}</a>
+                <span>${t.description ? escapeHtml(t.description) : '<span class="muted">No details yet.</span>'}</span></div>`).join('')}
+            </div>` : '';
+        })()}
         ${longExtras.map(([k, v]) => `<h3 class="wiki-section-heading">${escapeHtml(k)}</h3><div class="item-info-text">${formatInfo(String(v))}</div>`).join('')}`;
     }).catch(() => {
       body.innerHTML = '<p class="muted">The item could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';

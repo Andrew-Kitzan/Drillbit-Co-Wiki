@@ -16,6 +16,13 @@ window.SEARCH_TERMS = [
   { term: 'Legacy',      type: 'Term', aliases: [], flag: 'legacy', description: 'Old P2W items that can no longer be obtained. They may come back during very limited-time events, at the dev’s discretion.', page: 'p2w' },
   { term: 'Robux',       type: 'Term', aliases: ['Game Pass', 'Game Passes'], description: null, page: 'p2w' },
 
-  // Effects: add them here once they're in the game, e.g.
-  // { term: 'Fire', type: 'Effect', aliases: [], description: null, page: null },
+  // Ore effects. Item pages that mention an effect show what it does.
+  { term: 'Fire',     type: 'Effect', aliases: [],          page: null, description: 'Has a 4-second timer. If an ore has both Fire and Frost, it explodes.' },
+  { term: 'Frost',    type: 'Effect', aliases: [],          page: null, description: 'If an ore has both Frost and Fire, it explodes.' },
+  { term: 'Corroded', type: 'Effect', aliases: [],          page: null, description: 'Has a 4-second timer. Fallout Enhancer’s Corroded has a 5-second timer, and Venomous Fang’s has a 1-second timer.' },
+  { term: 'Nuclear',  type: 'Effect', aliases: [],          page: null, description: 'Has a 3-second timer. Fallout Enhancer’s Nuclear has a 5-second timer.' },
+  { term: 'Golden',   type: 'Effect', aliases: ['Gold'],    page: null, description: 'A cosmetic effect: it only changes how the ore looks. Some items treat ores with it differently.' },
+  { term: 'Sparkles', type: 'Effect', aliases: ['Sparkle'], page: null, description: 'A cosmetic effect: it only changes how the ore looks. Some items treat ores with it differently.' },
+  { term: 'Rainbow',  type: 'Effect', aliases: [],          page: null, description: 'A cosmetic effect: it only changes how the ore looks. Some items treat ores with it differently.' },
+  { term: 'Derpy',    type: 'Effect', aliases: [],          page: null, description: 'A cosmetic effect: it only changes how the ore looks. Some items treat ores with it differently.' },
 ];

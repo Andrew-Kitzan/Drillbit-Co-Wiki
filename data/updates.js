@@ -19,6 +19,7 @@ window.WIKI_UPDATES = [
     highlights: [
       'Crates page: what each crate costs, how to get crates, and the chance of each item tier from each crate',
       'Search now finds key terms (like Life, Crystals, Legacy) and items by what their descriptions say',
+      'Ore effects (Fire, Frost, Corroded, Nuclear, Golden, Sparkles, Rainbow, Derpy): search one to see every item that mentions it, and item pages explain the effects they mention',
       'New pictures for the Crates and Abbreviations buttons',
     ],
   },

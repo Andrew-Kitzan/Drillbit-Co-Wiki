@@ -315,3 +315,9 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 
 /* ---- Key term pages ---- */
 .term-page-link { color: var(--accent); font-weight: 800; }
+
+/* ---- Effects on item pages ---- */
+.item-effects { display: flex; flex-direction: column; gap: 8px; }
+.item-effect { display: flex; align-items: baseline; gap: 12px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: rgba(8,14,18,.5); line-height: 1.45; }
+.item-effect-name { flex-shrink: 0; min-width: 78px; color: var(--accent); font-weight: 900; text-decoration: none; }
+.item-effect-name:hover { text-decoration: underline; }
