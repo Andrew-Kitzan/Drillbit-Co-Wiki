@@ -2636,11 +2636,14 @@
       "size": "1x1",
       "description": null,
       "icon": "icons/items/torch.png",
-      "extraInfo": {
-        "Obtained from": "Crates"
-      },
-      "buyable": false,
-      "legacy": false
+      "extraInfo": {},
+      "buyable": true,
+      "legacy": false,
+      "cost": {
+        "currency": "cash",
+        "amount": 5000,
+        "display": "$5K"
+      }
     },
     {
       "name": "Nostalgic Tree",
