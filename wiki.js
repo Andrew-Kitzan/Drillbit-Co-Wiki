@@ -288,7 +288,7 @@
         ${table(products.filter((p) => p.gamepass))}
         <h3 class="wiki-section-heading">Crystal Packs</h3>
         ${table(products.filter((p) => p.pack))}
-        <h3 class="wiki-section-heading">Items</h3>
+        <h3 class="wiki-section-heading">Legacy P2W Items</h3>
         ${table(products.filter((p) => !p.gamepass && !p.pack))}`;
       wireCardGrid(wrap, currentKey());
     }).catch(() => {

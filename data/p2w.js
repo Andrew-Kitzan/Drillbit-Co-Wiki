@@ -20,9 +20,6 @@ window.P2W_PRODUCTS = [
   { name: 'Noob Conveyor',        robux: 'N/A', obtainable: false, gives: ['Noob Conveyor'],        notes: null },
   { name: 'Zombie Conveyor',      robux: 'N/A', obtainable: false, gives: ['Zombie Conveyor'],      notes: null },
   { name: 'VIP Conveyor',         robux: 'N/A', obtainable: false, gives: ['VIP Conveyor'],         notes: null },
-  { name: 'Autumn Purifier',      robux: null, obtainable: true,  gives: ['Autumn Purifier'],      notes: 'Can also rarely be obtained from crates.' },
-  { name: 'Autumn Twister',       robux: null, obtainable: true,  gives: ['Autumn Twister'],       notes: 'Can also rarely be obtained from crates.' },
-  { name: 'Final Harvest',        robux: null, obtainable: true,  gives: ['Final Harvest'],        notes: 'Can also rarely be obtained from crates.' },
   // Game passes (shown in their own section above the items)
   { gamepass: true, name: 'MVP Game Pass',     robux: 999, obtainable: true, notes: null, gives: [
     'MVP Upgrader', { amount: '[MVP]', text: 'Chat tag' }, { amount: '1.5x', text: 'Crystal multi' }, { amount: '+8', text: 'Walkspeed' }] },
