@@ -26,11 +26,11 @@ window.P2W_PRODUCTS = [
   { name: 'Final Harvest',   robux: 999, obtainable: true, gives: ['Autumn Purifier', 'Autumn Twister', 'Final Harvest'], notes: 'All three can also rarely be obtained from crates.' },
   // Game passes (shown in their own section above the items)
   { gamepass: true, name: 'MVP Game Pass',     robux: 999, obtainable: true, notes: null, gives: [
-    'MVP Upgrader', { amount: '[MVP]', text: 'Chat tag' }, { amount: '1.5x', text: 'Crystal multi' }, { amount: '+8', text: 'Walkspeed' }] },
+    'MVP Upgrader', { amount: '[MVP]', text: 'Chat tag' }, { amount: '1.5x', text: 'Crystal multi', icon: 'icons/wiki/crystal-icon.png' }, { amount: '+8', text: 'Walkspeed' }] },
   { gamepass: true, name: '+1 Rebirth Slot',   robux: 399, obtainable: true, notes: null, gives: [{ amount: '+1', text: 'Rebirth slot' }] },
   { gamepass: true, name: 'Customize Plot',    robux: 79,  obtainable: true, notes: null, gives: [{ text: 'Plot customization' }] },
   { gamepass: true, name: '+1 Daily Gift',     robux: 399, obtainable: true, notes: null, gives: [{ amount: '+1', text: 'Daily gift' }] },
-  { gamepass: true, name: '2x Crystals',       robux: 279, obtainable: true, notes: null, gives: [{ amount: '2x', text: 'Crystal multi' }] },
+  { gamepass: true, name: '2x Crystals',       robux: 279, obtainable: true, notes: null, gives: [{ amount: '2x', text: 'Crystal multi', icon: 'icons/wiki/crystal-icon.png' }] },
   { gamepass: true, name: 'Better Daily Gift', robux: 199, obtainable: true, notes: null, gives: [{ text: 'Better daily gifts' }] },
   // Crystal packs (shown in their own section)
   { pack: true, name: '100 Crystal Pack',   robux: 89,   obtainable: true, notes: null, gives: [{ amount: '+100', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }] },
