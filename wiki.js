@@ -18,7 +18,7 @@
     { key: 'rebirth',      title: 'Rebirth',      accent: '#b8802f', accentHover: '#ffcf7e', keywords: 'prestige reset' },
     { key: 'crates',       title: 'Crates',       accent: '#a03fd6', accentHover: '#e0a6ff', keywords: 'boxes unbox loot luck' },
     { key: 'decorations',  title: 'Decorations',  accent: '#c9a227', accentHover: '#ffe066', keywords: 'decoration decor cosmetics furniture',
-      image: 'icons/wiki/decorations-bg.webp' },
+      image: 'icons/wiki/decorations-bg.png' },
     { key: 'mystery',      title: '???',          accent: '#6b7480', accentHover: '#e7f0f3', keywords: 'secret mystery hidden question marks',
       image: 'icons/wiki/mystery-bg.png',
       body: '<p>maybe king cube has something to do with this...</p>' },
