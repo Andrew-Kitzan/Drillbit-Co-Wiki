@@ -51,7 +51,7 @@
   },
   "items": [
     {
-      "name": "Blue Teleporter Reciever",
+      "name": "Blue Teleporter Receiver",
       "type": "Conveyor",
       "rarity": "Shop",
       "size": null,
@@ -219,7 +219,7 @@
       }
     },
     {
-      "name": "Reversable Conveyor",
+      "name": "Reversible Conveyor",
       "type": "Conveyor",
       "rarity": "Shop",
       "size": null,
@@ -243,7 +243,7 @@
       }
     },
     {
-      "name": "Unltracharged Conveyor",
+      "name": "Ultracharged Conveyor",
       "type": "Conveyor",
       "rarity": "Shop",
       "size": null,
@@ -610,7 +610,7 @@
       }
     },
     {
-      "name": "Ore Modinizer",
+      "name": "Ore Modernizer",
       "type": "Upgrader",
       "rarity": "Shop",
       "size": null,
