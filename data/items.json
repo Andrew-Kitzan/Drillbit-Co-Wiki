@@ -1021,13 +1021,17 @@
       "size": "4x3",
       "description": "A mysterious upgrader that no mortal truly understands. Could yield great fortune, but could also mark the demise of an ore. Sometimes applies the Sparkles effect to ore.",
       "icon": "icons/items/lambda-upgrader.png",
-      "multi": null,
+      "multi": 2.2,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 24,
-      "extraInfo": {},
+      "extraInfo": {
+        "Destruction": "Every time a Lambda upgrades an ore, it first rolls to destroy it. The chance goes up with each Lambda the ore has been through: the 1st Lambda upgrade is always safe, the 2nd has a 25% chance to destroy it, the 3rd 50%, the 4th 62.5%, and so on. Chance to destroy on the k-th Lambda upgrade = 1 - 1.5 / k.",
+        "Outcomes": "An ore that survives gets one random outcome from 19 equally likely slots. Every Lambda rolls on its own. Good: 2.2x (13/19), 3.2x (1/19), 6x & Sparkle (1/19), +1K (1/19). Bad: Fling (ore flung off) & 2.2x (1/19), Set value to 1 (1/19), Explosion (ore destroyed) (1/19).",
+        "Scaling with n Lambdas": "Survives the destruction rolls = 1.5^(n - 1) / n!; at least one bad outcome = 1 - (16/19)^n; all good outcomes = (16/19)^n; survives with all good = 1.5^(n - 1) / n! x (16/19)^n"
+      },
       "cost": {
         "currency": "cash",
         "amount": null,
@@ -2097,7 +2101,9 @@
       "description": "Ask Lord Periastron to bless your ore, and it may be processed at up 65x. Changes multiplier based on your ore's effect.",
       "icon": "icons/items/periastrons-throne.png",
       "multi": null,
-      "extraInfo": {},
+      "extraInfo": {
+        "Effect priority": "Processes ores based on effect priority: 1. Sparkles = 65x, 2. Rainbow = 45x, 3. Fire = 35x, 4. Corroded = 5x, 5. Nuclear = 40x, 6. Gold Ore = 50x, 7. Other = 10x"
+      },
       "cost": null
     },
     {
