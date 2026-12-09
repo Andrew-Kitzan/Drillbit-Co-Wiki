@@ -185,7 +185,7 @@
     </a>`;
 
   // Card grids: hover shows the preview, click opens the item page.
-  let itemReturnKey = 'index';   // page the item page's Back button returns to
+  let itemReturnKey = 'index';   // page the item page's Back button returns to ('' = home / Navigate)
   function wireCardGrid(grid, returnKey, beforeOpen) {
     grid.addEventListener('click', (e) => {
       const card = e.target.closest('[data-slug]');
@@ -779,7 +779,8 @@
     hidePopover();
     if (isItemKey(key)) {
       const backTerm = isTermKey(itemReturnKey) && termBySlug.get(itemReturnKey.slice('term/'.length));
-      const back = backTerm ? { key: itemReturnKey, title: backTerm.term }
+      const back = itemReturnKey === '' ? { key: '', title: 'Navigate' }
+        : backTerm ? { key: itemReturnKey, title: backTerm.term }
         : (pageByKey.get(itemReturnKey) || pageByKey.get('index'));
       backButton.textContent = `← Back to ${back.title}`;
       backButton.dataset.target = back.key;
@@ -871,7 +872,8 @@
   }
 
   function choose(key) {
-    itemReturnKey = 'index';
+    // Anything opened from search goes back to the home page (Navigate), not the page it was searched from.
+    itemReturnKey = '';
     input.value = '';
     closeResults();
     input.blur();
