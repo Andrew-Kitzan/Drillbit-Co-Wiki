@@ -500,6 +500,64 @@
       }
     },
     {
+      "name": "Crystalline Dropper",
+      "type": "Dropper",
+      "rarity": "Secret",
+      "size": "4x4",
+      "description": null,
+      "icon": "icons/items/crystalline-dropper.png",
+      "oreValue": 199000000,
+      "dropSpeed": 0.5,
+      "oreSize": 1,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Tolenium Dropper",
+      "type": "Dropper",
+      "rarity": "Secret",
+      "size": "4x3",
+      "description": null,
+      "icon": "icons/items/tolenium-dropper.png",
+      "oreValue": 500000000,
+      "dropSpeed": 1.5,
+      "oreSize": 1,
+      "extraInfo": {
+        "Created by": "@dosmo"
+      },
+      "cost": null
+    },
+    {
+      "name": "X-Bow",
+      "type": "Dropper",
+      "rarity": "Secret",
+      "size": "5x6",
+      "description": null,
+      "icon": "icons/items/x-bow.png",
+      "oreValue": 1000000000,
+      "dropSpeed": 3,
+      "oreSize": 1.5,
+      "extraInfo": {
+        "Created by": "@C0nitex"
+      },
+      "cost": null
+    },
+    {
+      "name": "Brimstone Dropper",
+      "type": "Dropper",
+      "rarity": "Secret",
+      "size": "2x2",
+      "description": "Ore starts with Fire and is immune to Fire destruction.",
+      "icon": "icons/items/brimstone-dropper.png",
+      "oreValue": 300000000,
+      "dropSpeed": 1,
+      "oreSize": 0.9,
+      "extraInfo": {
+        "Created by": "@chevy_grace567"
+      },
+      "cost": null
+    },
+    {
       "name": "Accelerator Upgrader",
       "type": "Upgrader",
       "rarity": "Shop",
@@ -1058,6 +1116,72 @@
         "amount": null,
         "display": null
       }
+    },
+    {
+      "name": "Derp Blaster",
+      "type": "Upgrader",
+      "rarity": "Secret",
+      "size": "2x2",
+      "description": "Thank you for playing Drillbit & Co. during the demo phase! :)",
+      "icon": "icons/items/derp-blaster.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Castle Fortress",
+      "type": "Upgrader",
+      "rarity": "Secret",
+      "size": "6x3",
+      "description": null,
+      "icon": "icons/items/castle-fortress.png",
+      "multi": 1.8,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": 0,
+      "maxOreValue": 100000000000000000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "MVP Upgrader",
+      "type": "Upgrader",
+      "rarity": "Secret",
+      "size": "6x4",
+      "description": "This item is given to all players with the MVP gamepass.",
+      "icon": "icons/items/mvp-upgrader.png",
+      "multi": 3,
+      "additive": 5000,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Blaze Bringer",
+      "type": "Upgrader",
+      "rarity": "Secret",
+      "size": "6x6",
+      "description": null,
+      "icon": "icons/items/blaze-bringer.png",
+      "multi": 3,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@C0nitex"
+      },
+      "cost": null
     }
   ]
 }
