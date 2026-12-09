@@ -416,10 +416,14 @@
     .filter(Boolean).join(' ').toLowerCase();
   const wordRegex = (w) => new RegExp(`(^|[^a-z0-9])${w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`);
   // Effects (type 'Effect') that an item's text mentions, in the order of data/search-terms.js.
-  const itemEffects = (it) => TERMS.filter((t) => t.type === 'Effect' && t.words.some((w) => wordRegex(w).test(itemText(it))));
+  // Items with allEffects (e.g. Enchanted Glade, which gives a random effect) get every effect.
+  const itemEffects = (it) => TERMS.filter((t) => t.type === 'Effect' &&
+    (it.allEffects || (it.effects || []).includes(t.term) || t.words.some((w) => wordRegex(w).test(itemText(it)))));
   function termItems(t) {
     const res = t.words.map(wordRegex);
-    return ITEMS.filter((it) => (t.flag && it[t.flag]) || res.some((re) => re.test(itemText(it))));
+    return ITEMS.filter((it) => (t.flag && it[t.flag]) || (t.type === 'Effect' && it.allEffects) ||
+      (it.effects || []).includes(t.term) ||
+      res.some((re) => re.test(itemText(it))));
   }
 
   function renderTermPage(body, slug) {
@@ -702,6 +706,7 @@
         ${(() => {
           const effects = itemEffects(it);
           return effects.length ? `<h3 class="wiki-section-heading">Effects</h3>
+            ${it.allEffects ? '<p class="muted">This item can give an ore a random effect: any of the ones below.</p>' : ''}
             <div class="item-effects">${effects.map((t) => `
               <div class="item-effect"><a class="item-effect-name" href="#/term/${t.slug}">${escapeHtml(t.term)}</a>
                 <span>${t.description ? escapeHtml(t.description) : '<span class="muted">No details yet.</span>'}</span></div>`).join('')}

@@ -12,6 +12,8 @@
       "buyable": "true if the item can be bought in the game (Shop and Premium items, apart from a few that are no longer sold), false if not.",
       "legacy": "true for old P2W items that can no longer be obtained, false otherwise.",
       "obtain": "How the item is (or was) obtained, in plain words. null if not filled in yet.",
+      "allEffects": "Optional. true if the item can give an ore any effect (its page then lists every effect).",
+      "effects": "Optional. Effects the item gives that its description doesn't name, e.g. [\"Derpy\"]. Shown on its page.",
       "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200uC\" }. Left out when the item cannot be bought or is free."
     },
     "typeFields": {
@@ -1633,7 +1635,10 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": "Given to alpha players and select game testers."
+      "obtain": "Given to alpha players and select game testers.",
+      "effects": [
+        "Derpy"
+      ]
     },
     {
       "name": "Castle Fortress",
@@ -1993,7 +1998,8 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 10 onward."
+      "obtain": "Rebirthing, from Life 10 onward.",
+      "allEffects": true
     },
     {
       "name": "Ethereal Island",
