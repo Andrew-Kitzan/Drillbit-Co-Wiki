@@ -19,6 +19,8 @@
     { key: 'crates',       title: 'Crates',       accent: '#a03fd6', accentHover: '#e0a6ff', keywords: 'boxes unbox loot luck' },
     { key: 'decorations',  title: 'Decorations',  accent: '#c9a227', accentHover: '#ffe066', keywords: 'decoration decor cosmetics furniture',
       image: 'icons/wiki/decorations-bg.png' },
+    { key: 'conveyor',     title: 'Conveyor',     accent: '#b83fa0', accentHover: '#ff8fe0', keywords: 'conveyors belts skins',
+      image: 'icons/wiki/conveyor-bg.png' },
     { key: 'mystery',      title: '???',          accent: '#6b7480', accentHover: '#e7f0f3', keywords: 'secret mystery hidden question marks',
       image: 'icons/wiki/mystery-bg.png',
       body: '<p>maybe king cube has something to do with this...</p>' },
