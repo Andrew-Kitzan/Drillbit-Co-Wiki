@@ -1,4 +1,5 @@
 // Changelogs shown on the wiki home page. Newest first.
+// One entry per day: add new changes to that day's entry instead of making a second one.
 // Kept as a .js file (not .json) so the site also works when index.html is
 // opened straight from disk, where browsers block fetch().
 
@@ -14,19 +15,16 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-08',
-    title: 'Conveyor, Decorations and Father Time pages',
+    title: 'Item Index, P2W, Rebirth and more',
     highlights: [
-      'Conveyor and Decorations pages now list every item with its size, tier, price and notes',
+      'New Index page: every item with its icon, stats and price, in game order, with filters and a quick-look on hover',
+      'Every item has its own page, including how to get it, and the top search box now finds items too',
+      'Items are labelled Can be bought or Legacy (old P2W items that are no longer obtainable)',
+      'P2W page: game passes, crystal packs, crate storms and P2W items with their Robux prices',
+      'Rebirth page: rebirth cost calculator and every Rebirth item by the Life it unlocks at',
+      'Conveyor and Decorations pages list every item with its size, tier, price and notes',
       'Father Time shows each held item with its icon, linked to its page',
-    ],
-  },
-  {
-    date: '2026-12-08',
-    title: 'Item Index',
-    highlights: [
-      'New Index page: every item with its icon, stats and price, in game order',
-      'Filter by type and tier, hover a card for a quick look, click it for the full item page',
-      'The top search box now finds items too',
+      'New Abbreviations page listing every number abbreviation in the game',
     ],
   },
   {
