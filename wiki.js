@@ -14,12 +14,13 @@
   // Items Father Time holds from before the revamp. Each inner list is shown
   // as its own column on the Father Time page.
   const FATHER_TIME_ITEMS = [
-    ['Crystalline Dropper', 'Tolenium Dropper', 'Ninja Dojo', 'Twitchium', 'Military Parade',
+    ['Crystalline Dropper', 'Tolenium Dropper', 'Ninja Dojo', 'Twitchium Dropper', 'Freedom Dropper',
      'Hardhat Dropper', 'Gunium Mine', 'Bling Dropper'],
     ['Derp Blaster', 'Castle Fortress', 'Dog Upgrader', 'Cat Upgrader', 'Sword Heights',
-     'Dojo Training Ground', 'Tropic Upgrader', 'Sunset Paradise', "Builder's Club Upgrader",
+     'Dojo Training Ground', 'Tiki Evaluator', 'Sunset Paradise', "Builder's Club Upgrader",
      'Bling Upgrader', 'Ore Spill', 'Paint Spill', 'Ore Flamethrower', 'Hoarded Treasure'],
     ['Sakura Promise', 'Krakatoa'],
+    ['Noob Conveyor', 'Zombie Conveyor', 'Crystalline Conveyor', 'VIP Conveyor', 'Patriotic Conveyor'],
   ];
 
   const WIKI_PAGES = [
