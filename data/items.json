@@ -11,6 +11,7 @@
       "extraInfo": "Any other tooltip info lines not covered by the fields for this type, as \"Label\": \"value as shown\".",
       "buyable": "true if the item can be bought in the game (Shop and Premium items, apart from a few that are no longer sold), false if not.",
       "legacy": "true for old P2W items that can no longer be obtained, false otherwise.",
+      "obtain": "How the item is (or was) obtained, in plain words. null if not filled in yet.",
       "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200uC\" }. Left out when the item cannot be bought or is free."
     },
     "typeFields": {
@@ -55,6 +56,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 50,
@@ -74,6 +76,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 250,
@@ -93,6 +96,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 500,
@@ -112,6 +116,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 1000,
@@ -131,6 +136,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 100000,
@@ -150,6 +156,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 1500000,
@@ -169,6 +176,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 25000000,
@@ -188,6 +196,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 250000000,
@@ -207,6 +216,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 2000000000,
@@ -226,6 +236,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 65000000000,
@@ -247,6 +258,7 @@
       },
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 4000000000000,
@@ -266,6 +278,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 2000000000000000,
@@ -285,6 +298,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 5000000000000000000,
@@ -303,7 +317,8 @@
       "oreSize": 1.4,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Gunium Dropper",
@@ -318,6 +333,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 200,
@@ -337,6 +353,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 600,
@@ -355,7 +372,8 @@
       "oreSize": 1.4,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Freedom Dropper",
@@ -369,7 +387,8 @@
       "oreSize": 1.4,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Ninja Dojo",
@@ -383,7 +402,8 @@
       "oreSize": 2,
       "extraInfo": {},
       "buyable": false,
-      "legacy": true
+      "legacy": true,
+      "obtain": "Was sold in the P2W shop. No longer obtainable."
     },
     {
       "name": "Crystalline Dropper",
@@ -397,7 +417,8 @@
       "oreSize": 1,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Tolenium Dropper",
@@ -413,7 +434,8 @@
         "Created by": "@dosmo"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "X-Bow",
@@ -429,7 +451,8 @@
         "Created by": "@C0nitex"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Brimstone Dropper",
@@ -445,7 +468,8 @@
         "Created by": "@chevy_grace567"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Plasmacrystal Dropper",
@@ -459,7 +483,8 @@
       "oreSize": 1,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Painite Goliath",
@@ -475,7 +500,8 @@
         "Created by": "@C0nitex"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Netrozite Dropper",
@@ -489,7 +515,8 @@
       "oreSize": 1.5,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Necrocrystal Dropper",
@@ -503,7 +530,8 @@
       "oreSize": 1.6,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Prismakunzite Dropper",
@@ -519,7 +547,8 @@
         "Created by": "@taptap71"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Firecrystal Dropper",
@@ -533,7 +562,8 @@
       "oreSize": 0.8,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Kunzite Dropper",
@@ -547,7 +577,8 @@
       "oreSize": 1.8,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Necrotite Dropper",
@@ -563,7 +594,8 @@
         "Created by": "@taptap71"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Painite Dropper",
@@ -579,7 +611,8 @@
         "Created by": "@PretendImDuck"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Adurite Dropper",
@@ -595,7 +628,8 @@
         "Created by": "@taptap71"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Corium Dropper",
@@ -609,7 +643,8 @@
       "oreSize": 1.2,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Meltdown Dropper",
@@ -623,7 +658,8 @@
       "oreSize": 1.4,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Godly Stone Dropper",
@@ -637,7 +673,8 @@
       "oreSize": 2,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Basic Upgrader",
@@ -655,6 +692,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 100,
@@ -677,6 +715,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 1250,
@@ -699,6 +738,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 5000,
@@ -721,6 +761,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 9000,
@@ -743,6 +784,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 10000,
@@ -765,6 +807,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 65000,
@@ -787,6 +830,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 400000,
@@ -809,6 +853,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 800000,
@@ -831,6 +876,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 1250000,
@@ -853,6 +899,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 2500000,
@@ -875,6 +922,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 2500000,
@@ -897,6 +945,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 5000000,
@@ -919,6 +968,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 10000000,
@@ -941,6 +991,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 20000000,
@@ -963,6 +1014,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 25000000,
@@ -985,6 +1037,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 80000000,
@@ -1007,6 +1060,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 175000000,
@@ -1029,6 +1083,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 5000000000,
@@ -1051,6 +1106,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 200000000000,
@@ -1075,6 +1131,7 @@
       },
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 40000000000000,
@@ -1099,6 +1156,7 @@
       },
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 600000000000000,
@@ -1125,6 +1183,7 @@
       },
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 1400000000000000,
@@ -1147,6 +1206,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 50000000000000000,
@@ -1171,6 +1231,7 @@
       },
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 800000000000000000,
@@ -1193,6 +1254,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 10000000000000000000,
@@ -1217,6 +1279,7 @@
       },
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 40000000000000000000000,
@@ -1239,6 +1302,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 50000000000000000000000000,
@@ -1261,6 +1325,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 500000000000000000000000000,
@@ -1282,7 +1347,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Hoarded Treasure",
@@ -1299,7 +1365,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Bling Upgrader",
@@ -1317,6 +1384,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 75,
@@ -1339,6 +1407,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 100,
@@ -1363,6 +1432,7 @@
       },
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 125,
@@ -1385,6 +1455,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 200,
@@ -1406,7 +1477,8 @@
       "conveyorSpeed": 21.6,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Dog Upgrader",
@@ -1423,7 +1495,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": true
+      "legacy": true,
+      "obtain": "Was sold in the P2W shop. No longer obtainable."
     },
     {
       "name": "Cat Upgrader",
@@ -1440,7 +1513,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": true
+      "legacy": true,
+      "obtain": "Was sold in the P2W shop. No longer obtainable."
     },
     {
       "name": "Sword Heights",
@@ -1457,7 +1531,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": true
+      "legacy": true,
+      "obtain": "Was sold in the P2W shop. No longer obtainable."
     },
     {
       "name": "Autumn Purifier",
@@ -1474,7 +1549,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Autumn Twister",
@@ -1491,7 +1567,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Dojo Training Ground",
@@ -1508,7 +1585,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": true
+      "legacy": true,
+      "obtain": "Was sold in the P2W shop. No longer obtainable."
     },
     {
       "name": "Fall Manor",
@@ -1525,7 +1603,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Derp Blaster",
@@ -1542,7 +1621,8 @@
       "conveyorSpeed": null,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Castle Fortress",
@@ -1559,7 +1639,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "MVP Upgrader",
@@ -1576,7 +1657,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Blaze Bringer",
@@ -1595,7 +1677,8 @@
         "Created by": "@C0nitex"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Fallout Enhancer",
@@ -1614,7 +1697,8 @@
         "Created by": "@C0nitex"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Hot Rod",
@@ -1633,7 +1717,8 @@
         "Created by": "@C0nitex, @crusanfrye"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Plasma Reducer",
@@ -1650,7 +1735,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Recyclable Refiner",
@@ -1669,7 +1755,8 @@
         "Created by": "@C0nitex"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Plas-Diamond Refiner",
@@ -1688,7 +1775,8 @@
         "Created by": "@crusanfrye"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Viper's Pit",
@@ -1707,7 +1795,8 @@
         "Created by": "@crusanfrye"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Crimsonsteel Causeway",
@@ -1726,7 +1815,8 @@
         "Created by": "@C0nitex"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Hacksaw",
@@ -1745,7 +1835,8 @@
         "Placement Limit": "1"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Prismatic Enhancer",
@@ -1762,7 +1853,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Plasma Upgrader",
@@ -1779,7 +1871,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Diamond Refiner",
@@ -1798,7 +1891,8 @@
         "Created by": "@taptap71"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Venomous Fang",
@@ -1817,7 +1911,8 @@
         "Created by": "@crusanfrye"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Crimsonsteel Archway",
@@ -1836,7 +1931,8 @@
         "Created by": "@valphex"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Ore Sapper",
@@ -1855,7 +1951,8 @@
         "Created by": "@arabswordsman534"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Enchanted Glade",
@@ -1874,7 +1971,8 @@
         "Created by": "@SorryWereClosed"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Ethereal Island",
@@ -1893,7 +1991,8 @@
         "Created by": "@McFanOfMcdonalds2"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Golden Blessing",
@@ -1913,7 +2012,8 @@
         "Upgrade Range": "$25Qn - $inf"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Renewable Refiner",
@@ -1932,7 +2032,8 @@
         "Created by": "@pnmpki"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Mystical Falls",
@@ -1951,7 +2052,8 @@
         "Created by": "@taptap71"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Fossil Enhancer",
@@ -1970,7 +2072,8 @@
         "Created by": "@crusanfrye"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "High Throttle",
@@ -1989,7 +2092,8 @@
         "Created by": "@crusanfrye"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Snow Cap",
@@ -2008,7 +2112,8 @@
         "Created by": "@crusanfrye"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Sunset Paradise",
@@ -2025,7 +2130,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Clockwork Upgrader",
@@ -2042,7 +2148,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Cupcake-inator",
@@ -2059,7 +2166,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Aether Gate",
@@ -2076,7 +2184,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Basic Furnace",
@@ -2088,7 +2197,8 @@
       "multi": 1,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Efficient Furnace",
@@ -2101,6 +2211,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 6000,
@@ -2118,6 +2229,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 275000,
@@ -2135,6 +2247,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 500000000,
@@ -2152,6 +2265,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 20000000000,
@@ -2169,6 +2283,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 15000000000000000,
@@ -2186,6 +2301,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 100000000000000000000,
@@ -2202,7 +2318,8 @@
       "multi": 25,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Sakura's Promise",
@@ -2214,7 +2331,8 @@
       "multi": 55,
       "extraInfo": {},
       "buyable": false,
-      "legacy": true
+      "legacy": true,
+      "obtain": "Was sold in the P2W shop. No longer obtainable."
     },
     {
       "name": "Final Harvest",
@@ -2226,7 +2344,8 @@
       "multi": 55,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Nature's Touch",
@@ -2238,7 +2357,8 @@
       "multi": 7,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Toxic Wasteland",
@@ -2250,7 +2370,8 @@
       "multi": null,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Periastron's Throne",
@@ -2264,7 +2385,8 @@
         "Effect priority": "Processes ores based on effect priority: 1. Sparkles = 65x, 2. Rainbow = 45x, 3. Fire = 35x, 4. Corroded = 5x, 5. Nuclear = 40x, 6. Gold Ore = 50x, 7. Other = 10x"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Frozen Legacy",
@@ -2278,7 +2400,8 @@
         "Created by": "@arabswordsman534"
       },
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Conveyor",
@@ -2290,7 +2413,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Large Conveyor Wall",
@@ -2302,7 +2426,8 @@
       "conveyorSpeed": 0,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Centering Conveyor",
@@ -2314,7 +2439,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Reversible Conveyor",
@@ -2326,7 +2452,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Ultracharged Conveyor",
@@ -2338,7 +2465,8 @@
       "conveyorSpeed": 24,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Quarter Conveyor",
@@ -2350,7 +2478,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Raised Quarter Conveyor",
@@ -2362,7 +2491,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Raised Left Conveyor Converter",
@@ -2374,7 +2504,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Raised Right Conveyor Converter",
@@ -2386,7 +2517,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Conveyor Ramp",
@@ -2398,7 +2530,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Half Conveyor",
@@ -2410,7 +2543,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Conveyor Wall",
@@ -2422,7 +2556,8 @@
       "conveyorSpeed": 0,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Raised Conveyor",
@@ -2434,7 +2569,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Raised Half Conveyor",
@@ -2446,7 +2582,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Blue Teleport Sender",
@@ -2458,7 +2595,8 @@
       "conveyorSpeed": 0,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Blue Teleport Receiver",
@@ -2470,7 +2608,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "Supercharged Conveyor",
@@ -2482,7 +2621,8 @@
       "conveyorSpeed": 18,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash."
     },
     {
       "name": "VIP Conveyor",
@@ -2494,7 +2634,8 @@
       "conveyorSpeed": 13.2,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Crystalline Conveyor",
@@ -2506,7 +2647,8 @@
       "conveyorSpeed": 16.8,
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought with gems."
     },
     {
       "name": "Bling Conveyor",
@@ -2519,6 +2661,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 10,
@@ -2536,6 +2679,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 50,
@@ -2553,6 +2697,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 75,
@@ -2570,6 +2715,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 250,
@@ -2587,6 +2733,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 275,
@@ -2603,7 +2750,8 @@
       "conveyorSpeed": 24,
       "extraInfo": {},
       "buyable": false,
-      "legacy": true
+      "legacy": true,
+      "obtain": "Was sold in the P2W shop. No longer obtainable."
     },
     {
       "name": "Zombie Conveyor",
@@ -2615,7 +2763,8 @@
       "conveyorSpeed": 24,
       "extraInfo": {},
       "buyable": false,
-      "legacy": true
+      "legacy": true,
+      "obtain": "Was sold in the P2W shop. No longer obtainable."
     },
     {
       "name": "Patriotic Conveyor",
@@ -2627,7 +2776,8 @@
       "conveyorSpeed": 21.3,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Torch",
@@ -2639,6 +2789,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 5000,
@@ -2655,6 +2806,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 500,
@@ -2671,6 +2823,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 1500,
@@ -2687,6 +2840,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 2500,
@@ -2703,6 +2857,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 5000,
@@ -2719,6 +2874,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 7500,
@@ -2735,6 +2891,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 7500,
@@ -2751,6 +2908,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 25000,
@@ -2769,6 +2927,7 @@
       },
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 25000,
@@ -2785,6 +2944,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 50000,
@@ -2801,6 +2961,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 50000,
@@ -2819,6 +2980,7 @@
       },
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 100000,
@@ -2835,6 +2997,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 20000000000000000000000,
@@ -2851,6 +3014,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
       "cost": {
         "currency": "cash",
         "amount": 150000000000000000000000000,
@@ -2866,7 +3030,8 @@
       "icon": "icons/items/crystalline-infuser.png",
       "extraInfo": {},
       "buyable": true,
-      "legacy": false
+      "legacy": false,
+      "obtain": "Bought with gems."
     },
     {
       "name": "Super Infuser",
@@ -2878,6 +3043,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 100,
@@ -2894,6 +3060,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 200,
@@ -2910,6 +3077,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
+      "obtain": "Bought with gems.",
       "cost": {
         "currency": "gems",
         "amount": 999,
@@ -2925,7 +3093,8 @@
       "icon": "icons/items/shadow-ninja-infuser.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": true
+      "legacy": true,
+      "obtain": "Was sold in the P2W shop. No longer obtainable."
     },
     {
       "name": "Light Ninja Infuser",
@@ -2936,7 +3105,8 @@
       "icon": "icons/items/light-ninja-infuser.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": true
+      "legacy": true,
+      "obtain": "Was sold in the P2W shop. No longer obtainable."
     },
     {
       "name": "Fireworks",
@@ -2947,7 +3117,8 @@
       "icon": "icons/items/fireworks.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Release Trophy",
@@ -2958,7 +3129,8 @@
       "icon": "icons/items/release-trophy.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Submitter Trophy",
@@ -2969,7 +3141,8 @@
       "icon": "icons/items/submitter-trophy.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Beach Chair",
@@ -2980,7 +3153,8 @@
       "icon": "icons/items/beach-chair.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Tiki Infuser",
@@ -2991,7 +3165,8 @@
       "icon": "icons/items/tiki-infuser.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Mobile Trophy",
@@ -3002,7 +3177,8 @@
       "icon": "icons/items/mobile-trophy.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "PC Trophy",
@@ -3013,7 +3189,8 @@
       "icon": "icons/items/pc-trophy.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Console Trophy",
@@ -3024,7 +3201,8 @@
       "icon": "icons/items/console-trophy.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "TEH EPIK DUCK",
@@ -3035,7 +3213,8 @@
       "icon": "icons/items/teh-epik-duck.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     },
     {
       "name": "Legacy Trophy",
@@ -3046,7 +3225,8 @@
       "icon": "icons/items/legacy-trophy.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": false
+      "legacy": false,
+      "obtain": null
     }
   ]
 }

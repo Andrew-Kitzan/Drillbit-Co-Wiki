@@ -241,15 +241,16 @@
     return notes.length ? notes.join('<br>') : DASH;
   };
   const sizeCell = (it) => cellText(it.size);
+  const obtainCell = (it) => cellText(it.obtain);
   const tierCell = (it) => tierChip(it.rarity);
 
   const PAGE_RENDERERS = {
     conveyor: (body) => renderItemTable(body, 'Conveyor',
       'Every conveyor in the game, with its size, tier, conveyor speed and price.',
-      [['Size', sizeCell], ['Tier', tierCell], ['Speed', (it) => cellText(it.conveyorSpeed)], ['Price', priceCell], ['Notes', notesCell]]),
+      [['Size', sizeCell], ['Tier', tierCell], ['Speed', (it) => cellText(it.conveyorSpeed)], ['Price', priceCell], ['How to get', obtainCell], ['Notes', notesCell]]),
     decorations: (body) => renderItemTable(body, 'Decoration',
       'Every decoration in the game, with its size, tier, price and what it does.',
-      [['Size', sizeCell], ['Tier', tierCell], ['Price', priceCell], ['Notes', notesCell]]),
+      [['Size', sizeCell], ['Tier', tierCell], ['Price', priceCell], ['How to get', obtainCell], ['Notes', notesCell]]),
   };
 
   // ---- Father Time page: swap the plain name lists for item cards ----
@@ -429,6 +430,7 @@
             </div>
           </div>
         </div>
+        ${it.obtain ? `<h3 class="wiki-section-heading">How to get</h3><p class="item-desc">${escapeHtml(it.obtain)}</p>` : ''}
         ${it.description ? `<h3 class="wiki-section-heading">Description</h3><p class="item-desc">${escapeHtml(it.description)}</p>` : ''}
         ${longExtras.map(([k, v]) => `<h3 class="wiki-section-heading">${escapeHtml(k)}</h3><div class="item-info-text">${formatInfo(String(v))}</div>`).join('')}`;
     }).catch(() => {
