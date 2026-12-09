@@ -1871,8 +1871,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 0,
+        "display": "Free"
       }
     },
     {
@@ -1886,8 +1886,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 6000,
+        "display": "$6K"
       }
     },
     {
@@ -1901,8 +1901,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 275000,
+        "display": "$275K"
       }
     },
     {
@@ -1916,8 +1916,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 500000000,
+        "display": "$500M"
       }
     },
     {
@@ -1931,8 +1931,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 20000000000,
+        "display": "$20B"
       }
     },
     {
@@ -1946,8 +1946,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 15000000000000000,
+        "display": "$15qd"
       }
     },
     {
@@ -1961,8 +1961,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 100000000000000000000,
+        "display": "$100Qn"
       }
     },
     {
