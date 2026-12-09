@@ -15,9 +15,10 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-09',
-    title: 'Crates page',
+    title: 'Crates page and better search',
     highlights: [
       'Crates page: what each crate costs, how to get crates, and the chance of each item tier from each crate',
+      'Search now finds key terms (like Life, Crystals, Legacy) and items by what their descriptions say',
       'New pictures for the Crates and Abbreviations buttons',
     ],
   },

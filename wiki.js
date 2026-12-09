@@ -404,6 +404,51 @@
       </div>`;
   }
 
+  // ---- Key terms (data/search-terms.js) ----
+  const termSlug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const TERMS = (window.SEARCH_TERMS || []).filter((t) => t && t.term).map((t) => ({
+    ...t, slug: termSlug(t.term), words: [t.term, ...(t.aliases || [])],
+  }));
+  const termBySlug = new Map(TERMS.map((t) => [t.slug, t]));
+  // The text of an item that search looks through (not its name or creator).
+  const itemText = (it) => [it.description, it.obtain,
+    ...Object.entries(it.extraInfo || {}).filter(([k]) => k !== 'Created by').map(([, v]) => v)]
+    .filter(Boolean).join(' ').toLowerCase();
+  const wordRegex = (w) => new RegExp(`(^|[^a-z0-9])${w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`);
+  function termItems(t) {
+    const res = t.words.map(wordRegex);
+    return ITEMS.filter((it) => (t.flag && it[t.flag]) || res.some((re) => re.test(itemText(it))));
+  }
+
+  function renderTermPage(body, slug) {
+    const t = termBySlug.get(slug);
+    if (!t) {
+      $('#wiki-page-title').textContent = 'Not found';
+      document.title = 'Not found | Drillbit & Co. Wiki';
+      body.innerHTML = '<p>This term is not in the wiki yet.</p>';
+      return;
+    }
+    $('#wiki-page-title').textContent = t.term;
+    document.title = `${t.term} | Drillbit & Co. Wiki`;
+    const page = t.page && pageByKey.get(t.page);
+    body.innerHTML = `
+      <div class="item-chips"><span class="item-chip">${escapeHtml(t.type || 'Term')}</span></div>
+      ${t.description ? `<p class="item-desc">${escapeHtml(t.description)}</p>` : ''}
+      ${page ? `<p>See the <a class="term-page-link" href="#/${page.key}">${escapeHtml(page.title)} page</a>.</p>` : ''}
+      <h3 class="wiki-section-heading">Related items</h3>
+      <div class="term-items"><p class="muted">Loading items...</p></div>`;
+    const wrap = body.querySelector('.term-items');
+    loadItems().then(() => {
+      const list = termItems(t);
+      wrap.innerHTML = list.length
+        ? `<div class="idx-grid">${list.map(itemCard).join('')}</div>`
+        : '<p class="muted">No items mention this yet.</p>';
+      wireCardGrid(wrap, `term/${t.slug}`);
+    }).catch(() => {
+      wrap.innerHTML = '<p class="muted">The item list could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+    });
+  }
+
   // ---- P2W page ----
   function renderP2WPage(body) {
     body.innerHTML = `
@@ -684,7 +729,8 @@
   const homeUrl = () => location.pathname + location.search;
   const currentKey = () => location.hash.replace(/^#\/?/, '');
   const isItemKey = (key) => /^item\/[a-z0-9-]+$/.test(key);
-  const onPage = () => pageByKey.has(currentKey()) || isItemKey(currentKey());
+  const isTermKey = (key) => /^term\/[a-z0-9-]+$/.test(key);
+  const onPage = () => pageByKey.has(currentKey()) || isItemKey(currentKey()) || isTermKey(currentKey());
   const pageAboveHome = () => !!(history.state && history.state.wikiPage);
 
   function navigate(key) {
@@ -716,11 +762,17 @@
     const body = $('#wiki-page-body');
     hidePopover();
     if (isItemKey(key)) {
-      const back = pageByKey.get(itemReturnKey) || pageByKey.get('index');
+      const backTerm = isTermKey(itemReturnKey) && termBySlug.get(itemReturnKey.slice('term/'.length));
+      const back = backTerm ? { key: itemReturnKey, title: backTerm.term }
+        : (pageByKey.get(itemReturnKey) || pageByKey.get('index'));
       backButton.textContent = `← Back to ${back.title}`;
       backButton.dataset.target = back.key;
       $('#wiki-page-title').textContent = '';
       renderItemPage(body, key.slice('item/'.length));
+    } else if (isTermKey(key)) {
+      backButton.textContent = '← Back to Navigate';
+      backButton.dataset.target = '';
+      renderTermPage(body, key.slice('term/'.length));
     } else if (page) {
       backButton.textContent = '← Back to Navigate';
       backButton.dataset.target = '';
@@ -769,14 +821,23 @@
     if (!q) { closeResults(); return; }
     const pageMatches = WIKI_PAGES.filter((p) =>
       `${p.title} ${p.key} ${p.keywords || ''}`.toLowerCase().includes(q))
-      .map((p) => ({ key: p.key, label: p.title, sub: p.keywords || '', kind: 'Page' }));
-    // Items: names starting with the search first, then other matches.
-    const itemMatches = ITEMS
+      .map((p) => ({ key: p.key, label: p.title, sub: '', kind: 'Page' }));
+    // Key terms from data/search-terms.js.
+    const termMatches = TERMS
+      .filter((t) => t.words.some((w) => w.toLowerCase().includes(q)))
+      .map((t) => ({ key: `term/${t.slug}`, label: t.term, sub: t.description || '', kind: t.type || 'Term' }));
+    // Items: names starting with the search first, then other name matches,
+    // then items whose description or info mentions the search.
+    const nameHits = ITEMS
       .filter((it) => it.name.toLowerCase().includes(q))
-      .sort((a, b) => (b.name.toLowerCase().startsWith(q) - a.name.toLowerCase().startsWith(q)) || a.order - b.order)
-      .slice(0, 8)
-      .map((it) => ({ key: `item/${it.slug}`, label: it.name, sub: `${it.rarity} ${it.type}`, kind: 'Item', icon: it.icon }));
-    matches = [...pageMatches, ...itemMatches];
+      .sort((a, b) => (b.name.toLowerCase().startsWith(q) - a.name.toLowerCase().startsWith(q)) || a.order - b.order);
+    const textHits = q.length < 3 ? [] : ITEMS.filter((it) => !it.name.toLowerCase().includes(q) && itemText(it).includes(q));
+    const itemMatches = [
+      ...nameHits.map((it) => ({ it, sub: `${it.rarity} ${it.type}` })),
+      ...textHits.map((it) => ({ it, sub: `Mentions “${input.value.trim()}”` })),
+    ].slice(0, 10)
+      .map(({ it, sub }) => ({ key: `item/${it.slug}`, label: it.name, sub, kind: 'Item', icon: it.icon }));
+    matches = [...termMatches, ...pageMatches, ...itemMatches];
     active = matches.length ? 0 : -1;
     results.innerHTML = matches.length
       ? matches.map((m, i) => `
