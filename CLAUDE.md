@@ -27,7 +27,8 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 
 ## Conventions
 
-- Navigate buttons: Index, P2W, Rebirth, Crates, Decorations, Conveyor, Father Time, ???. The ??? button stays last.
+- Navigate buttons: Index, P2W, Rebirth, Crates, Decorations, Conveyor, Abbreviations, Father Time, ???. The ??? button stays last.
 - To give a button a picture, put it in `icons/wiki/` and set `image` on its `WIKI_PAGES` entry.
 - Item tiers: Shop, Rebirth, Secret, Limited, Premium, **Collectible** (spelled this way, as in the game), Craftable.
 - Currencies: cash (`$`) for Shop items, gems (`uC`/`C`) for Premium items.
+- Number abbreviations are the game's own list (`SUFFIXES` in wiki.js, shown on the Abbreviations page). Capitals matter.

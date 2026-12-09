@@ -291,3 +291,8 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 .rb-table tr.is-unlocked td { background: rgba(95,232,106,.08); }
 .rb-table tr.is-unlocked .rb-life-cell::after { content: ' \2713'; color: #8ff096; }
 .rb-next .rb-table { width: auto; min-width: 420px; }
+
+/* ---- Abbreviations page ---- */
+.abbr-table { width: auto; min-width: 520px; }
+.abbr-table td { white-space: nowrap; }
+.abbr-cell { color: var(--accent); font-weight: 900; font-size: .95rem; }

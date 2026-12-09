@@ -38,6 +38,8 @@
       image: 'icons/wiki/decorations-bg.png' },
     { key: 'conveyor',     title: 'Conveyor',     accent: '#b83fa0', accentHover: '#ff8fe0', keywords: 'conveyors belts skins',
       image: 'icons/wiki/conveyor-bg.png' },
+    { key: 'abbreviations', title: 'Abbreviations', accent: '#3f9e8a', accentHover: '#8ff0d6',
+      keywords: 'abbreviation abbreviations numbers suffix suffixes notation k m b t qd qn sx sp oc de derp' },
     { key: 'father-time',  title: 'Father Time',  accent: '#a08a6a', accentHover: '#f3e6cf',
       keywords: 'escrow revamp old items unlock life 10 secret collectible limited premium exotic ' + FATHER_TIME_NAMES.join(' '),
       image: 'icons/wiki/father-time-bg.webp',
@@ -71,7 +73,8 @@
     Premium: '#ee82dc', Collectible: '#eee27c', Craftable: '#44eeea',
   };
   const TIERS = Object.keys(TIER_COLORS).filter((t) => !HIDDEN_TIERS.has(t));
-  const SUFFIXES = ['', 'K', 'M', 'B', 'T', 'qd', 'Qn', 'sx', 'Sp', 'Oc', 'No', 'De', 'UDe', 'DDe', 'TDe', 'QdDe', 'QnDe', 'SxDe', 'SpDe', 'OcDe', 'NoDe'];
+  // The game's number abbreviations (capitals matter). Each is 1000x the one before: K = 1e3, M = 1e6 ...
+  const SUFFIXES = ['', 'K', 'M', 'B', 'T', 'qd', 'Qn', 'sx', 'Sp', 'Oc', 'N', 'de', 'Ud', 'DD', 'tdD', 'qdD', 'QnD', 'sxD', 'spD', 'OcD', 'NvD', 'Vgn', 'UVg', 'DVg', 'TVg', 'qtV', 'QnV', 'SeV', 'SPG', 'OVG', 'NVG', 'TGN', 'UTG', 'DTG', 'tsTG', 'qtTG', 'QnTG', 'ssTG', 'SpTG', 'OcTG', 'NoTG', 'QdDR', 'uQDR', 'dQDR', 'tQDR', 'qdQDR', 'QnQDR', 'sxQDR', 'SpQDR', 'OQDDr', 'NQDDr', 'qQGNT', 'uQGNT', 'dQGNT', 'tQGNT', 'qdQGNT', 'QnQGNT', 'sxQGNT', 'SpQGNT', 'OQQGNT', 'NQQGNT', 'SXGNTL', 'DERP'];
 
   let itemsPromise = null;
   let ITEMS = [];               // shown items, in game order
@@ -340,6 +343,24 @@
     });
   }
 
+  // ---- Abbreviations page ----
+  function renderAbbreviationsPage(body) {
+    const rows = SUFFIXES.slice(1).map((abbr, i) => {
+      const power = (i + 1) * 3;
+      const full = power <= 12 ? '1' + ',000'.repeat(power / 3) : `1 followed by ${power} zeros`;
+      return `<tr><td class="abbr-cell">${escapeHtml(abbr)}</td><td>10<sup>${power}</sup></td><td>1e${power}</td><td>${full}</td></tr>`;
+    }).join('');
+    body.innerHTML = `
+      <p>The game shortens big numbers with these abbreviations. <strong>Capital letters matter</strong>: <strong>qd</strong> and <strong>Qn</strong> are different numbers, and so are <strong>sx</strong> and <strong>Sp</strong>.</p>
+      <p>Each abbreviation is <strong>1,000 times</strong> the one before it. For example, 1 Qn = 1,000 qd.</p>
+      <div class="item-table-wrap">
+        <table class="item-table abbr-table">
+          <thead><tr><th>Abbreviation</th><th>Number</th><th>Short form</th><th>Written out</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
   // ---- P2W page ----
   function renderP2WPage(body) {
     body.innerHTML = `
@@ -398,6 +419,7 @@
 
   const PAGE_RENDERERS = {
     p2w: renderP2WPage,
+    abbreviations: renderAbbreviationsPage,
     rebirth: renderRebirthPage,
     conveyor: (body) => renderItemTable(body, 'Conveyor',
       'Every conveyor in the game, with its size, tier, conveyor speed and price.',
