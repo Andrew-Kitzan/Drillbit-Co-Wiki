@@ -194,6 +194,16 @@
       tier: body.querySelector('.idx-tier'), sort: body.querySelector('.idx-sort'),
     };
 
+    // Only offer tiers that the chosen type actually has items in.
+    function fillTiers() {
+      const available = ITEMS.length
+        ? TIERS.filter((t) => ITEMS.some((it) => it.rarity === t && (!indexState.type || it.type === indexState.type)))
+        : TIERS;
+      if (!available.includes(indexState.tier)) indexState.tier = '';
+      controls.tier.innerHTML = `<option value="">All tiers</option>` +
+        available.map((t) => `<option value="${t}"${indexState.tier === t ? ' selected' : ''}>${t}</option>`).join('');
+    }
+
     function drawGrid() {
       const q = indexState.q.trim().toLowerCase();
       let list = ITEMS.filter((it) =>
@@ -213,11 +223,16 @@
     }
 
     for (const [key, el] of Object.entries(controls)) {
-      el.addEventListener(key === 'q' ? 'input' : 'change', () => { indexState[key] = el.value; drawGrid(); });
+      el.addEventListener(key === 'q' ? 'input' : 'change', () => {
+        indexState[key] = el.value;
+        if (key === 'type') fillTiers();
+        drawGrid();
+      });
     }
     body.querySelector('.idx-reset').addEventListener('click', () => {
       Object.assign(indexState, { q: '', type: '', tier: '', sort: 'game' });
-      controls.q.value = ''; controls.type.value = ''; controls.tier.value = ''; controls.sort.value = 'game';
+      controls.q.value = ''; controls.type.value = ''; controls.sort.value = 'game';
+      fillTiers();
       drawGrid();
     });
     grid.addEventListener('click', (e) => {
@@ -235,6 +250,7 @@
     grid.addEventListener('mouseleave', hidePopover);
 
     loadItems().then(() => {
+      fillTiers();
       drawGrid();
       if (indexScrollY) { window.scrollTo(0, indexScrollY); indexScrollY = 0; }
     }).catch(() => {
