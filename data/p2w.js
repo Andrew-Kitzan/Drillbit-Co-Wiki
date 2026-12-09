@@ -4,7 +4,7 @@
 //   obtainable: true if it can still be bought, false if not
 //   gives:      what it gives. Each entry is either an item name (a string that
 //               matches data/items.json) or { text, amount } for anything else,
-//               e.g. { text: 'Gems', amount: '+50K' }
+//               e.g. { text: 'Crystals', amount: '+100', icon: 'icons/wiki/crystal-icon.png' } (icon optional)
 //   notes:      extra text, or null
 //   gamepass:   true for game passes (listed in the Game Passes section)
 //   pack:       true for crystal packs (listed in the Crystal Packs section)
@@ -33,9 +33,9 @@ window.P2W_PRODUCTS = [
   { gamepass: true, name: '2x Crystals',       robux: 279, obtainable: true, notes: null, gives: [{ amount: '2x', text: 'Crystal multi' }] },
   { gamepass: true, name: 'Better Daily Gift', robux: 199, obtainable: true, notes: null, gives: [{ text: 'Better daily gifts' }] },
   // Crystal packs (shown in their own section)
-  { pack: true, name: '100 Crystal Pack',   robux: 89,   obtainable: true, notes: null, gives: [{ amount: '+100', text: 'Crystals' }] },
-  { pack: true, name: '500 Crystal Pack',   robux: 399,  obtainable: true, notes: null, gives: [{ amount: '+500', text: 'Crystals' }, 'Crystalline Conveyor'] },
-  { pack: true, name: '1250 Crystal Pack',  robux: 799,  obtainable: true, notes: null, gives: [{ amount: '+1,250', text: 'Crystals' }, 'Crystalline Conveyor'] },
-  { pack: true, name: '3000 Crystal Pack',  robux: 1699, obtainable: true, notes: null, gives: [{ amount: '+3,000', text: 'Crystals' }, 'Crystalline Conveyor', 'Crystalline Infuser'] },
-  { pack: true, name: '8000 Crystal Pack',  robux: 4499, obtainable: true, notes: null, gives: [{ amount: '+8,000', text: 'Crystals' }, 'Crystalline Dropper', 'Crystalline Infuser', 'Crystalline Conveyor'] },
+  { pack: true, name: '100 Crystal Pack',   robux: 89,   obtainable: true, notes: null, gives: [{ amount: '+100', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }] },
+  { pack: true, name: '500 Crystal Pack',   robux: 399,  obtainable: true, notes: null, gives: [{ amount: '+500', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, 'Crystalline Conveyor'] },
+  { pack: true, name: '1250 Crystal Pack',  robux: 799,  obtainable: true, notes: null, gives: [{ amount: '+1,250', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, 'Crystalline Conveyor'] },
+  { pack: true, name: '3000 Crystal Pack',  robux: 1699, obtainable: true, notes: null, gives: [{ amount: '+3,000', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, 'Crystalline Conveyor', 'Crystalline Infuser'] },
+  { pack: true, name: '8000 Crystal Pack',  robux: 4499, obtainable: true, notes: null, gives: [{ amount: '+8,000', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, 'Crystalline Dropper', 'Crystalline Infuser', 'Crystalline Conveyor'] },
 ];

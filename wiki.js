@@ -274,7 +274,7 @@
           if (!it) return `<span class="p2w-give">${escapeHtml(g)}</span>`;
           return `<a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}"><img src="${escapeHtml(it.icon)}" alt="" width="36" height="36" style="${tierStyle(it.rarity)}" />${escapeHtml(it.name)}</a>`;
         }
-        return `<span class="p2w-give">${g.amount ? `<strong>${escapeHtml(g.amount)}</strong> ` : ''}${escapeHtml(g.text)}</span>`;
+        return `<span class="p2w-give">${g.icon ? `<img class="p2w-give-icon" src="${escapeHtml(g.icon)}" alt="" width="36" height="36" />` : ''}<span>${g.amount ? `<strong>${escapeHtml(g.amount)}</strong> ` : ''}${escapeHtml(g.text)}</span></span>`;
       }).join('')}</div>`;
       const table = (list) => `
         <table class="item-table p2w-table">
