@@ -2668,8 +2668,8 @@
       "conveyorSpeed": 13.2,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false,
-      "obtain": null
+      "legacy": true,
+      "obtain": "Was sold in the P2W shop. No longer obtainable."
     },
     {
       "name": "Crystalline Conveyor",
