@@ -2414,7 +2414,7 @@
       "icon": "icons/items/periastrons-throne.png",
       "multi": null,
       "extraInfo": {
-        "Effect priority": "Processes ores based on effect priority: 1. Sparkles = 65x, 2. Rainbow = 45x, 3. Fire = 35x, 4. Corroded = 5x, 5. Nuclear = 40x, 6. Gold Ore = 50x, 7. Other = 10x",
+        "Effect priority": "Processes ores based on effect priority: 1. Sparkles = 65x, 2. Rainbow = 45x, 3. Fire = 35x, 4. Corroded = 5x, 5. Nuclear = 40x, 6. Golden = 50x, 7. Other = 10x",
         "Rebirth Life": "20+"
       },
       "buyable": false,
