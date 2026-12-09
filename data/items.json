@@ -1,0 +1,902 @@
+{
+  "_readme": {
+    "about": "Item data for the Drillbit & Co. wiki. One entry per item; null means not documented yet.",
+    "allItems": [
+      "name",
+      "type",
+      "rarity",
+      "size",
+      "description"
+    ],
+    "typeFields": {
+      "Dropper": [
+        "oreValue",
+        "dropSpeed",
+        "oreSize"
+      ],
+      "Upgrader": [
+        "multi",
+        "additive",
+        "maxUpgrades",
+        "minOreValue",
+        "maxOreValue",
+        "conveyorSpeed"
+      ],
+      "Furnace": [
+        "multi"
+      ],
+      "Conveyor": [
+        "conveyorSpeed"
+      ],
+      "Decoration": []
+    },
+    "types": [
+      "Dropper",
+      "Upgrader",
+      "Furnace",
+      "Conveyor",
+      "Decoration"
+    ],
+    "rarities": [
+      "Shop",
+      "Premium",
+      "Rebirth",
+      "Craftable",
+      "Collectable",
+      "Limited",
+      "Secret",
+      "Exotic"
+    ],
+    "cost": "Only Shop and Premium items can be bought. Shop items cost cash, Premium items cost gems: { \"currency\": \"cash\" | \"gems\", \"amount\": number }."
+  },
+  "items": [
+    {
+      "name": "Blue Teleporter Reciever",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Blue Teleporter Sender",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Centering Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Conveyor Ramp",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Conveyor Wall",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Half Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Large Conveyor Wall",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Quarter Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Raised Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Raised Half Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Raised Left Conveyor Converter",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Raised Quarter Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Raised Right Conveyor Converter",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Reversable Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Supercharged Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Unltracharged Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Amethyst Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "oreValue": null,
+      "dropSpeed": null,
+      "oreSize": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Diamond Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "oreValue": null,
+      "dropSpeed": null,
+      "oreSize": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Emerald Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "oreValue": null,
+      "dropSpeed": null,
+      "oreSize": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Gold Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "oreValue": null,
+      "dropSpeed": null,
+      "oreSize": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Iron Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "oreValue": null,
+      "dropSpeed": null,
+      "oreSize": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Platinum Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "oreValue": null,
+      "dropSpeed": null,
+      "oreSize": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Ruby Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "oreValue": null,
+      "dropSpeed": null,
+      "oreSize": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Sapphire Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "oreValue": null,
+      "dropSpeed": null,
+      "oreSize": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Silver Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "oreValue": null,
+      "dropSpeed": null,
+      "oreSize": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Stone Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "oreValue": null,
+      "dropSpeed": null,
+      "oreSize": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Unobtainium Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "oreValue": null,
+      "dropSpeed": null,
+      "oreSize": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Uranium Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "oreValue": null,
+      "dropSpeed": null,
+      "oreSize": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Accelerator Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Acid Plant",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Advanced Ore Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Basic Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Big Ore Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Enforced Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Fine Point Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Incremental Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Lambda Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Nuclear Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Ore Expander",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Ore Modinizer",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Ore Purifier",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Ore Shrinker",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Ore Slump",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Ore Wash",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Pinpoint Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Portable Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Powered Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Precision Ore Scanner",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Quad Rays Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Raised Powered Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Raised Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Rock Bottom",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Selective Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Solar Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "Waste Refiner",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    },
+    {
+      "name": "X-Ray Refiner",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": null,
+      "description": null,
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "cost": {
+        "currency": "cash",
+        "amount": null
+      }
+    }
+  ]
+}
