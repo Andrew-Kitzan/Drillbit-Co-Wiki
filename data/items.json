@@ -9,7 +9,7 @@
       "description": "Tooltip description text. Some items have none: use null, never make one up.",
       "icon": "Path to the 100x100 PNG icon in this repo: icons/items/<slug>.png (lowercase, words joined by \"-\").",
       "extraInfo": "Any other tooltip info lines not covered by the fields for this type, as \"Label\": \"value as shown\".",
-      "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200uC\" }. Left out when the item cannot be bought or has no price."
+      "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200uC\" }. Left out when the item cannot be bought or is free."
     },
     "typeFields": {
       "Dropper": {
@@ -1868,12 +1868,7 @@
       "description": null,
       "icon": "icons/items/basic-furnace.png",
       "multi": 1,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Efficient Furnace",
@@ -2047,12 +2042,7 @@
       "description": null,
       "icon": "icons/items/conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Large Conveyor Wall",
@@ -2062,12 +2052,7 @@
       "description": null,
       "icon": "icons/items/large-conveyor-wall.png",
       "conveyorSpeed": 0,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Centering Conveyor",
@@ -2077,12 +2062,7 @@
       "description": null,
       "icon": "icons/items/centering-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Reversible Conveyor",
@@ -2092,12 +2072,7 @@
       "description": null,
       "icon": "icons/items/reversible-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Ultracharged Conveyor",
@@ -2107,12 +2082,7 @@
       "description": null,
       "icon": "icons/items/ultracharged-conveyor.png",
       "conveyorSpeed": 24,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Quarter Conveyor",
@@ -2122,12 +2092,7 @@
       "description": null,
       "icon": "icons/items/quarter-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Raised Quarter Conveyor",
@@ -2137,12 +2102,7 @@
       "description": null,
       "icon": "icons/items/raised-quarter-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Raised Left Conveyor Converter",
@@ -2152,12 +2112,7 @@
       "description": null,
       "icon": "icons/items/raised-left-conveyor-converter.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Raised Right Conveyor Converter",
@@ -2167,12 +2122,7 @@
       "description": null,
       "icon": "icons/items/raised-right-conveyor-converter.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Conveyor Ramp",
@@ -2182,12 +2132,7 @@
       "description": null,
       "icon": "icons/items/conveyor-ramp.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Half Conveyor",
@@ -2197,12 +2142,7 @@
       "description": null,
       "icon": "icons/items/half-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Conveyor Wall",
@@ -2212,12 +2152,7 @@
       "description": null,
       "icon": "icons/items/conveyor-wall.png",
       "conveyorSpeed": 0,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Raised Conveyor",
@@ -2227,12 +2162,7 @@
       "description": null,
       "icon": "icons/items/raised-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Raised Half Conveyor",
@@ -2242,12 +2172,7 @@
       "description": null,
       "icon": "icons/items/raised-half-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Blue Teleport Sender",
@@ -2257,12 +2182,7 @@
       "description": null,
       "icon": "icons/items/blue-teleport-sender.png",
       "conveyorSpeed": 0,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Blue Teleport Receiver",
@@ -2272,12 +2192,7 @@
       "description": null,
       "icon": "icons/items/blue-teleport-receiver.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "Supercharged Conveyor",
@@ -2287,12 +2202,7 @@
       "description": null,
       "icon": "icons/items/supercharged-conveyor.png",
       "conveyorSpeed": 18,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": 0,
-        "display": "Free"
-      }
+      "extraInfo": {}
     },
     {
       "name": "VIP Conveyor",
