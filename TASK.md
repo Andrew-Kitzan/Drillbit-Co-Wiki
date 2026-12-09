@@ -127,9 +127,9 @@ $dst.Save((Resolve-Path .).Path + "\" + $Out, [System.Drawing.Imaging.ImageForma
 
 Update this list as each part is pushed.
 
-- [ ] Droppers
-- [ ] Upgraders
-- [ ] Furnaces
-- [ ] Conveyors
-- [ ] Decorations
-- [ ] Final checks and report
+- [x] Droppers
+- [x] Upgraders
+- [x] Furnaces
+- [x] Conveyors
+- [x] Decorations
+- [x] Final checks and report

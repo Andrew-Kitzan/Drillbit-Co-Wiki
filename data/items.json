@@ -41,389 +41,15 @@
   },
   "items": [
     {
-      "name": "Blue Teleporter Receiver",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/blue-teleporter-receiver.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Blue Teleporter Sender",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/blue-teleporter-sender.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Centering Conveyor",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/centering-conveyor.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Conveyor Ramp",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/conveyor-ramp.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Conveyor Wall",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/conveyor-wall.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Conveyor",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/conveyor.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Half Conveyor",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/half-conveyor.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Large Conveyor Wall",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/large-conveyor-wall.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Quarter Conveyor",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/quarter-conveyor.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Raised Conveyor",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/raised-conveyor.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Raised Half Conveyor",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/raised-half-conveyor.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Raised Left Conveyor Converter",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/raised-left-conveyor-converter.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Raised Quarter Conveyor",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/raised-quarter-conveyor.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Raised Right Conveyor Converter",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/raised-right-conveyor-converter.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Reversible Conveyor",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/reversible-conveyor.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Supercharged Conveyor",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/supercharged-conveyor.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Ultracharged Conveyor",
-      "type": "Conveyor",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/ultracharged-conveyor.png",
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Amethyst Dropper",
+      "name": "Stone Dropper",
       "type": "Dropper",
       "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/amethyst-dropper.png",
-      "oreValue": null,
-      "dropSpeed": null,
-      "oreSize": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Diamond Dropper",
-      "type": "Dropper",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/diamond-dropper.png",
-      "oreValue": null,
-      "dropSpeed": null,
-      "oreSize": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Emerald Dropper",
-      "type": "Dropper",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/emerald-dropper.png",
-      "oreValue": null,
-      "dropSpeed": null,
-      "oreSize": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Gold Dropper",
-      "type": "Dropper",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/gold-dropper.png",
-      "oreValue": null,
-      "dropSpeed": null,
-      "oreSize": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Iron Dropper",
-      "type": "Dropper",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/iron-dropper.png",
-      "oreValue": null,
-      "dropSpeed": null,
-      "oreSize": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Platinum Dropper",
-      "type": "Dropper",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/platinum-dropper.png",
-      "oreValue": null,
-      "dropSpeed": null,
-      "oreSize": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Ruby Dropper",
-      "type": "Dropper",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/ruby-dropper.png",
-      "oreValue": null,
-      "dropSpeed": null,
-      "oreSize": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Sapphire Dropper",
-      "type": "Dropper",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/sapphire-dropper.png",
-      "oreValue": null,
-      "dropSpeed": null,
-      "oreSize": null,
+      "size": "2x2",
+      "description": "A dropper placed into a Basic Furnace can generate money!",
+      "icon": "icons/items/stone-dropper.png",
+      "oreValue": 5,
+      "dropSpeed": 1,
+      "oreSize": 1,
       "extraInfo": {},
       "cost": {
         "currency": "cash",
@@ -435,12 +61,12 @@
       "name": "Silver Dropper",
       "type": "Dropper",
       "rarity": "Shop",
-      "size": null,
+      "size": "3x4",
       "description": null,
       "icon": "icons/items/silver-dropper.png",
-      "oreValue": null,
-      "dropSpeed": null,
-      "oreSize": null,
+      "oreValue": 50,
+      "dropSpeed": 1.5,
+      "oreSize": 1,
       "extraInfo": {},
       "cost": {
         "currency": "cash",
@@ -449,16 +75,154 @@
       }
     },
     {
-      "name": "Stone Dropper",
+      "name": "Coal Dropper",
       "type": "Dropper",
       "rarity": "Shop",
-      "size": null,
+      "size": "2x2",
       "description": null,
-      "icon": "icons/items/stone-dropper.png",
-      "oreValue": null,
-      "dropSpeed": null,
-      "oreSize": null,
+      "icon": "icons/items/coal-dropper.png",
+      "oreValue": 75,
+      "dropSpeed": 1,
+      "oreSize": 1,
       "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Iron Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": "2x3",
+      "description": null,
+      "icon": "icons/items/iron-dropper.png",
+      "oreValue": 100,
+      "dropSpeed": 0.5,
+      "oreSize": 1,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Gold Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": "4x3",
+      "description": null,
+      "icon": "icons/items/gold-dropper.png",
+      "oreValue": 1000,
+      "dropSpeed": 1.5,
+      "oreSize": 1,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Sapphire Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": "4x4",
+      "description": null,
+      "icon": "icons/items/sapphire-dropper.png",
+      "oreValue": 10000,
+      "dropSpeed": 1.5,
+      "oreSize": 1.5,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Ruby Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": "4x3",
+      "description": null,
+      "icon": "icons/items/ruby-dropper.png",
+      "oreValue": 50000,
+      "dropSpeed": 1.5,
+      "oreSize": 1.4,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Emerald Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": "3x4",
+      "description": null,
+      "icon": "icons/items/emerald-dropper.png",
+      "oreValue": 150000,
+      "dropSpeed": 1.5,
+      "oreSize": 1.5,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Platinum Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": "3x4",
+      "description": null,
+      "icon": "icons/items/platinum-dropper.png",
+      "oreValue": 500000,
+      "dropSpeed": 1.5,
+      "oreSize": 1,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Diamond Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": "3x4",
+      "description": null,
+      "icon": "icons/items/diamond-dropper.png",
+      "oreValue": 1000000,
+      "dropSpeed": 1.5,
+      "oreSize": 0.6,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Amethyst Dropper",
+      "type": "Dropper",
+      "rarity": "Shop",
+      "size": "4x4",
+      "description": null,
+      "icon": "icons/items/amethyst-dropper.png",
+      "oreValue": 10000000,
+      "dropSpeed": 3,
+      "oreSize": 2,
+      "extraInfo": {
+        "Drop Rate": "2ore/3sec"
+      },
       "cost": {
         "currency": "cash",
         "amount": null,
@@ -469,12 +233,12 @@
       "name": "Unobtainium Dropper",
       "type": "Dropper",
       "rarity": "Shop",
-      "size": null,
+      "size": "4x5",
       "description": null,
       "icon": "icons/items/unobtainium-dropper.png",
-      "oreValue": null,
-      "dropSpeed": null,
-      "oreSize": null,
+      "oreValue": 100000000,
+      "dropSpeed": 2,
+      "oreSize": 2,
       "extraInfo": {},
       "cost": {
         "currency": "cash",
@@ -486,18 +250,108 @@
       "name": "Uranium Dropper",
       "type": "Dropper",
       "rarity": "Shop",
-      "size": null,
+      "size": "4x4",
       "description": null,
       "icon": "icons/items/uranium-dropper.png",
-      "oreValue": null,
-      "dropSpeed": null,
-      "oreSize": null,
+      "oreValue": 250000000,
+      "dropSpeed": 1.5,
+      "oreSize": 1.2,
       "extraInfo": {},
       "cost": {
         "currency": "cash",
         "amount": null,
         "display": null
       }
+    },
+    {
+      "name": "Hardhat Dropper",
+      "type": "Dropper",
+      "rarity": "Premium",
+      "size": "2x3",
+      "description": null,
+      "icon": "icons/items/hardhat-dropper.png",
+      "oreValue": 10000,
+      "dropSpeed": 1,
+      "oreSize": 1.4,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Gunium Dropper",
+      "type": "Dropper",
+      "rarity": "Premium",
+      "size": "2x3",
+      "description": null,
+      "icon": "icons/items/gunium-dropper.png",
+      "oreValue": 1000,
+      "dropSpeed": 0.2,
+      "oreSize": 1,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Bling Dropper",
+      "type": "Dropper",
+      "rarity": "Premium",
+      "size": "3x3",
+      "description": "Ore dropped from this dropper have the Golden effect applied to them!",
+      "icon": "icons/items/bling-dropper.png",
+      "oreValue": 50000,
+      "dropSpeed": 1,
+      "oreSize": 1,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Twitchium Dropper",
+      "type": "Dropper",
+      "rarity": "Limited",
+      "size": "3x4",
+      "description": null,
+      "icon": "icons/items/twitchium-dropper.png",
+      "oreValue": 777000000,
+      "dropSpeed": 1,
+      "oreSize": 1.4,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Freedom Dropper",
+      "type": "Dropper",
+      "rarity": "Limited",
+      "size": "4x5",
+      "description": null,
+      "icon": "icons/items/freedom-dropper.png",
+      "oreValue": 7040000000,
+      "dropSpeed": 7,
+      "oreSize": 1.4,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Ninja Dojo",
+      "type": "Dropper",
+      "rarity": "Limited",
+      "size": "4x3",
+      "description": null,
+      "icon": "icons/items/ninja-dojo.png",
+      "oreValue": 1000000000,
+      "dropSpeed": 0.5,
+      "oreSize": 2,
+      "extraInfo": {},
+      "cost": null
     },
     {
       "name": "Crystalline Dropper",
@@ -558,18 +412,197 @@
       "cost": null
     },
     {
-      "name": "Accelerator Upgrader",
+      "name": "Plasmacrystal Dropper",
+      "type": "Dropper",
+      "rarity": "Craftable",
+      "size": "4x5",
+      "description": "The ore dropped from this dropper are immune to the Fire effect!",
+      "icon": "icons/items/plasmacrystal-dropper.png",
+      "oreValue": 15000000000,
+      "dropSpeed": 1,
+      "oreSize": 1,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Painite Goliath",
+      "type": "Dropper",
+      "rarity": "Craftable",
+      "size": "5x6",
+      "description": null,
+      "icon": "icons/items/painite-goliath.png",
+      "oreValue": 5000000000000,
+      "dropSpeed": 2,
+      "oreSize": 2,
+      "extraInfo": {
+        "Created by": "@C0nitex"
+      },
+      "cost": null
+    },
+    {
+      "name": "Netrozite Dropper",
+      "type": "Dropper",
+      "rarity": "Craftable",
+      "size": "4x5",
+      "description": null,
+      "icon": "icons/items/netrozite-dropper.png",
+      "oreValue": 1000000000000000000,
+      "dropSpeed": 0.2,
+      "oreSize": 1.5,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Necrocrystal Dropper",
+      "type": "Dropper",
+      "rarity": "Craftable",
+      "size": "4x4",
+      "description": "Ore starts with Fire and is immune to Fire destruction. Ore is DESTROYED after 45 seconds.",
+      "icon": "icons/items/necrocrystal-dropper.png",
+      "oreValue": 500000000000,
+      "dropSpeed": 0.5,
+      "oreSize": 1.6,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Prismakunzite Dropper",
+      "type": "Dropper",
+      "rarity": "Craftable",
+      "size": "4x5",
+      "description": null,
+      "icon": "icons/items/prismakunzite-dropper.png",
+      "oreValue": 50000000000,
+      "dropSpeed": 1.5,
+      "oreSize": 1.5,
+      "extraInfo": {
+        "Created by": "@taptap71"
+      },
+      "cost": null
+    },
+    {
+      "name": "Firecrystal Dropper",
+      "type": "Dropper",
+      "rarity": "Rebirth",
+      "size": "4x4",
+      "description": "The ore dropped from this dropper are immune to the Fire effect!",
+      "icon": "icons/items/firecrystal-dropper.png",
+      "oreValue": 50000,
+      "dropSpeed": 1,
+      "oreSize": 0.8,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Kunzite Dropper",
+      "type": "Dropper",
+      "rarity": "Rebirth",
+      "size": "4x5",
+      "description": null,
+      "icon": "icons/items/kunzite-dropper.png",
+      "oreValue": 500000000,
+      "dropSpeed": 2,
+      "oreSize": 1.8,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Necrotite Dropper",
+      "type": "Dropper",
+      "rarity": "Rebirth",
+      "size": "3x3",
+      "description": "Ore dropped from this mine will be DESTROYED after 45 seconds. Process it quick!",
+      "icon": "icons/items/necrotite-dropper.png",
+      "oreValue": 100000000000,
+      "dropSpeed": 1,
+      "oreSize": 1.5,
+      "extraInfo": {
+        "Created by": "@taptap71"
+      },
+      "cost": null
+    },
+    {
+      "name": "Painite Dropper",
+      "type": "Dropper",
+      "rarity": "Rebirth",
+      "size": "3x5",
+      "description": null,
+      "icon": "icons/items/painite-dropper.png",
+      "oreValue": 500000000000,
+      "dropSpeed": 2,
+      "oreSize": 1,
+      "extraInfo": {
+        "Created by": "@PretendImDuck"
+      },
+      "cost": null
+    },
+    {
+      "name": "Adurite Dropper",
+      "type": "Dropper",
+      "rarity": "Rebirth",
+      "size": "4x5",
+      "description": null,
+      "icon": "icons/items/adurite-dropper.png",
+      "oreValue": 10000000000,
+      "dropSpeed": 1.5,
+      "oreSize": 1.8,
+      "extraInfo": {
+        "Created by": "@taptap71"
+      },
+      "cost": null
+    },
+    {
+      "name": "Corium Dropper",
+      "type": "Dropper",
+      "rarity": "Rebirth",
+      "size": "4x4",
+      "description": null,
+      "icon": "icons/items/corium-dropper.png",
+      "oreValue": 3000000000,
+      "dropSpeed": 1,
+      "oreSize": 1.2,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Meltdown Dropper",
+      "type": "Dropper",
+      "rarity": "Rebirth",
+      "size": "4x5",
+      "description": "Ore starts with Nuclear and Corroded and is immune to destruction from both effects.",
+      "icon": "icons/items/meltdown-dropper.png",
+      "oreValue": 15000000000,
+      "dropSpeed": 1.5,
+      "oreSize": 1.4,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Godly Stone Dropper",
+      "type": "Dropper",
+      "rarity": "Collectible",
+      "size": "3x3",
+      "description": "You unlocked this for rebirthing in OG Drillbit!",
+      "icon": "icons/items/godly-stone-dropper.png",
+      "oreValue": 5000000000,
+      "dropSpeed": 1,
+      "oreSize": 2,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Basic Upgrader",
       "type": "Upgrader",
       "rarity": "Shop",
-      "size": null,
+      "size": "4x2",
       "description": null,
-      "icon": "icons/items/accelerator-upgrader.png",
+      "icon": "icons/items/basic-upgrader.png",
       "multi": null,
-      "additive": null,
+      "additive": 10,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
-      "conveyorSpeed": null,
+      "conveyorSpeed": 12,
       "extraInfo": {},
       "cost": {
         "currency": "cash",
@@ -578,18 +611,38 @@
       }
     },
     {
-      "name": "Acid Plant",
+      "name": "Selective Upgrader",
       "type": "Upgrader",
       "rarity": "Shop",
-      "size": null,
+      "size": "2x2",
       "description": null,
-      "icon": "icons/items/acid-plant.png",
+      "icon": "icons/items/selective-upgrader.png",
       "multi": null,
-      "additive": null,
+      "additive": 100,
       "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
+      "minOreValue": 0,
+      "maxOreValue": 1000,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Ore Modernizer",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "4x2",
+      "description": null,
+      "icon": "icons/items/ore-modernizer.png",
+      "multi": null,
+      "additive": 1000,
+      "maxUpgrades": null,
+      "minOreValue": 0,
+      "maxOreValue": 25000,
+      "conveyorSpeed": 12,
       "extraInfo": {},
       "cost": {
         "currency": "cash",
@@ -601,95 +654,15 @@
       "name": "Advanced Ore Upgrader",
       "type": "Upgrader",
       "rarity": "Shop",
-      "size": null,
+      "size": "4x4",
       "description": null,
       "icon": "icons/items/advanced-ore-upgrader.png",
-      "multi": null,
+      "multi": 1.4,
       "additive": null,
       "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Basic Upgrader",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/basic-upgrader.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Big Ore Upgrader",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/big-ore-upgrader.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Enforced Upgrader",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/enforced-upgrader.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Fine Point Upgrader",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/fine-point-upgrader.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
+      "minOreValue": 0,
+      "maxOreValue": 35000,
+      "conveyorSpeed": 12,
       "extraInfo": {},
       "cost": {
         "currency": "cash",
@@ -701,15 +674,15 @@
       "name": "Incremental Upgrader",
       "type": "Upgrader",
       "rarity": "Shop",
-      "size": null,
-      "description": null,
+      "size": "4x2",
+      "description": "This upgrader multiplies an ore's value by 1.1x, then 1.25x, then 1.75x after each use.",
       "icon": "icons/items/incremental-upgrader.png",
       "multi": null,
       "additive": null,
-      "maxUpgrades": null,
+      "maxUpgrades": 3,
       "minOreValue": null,
       "maxOreValue": null,
-      "conveyorSpeed": null,
+      "conveyorSpeed": 12,
       "extraInfo": {},
       "cost": {
         "currency": "cash",
@@ -718,18 +691,18 @@
       }
     },
     {
-      "name": "Lambda Upgrader",
+      "name": "Quad Rays Upgrader",
       "type": "Upgrader",
       "rarity": "Shop",
-      "size": null,
+      "size": "4x3",
       "description": null,
-      "icon": "icons/items/lambda-upgrader.png",
-      "multi": null,
+      "icon": "icons/items/quad-rays-upgrader.png",
+      "multi": 1.5,
       "additive": null,
       "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
+      "minOreValue": 10000,
+      "maxOreValue": 100000,
+      "conveyorSpeed": 12,
       "extraInfo": {},
       "cost": {
         "currency": "cash",
@@ -738,15 +711,35 @@
       }
     },
     {
-      "name": "Nuclear Upgrader",
+      "name": "Ore Purifier",
       "type": "Upgrader",
       "rarity": "Shop",
-      "size": null,
+      "size": "4x4",
       "description": null,
-      "icon": "icons/items/nuclear-upgrader.png",
-      "multi": null,
+      "icon": "icons/items/ore-purifier.png",
+      "multi": 1.2,
       "additive": null,
       "maxUpgrades": null,
+      "minOreValue": 90000,
+      "maxOreValue": 500000,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Portable Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "2x1",
+      "description": null,
+      "icon": "icons/items/portable-upgrader.png",
+      "multi": 1.1,
+      "additive": null,
+      "maxUpgrades": 20,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
@@ -761,315 +754,15 @@
       "name": "Ore Expander",
       "type": "Upgrader",
       "rarity": "Shop",
-      "size": null,
-      "description": null,
+      "size": "4x3",
+      "description": "This upgrader will give a 2x upgrade to ore that are oreSize=1 or less. Expands ore to size oreSize=1.75.",
       "icon": "icons/items/ore-expander.png",
       "multi": null,
       "additive": null,
-      "maxUpgrades": null,
+      "maxUpgrades": 1,
       "minOreValue": null,
       "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Ore Modernizer",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/ore-modernizer.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Ore Purifier",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/ore-purifier.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Ore Shrinker",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/ore-shrinker.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Ore Slump",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/ore-slump.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Ore Wash",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/ore-wash.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Pinpoint Upgrader",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/pinpoint-upgrader.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Portable Upgrader",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/portable-upgrader.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Powered Upgrader",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/powered-upgrader.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Precision Ore Scanner",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/precision-ore-scanner.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Quad Rays Upgrader",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/quad-rays-upgrader.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Raised Powered Upgrader",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/raised-powered-upgrader.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Raised Upgrader",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/raised-upgrader.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Rock Bottom",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/rock-bottom.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Selective Upgrader",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/selective-upgrader.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
-      }
-    },
-    {
-      "name": "Solar Upgrader",
-      "type": "Upgrader",
-      "rarity": "Shop",
-      "size": null,
-      "description": null,
-      "icon": "icons/items/solar-upgrader.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
+      "conveyorSpeed": 12,
       "extraInfo": {},
       "cost": {
         "currency": "cash",
@@ -1081,15 +774,279 @@
       "name": "Waste Refiner",
       "type": "Upgrader",
       "rarity": "Shop",
-      "size": null,
+      "size": "6x4",
       "description": null,
       "icon": "icons/items/waste-refiner.png",
+      "multi": 1.8,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 1000000,
+      "maxOreValue": 100000000,
+      "conveyorSpeed": 6,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Big Ore Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "4x3",
+      "description": "This upgrader only upgrades ore that are oreSize=1.75 or bigger.",
+      "icon": "icons/items/big-ore-upgrader.png",
+      "multi": 1.6,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 10000,
+      "maxOreValue": 1000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Solar Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "4x3",
+      "description": null,
+      "icon": "icons/items/solar-upgrader.png",
+      "multi": 1.4,
+      "additive": null,
+      "maxUpgrades": 3,
+      "minOreValue": 0,
+      "maxOreValue": 5000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Acid Plant",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "6x2",
+      "description": "This upgrader will apply the Corroded effect to ore, destroying in 4 seconds after upgrading. Cannot upgrade ores that are already Corroded.",
+      "icon": "icons/items/acid-plant.png",
+      "multi": 1.5,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Ore Wash",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "6x3",
+      "description": "This upgrader will wash the Corroded, Fire, and Nuclear effects off of an ore.",
+      "icon": "icons/items/ore-wash.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
-      "conveyorSpeed": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Ore Shrinker",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "4x2",
+      "description": "This upgrader will give a 2x upgrade to ore that are oreSize=1.7 or more. Shrinks ore to oreSize=.9.",
+      "icon": "icons/items/ore-shrinker.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Raised Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "2x2",
+      "description": "You'll need a Conveyor Ramp to reach this upgrader!",
+      "icon": "icons/items/raised-upgrader.png",
+      "multi": 1.4,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 1500000,
+      "maxOreValue": 45000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Accelerator Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "3x2",
+      "description": "You'll need a Conveyor Ramp to reach this upgrader!",
+      "icon": "icons/items/accelerator-upgrader.png",
+      "multi": 1.5,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 40000000,
+      "maxOreValue": 5000000000,
+      "conveyorSpeed": 36,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Rock Bottom",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "4x2",
+      "description": "You'll need a Conveyor Ramp to reach this upgrader!",
+      "icon": "icons/items/rock-bottom.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Nuclear Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "4x3",
+      "description": "A powerful upgrader that explodes your ore after 3 seconds! Adds the Nuclear effect.",
+      "icon": "icons/items/nuclear-upgrader.png",
+      "multi": 2.5,
+      "additive": null,
+      "maxUpgrades": 4,
+      "minOreValue": 0,
+      "maxOreValue": 1000000000000,
+      "conveyorSpeed": 48,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Ore Slump",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "4x2",
+      "description": "If this is an ore's first upgrade, it will multiply the ore's value by 4x. Otherwise, it will do a 1.5x upgrade and catch the ore on Fire.",
+      "icon": "icons/items/ore-slump.png",
+      "multi": 4,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@crusanfrye"
+      },
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Precision Ore Scanner",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "6x2",
+      "description": null,
+      "icon": "icons/items/precision-ore-scanner.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 4.2,
+      "extraInfo": {
+        "Placement Limit": "6"
+      },
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Lambda Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "4x3",
+      "description": "A mysterious upgrader that no mortal truly understands. Could yield great fortune, but could also mark the demise of an ore. Sometimes applies the Sparkles effect to ore.",
+      "icon": "icons/items/lambda-upgrader.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 24,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Fine Point Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "4x3",
+      "description": null,
+      "icon": "icons/items/fine-point-upgrader.png",
+      "multi": 1.8,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 1000000000000,
+      "maxOreValue": 5000000000000000,
+      "conveyorSpeed": 12,
       "extraInfo": {},
       "cost": {
         "currency": "cash",
@@ -1101,21 +1058,355 @@
       "name": "X-Ray Refiner",
       "type": "Upgrader",
       "rarity": "Shop",
-      "size": null,
+      "size": "4x2",
       "description": null,
       "icon": "icons/items/x-ray-refiner.png",
-      "multi": null,
+      "multi": 1.4,
       "additive": null,
       "maxUpgrades": null,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": null,
+      "minOreValue": 1000000000000000,
+      "maxOreValue": 5000000000000000000,
+      "conveyorSpeed": 21.6,
+      "extraInfo": {
+        "Created by": "@cole20050"
+      },
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Enforced Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "6x3",
+      "description": null,
+      "icon": "icons/items/enforced-upgrader.png",
+      "multi": 1.5,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 5000000000000000000,
+      "maxOreValue": 25000000000000000000,
+      "conveyorSpeed": 12,
       "extraInfo": {},
       "cost": {
         "currency": "cash",
         "amount": null,
         "display": null
       }
+    },
+    {
+      "name": "Pinpoint Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "4x2",
+      "description": null,
+      "icon": "icons/items/pinpoint-upgrader.png",
+      "multi": 1.3,
+      "additive": null,
+      "maxUpgrades": 7,
+      "minOreValue": 50000000000000000000,
+      "maxOreValue": 150000000000000000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@SOGGYPOO66"
+      },
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Powered Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "5x2",
+      "description": "Requires a Coal Dropper to work. Multiplies ore value by 1.3x while powered, or 3.5x while overcharged.",
+      "icon": "icons/items/powered-upgrader.png",
+      "multi": 1.3,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 20000000000000000000,
+      "maxOreValue": 250000000000000000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Raised Powered Upgrader",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "3x2",
+      "description": "Requires a Coal Dropper to work. Multiplies ore value by 1.2x while powered, or 3x while overcharged.",
+      "icon": "icons/items/raised-powered-upgrader.png",
+      "multi": 1.2,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 300000000000000000000,
+      "maxOreValue": 25000000000000000000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Builder's Club Upgrader",
+      "type": "Upgrader",
+      "rarity": "Premium",
+      "size": "4x3",
+      "description": null,
+      "icon": "icons/items/builders-club-upgrader.png",
+      "multi": null,
+      "additive": 500,
+      "maxUpgrades": 3,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Hoarded Treasure",
+      "type": "Upgrader",
+      "rarity": "Premium",
+      "size": "4x3",
+      "description": "You got this item for owning a private server! Multiplies ore value by 2x.",
+      "icon": "icons/items/hoarded-treasure.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Bling Upgrader",
+      "type": "Upgrader",
+      "rarity": "Premium",
+      "size": "4x3",
+      "description": "This upgrader will apply the Golden effect to all ore upgraded by it!",
+      "icon": "icons/items/bling-upgrader.png",
+      "multi": null,
+      "additive": 10000,
+      "maxUpgrades": 3,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Oil Well",
+      "type": "Upgrader",
+      "rarity": "Premium",
+      "size": "3x2",
+      "description": "Multiplies ore value by 3x. Ore with the Fire effect will explode.",
+      "icon": "icons/items/oil-well.png",
+      "multi": 3,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 500000,
+      "maxOreValue": 1000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Paint Spill",
+      "type": "Upgrader",
+      "rarity": "Premium",
+      "size": "4x2",
+      "description": "Make your ore a random color!",
+      "icon": "icons/items/paint-spill.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@skelactor"
+      },
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Ore Flamethrower",
+      "type": "Upgrader",
+      "rarity": "Premium",
+      "size": "4x3",
+      "description": "Add the Fire effect to an ore, destroying them in 4 seconds.",
+      "icon": "icons/items/ore-flamethrower.png",
+      "multi": null,
+      "additive": 20000,
+      "maxUpgrades": 4,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Tiki Evaluator",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "5x4",
+      "description": "This item will apply a 2.5x to ore with the Fire effect.",
+      "icon": "icons/items/tiki-evaluator.png",
+      "multi": 1.6,
+      "additive": null,
+      "maxUpgrades": 3,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 21.6,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Dog Upgrader",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "1x2",
+      "description": null,
+      "icon": "icons/items/dog-upgrader.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Cat Upgrader",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "1x2",
+      "description": null,
+      "icon": "icons/items/cat-upgrader.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Sword Heights",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "6x3",
+      "description": null,
+      "icon": "icons/items/sword-heights.png",
+      "multi": 3,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Autumn Purifier",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "5x4",
+      "description": null,
+      "icon": "icons/items/autumn-purifier.png",
+      "multi": 2.5,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Autumn Twister",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "6x4",
+      "description": null,
+      "icon": "icons/items/autumn-twister.png",
+      "multi": 4,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Dojo Training Ground",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "5x4",
+      "description": null,
+      "icon": "icons/items/dojo-training-ground.png",
+      "multi": 3.5,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Fall Manor",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "6x3",
+      "description": null,
+      "icon": "icons/items/fall-manor.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
     },
     {
       "name": "Derp Blaster",
@@ -1181,6 +1472,1414 @@
       "extraInfo": {
         "Created by": "@C0nitex"
       },
+      "cost": null
+    },
+    {
+      "name": "Fallout Enhancer",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "6x5",
+      "description": "Multiplies ore value by 10x and applies Nuclear and Corroded with 5-second destruction timers.",
+      "icon": "icons/items/fallout-enhancer.png",
+      "multi": 10,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@C0nitex"
+      },
+      "cost": null
+    },
+    {
+      "name": "Hot Rod",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "6x6",
+      "description": "Multiplies ore value by 5x, 15x with Fire or Corroded, or 25x with both. Prevents the ore's effects from being washed away.",
+      "icon": "icons/items/hot-rod.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 24,
+      "extraInfo": {
+        "Created by": "@C0nitex, @crusanfrye"
+      },
+      "cost": null
+    },
+    {
+      "name": "Plasma Reducer",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "6x5",
+      "description": null,
+      "icon": "icons/items/plasma-reducer.png",
+      "multi": 6,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Recyclable Refiner",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "6x5",
+      "description": "Removes washable effects and multiplies ore value by 15x for cloned ore or 25x otherwise, plus 2.5x per effect removed.",
+      "icon": "icons/items/recyclable-refiner.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 24,
+      "extraInfo": {
+        "Created by": "@C0nitex"
+      },
+      "cost": null
+    },
+    {
+      "name": "Plas-Diamond Refiner",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "4x4",
+      "description": null,
+      "icon": "icons/items/plas-diamond-refiner.png",
+      "multi": 1.8,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 10000000000000000,
+      "maxOreValue": 15000000000000000000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@crusanfrye"
+      },
+      "cost": null
+    },
+    {
+      "name": "Viper's Pit",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "6x5",
+      "description": "Multiplies ore value by 3x, or 6x when Corroded has less than 1 second remaining. The bonus removes Corroded.",
+      "icon": "icons/items/vipers-pit.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 18,
+      "extraInfo": {
+        "Created by": "@crusanfrye"
+      },
+      "cost": null
+    },
+    {
+      "name": "Crimsonsteel Causeway",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "4x6",
+      "description": null,
+      "icon": "icons/items/crimsonsteel-causeway.png",
+      "multi": 20,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@C0nitex"
+      },
+      "cost": null
+    },
+    {
+      "name": "Hacksaw",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x4",
+      "description": "An upgrader that will DUPLICATE all ore that pass through it, assuming your ore limit isn't full. Will apply a 1.25x multiply if no clone is created.",
+      "icon": "icons/items/hacksaw.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Placement Limit": "1"
+      },
+      "cost": null
+    },
+    {
+      "name": "Prismatic Enhancer",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x4",
+      "description": "Applies the rainbow effect to ore.",
+      "icon": "icons/items/prismatic-enhancer.png",
+      "multi": 3,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Plasma Upgrader",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x5",
+      "description": null,
+      "icon": "icons/items/plasma-upgrader.png",
+      "multi": 3,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Diamond Refiner",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "3x3",
+      "description": "An upgrader that favors ore from the Diamond Dropper. Diamond ore value is multiplied at 3.9x",
+      "icon": "icons/items/diamond-refiner.png",
+      "multi": 1.3,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 1000000000,
+      "maxOreValue": 15000000000000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@taptap71"
+      },
+      "cost": null
+    },
+    {
+      "name": "Venomous Fang",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "5x4",
+      "description": "Multiplies ore value by 1.5x if the ore does not have the Corroded effect. Multiplies by 2.5x if it does have the Corroded effect. DESTROYS ORE AFTER 1s.",
+      "icon": "icons/items/venomous-fang.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 18,
+      "extraInfo": {
+        "Created by": "@crusanfrye"
+      },
+      "cost": null
+    },
+    {
+      "name": "Crimsonsteel Archway",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "3x6",
+      "description": null,
+      "icon": "icons/items/crimsonsteel-archway.png",
+      "multi": 8,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 19.2,
+      "extraInfo": {
+        "Created by": "@valphex"
+      },
+      "cost": null
+    },
+    {
+      "name": "Ore Sapper",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x3",
+      "description": "An upgrader that will remove all Effects from an ore, in exchange for a multiplier. Each effect will add an additional 0.8x upgrade to the ore.",
+      "icon": "icons/items/ore-sapper.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 16.8,
+      "extraInfo": {
+        "Created by": "@arabswordsman534"
+      },
+      "cost": null
+    },
+    {
+      "name": "Enchanted Glade",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x4",
+      "description": "Applies a random Effect to your ore.",
+      "icon": "icons/items/enchanted-glade.png",
+      "multi": 1.5,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 6,
+      "extraInfo": {
+        "Created by": "@SorryWereClosed"
+      },
+      "cost": null
+    },
+    {
+      "name": "Ethereal Island",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "4x4",
+      "description": null,
+      "icon": "icons/items/ethereal-island.png",
+      "multi": 4,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 16.8,
+      "extraInfo": {
+        "Created by": "@McFanOfMcdonalds2"
+      },
+      "cost": null
+    },
+    {
+      "name": "Golden Blessing",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x4",
+      "description": "An upgrader that only takes the most valuable ore. If an ore has a Gold effect, it will be upgraded by 10x. If it has both the Gold and Sparkles effect, it will be multiplied by 25x.",
+      "icon": "icons/items/golden-blessing.png",
+      "multi": 5,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": 25000000000000000000,
+      "maxOreValue": null,
+      "conveyorSpeed": 24,
+      "extraInfo": {
+        "Created by": "@Tnt0gamer2",
+        "Upgrade Range": "$25Qn - $inf"
+      },
+      "cost": null
+    },
+    {
+      "name": "Renewable Refiner",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x4",
+      "description": "Multiplies ore value by 10x, or 5x for cloned ore.",
+      "icon": "icons/items/renewable-refiner.png",
+      "multi": 10,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 24,
+      "extraInfo": {
+        "Created by": "@pnmpki"
+      },
+      "cost": null
+    },
+    {
+      "name": "Mystical Falls",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x4",
+      "description": "This upgrader multiplies an ore's value by 1.1x, then 1.25x, then 8x after each use. Has a 15% chance to apply the Sparkles effect after the third upgrade.",
+      "icon": "icons/items/mystical-falls.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": 3,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 24,
+      "extraInfo": {
+        "Created by": "@taptap71"
+      },
+      "cost": null
+    },
+    {
+      "name": "Fossil Enhancer",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "5x3",
+      "description": "Multiplies ore value by 2x, or 4x if the ore has no effects.",
+      "icon": "icons/items/fossil-enhancer.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@crusanfrye"
+      },
+      "cost": null
+    },
+    {
+      "name": "High Throttle",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "4x4",
+      "description": "Multiplies ore value by 2x, or 4x if the ore has the Fire effect.",
+      "icon": "icons/items/high-throttle.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 24,
+      "extraInfo": {
+        "Created by": "@crusanfrye"
+      },
+      "cost": null
+    },
+    {
+      "name": "Snow Cap",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x4",
+      "description": "Multiplies ore value by 2x and applies the Frost effect.",
+      "icon": "icons/items/snow-cap.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@crusanfrye"
+      },
+      "cost": null
+    },
+    {
+      "name": "Sunset Paradise",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "4x3",
+      "description": "An upgrader that will upgrade ore that is on fire by 1.5x!",
+      "icon": "icons/items/sunset-paradise.png",
+      "multi": 1.5,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": 0,
+      "maxOreValue": 5000000000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Clockwork Upgrader",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "4x4",
+      "description": "You unlocked this for playing atleast 12h of OG Drillbit!",
+      "icon": "icons/items/clockwork-upgrader.png",
+      "multi": 4,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Cupcake-inator",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "4x3",
+      "description": "You were there for the Drillbit revamp update!",
+      "icon": "icons/items/cupcake-inator.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Aether Gate",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "6x5",
+      "description": "You unlocked this for being a leaderboard player in OG Drillbit!",
+      "icon": "icons/items/aether-gate.png",
+      "multi": 6,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Basic Furnace",
+      "type": "Furnace",
+      "rarity": "Shop",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/basic-furnace.png",
+      "multi": 1,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Efficient Furnace",
+      "type": "Furnace",
+      "rarity": "Shop",
+      "size": "2x3",
+      "description": null,
+      "icon": "icons/items/efficient-furnace.png",
+      "multi": 1.5,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Fantastic Furnace",
+      "type": "Furnace",
+      "rarity": "Shop",
+      "size": "6x2",
+      "description": null,
+      "icon": "icons/items/fantastic-furnace.png",
+      "multi": 3,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Proficient Furnace",
+      "type": "Furnace",
+      "rarity": "Shop",
+      "size": "4x4",
+      "description": null,
+      "icon": "icons/items/proficient-furnace.png",
+      "multi": 4.5,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Raised Furnace",
+      "type": "Furnace",
+      "rarity": "Shop",
+      "size": "4x5",
+      "description": "This furnace can be reached with a Conveyor Ramp!",
+      "icon": "icons/items/raised-furnace.png",
+      "multi": 6,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Futuristic Furnace",
+      "type": "Furnace",
+      "rarity": "Shop",
+      "size": "5x4",
+      "description": null,
+      "icon": "icons/items/futuristic-furnace.png",
+      "multi": 8,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Galactic Furnace",
+      "type": "Furnace",
+      "rarity": "Shop",
+      "size": "6x4",
+      "description": null,
+      "icon": "icons/items/galactic-furnace.png",
+      "multi": 10,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Krakatoa",
+      "type": "Furnace",
+      "rarity": "Limited",
+      "size": "6x5",
+      "description": "A very powerful furnace that LOVES ore that are on fire. Will process ore on fire at 50x!",
+      "icon": "icons/items/krakatoa.png",
+      "multi": 25,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Sakura's Promise",
+      "type": "Furnace",
+      "rarity": "Limited",
+      "size": "6x4",
+      "description": "Be the Jason to your own Sakura.",
+      "icon": "icons/items/sakuras-promise.png",
+      "multi": 55,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Final Harvest",
+      "type": "Furnace",
+      "rarity": "Limited",
+      "size": "6x5",
+      "description": null,
+      "icon": "icons/items/final-harvest.png",
+      "multi": 55,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Nature's Touch",
+      "type": "Furnace",
+      "rarity": "Rebirth",
+      "size": "6x5",
+      "description": "A furnace that normally processes ore at 7x. However, ores with the Sparkles effect will be processed at 14x.",
+      "icon": "icons/items/natures-touch.png",
+      "multi": 7,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Toxic Wasteland",
+      "type": "Furnace",
+      "rarity": "Rebirth",
+      "size": "5x5",
+      "description": "This furnace will process an ore at 7x per effect on the ore. This furnace has a maximum multiplier of 35x.",
+      "icon": "icons/items/toxic-wasteland.png",
+      "multi": null,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Periastron's Throne",
+      "type": "Furnace",
+      "rarity": "Rebirth",
+      "size": "6x5",
+      "description": "Ask Lord Periastron to bless your ore, and it may be processed at up 65x. Changes multiplier based on your ore's effect.",
+      "icon": "icons/items/periastrons-throne.png",
+      "multi": null,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Frozen Legacy",
+      "type": "Furnace",
+      "rarity": "Rebirth",
+      "size": "6x5",
+      "description": "Processes ore at 65x, or 100x with the Frost effect.",
+      "icon": "icons/items/frozen-legacy.png",
+      "multi": 65,
+      "extraInfo": {
+        "Created by": "@arabswordsman534"
+      },
+      "cost": null
+    },
+    {
+      "name": "Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/conveyor.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Large Conveyor Wall",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "1x2",
+      "description": null,
+      "icon": "icons/items/large-conveyor-wall.png",
+      "conveyorSpeed": 0,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Centering Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/centering-conveyor.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Reversible Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "3x2",
+      "description": null,
+      "icon": "icons/items/reversible-conveyor.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Ultracharged Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "4x2",
+      "description": null,
+      "icon": "icons/items/ultracharged-conveyor.png",
+      "conveyorSpeed": 24,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Quarter Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "1x1",
+      "description": null,
+      "icon": "icons/items/quarter-conveyor.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Raised Quarter Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "1x1",
+      "description": null,
+      "icon": "icons/items/raised-quarter-conveyor.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Raised Left Conveyor Converter",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/raised-left-conveyor-converter.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Raised Right Conveyor Converter",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/raised-right-conveyor-converter.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Conveyor Ramp",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "2x4",
+      "description": null,
+      "icon": "icons/items/conveyor-ramp.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Half Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "2x1",
+      "description": null,
+      "icon": "icons/items/half-conveyor.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Conveyor Wall",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "1x2",
+      "description": null,
+      "icon": "icons/items/conveyor-wall.png",
+      "conveyorSpeed": 0,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Raised Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/raised-conveyor.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Raised Half Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "2x1",
+      "description": null,
+      "icon": "icons/items/raised-half-conveyor.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Blue Teleport Sender",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/blue-teleport-sender.png",
+      "conveyorSpeed": 0,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Blue Teleport Receiver",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "4x2",
+      "description": null,
+      "icon": "icons/items/blue-teleport-receiver.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Supercharged Conveyor",
+      "type": "Conveyor",
+      "rarity": "Shop",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/supercharged-conveyor.png",
+      "conveyorSpeed": 18,
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "VIP Conveyor",
+      "type": "Conveyor",
+      "rarity": "Premium",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/vip-conveyor.png",
+      "conveyorSpeed": 13.2,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Crystalline Conveyor",
+      "type": "Conveyor",
+      "rarity": "Premium",
+      "size": "4x2",
+      "description": null,
+      "icon": "icons/items/crystalline-conveyor.png",
+      "conveyorSpeed": 16.8,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Bling Conveyor",
+      "type": "Conveyor",
+      "rarity": "Premium",
+      "size": "4x2",
+      "description": null,
+      "icon": "icons/items/bling-conveyor.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Red Teleport Sender",
+      "type": "Conveyor",
+      "rarity": "Premium",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/red-teleport-sender.png",
+      "conveyorSpeed": 0,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Red Teleport Receiver",
+      "type": "Conveyor",
+      "rarity": "Premium",
+      "size": "4x2",
+      "description": null,
+      "icon": "icons/items/red-teleport-receiver.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Green Teleport Sender",
+      "type": "Conveyor",
+      "rarity": "Premium",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/green-teleport-sender.png",
+      "conveyorSpeed": 0,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Green Teleport Receiver",
+      "type": "Conveyor",
+      "rarity": "Premium",
+      "size": "4x2",
+      "description": null,
+      "icon": "icons/items/green-teleport-receiver.png",
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Noob Conveyor",
+      "type": "Conveyor",
+      "rarity": "Limited",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/noob-conveyor.png",
+      "conveyorSpeed": 24,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Zombie Conveyor",
+      "type": "Conveyor",
+      "rarity": "Limited",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/zombie-conveyor.png",
+      "conveyorSpeed": 24,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Patriotic Conveyor",
+      "type": "Conveyor",
+      "rarity": "Collectible",
+      "size": "4x2",
+      "description": null,
+      "icon": "icons/items/patriotic-conveyor.png",
+      "conveyorSpeed": 21.3,
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Torch",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "1x1",
+      "description": null,
+      "icon": "icons/items/torch.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Nostalgic Tree",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/nostalgic-tree.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Wooden Fence Corner",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "1x1",
+      "description": null,
+      "icon": "icons/items/wooden-fence-corner.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Wooden Fence",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "2x1",
+      "description": null,
+      "icon": "icons/items/wooden-fence.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Pile of Rocks",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "3x2",
+      "description": null,
+      "icon": "icons/items/pile-of-rocks.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Big Flooring",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "1x1",
+      "description": null,
+      "icon": "icons/items/big-flooring.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Small Flooring",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "1x1",
+      "description": null,
+      "icon": "icons/items/small-flooring.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Jump Infuser",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "2x3",
+      "description": "Increases jump height by 10.",
+      "icon": "icons/items/jump-infuser.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Lamp Post",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "1x1",
+      "description": null,
+      "icon": "icons/items/lamp-post.png",
+      "extraInfo": {
+        "Placement Limit": "20"
+      },
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Speed Infuser",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "2x3",
+      "description": "Increases walkspeed by 10.",
+      "icon": "icons/items/speed-infuser.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Wooden Bench",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "3x1",
+      "description": null,
+      "icon": "icons/items/wooden-bench.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Fire Pit",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "1x1",
+      "description": null,
+      "icon": "icons/items/fire-pit.png",
+      "extraInfo": {
+        "Placement Limit": "6"
+      },
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Tree",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/tree.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Dance Floor",
+      "type": "Decoration",
+      "rarity": "Shop",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/dance-floor.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "cash",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Crystalline Infuser",
+      "type": "Decoration",
+      "rarity": "Premium",
+      "size": "3x3",
+      "description": "Increases walkspeed by 30, increases jump height by 10.",
+      "icon": "icons/items/crystalline-infuser.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Super Infuser",
+      "type": "Decoration",
+      "rarity": "Premium",
+      "size": "2x3",
+      "description": "Increases walkspeed by 10, increases jump height by 6.",
+      "icon": "icons/items/super-infuser.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Random Infuser",
+      "type": "Decoration",
+      "rarity": "Premium",
+      "size": "2x3",
+      "description": "Increases both walkspeed and jump height randomly, within a range of 10-20.",
+      "icon": "icons/items/random-infuser.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Money Moves",
+      "type": "Decoration",
+      "rarity": "Premium",
+      "size": "3x3",
+      "description": "A special badge for big spenders!",
+      "icon": "icons/items/money-moves.png",
+      "extraInfo": {},
+      "cost": {
+        "currency": "gems",
+        "amount": null,
+        "display": null
+      }
+    },
+    {
+      "name": "Shadow Ninja Infuser",
+      "type": "Decoration",
+      "rarity": "Limited",
+      "size": "2x3",
+      "description": "Increases walkspeed by 14, increases jump height by 18.",
+      "icon": "icons/items/shadow-ninja-infuser.png",
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Light Ninja Infuser",
+      "type": "Decoration",
+      "rarity": "Limited",
+      "size": "2x3",
+      "description": "Increases walkspeed by 14, increases jump height by 18.",
+      "icon": "icons/items/light-ninja-infuser.png",
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Fireworks",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "1x1",
+      "description": null,
+      "icon": "icons/items/fireworks.png",
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Release Trophy",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": "You showed up on release! Thank you! :)",
+      "icon": "icons/items/release-trophy.png",
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Submitter Trophy",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": "You stand out among players. Thank you for your contribution.",
+      "icon": "icons/items/submitter-trophy.png",
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Beach Chair",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "1x1",
+      "description": "Sit back and relax for the Summer!",
+      "icon": "icons/items/beach-chair.png",
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Tiki Infuser",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "3x3",
+      "description": "Increases walkspeed by 16.",
+      "icon": "icons/items/tiki-infuser.png",
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Mobile Trophy",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": "You played Drillbit & Co. with a touch screen!",
+      "icon": "icons/items/mobile-trophy.png",
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "PC Trophy",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": "You played Drillbit & Co. with a keyboard and mouse!",
+      "icon": "icons/items/pc-trophy.png",
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Console Trophy",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": "You played Drillbit & Co. with a controller!",
+      "icon": "icons/items/console-trophy.png",
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "TEH EPIK DUCK",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/teh-epik-duck.png",
+      "extraInfo": {},
+      "cost": null
+    },
+    {
+      "name": "Legacy Trophy",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": "You unlocked this for playing OG Drillbit!",
+      "icon": "icons/items/legacy-trophy.png",
+      "extraInfo": {},
       "cost": null
     }
   ]
