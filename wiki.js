@@ -20,7 +20,7 @@
      'Dojo Training Ground', 'Tiki Evaluator', 'Sunset Paradise', "Builder's Club Upgrader",
      'Bling Upgrader', 'Ore Spill', 'Paint Spill', 'Ore Flamethrower', 'Hoarded Treasure'],
     ['Sakura Promise', 'Krakatoa'],
-    ['Noob Conveyor', 'Zombie Conveyor', 'Crystalline Conveyor', 'VIP Conveyor', 'Patriotic Conveyor'],
+    ['Noob Conveyor', 'Zombie Conveyor', 'Crystalline Conveyor', 'VIP Conveyor', 'Patriotic Conveyor', 'Bling Conveyor'],
   ];
 
   const WIKI_PAGES = [
