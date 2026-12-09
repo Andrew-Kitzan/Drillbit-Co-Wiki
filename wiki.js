@@ -19,7 +19,7 @@
       'Hardhat Dropper', 'Gunium Dropper', 'Bling Dropper']],
     ['Upgraders', ['Derp Blaster', 'Castle Fortress', 'Dog Upgrader', 'Cat Upgrader', 'Sword Heights',
       'Dojo Training Ground', 'Tiki Evaluator', 'Sunset Paradise', "Builder's Club Upgrader",
-      'Bling Upgrader', 'Ore Spill', 'Paint Spill', 'Ore Flamethrower', 'Hoarded Treasure']],
+      'Bling Upgrader', 'Oil Well', 'Paint Spill', 'Ore Flamethrower', 'Hoarded Treasure']],
     ['Furnaces', ["Sakura's Promise", 'Krakatoa']],
     ['Conveyors', ['Noob Conveyor', 'Zombie Conveyor', 'Crystalline Conveyor', 'VIP Conveyor', 'Patriotic Conveyor', 'Bling Conveyor']],
   ];
