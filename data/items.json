@@ -3164,7 +3164,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who played after the revamp."
     },
     {
       "name": "Submitter Trophy",
@@ -3176,7 +3176,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who got one of their submitted items added to the game."
     },
     {
       "name": "Beach Chair",
@@ -3212,7 +3212,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who play on mobile."
     },
     {
       "name": "PC Trophy",
@@ -3224,7 +3224,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who play on PC."
     },
     {
       "name": "Console Trophy",
@@ -3236,7 +3236,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who play with a controller."
     },
     {
       "name": "TEH EPIK DUCK",
@@ -3260,7 +3260,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who played before the revamp."
     }
   ]
 }
