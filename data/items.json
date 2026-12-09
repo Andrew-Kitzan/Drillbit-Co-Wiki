@@ -9,7 +9,7 @@
       "description": "Tooltip description text. Some items have none: use null, never make one up.",
       "icon": "Path to the 100x100 PNG icon in this repo: icons/items/<slug>.png (lowercase, words joined by \"-\").",
       "extraInfo": "Any other tooltip info lines not covered by the fields for this type, as \"Label\": \"value as shown\".",
-      "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200uC\" }. null when the item cannot be bought."
+      "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200uC\" }. Left out when the item cannot be bought or has no price."
     },
     "typeFields": {
       "Dropper": {
@@ -319,8 +319,7 @@
       "oreValue": 777000000,
       "dropSpeed": 1,
       "oreSize": 1.4,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Freedom Dropper",
@@ -332,8 +331,7 @@
       "oreValue": 7040000000,
       "dropSpeed": 7,
       "oreSize": 1.4,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Ninja Dojo",
@@ -345,8 +343,7 @@
       "oreValue": 1000000000,
       "dropSpeed": 0.5,
       "oreSize": 2,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Crystalline Dropper",
@@ -358,8 +355,7 @@
       "oreValue": 199000000,
       "dropSpeed": 0.5,
       "oreSize": 1,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Tolenium Dropper",
@@ -373,8 +369,7 @@
       "oreSize": 1,
       "extraInfo": {
         "Created by": "@dosmo"
-      },
-      "cost": null
+      }
     },
     {
       "name": "X-Bow",
@@ -388,8 +383,7 @@
       "oreSize": 1.5,
       "extraInfo": {
         "Created by": "@C0nitex"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Brimstone Dropper",
@@ -403,8 +397,7 @@
       "oreSize": 0.9,
       "extraInfo": {
         "Created by": "@chevy_grace567"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Plasmacrystal Dropper",
@@ -416,8 +409,7 @@
       "oreValue": 15000000000,
       "dropSpeed": 1,
       "oreSize": 1,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Painite Goliath",
@@ -431,8 +423,7 @@
       "oreSize": 2,
       "extraInfo": {
         "Created by": "@C0nitex"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Netrozite Dropper",
@@ -444,8 +435,7 @@
       "oreValue": 1000000000000000000,
       "dropSpeed": 0.2,
       "oreSize": 1.5,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Necrocrystal Dropper",
@@ -457,8 +447,7 @@
       "oreValue": 500000000000,
       "dropSpeed": 0.5,
       "oreSize": 1.6,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Prismakunzite Dropper",
@@ -472,8 +461,7 @@
       "oreSize": 1.5,
       "extraInfo": {
         "Created by": "@taptap71"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Firecrystal Dropper",
@@ -485,8 +473,7 @@
       "oreValue": 50000,
       "dropSpeed": 1,
       "oreSize": 0.8,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Kunzite Dropper",
@@ -498,8 +485,7 @@
       "oreValue": 500000000,
       "dropSpeed": 2,
       "oreSize": 1.8,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Necrotite Dropper",
@@ -513,8 +499,7 @@
       "oreSize": 1.5,
       "extraInfo": {
         "Created by": "@taptap71"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Painite Dropper",
@@ -528,8 +513,7 @@
       "oreSize": 1,
       "extraInfo": {
         "Created by": "@PretendImDuck"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Adurite Dropper",
@@ -543,8 +527,7 @@
       "oreSize": 1.8,
       "extraInfo": {
         "Created by": "@taptap71"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Corium Dropper",
@@ -556,8 +539,7 @@
       "oreValue": 3000000000,
       "dropSpeed": 1,
       "oreSize": 1.2,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Meltdown Dropper",
@@ -569,8 +551,7 @@
       "oreValue": 15000000000,
       "dropSpeed": 1.5,
       "oreSize": 1.4,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Godly Stone Dropper",
@@ -582,8 +563,7 @@
       "oreValue": 5000000000,
       "dropSpeed": 1,
       "oreSize": 2,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Basic Upgrader",
@@ -1282,8 +1262,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 21.6,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Dog Upgrader",
@@ -1298,8 +1277,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Cat Upgrader",
@@ -1314,8 +1292,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Sword Heights",
@@ -1330,8 +1307,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Autumn Purifier",
@@ -1346,8 +1322,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Autumn Twister",
@@ -1362,8 +1337,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Dojo Training Ground",
@@ -1378,8 +1352,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Fall Manor",
@@ -1394,8 +1367,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Derp Blaster",
@@ -1410,8 +1382,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Castle Fortress",
@@ -1426,8 +1397,7 @@
       "minOreValue": 0,
       "maxOreValue": 100000000000000000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "MVP Upgrader",
@@ -1442,8 +1412,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Blaze Bringer",
@@ -1460,8 +1429,7 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@C0nitex"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Fallout Enhancer",
@@ -1478,8 +1446,7 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@C0nitex"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Hot Rod",
@@ -1496,8 +1463,7 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@C0nitex, @crusanfrye"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Plasma Reducer",
@@ -1512,8 +1478,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Recyclable Refiner",
@@ -1530,8 +1495,7 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@C0nitex"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Plas-Diamond Refiner",
@@ -1548,8 +1512,7 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@crusanfrye"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Viper's Pit",
@@ -1566,8 +1529,7 @@
       "conveyorSpeed": 18,
       "extraInfo": {
         "Created by": "@crusanfrye"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Crimsonsteel Causeway",
@@ -1584,8 +1546,7 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@C0nitex"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Hacksaw",
@@ -1602,8 +1563,7 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Placement Limit": "1"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Prismatic Enhancer",
@@ -1618,8 +1578,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Plasma Upgrader",
@@ -1634,8 +1593,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Diamond Refiner",
@@ -1652,8 +1610,7 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@taptap71"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Venomous Fang",
@@ -1670,8 +1627,7 @@
       "conveyorSpeed": 18,
       "extraInfo": {
         "Created by": "@crusanfrye"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Crimsonsteel Archway",
@@ -1688,8 +1644,7 @@
       "conveyorSpeed": 19.2,
       "extraInfo": {
         "Created by": "@valphex"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Ore Sapper",
@@ -1706,8 +1661,7 @@
       "conveyorSpeed": 16.8,
       "extraInfo": {
         "Created by": "@arabswordsman534"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Enchanted Glade",
@@ -1724,8 +1678,7 @@
       "conveyorSpeed": 6,
       "extraInfo": {
         "Created by": "@SorryWereClosed"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Ethereal Island",
@@ -1742,8 +1695,7 @@
       "conveyorSpeed": 16.8,
       "extraInfo": {
         "Created by": "@McFanOfMcdonalds2"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Golden Blessing",
@@ -1761,8 +1713,7 @@
       "extraInfo": {
         "Created by": "@Tnt0gamer2",
         "Upgrade Range": "$25Qn - $inf"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Renewable Refiner",
@@ -1779,8 +1730,7 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@pnmpki"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Mystical Falls",
@@ -1797,8 +1747,7 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@taptap71"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Fossil Enhancer",
@@ -1815,8 +1764,7 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@crusanfrye"
-      },
-      "cost": null
+      }
     },
     {
       "name": "High Throttle",
@@ -1833,8 +1781,7 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@crusanfrye"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Snow Cap",
@@ -1851,8 +1798,7 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@crusanfrye"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Sunset Paradise",
@@ -1867,8 +1813,7 @@
       "minOreValue": 0,
       "maxOreValue": 5000000000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Clockwork Upgrader",
@@ -1883,8 +1828,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Cupcake-inator",
@@ -1899,8 +1843,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Aether Gate",
@@ -1915,8 +1858,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Basic Furnace",
@@ -2031,8 +1973,7 @@
       "description": "A very powerful furnace that LOVES ore that are on fire. Will process ore on fire at 50x!",
       "icon": "icons/items/krakatoa.png",
       "multi": 25,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Sakura's Promise",
@@ -2042,8 +1983,7 @@
       "description": "Be the Jason to your own Sakura.",
       "icon": "icons/items/sakuras-promise.png",
       "multi": 55,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Final Harvest",
@@ -2053,8 +1993,7 @@
       "description": null,
       "icon": "icons/items/final-harvest.png",
       "multi": 55,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Nature's Touch",
@@ -2064,8 +2003,7 @@
       "description": "A furnace that normally processes ore at 7x. However, ores with the Sparkles effect will be processed at 14x.",
       "icon": "icons/items/natures-touch.png",
       "multi": 7,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Toxic Wasteland",
@@ -2075,8 +2013,7 @@
       "description": "This furnace will process an ore at 7x per effect on the ore. This furnace has a maximum multiplier of 35x.",
       "icon": "icons/items/toxic-wasteland.png",
       "multi": null,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Periastron's Throne",
@@ -2088,8 +2025,7 @@
       "multi": null,
       "extraInfo": {
         "Effect priority": "Processes ores based on effect priority: 1. Sparkles = 65x, 2. Rainbow = 45x, 3. Fire = 35x, 4. Corroded = 5x, 5. Nuclear = 40x, 6. Gold Ore = 50x, 7. Other = 10x"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Frozen Legacy",
@@ -2101,8 +2037,7 @@
       "multi": 65,
       "extraInfo": {
         "Created by": "@arabswordsman534"
-      },
-      "cost": null
+      }
     },
     {
       "name": "Conveyor",
@@ -2462,8 +2397,7 @@
       "description": null,
       "icon": "icons/items/noob-conveyor.png",
       "conveyorSpeed": 24,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Zombie Conveyor",
@@ -2473,8 +2407,7 @@
       "description": null,
       "icon": "icons/items/zombie-conveyor.png",
       "conveyorSpeed": 24,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Patriotic Conveyor",
@@ -2484,8 +2417,7 @@
       "description": null,
       "icon": "icons/items/patriotic-conveyor.png",
       "conveyorSpeed": 21.3,
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Torch",
@@ -2745,8 +2677,7 @@
       "size": "2x3",
       "description": "Increases walkspeed by 14, increases jump height by 18.",
       "icon": "icons/items/shadow-ninja-infuser.png",
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Light Ninja Infuser",
@@ -2755,8 +2686,7 @@
       "size": "2x3",
       "description": "Increases walkspeed by 14, increases jump height by 18.",
       "icon": "icons/items/light-ninja-infuser.png",
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Fireworks",
@@ -2765,8 +2695,7 @@
       "size": "1x1",
       "description": null,
       "icon": "icons/items/fireworks.png",
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Release Trophy",
@@ -2775,8 +2704,7 @@
       "size": "2x2",
       "description": "You showed up on release! Thank you! :)",
       "icon": "icons/items/release-trophy.png",
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Submitter Trophy",
@@ -2785,8 +2713,7 @@
       "size": "2x2",
       "description": "You stand out among players. Thank you for your contribution.",
       "icon": "icons/items/submitter-trophy.png",
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Beach Chair",
@@ -2795,8 +2722,7 @@
       "size": "1x1",
       "description": "Sit back and relax for the Summer!",
       "icon": "icons/items/beach-chair.png",
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Tiki Infuser",
@@ -2805,8 +2731,7 @@
       "size": "3x3",
       "description": "Increases walkspeed by 16.",
       "icon": "icons/items/tiki-infuser.png",
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Mobile Trophy",
@@ -2815,8 +2740,7 @@
       "size": "2x2",
       "description": "You played Drillbit & Co. with a touch screen!",
       "icon": "icons/items/mobile-trophy.png",
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "PC Trophy",
@@ -2825,8 +2749,7 @@
       "size": "2x2",
       "description": "You played Drillbit & Co. with a keyboard and mouse!",
       "icon": "icons/items/pc-trophy.png",
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Console Trophy",
@@ -2835,8 +2758,7 @@
       "size": "2x2",
       "description": "You played Drillbit & Co. with a controller!",
       "icon": "icons/items/console-trophy.png",
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "TEH EPIK DUCK",
@@ -2845,8 +2767,7 @@
       "size": "2x2",
       "description": null,
       "icon": "icons/items/teh-epik-duck.png",
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     },
     {
       "name": "Legacy Trophy",
@@ -2855,8 +2776,7 @@
       "size": "2x2",
       "description": "You unlocked this for playing OG Drillbit!",
       "icon": "icons/items/legacy-trophy.png",
-      "extraInfo": {},
-      "cost": null
+      "extraInfo": {}
     }
   ]
 }
