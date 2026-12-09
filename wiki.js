@@ -29,7 +29,8 @@
   const WIKI_PAGES = [
     { key: 'index',        title: 'Index',        accent: '#c9541f', accentHover: '#ffb066', keywords: 'all items list database',
       image: 'icons/wiki/index-bg.webp' },
-    { key: 'p2w',          title: 'P2W',          accent: '#2f8fd6', accentHover: '#8fd6ff', keywords: 'pay to win robux gamepasses' },
+    { key: 'p2w',          title: 'P2W',          accent: '#2f8fd6', accentHover: '#8fd6ff', keywords: 'pay to win robux gamepasses packs',
+      image: 'icons/wiki/p2w-bg.webp' },
     { key: 'rebirth',      title: 'Rebirth',      accent: '#b8802f', accentHover: '#ffcf7e', keywords: 'prestige reset' },
     { key: 'crates',       title: 'Crates',       accent: '#a03fd6', accentHover: '#e0a6ff', keywords: 'boxes unbox loot luck' },
     { key: 'decorations',  title: 'Decorations',  accent: '#c9a227', accentHover: '#ffe066', keywords: 'decoration decor cosmetics furniture',
@@ -243,7 +244,51 @@
   const obtainCell = (it) => cellText(it.obtain);
   const tierCell = (it) => tierChip(it.rarity);
 
+  // ---- P2W page ----
+  function renderP2WPage(body) {
+    body.innerHTML = `
+      <p>Real-money purchases: game passes and packs bought with Robux.</p>
+      <p><strong>Robux prices shown are the base price.</strong> Roblox uses regional pricing, so what you pay can be lower depending on where you live, and <strong>Roblox Premium members pay less on top of that</strong>. Don't be surprised if your price is different from the one listed here.</p>
+      <div class="item-table-wrap"><p class="muted">Loading...</p></div>`;
+    const wrap = body.querySelector('.item-table-wrap');
+    loadItems().then(() => {
+      const byName = new Map(ITEMS.map((it) => [it.name, it]));
+      const products = window.P2W_PRODUCTS || [];
+      const productCell = (p) => {
+        const it = p.gives.length === 1 && byName.get(p.gives[0]);
+        return it && it.name === p.name
+          ? `<a class="p2w-name" href="#/item/${it.slug}" data-slug="${it.slug}">${escapeHtml(p.name)}</a>`
+          : escapeHtml(p.name);
+      };
+      const costCell = (p) => p.robux == null
+        ? '<span class="muted">Coming soon</span>'
+        : `<span class="p2w-robux"><img src="icons/wiki/robux-icon.png" alt="" width="34" height="34" /><span>R$${Number(p.robux).toLocaleString('en-US')}</span></span>`;
+      const statusCell = (p) => p.obtainable
+        ? '<span class="p2w-status is-yes">Obtainable</span>'
+        : '<span class="p2w-status is-no">Unobtainable</span>';
+      const givesCell = (p) => `<div class="p2w-gives">${p.gives.map((g) => {
+        if (typeof g === 'string') {
+          const it = byName.get(g);
+          if (!it) return `<span class="p2w-give">${escapeHtml(g)}</span>`;
+          return `<a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}"><img src="${escapeHtml(it.icon)}" alt="" width="36" height="36" style="${tierStyle(it.rarity)}" />${escapeHtml(it.name)}</a>`;
+        }
+        return `<span class="p2w-give">${g.amount ? `<strong>${escapeHtml(g.amount)}</strong> ` : ''}${escapeHtml(g.text)}</span>`;
+      }).join('')}</div>`;
+      wrap.innerHTML = `
+        <table class="item-table p2w-table">
+          <thead><tr><th>Product</th><th>Cost</th><th>Obtainable?</th><th>Gives</th><th>Notes</th></tr></thead>
+          <tbody>${products.map((p) => `
+            <tr><td>${productCell(p)}</td><td>${costCell(p)}</td><td>${statusCell(p)}</td><td>${givesCell(p)}</td><td>${cellText(p.notes)}</td></tr>`).join('')}
+          </tbody>
+        </table>`;
+      wireCardGrid(wrap, currentKey());
+    }).catch(() => {
+      wrap.innerHTML = '<p class="muted">The P2W list could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+    });
+  }
+
   const PAGE_RENDERERS = {
+    p2w: renderP2WPage,
     conveyor: (body) => renderItemTable(body, 'Conveyor',
       'Every conveyor in the game, with its size, tier, conveyor speed and price.',
       [['Size', sizeCell], ['Tier', tierCell], ['Speed', (it) => cellText(it.conveyorSpeed)], ['Price', priceCell], ['How to get', obtainCell], ['Notes', notesCell]]),

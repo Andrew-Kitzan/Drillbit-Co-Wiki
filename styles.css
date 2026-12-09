@@ -262,3 +262,16 @@ input[type="search"] { -webkit-text-fill-color: var(--text); }
   .item-table td:first-child { min-width: 160px; }
   .item-table th, .item-table td { padding: 7px 8px; }
 }
+
+/* ---- P2W page ---- */
+.p2w-name { color: var(--accent); font-weight: 800; text-decoration: underline dotted; }
+.p2w-robux { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; }
+.p2w-robux img { width: 34px; height: 34px; }
+.p2w-robux span { padding: 1px 6px; border: 1px solid var(--line); border-radius: 6px; background: rgba(8,14,18,.85); font-size: .74rem; font-weight: 900; color: #8ff096; white-space: nowrap; }
+.p2w-status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 900; white-space: nowrap; }
+.p2w-status.is-yes { border: 1px solid #5fe86a; background: rgba(95,232,106,.14); color: #8ff096; }
+.p2w-status.is-no { border: 1px solid #e86a5f; background: rgba(232,106,95,.14); color: #f0968f; }
+.p2w-gives { display: flex; flex-direction: column; gap: 6px; }
+.p2w-give { display: inline-flex; align-items: center; gap: 9px; color: var(--text); text-decoration: none; }
+.p2w-give img { flex-shrink: 0; border: 2px solid var(--tier); border-radius: 7px; }
+a.p2w-give:hover { color: var(--accent); text-decoration: underline; }

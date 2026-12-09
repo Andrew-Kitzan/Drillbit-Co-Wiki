@@ -21,6 +21,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 - `styles.css`: all styling. The gold `--accent` colour is set at the top.
 - `data/updates.js`: the Game Updates and Wiki & Tools Updates lists on the home page, newest first.
 - `data/items.json`: item data. Its `_readme` block explains the format.
+- `data/p2w.js`: the P2W page's list of Robux purchases (price, obtainable, what each gives). The comment at the top explains the format.
 - `icons/wiki/`: the site background (`background.webp`) and Navigate tile pictures.
 - `icons/items/`: 100x100 item icons, named `<slug>.png` to match `data/items.json`.
 
