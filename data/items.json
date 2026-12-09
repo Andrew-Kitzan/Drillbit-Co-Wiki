@@ -373,7 +373,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "From crates, only while the dev is streaming."
     },
     {
       "name": "Freedom Dropper",
@@ -388,7 +388,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "From the old 4th of July event."
     },
     {
       "name": "Ninja Dojo",
@@ -435,7 +435,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Crate exclusive: only obtainable from crates."
     },
     {
       "name": "X-Bow",
@@ -452,7 +452,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Crate exclusive: only obtainable from crates."
     },
     {
       "name": "Brimstone Dropper",
@@ -469,7 +469,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Crate exclusive: only obtainable from crates."
     },
     {
       "name": "Plasmacrystal Dropper",
@@ -1489,7 +1489,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "From the old Summer event."
     },
     {
       "name": "Dog Upgrader",
@@ -1615,7 +1615,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "A Halloween limited, obtainable during the Halloween event."
     },
     {
       "name": "Derp Blaster",
@@ -1651,7 +1651,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Crate exclusive: only obtainable from crates."
     },
     {
       "name": "MVP Upgrader",
@@ -1689,7 +1689,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Crate exclusive: only obtainable from crates."
     },
     {
       "name": "Fallout Enhancer",
@@ -2159,7 +2159,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "From the old Summer event."
     },
     {
       "name": "Clockwork Upgrader",
@@ -2347,7 +2347,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "From the old Summer event."
     },
     {
       "name": "Sakura's Promise",
@@ -2811,7 +2811,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "From the old 4th of July event."
     },
     {
       "name": "Torch",
@@ -3152,7 +3152,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "From the old 4th of July event."
     },
     {
       "name": "Release Trophy",
@@ -3188,7 +3188,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "From the old Summer event."
     },
     {
       "name": "Tiki Infuser",
@@ -3200,7 +3200,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "From the old Summer event."
     },
     {
       "name": "Mobile Trophy",
