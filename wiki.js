@@ -22,7 +22,7 @@
       'Bling Upgrader', 'Oil Well', 'Paint Spill', 'Ore Flamethrower', 'Hoarded Treasure']],
     ['Furnaces', ["Sakura's Promise", 'Krakatoa']],
     ['Conveyors', ['Noob Conveyor', 'Zombie Conveyor', 'Crystalline Conveyor', 'VIP Conveyor', 'Patriotic Conveyor', 'Bling Conveyor']],
-    ['Decorations', ['Fireworks', 'Beach Chair', 'Tiki Infuser']],
+    ['Decorations', ['Shadow Ninja Infuser', 'Light Ninja Infuser', 'Fireworks', 'Beach Chair', 'Tiki Infuser']],
   ];
   const FATHER_TIME_NAMES = FATHER_TIME_ITEMS.flatMap(([, names]) => names);
 
