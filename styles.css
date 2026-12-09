@@ -166,3 +166,9 @@ input[type="search"] { -webkit-text-fill-color: var(--text); }
   .wiki-hero-title { font-size: 1.9rem; }
   .wiki-nav-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
 }
+
+/* ---- Page sections and item lists ---- */
+.wiki-section-heading { margin: 22px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--accent); font-size: 1.02rem; font-weight: 900; }
+.wiki-item-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 6px 24px; align-items: start; }
+.wiki-item-groups ul { margin: 0; padding-left: 20px; }
+.wiki-item-groups li { margin-bottom: 2px; }

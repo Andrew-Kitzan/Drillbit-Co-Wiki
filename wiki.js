@@ -11,6 +11,17 @@
   //   body      - page HTML (leave empty for a "coming soon" placeholder)
   // These categories are placeholders: rename, add or remove freely.
   // ---------------------------------------------------------------------
+  // Items Father Time holds from before the revamp. Each inner list is shown
+  // as its own column on the Father Time page.
+  const FATHER_TIME_ITEMS = [
+    ['Crystalline Dropper', 'Tolenium Dropper', 'Ninja Dojo', 'Twitchium', 'Military Parade',
+     'Hardhat Dropper', 'Gunium Mine', 'Bling Dropper'],
+    ['Derp Blaster', 'Castle Fortress', 'Dog Upgrader', 'Cat Upgrader', 'Sword Heights',
+     'Dojo Training Ground', 'Tropic Upgrader', 'Sunset Paradise', "Builder's Club Upgrader",
+     'Bling Upgrader', 'Ore Spill', 'Paint Spill', 'Ore Flamethrower', 'Hoarded Treasure'],
+    ['Sakura Promise', 'Krakatoa'],
+  ];
+
   const WIKI_PAGES = [
     { key: 'index',        title: 'Index',        accent: '#c9541f', accentHover: '#ffb066', keywords: 'all items list database' },
     { key: 'shop',         title: 'Shop',         accent: '#b81f1f', accentHover: '#ff7a7a', keywords: 'merchant buy store' },
@@ -21,6 +32,17 @@
       image: 'icons/wiki/decorations-bg.png' },
     { key: 'conveyor',     title: 'Conveyor',     accent: '#b83fa0', accentHover: '#ff8fe0', keywords: 'conveyors belts skins',
       image: 'icons/wiki/conveyor-bg.png' },
+    { key: 'father-time',  title: 'Father Time',  accent: '#a08a6a', accentHover: '#f3e6cf',
+      keywords: 'escrow revamp old items unlock life 10 secret collectable limited premium exotic ' + FATHER_TIME_ITEMS.flat().join(' '),
+      image: 'icons/wiki/father-time-bg.webp',
+      body: `
+        <p><strong>Father Time</strong> is an escrow system that holds onto your items from before the revamp.</p>
+        <p>He holds any prior <strong>Secret</strong>, <strong>Collectable</strong>, <strong>Limited</strong>, <strong>Premium</strong> and <strong>Exotic</strong> tier items.</p>
+        <p>These items will be unlocked once you are past <strong>Life 10</strong>, or one week after launch.</p>
+        <h3 class="wiki-section-heading">Items held by Father Time</h3>
+        <div class="wiki-item-groups">
+          ${FATHER_TIME_ITEMS.map((group) => `<ul>${group.map((item) => `<li>${item}</li>`).join('')}</ul>`).join('')}
+        </div>` },
     { key: 'mystery',      title: '???',          accent: '#6b7480', accentHover: '#e7f0f3', keywords: 'secret mystery hidden question marks',
       image: 'icons/wiki/mystery-bg.png',
       body: '<p>maybe king cube has something to do with this...</p>' },
