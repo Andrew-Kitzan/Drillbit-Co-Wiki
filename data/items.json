@@ -318,7 +318,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who have Roblox Premium."
     },
     {
       "name": "Gunium Dropper",
@@ -1359,7 +1359,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who have Roblox Premium."
     },
     {
       "name": "Hoarded Treasure",
@@ -1377,7 +1377,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Given to players who own a private server."
     },
     {
       "name": "Bling Upgrader",
