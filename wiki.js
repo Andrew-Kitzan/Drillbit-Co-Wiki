@@ -134,8 +134,8 @@
 
   function itemPrice(it) {
     if (it.cost) return it.cost.display || null;
-    // Free Shop items have no cost section; crate items say where they come from.
-    if (it.rarity === 'Shop' && !(it.extraInfo || {})['Obtained from']) return 'Free';
+    // Free Shop items have no cost section.
+    if (it.buyable && it.rarity === 'Shop') return 'Free';
     return null;
   }
 
@@ -163,6 +163,9 @@
 
   const tierStyle = (tier) => `--tier: ${TIER_COLORS[tier] || '#93a8b1'}`;
   const tierChip = (tier) => `<span class="item-chip item-chip-tier" style="${tierStyle(tier)}">${escapeHtml(tier)}</span>`;
+  const buyChip = (it) => it.buyable
+    ? '<span class="item-chip item-chip-buy">Can be bought</span>'
+    : '<span class="item-chip item-chip-nobuy">Can&#39;t be bought</span>';
 
   // One item card (used on the Index and the Father Time page).
   const itemCard = (it) => `
@@ -221,7 +224,9 @@
   const cellText = (v) => (v === null || v === undefined || v === '') ? DASH : escapeHtml(v);
   const priceCell = (it) => {
     const from = (it.extraInfo || {})['Obtained from'];
-    return from ? `From ${escapeHtml(from.toLowerCase())}` : cellText(itemPrice(it));
+    if (from) return `From ${escapeHtml(from.toLowerCase())}`;
+    if (!it.buyable && (it.rarity === 'Shop' || it.rarity === 'Premium')) return '<span class="muted">Not sold</span>';
+    return cellText(itemPrice(it));
   };
   const notesCell = (it) => {
     const notes = [];
@@ -259,7 +264,7 @@
   }
 
   // ---- Index page ----
-  const indexState = { q: '', type: '', tier: '', sort: 'game' };
+  const indexState = { q: '', type: '', tier: '', buy: '', sort: 'game' };
   let indexScrollY = 0;   // where the Index was scrolled to before opening an item
 
   function renderIndexPage(body) {
@@ -276,6 +281,11 @@
           <option value="">All tiers</option>
           ${TIERS.map((t) => `<option value="${t}"${indexState.tier === t ? ' selected' : ''}>${t}</option>`).join('')}
         </select>
+        <select class="idx-buy" aria-label="Can be bought">
+          <option value="">Bought or not</option>
+          <option value="yes"${indexState.buy === 'yes' ? ' selected' : ''}>Can be bought</option>
+          <option value="no"${indexState.buy === 'no' ? ' selected' : ''}>Can't be bought</option>
+        </select>
         <select class="idx-sort" aria-label="Sort">
           <option value="game"${indexState.sort === 'game' ? ' selected' : ''}>Game order</option>
           <option value="az"${indexState.sort === 'az' ? ' selected' : ''}>A-Z</option>
@@ -290,7 +300,7 @@
     const count = body.querySelector('.idx-count');
     const controls = {
       q: body.querySelector('.idx-search'), type: body.querySelector('.idx-type'),
-      tier: body.querySelector('.idx-tier'), sort: body.querySelector('.idx-sort'),
+      tier: body.querySelector('.idx-tier'), buy: body.querySelector('.idx-buy'), sort: body.querySelector('.idx-sort'),
     };
 
     // Only offer tiers that the chosen type actually has items in.
@@ -308,6 +318,7 @@
       let list = ITEMS.filter((it) =>
         (!indexState.type || it.type === indexState.type) &&
         (!indexState.tier || it.rarity === indexState.tier) &&
+        (!indexState.buy || (indexState.buy === 'yes') === !!it.buyable) &&
         (!q || `${it.name} ${it.type} ${it.rarity}`.toLowerCase().includes(q)));
       if (indexState.sort === 'az') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
       if (indexState.sort === 'za') list = [...list].sort((a, b) => b.name.localeCompare(a.name));
@@ -325,8 +336,8 @@
       });
     }
     body.querySelector('.idx-reset').addEventListener('click', () => {
-      Object.assign(indexState, { q: '', type: '', tier: '', sort: 'game' });
-      controls.q.value = ''; controls.type.value = ''; controls.sort.value = 'game';
+      Object.assign(indexState, { q: '', type: '', tier: '', buy: '', sort: 'game' });
+      controls.q.value = ''; controls.type.value = ''; controls.buy.value = ''; controls.sort.value = 'game';
       fillTiers();
       drawGrid();
     });
@@ -355,7 +366,7 @@
     if (price) stats.push(['Price', price]);
     popover.innerHTML = `
       <div class="idx-pop-head"><strong>${escapeHtml(it.name)}</strong>${tierChip(it.rarity)}</div>
-      <div class="idx-pop-type">${escapeHtml(it.type)}</div>
+      <div class="idx-pop-type">${escapeHtml(it.type)} &middot; ${it.buyable ? 'Can be bought' : 'Can&#39;t be bought'}</div>
       ${stats.length ? `<dl class="idx-pop-stats">${stats.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>` : ''}
       ${it.description ? `<p class="idx-pop-desc">${escapeHtml(it.description)}</p>` : ''}
       <p class="idx-pop-hint">Click for full details</p>`;
@@ -399,7 +410,7 @@
         <div class="item-top">
           <div class="item-icon" style="${tierStyle(it.rarity)}"><img src="${escapeHtml(it.icon)}" alt="${escapeHtml(it.name)}" width="100" height="100" /></div>
           <div class="item-info">
-            <div class="item-chips">${tierChip(it.rarity)}<span class="item-chip">${escapeHtml(it.type)}</span></div>
+            <div class="item-chips">${tierChip(it.rarity)}<span class="item-chip">${escapeHtml(it.type)}</span>${buyChip(it)}</div>
             ${credit ? `<p class="item-credit">Created by <strong>${escapeHtml(credit)}</strong></p>` : ''}
             <div class="item-stats">
               ${stats.map(([k, v]) => `<div class="item-stat"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('')}

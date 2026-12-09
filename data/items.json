@@ -9,6 +9,7 @@
       "description": "Tooltip description text. Some items have none: use null, never make one up.",
       "icon": "Path to the 100x100 PNG icon in this repo: icons/items/<slug>.png (lowercase, words joined by \"-\").",
       "extraInfo": "Any other tooltip info lines not covered by the fields for this type, as \"Label\": \"value as shown\".",
+      "buyable": "true if the item can be bought in the game (Shop and Premium items, apart from a few that are no longer sold), false if not.",
       "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200uC\" }. Left out when the item cannot be bought or is free."
     },
     "typeFields": {
@@ -51,6 +52,7 @@
       "dropSpeed": 1,
       "oreSize": 1,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 50,
@@ -68,6 +70,7 @@
       "dropSpeed": 1.5,
       "oreSize": 1,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 250,
@@ -85,6 +88,7 @@
       "dropSpeed": 1,
       "oreSize": 1,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 500,
@@ -102,6 +106,7 @@
       "dropSpeed": 0.5,
       "oreSize": 1,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 1000,
@@ -119,6 +124,7 @@
       "dropSpeed": 1.5,
       "oreSize": 1,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 100000,
@@ -136,6 +142,7 @@
       "dropSpeed": 1.5,
       "oreSize": 1.5,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 1500000,
@@ -153,6 +160,7 @@
       "dropSpeed": 1.5,
       "oreSize": 1.4,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 25000000,
@@ -170,6 +178,7 @@
       "dropSpeed": 1.5,
       "oreSize": 1.5,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 250000000,
@@ -187,6 +196,7 @@
       "dropSpeed": 1.5,
       "oreSize": 1,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 2000000000,
@@ -204,6 +214,7 @@
       "dropSpeed": 1.5,
       "oreSize": 0.6,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 65000000000,
@@ -223,6 +234,7 @@
       "extraInfo": {
         "Drop Rate": "2ore/3sec"
       },
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 4000000000000,
@@ -240,6 +252,7 @@
       "dropSpeed": 2,
       "oreSize": 2,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 2000000000000000,
@@ -257,6 +270,7 @@
       "dropSpeed": 1.5,
       "oreSize": 1.2,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 5000000000000000000,
@@ -273,7 +287,8 @@
       "oreValue": 10000,
       "dropSpeed": 1,
       "oreSize": 1.4,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Gunium Dropper",
@@ -286,6 +301,7 @@
       "dropSpeed": 0.2,
       "oreSize": 1,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 200,
@@ -303,6 +319,7 @@
       "dropSpeed": 1,
       "oreSize": 1,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 600,
@@ -319,7 +336,8 @@
       "oreValue": 777000000,
       "dropSpeed": 1,
       "oreSize": 1.4,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Freedom Dropper",
@@ -331,7 +349,8 @@
       "oreValue": 7040000000,
       "dropSpeed": 7,
       "oreSize": 1.4,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Ninja Dojo",
@@ -343,7 +362,8 @@
       "oreValue": 1000000000,
       "dropSpeed": 0.5,
       "oreSize": 2,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Crystalline Dropper",
@@ -355,7 +375,8 @@
       "oreValue": 199000000,
       "dropSpeed": 0.5,
       "oreSize": 1,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Tolenium Dropper",
@@ -369,7 +390,8 @@
       "oreSize": 1,
       "extraInfo": {
         "Created by": "@dosmo"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "X-Bow",
@@ -383,7 +405,8 @@
       "oreSize": 1.5,
       "extraInfo": {
         "Created by": "@C0nitex"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Brimstone Dropper",
@@ -397,7 +420,8 @@
       "oreSize": 0.9,
       "extraInfo": {
         "Created by": "@chevy_grace567"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Plasmacrystal Dropper",
@@ -409,7 +433,8 @@
       "oreValue": 15000000000,
       "dropSpeed": 1,
       "oreSize": 1,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Painite Goliath",
@@ -423,7 +448,8 @@
       "oreSize": 2,
       "extraInfo": {
         "Created by": "@C0nitex"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Netrozite Dropper",
@@ -435,7 +461,8 @@
       "oreValue": 1000000000000000000,
       "dropSpeed": 0.2,
       "oreSize": 1.5,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Necrocrystal Dropper",
@@ -447,7 +474,8 @@
       "oreValue": 500000000000,
       "dropSpeed": 0.5,
       "oreSize": 1.6,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Prismakunzite Dropper",
@@ -461,7 +489,8 @@
       "oreSize": 1.5,
       "extraInfo": {
         "Created by": "@taptap71"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Firecrystal Dropper",
@@ -473,7 +502,8 @@
       "oreValue": 50000,
       "dropSpeed": 1,
       "oreSize": 0.8,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Kunzite Dropper",
@@ -485,7 +515,8 @@
       "oreValue": 500000000,
       "dropSpeed": 2,
       "oreSize": 1.8,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Necrotite Dropper",
@@ -499,7 +530,8 @@
       "oreSize": 1.5,
       "extraInfo": {
         "Created by": "@taptap71"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Painite Dropper",
@@ -513,7 +545,8 @@
       "oreSize": 1,
       "extraInfo": {
         "Created by": "@PretendImDuck"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Adurite Dropper",
@@ -527,7 +560,8 @@
       "oreSize": 1.8,
       "extraInfo": {
         "Created by": "@taptap71"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Corium Dropper",
@@ -539,7 +573,8 @@
       "oreValue": 3000000000,
       "dropSpeed": 1,
       "oreSize": 1.2,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Meltdown Dropper",
@@ -551,7 +586,8 @@
       "oreValue": 15000000000,
       "dropSpeed": 1.5,
       "oreSize": 1.4,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Godly Stone Dropper",
@@ -563,7 +599,8 @@
       "oreValue": 5000000000,
       "dropSpeed": 1,
       "oreSize": 2,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Basic Upgrader",
@@ -579,6 +616,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 100,
@@ -599,6 +637,7 @@
       "maxOreValue": 1000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 1250,
@@ -619,6 +658,7 @@
       "maxOreValue": 25000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 5000,
@@ -639,6 +679,7 @@
       "maxOreValue": 35000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 9000,
@@ -659,6 +700,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 10000,
@@ -679,6 +721,7 @@
       "maxOreValue": 100000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 65000,
@@ -699,6 +742,7 @@
       "maxOreValue": 500000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 400000,
@@ -719,6 +763,7 @@
       "maxOreValue": null,
       "conveyorSpeed": null,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 800000,
@@ -739,6 +784,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 1250000,
@@ -759,6 +805,7 @@
       "maxOreValue": 100000000,
       "conveyorSpeed": 6,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 2500000,
@@ -779,6 +826,7 @@
       "maxOreValue": 1000000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 2500000,
@@ -799,6 +847,7 @@
       "maxOreValue": 5000000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 5000000,
@@ -819,6 +868,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 10000000,
@@ -839,6 +889,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 20000000,
@@ -859,6 +910,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 25000000,
@@ -879,6 +931,7 @@
       "maxOreValue": 45000000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 80000000,
@@ -899,6 +952,7 @@
       "maxOreValue": 5000000000,
       "conveyorSpeed": 36,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 175000000,
@@ -919,6 +973,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 5000000000,
@@ -939,6 +994,7 @@
       "maxOreValue": 1000000000000,
       "conveyorSpeed": 48,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 200000000000,
@@ -961,6 +1017,7 @@
       "extraInfo": {
         "Created by": "@crusanfrye"
       },
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 40000000000000,
@@ -983,6 +1040,7 @@
       "extraInfo": {
         "Placement Limit": "6"
       },
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 600000000000000,
@@ -1007,6 +1065,7 @@
         "Outcomes": "An ore that survives gets one random outcome from 19 equally likely slots. Every Lambda rolls on its own. Good: 2.2x (13/19), 3.2x (1/19), 6x & Sparkle (1/19), +1K (1/19). Bad: Fling (ore flung off) & 2.2x (1/19), Set value to 1 (1/19), Explosion (ore destroyed) (1/19).",
         "Scaling with n Lambdas": "Survives the destruction rolls = 1.5^(n - 1) / n!; at least one bad outcome = 1 - (16/19)^n; all good outcomes = (16/19)^n; survives with all good = 1.5^(n - 1) / n! x (16/19)^n"
       },
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 1400000000000000,
@@ -1027,6 +1086,7 @@
       "maxOreValue": 5000000000000000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 50000000000000000,
@@ -1049,6 +1109,7 @@
       "extraInfo": {
         "Created by": "@cole20050"
       },
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 800000000000000000,
@@ -1069,6 +1130,7 @@
       "maxOreValue": 25000000000000000000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 10000000000000000000,
@@ -1091,6 +1153,7 @@
       "extraInfo": {
         "Created by": "@SOGGYPOO66"
       },
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 40000000000000000000000,
@@ -1111,6 +1174,7 @@
       "maxOreValue": 250000000000000000000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 50000000000000000000000000,
@@ -1131,6 +1195,7 @@
       "maxOreValue": 25000000000000000000000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 500000000000000000000000000,
@@ -1150,7 +1215,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Hoarded Treasure",
@@ -1165,7 +1231,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Bling Upgrader",
@@ -1181,6 +1248,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 75,
@@ -1201,6 +1269,7 @@
       "maxOreValue": 1000000,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 100,
@@ -1223,6 +1292,7 @@
       "extraInfo": {
         "Created by": "@skelactor"
       },
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 125,
@@ -1243,6 +1313,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 200,
@@ -1262,7 +1333,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 21.6,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Dog Upgrader",
@@ -1277,7 +1349,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Cat Upgrader",
@@ -1292,7 +1365,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Sword Heights",
@@ -1307,7 +1381,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Autumn Purifier",
@@ -1322,7 +1397,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Autumn Twister",
@@ -1337,7 +1413,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Dojo Training Ground",
@@ -1352,7 +1429,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Fall Manor",
@@ -1367,7 +1445,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Derp Blaster",
@@ -1382,7 +1461,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Castle Fortress",
@@ -1397,7 +1477,8 @@
       "minOreValue": 0,
       "maxOreValue": 100000000000000000000,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "MVP Upgrader",
@@ -1412,7 +1493,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Blaze Bringer",
@@ -1429,7 +1511,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@C0nitex"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Fallout Enhancer",
@@ -1446,7 +1529,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@C0nitex"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Hot Rod",
@@ -1463,7 +1547,8 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@C0nitex, @crusanfrye"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Plasma Reducer",
@@ -1478,7 +1563,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Recyclable Refiner",
@@ -1495,7 +1581,8 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@C0nitex"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Plas-Diamond Refiner",
@@ -1512,7 +1599,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@crusanfrye"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Viper's Pit",
@@ -1529,7 +1617,8 @@
       "conveyorSpeed": 18,
       "extraInfo": {
         "Created by": "@crusanfrye"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Crimsonsteel Causeway",
@@ -1546,7 +1635,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@C0nitex"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Hacksaw",
@@ -1563,7 +1653,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Placement Limit": "1"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Prismatic Enhancer",
@@ -1578,7 +1669,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Plasma Upgrader",
@@ -1593,7 +1685,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Diamond Refiner",
@@ -1610,7 +1703,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@taptap71"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Venomous Fang",
@@ -1627,7 +1721,8 @@
       "conveyorSpeed": 18,
       "extraInfo": {
         "Created by": "@crusanfrye"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Crimsonsteel Archway",
@@ -1644,7 +1739,8 @@
       "conveyorSpeed": 19.2,
       "extraInfo": {
         "Created by": "@valphex"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Ore Sapper",
@@ -1661,7 +1757,8 @@
       "conveyorSpeed": 16.8,
       "extraInfo": {
         "Created by": "@arabswordsman534"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Enchanted Glade",
@@ -1678,7 +1775,8 @@
       "conveyorSpeed": 6,
       "extraInfo": {
         "Created by": "@SorryWereClosed"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Ethereal Island",
@@ -1695,7 +1793,8 @@
       "conveyorSpeed": 16.8,
       "extraInfo": {
         "Created by": "@McFanOfMcdonalds2"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Golden Blessing",
@@ -1713,7 +1812,8 @@
       "extraInfo": {
         "Created by": "@Tnt0gamer2",
         "Upgrade Range": "$25Qn - $inf"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Renewable Refiner",
@@ -1730,7 +1830,8 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@pnmpki"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Mystical Falls",
@@ -1747,7 +1848,8 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@taptap71"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Fossil Enhancer",
@@ -1764,7 +1866,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@crusanfrye"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "High Throttle",
@@ -1781,7 +1884,8 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@crusanfrye"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Snow Cap",
@@ -1798,7 +1902,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@crusanfrye"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Sunset Paradise",
@@ -1813,7 +1918,8 @@
       "minOreValue": 0,
       "maxOreValue": 5000000000000,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Clockwork Upgrader",
@@ -1828,7 +1934,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Cupcake-inator",
@@ -1843,7 +1950,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Aether Gate",
@@ -1858,7 +1966,8 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Basic Furnace",
@@ -1868,7 +1977,8 @@
       "description": null,
       "icon": "icons/items/basic-furnace.png",
       "multi": 1,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Efficient Furnace",
@@ -1879,6 +1989,7 @@
       "icon": "icons/items/efficient-furnace.png",
       "multi": 1.5,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 6000,
@@ -1894,6 +2005,7 @@
       "icon": "icons/items/fantastic-furnace.png",
       "multi": 3,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 275000,
@@ -1909,6 +2021,7 @@
       "icon": "icons/items/proficient-furnace.png",
       "multi": 4.5,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 500000000,
@@ -1924,6 +2037,7 @@
       "icon": "icons/items/raised-furnace.png",
       "multi": 6,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 20000000000,
@@ -1939,6 +2053,7 @@
       "icon": "icons/items/futuristic-furnace.png",
       "multi": 8,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 15000000000000000,
@@ -1954,6 +2069,7 @@
       "icon": "icons/items/galactic-furnace.png",
       "multi": 10,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 100000000000000000000,
@@ -1968,7 +2084,8 @@
       "description": "A very powerful furnace that LOVES ore that are on fire. Will process ore on fire at 50x!",
       "icon": "icons/items/krakatoa.png",
       "multi": 25,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Sakura's Promise",
@@ -1978,7 +2095,8 @@
       "description": "Be the Jason to your own Sakura.",
       "icon": "icons/items/sakuras-promise.png",
       "multi": 55,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Final Harvest",
@@ -1988,7 +2106,8 @@
       "description": null,
       "icon": "icons/items/final-harvest.png",
       "multi": 55,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Nature's Touch",
@@ -1998,7 +2117,8 @@
       "description": "A furnace that normally processes ore at 7x. However, ores with the Sparkles effect will be processed at 14x.",
       "icon": "icons/items/natures-touch.png",
       "multi": 7,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Toxic Wasteland",
@@ -2008,7 +2128,8 @@
       "description": "This furnace will process an ore at 7x per effect on the ore. This furnace has a maximum multiplier of 35x.",
       "icon": "icons/items/toxic-wasteland.png",
       "multi": null,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Periastron's Throne",
@@ -2020,7 +2141,8 @@
       "multi": null,
       "extraInfo": {
         "Effect priority": "Processes ores based on effect priority: 1. Sparkles = 65x, 2. Rainbow = 45x, 3. Fire = 35x, 4. Corroded = 5x, 5. Nuclear = 40x, 6. Gold Ore = 50x, 7. Other = 10x"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Frozen Legacy",
@@ -2032,7 +2154,8 @@
       "multi": 65,
       "extraInfo": {
         "Created by": "@arabswordsman534"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Conveyor",
@@ -2042,7 +2165,8 @@
       "description": null,
       "icon": "icons/items/conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Large Conveyor Wall",
@@ -2052,7 +2176,8 @@
       "description": null,
       "icon": "icons/items/large-conveyor-wall.png",
       "conveyorSpeed": 0,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Centering Conveyor",
@@ -2062,7 +2187,8 @@
       "description": null,
       "icon": "icons/items/centering-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Reversible Conveyor",
@@ -2072,7 +2198,8 @@
       "description": null,
       "icon": "icons/items/reversible-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Ultracharged Conveyor",
@@ -2082,7 +2209,8 @@
       "description": null,
       "icon": "icons/items/ultracharged-conveyor.png",
       "conveyorSpeed": 24,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Quarter Conveyor",
@@ -2092,7 +2220,8 @@
       "description": null,
       "icon": "icons/items/quarter-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Raised Quarter Conveyor",
@@ -2102,7 +2231,8 @@
       "description": null,
       "icon": "icons/items/raised-quarter-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Raised Left Conveyor Converter",
@@ -2112,7 +2242,8 @@
       "description": null,
       "icon": "icons/items/raised-left-conveyor-converter.png",
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Raised Right Conveyor Converter",
@@ -2122,7 +2253,8 @@
       "description": null,
       "icon": "icons/items/raised-right-conveyor-converter.png",
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Conveyor Ramp",
@@ -2132,7 +2264,8 @@
       "description": null,
       "icon": "icons/items/conveyor-ramp.png",
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Half Conveyor",
@@ -2142,7 +2275,8 @@
       "description": null,
       "icon": "icons/items/half-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Conveyor Wall",
@@ -2152,7 +2286,8 @@
       "description": null,
       "icon": "icons/items/conveyor-wall.png",
       "conveyorSpeed": 0,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Raised Conveyor",
@@ -2162,7 +2297,8 @@
       "description": null,
       "icon": "icons/items/raised-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Raised Half Conveyor",
@@ -2172,7 +2308,8 @@
       "description": null,
       "icon": "icons/items/raised-half-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Blue Teleport Sender",
@@ -2182,7 +2319,8 @@
       "description": null,
       "icon": "icons/items/blue-teleport-sender.png",
       "conveyorSpeed": 0,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Blue Teleport Receiver",
@@ -2192,7 +2330,8 @@
       "description": null,
       "icon": "icons/items/blue-teleport-receiver.png",
       "conveyorSpeed": 12,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Supercharged Conveyor",
@@ -2202,7 +2341,8 @@
       "description": null,
       "icon": "icons/items/supercharged-conveyor.png",
       "conveyorSpeed": 18,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "VIP Conveyor",
@@ -2212,7 +2352,8 @@
       "description": null,
       "icon": "icons/items/vip-conveyor.png",
       "conveyorSpeed": 13.2,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Crystalline Conveyor",
@@ -2222,7 +2363,8 @@
       "description": null,
       "icon": "icons/items/crystalline-conveyor.png",
       "conveyorSpeed": 16.8,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Bling Conveyor",
@@ -2233,6 +2375,7 @@
       "icon": "icons/items/bling-conveyor.png",
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 10,
@@ -2248,6 +2391,7 @@
       "icon": "icons/items/red-teleport-sender.png",
       "conveyorSpeed": 0,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 50,
@@ -2263,6 +2407,7 @@
       "icon": "icons/items/red-teleport-receiver.png",
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 75,
@@ -2278,6 +2423,7 @@
       "icon": "icons/items/green-teleport-sender.png",
       "conveyorSpeed": 0,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 250,
@@ -2293,6 +2439,7 @@
       "icon": "icons/items/green-teleport-receiver.png",
       "conveyorSpeed": 12,
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 275,
@@ -2307,7 +2454,8 @@
       "description": null,
       "icon": "icons/items/noob-conveyor.png",
       "conveyorSpeed": 24,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Zombie Conveyor",
@@ -2317,7 +2465,8 @@
       "description": null,
       "icon": "icons/items/zombie-conveyor.png",
       "conveyorSpeed": 24,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Patriotic Conveyor",
@@ -2327,7 +2476,8 @@
       "description": null,
       "icon": "icons/items/patriotic-conveyor.png",
       "conveyorSpeed": 21.3,
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Torch",
@@ -2338,7 +2488,8 @@
       "icon": "icons/items/torch.png",
       "extraInfo": {
         "Obtained from": "Crates"
-      }
+      },
+      "buyable": false
     },
     {
       "name": "Nostalgic Tree",
@@ -2348,6 +2499,7 @@
       "description": null,
       "icon": "icons/items/nostalgic-tree.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 500,
@@ -2362,6 +2514,7 @@
       "description": null,
       "icon": "icons/items/wooden-fence-corner.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 1500,
@@ -2376,6 +2529,7 @@
       "description": null,
       "icon": "icons/items/wooden-fence.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 2500,
@@ -2390,6 +2544,7 @@
       "description": null,
       "icon": "icons/items/pile-of-rocks.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 5000,
@@ -2404,6 +2559,7 @@
       "description": null,
       "icon": "icons/items/big-flooring.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 7500,
@@ -2418,6 +2574,7 @@
       "description": null,
       "icon": "icons/items/small-flooring.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 7500,
@@ -2432,6 +2589,7 @@
       "description": "Increases jump height by 10.",
       "icon": "icons/items/jump-infuser.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 25000,
@@ -2448,6 +2606,7 @@
       "extraInfo": {
         "Placement Limit": "20"
       },
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 25000,
@@ -2462,6 +2621,7 @@
       "description": "Increases walkspeed by 10.",
       "icon": "icons/items/speed-infuser.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 50000,
@@ -2476,6 +2636,7 @@
       "description": null,
       "icon": "icons/items/wooden-bench.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 50000,
@@ -2492,6 +2653,7 @@
       "extraInfo": {
         "Placement Limit": "6"
       },
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 100000,
@@ -2506,6 +2668,7 @@
       "description": null,
       "icon": "icons/items/tree.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 20000000000000000000000,
@@ -2520,6 +2683,7 @@
       "description": null,
       "icon": "icons/items/dance-floor.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "cash",
         "amount": 150000000000000000000000000,
@@ -2533,7 +2697,8 @@
       "size": "3x3",
       "description": "Increases walkspeed by 30, increases jump height by 10.",
       "icon": "icons/items/crystalline-infuser.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": true
     },
     {
       "name": "Super Infuser",
@@ -2543,6 +2708,7 @@
       "description": "Increases walkspeed by 10, increases jump height by 6.",
       "icon": "icons/items/super-infuser.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 100,
@@ -2557,6 +2723,7 @@
       "description": "Increases both walkspeed and jump height randomly, within a range of 10-20.",
       "icon": "icons/items/random-infuser.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 200,
@@ -2571,6 +2738,7 @@
       "description": "A special badge for big spenders!",
       "icon": "icons/items/money-moves.png",
       "extraInfo": {},
+      "buyable": true,
       "cost": {
         "currency": "gems",
         "amount": 999,
@@ -2584,7 +2752,8 @@
       "size": "2x3",
       "description": "Increases walkspeed by 14, increases jump height by 18.",
       "icon": "icons/items/shadow-ninja-infuser.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Light Ninja Infuser",
@@ -2593,7 +2762,8 @@
       "size": "2x3",
       "description": "Increases walkspeed by 14, increases jump height by 18.",
       "icon": "icons/items/light-ninja-infuser.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Fireworks",
@@ -2602,7 +2772,8 @@
       "size": "1x1",
       "description": null,
       "icon": "icons/items/fireworks.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Release Trophy",
@@ -2611,7 +2782,8 @@
       "size": "2x2",
       "description": "You showed up on release! Thank you! :)",
       "icon": "icons/items/release-trophy.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Submitter Trophy",
@@ -2620,7 +2792,8 @@
       "size": "2x2",
       "description": "You stand out among players. Thank you for your contribution.",
       "icon": "icons/items/submitter-trophy.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Beach Chair",
@@ -2629,7 +2802,8 @@
       "size": "1x1",
       "description": "Sit back and relax for the Summer!",
       "icon": "icons/items/beach-chair.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Tiki Infuser",
@@ -2638,7 +2812,8 @@
       "size": "3x3",
       "description": "Increases walkspeed by 16.",
       "icon": "icons/items/tiki-infuser.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Mobile Trophy",
@@ -2647,7 +2822,8 @@
       "size": "2x2",
       "description": "You played Drillbit & Co. with a touch screen!",
       "icon": "icons/items/mobile-trophy.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "PC Trophy",
@@ -2656,7 +2832,8 @@
       "size": "2x2",
       "description": "You played Drillbit & Co. with a keyboard and mouse!",
       "icon": "icons/items/pc-trophy.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Console Trophy",
@@ -2665,7 +2842,8 @@
       "size": "2x2",
       "description": "You played Drillbit & Co. with a controller!",
       "icon": "icons/items/console-trophy.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "TEH EPIK DUCK",
@@ -2674,7 +2852,8 @@
       "size": "2x2",
       "description": null,
       "icon": "icons/items/teh-epik-duck.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     },
     {
       "name": "Legacy Trophy",
@@ -2683,7 +2862,8 @@
       "size": "2x2",
       "description": "You unlocked this for playing OG Drillbit!",
       "icon": "icons/items/legacy-trophy.png",
-      "extraInfo": {}
+      "extraInfo": {},
+      "buyable": false
     }
   ]
 }
