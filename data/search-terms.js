@@ -8,6 +8,8 @@
 //   aliases:     other spellings that should also find it (optional)
 //   description: a short explanation in plain words, or null to leave it out
 //   page:        key of a wiki page to link to (e.g. 'rebirth', 'p2w', 'crates'), or null
+//   itemNotes:   (optional) a different description on specific items' pages, e.g.
+//                { 'Venomous Fang': 'Has a 1-second timer.' }
 //   flag:        (optional) also list every item with this label set in items.json, e.g. 'legacy'
 window.SEARCH_TERMS = [
   { term: 'Life',        type: 'Term', aliases: ['Lives'],         description: 'Your rebirth level. Rebirthing moves you to the next Life.', page: 'rebirth' },
@@ -19,8 +21,10 @@ window.SEARCH_TERMS = [
   // Ore effects. Item pages that mention an effect show what it does.
   { term: 'Fire',     type: 'Effect', aliases: [],          page: null, description: 'Has a 4-second timer. If an ore has both Fire and Frost, it explodes.' },
   { term: 'Frost',    type: 'Effect', aliases: [],          page: null, description: 'If an ore has both Frost and Fire, it explodes.' },
-  { term: 'Corroded', type: 'Effect', aliases: [],          page: null, description: 'Has a 4-second timer. Fallout Enhancer’s Corroded has a 5-second timer, and Venomous Fang’s has a 1-second timer.' },
-  { term: 'Nuclear',  type: 'Effect', aliases: [],          page: null, description: 'Has a 3-second timer. Fallout Enhancer’s Nuclear has a 5-second timer.' },
+  { term: 'Corroded', type: 'Effect', aliases: [],          page: null, description: 'Has a 4-second timer.',
+    itemNotes: { 'Fallout Enhancer': 'Has a 5-second timer.', 'Venomous Fang': 'Has a 1-second timer.' } },
+  { term: 'Nuclear',  type: 'Effect', aliases: [],          page: null, description: 'Has a 3-second timer.',
+    itemNotes: { 'Fallout Enhancer': 'Has a 5-second timer.' } },
   { term: 'Golden',   type: 'Effect', aliases: ['Gold'],    page: null, description: 'A cosmetic effect: it only changes how the ore looks. Some items treat ores with it differently.' },
   { term: 'Sparkles', type: 'Effect', aliases: ['Sparkle'], page: null, description: 'A cosmetic effect: it only changes how the ore looks. Some items treat ores with it differently.' },
   { term: 'Rainbow',  type: 'Effect', aliases: [],          page: null, description: 'A cosmetic effect: it only changes how the ore looks. Some items treat ores with it differently.' },

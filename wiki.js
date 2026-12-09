@@ -709,7 +709,8 @@
             ${it.allEffects ? '<p class="muted">This item can give an ore a random effect: any of the ones below.</p>' : ''}
             <div class="item-effects">${effects.map((t) => `
               <div class="item-effect"><a class="item-effect-name" href="#/term/${t.slug}">${escapeHtml(t.term)}</a>
-                <span>${t.description ? escapeHtml(t.description) : '<span class="muted">No details yet.</span>'}</span></div>`).join('')}
+                <span>${(() => { const d = (t.itemNotes || {})[it.name] || t.description;
+                  return d ? escapeHtml(d) : '<span class="muted">No details yet.</span>'; })()}</span></div>`).join('')}
             </div>` : '';
         })()}
         ${longExtras.map(([k, v]) => `<h3 class="wiki-section-heading">${escapeHtml(k)}</h3><div class="item-info-text">${formatInfo(String(v))}</div>`).join('')}`;
