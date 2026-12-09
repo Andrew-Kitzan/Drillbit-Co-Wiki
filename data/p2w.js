@@ -6,6 +6,7 @@
 //               matches data/items.json) or { text, amount } for anything else,
 //               e.g. { text: 'Gems', amount: '+50K' }
 //   notes:      extra text, or null
+//   gamepass:   true for game passes (listed in the Game Passes section)
 window.P2W_PRODUCTS = [
   { name: 'Ninja Dojo',           robux: 'N/A', obtainable: false, gives: ['Ninja Dojo'],           notes: null },
   { name: 'Dojo Training Ground', robux: 'N/A', obtainable: false, gives: ['Dojo Training Ground'], notes: null },
@@ -24,12 +25,12 @@ window.P2W_PRODUCTS = [
   { name: 'Autumn Purifier',      robux: null, obtainable: true,  gives: ['Autumn Purifier'],      notes: 'Can also rarely be obtained from crates.' },
   { name: 'Autumn Twister',       robux: null, obtainable: true,  gives: ['Autumn Twister'],       notes: 'Can also rarely be obtained from crates.' },
   { name: 'Final Harvest',        robux: null, obtainable: true,  gives: ['Final Harvest'],        notes: 'Can also rarely be obtained from crates.' },
-  // Game passes
-  { name: 'MVP Game Pass',     robux: 999, obtainable: true, notes: null, gives: [
+  // Game passes (shown in their own section above the items)
+  { gamepass: true, name: 'MVP Game Pass',     robux: 999, obtainable: true, notes: null, gives: [
     'MVP Upgrader', { amount: '[MVP]', text: 'Chat tag' }, { amount: '1.5x', text: 'Crystal multi' }, { amount: '+8', text: 'Walkspeed' }] },
-  { name: '+1 Rebirth Slot',   robux: 399, obtainable: true, notes: null, gives: [{ amount: '+1', text: 'Rebirth slot' }] },
-  { name: 'Customize Plot',    robux: 79,  obtainable: true, notes: null, gives: [{ text: 'Plot customization' }] },
-  { name: '+1 Daily Gift',     robux: 399, obtainable: true, notes: null, gives: [{ amount: '+1', text: 'Daily gift' }] },
-  { name: '2x Crystals',       robux: 279, obtainable: true, notes: null, gives: [{ amount: '2x', text: 'Crystal multi' }] },
-  { name: 'Better Daily Gift', robux: 199, obtainable: true, notes: null, gives: [{ text: 'Better daily gifts' }] },
+  { gamepass: true, name: '+1 Rebirth Slot',   robux: 399, obtainable: true, notes: null, gives: [{ amount: '+1', text: 'Rebirth slot' }] },
+  { gamepass: true, name: 'Customize Plot',    robux: 79,  obtainable: true, notes: null, gives: [{ text: 'Plot customization' }] },
+  { gamepass: true, name: '+1 Daily Gift',     robux: 399, obtainable: true, notes: null, gives: [{ amount: '+1', text: 'Daily gift' }] },
+  { gamepass: true, name: '2x Crystals',       robux: 279, obtainable: true, notes: null, gives: [{ amount: '2x', text: 'Crystal multi' }] },
+  { gamepass: true, name: 'Better Daily Gift', robux: 199, obtainable: true, notes: null, gives: [{ text: 'Better daily gifts' }] },
 ];

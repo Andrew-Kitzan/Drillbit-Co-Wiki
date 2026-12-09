@@ -276,13 +276,18 @@
         }
         return `<span class="p2w-give">${g.amount ? `<strong>${escapeHtml(g.amount)}</strong> ` : ''}${escapeHtml(g.text)}</span>`;
       }).join('')}</div>`;
-      wrap.innerHTML = `
+      const table = (list) => `
         <table class="item-table p2w-table">
           <thead><tr><th>Product</th><th>Cost</th><th>Obtainable?</th><th>Gives</th><th>Notes</th></tr></thead>
-          <tbody>${products.map((p) => `
+          <tbody>${list.map((p) => `
             <tr><td>${productCell(p)}</td><td>${costCell(p)}</td><td>${statusCell(p)}</td><td>${givesCell(p)}</td><td>${cellText(p.notes)}</td></tr>`).join('')}
           </tbody>
         </table>`;
+      wrap.innerHTML = `
+        <h3 class="wiki-section-heading">Game Passes</h3>
+        ${table(products.filter((p) => p.gamepass))}
+        <h3 class="wiki-section-heading">Items</h3>
+        ${table(products.filter((p) => !p.gamepass))}`;
       wireCardGrid(wrap, currentKey());
     }).catch(() => {
       wrap.innerHTML = '<p class="muted">The P2W list could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
