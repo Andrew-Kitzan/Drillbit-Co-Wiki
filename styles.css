@@ -297,6 +297,6 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 .abbr-table td { white-space: nowrap; }
 .abbr-cell { color: var(--accent); font-weight: 900; font-size: .95rem; }
 
-/* Small, wide tile pictures (e.g. Abbreviations): show the whole picture, title underneath */
-.wiki-nav-tile.is-banner { align-items: flex-end; padding-bottom: 8px; background-color: #1c2126; background-size: 88% auto; background-position: center 28%; background-repeat: no-repeat; }
-.wiki-nav-tile.is-banner::before { background: none; }
+/* Tile pictures with their own text (e.g. Abbreviations): title at the bottom so it doesn't cover it */
+.wiki-nav-tile.is-label-bottom { align-items: flex-end; padding-bottom: 6px; background-color: #000; }
+.wiki-nav-tile.is-label-bottom::before { background: linear-gradient(180deg, transparent 55%, rgba(6,12,22,.75)); }
