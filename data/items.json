@@ -2336,11 +2336,8 @@
       "size": "1x1",
       "description": null,
       "icon": "icons/items/torch.png",
-      "extraInfo": {},
-      "cost": {
-        "currency": "cash",
-        "amount": null,
-        "display": null
+      "extraInfo": {
+        "Obtained from": "Crates"
       }
     },
     {
