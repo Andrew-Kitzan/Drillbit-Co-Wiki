@@ -10,6 +10,7 @@ A community wiki for Drillbit &amp; Co., hosted on GitHub Pages. Plain HTML/CSS/
 - `data/updates.js`: the "Game Updates" and "Wiki & Tools Updates" lists on the home page
 - `data/items.json`: item data (name, type, rarity, size, description, cost and per-type stats). The `_readme` block at the top explains the fields.
 - `icons/wiki/background.webp`: full-page background image
+- `icons/items/`: 100x100 item icons, named to match `data/items.json`
 
 ## Editing
 

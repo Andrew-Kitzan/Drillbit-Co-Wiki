@@ -1,53 +1,43 @@
 {
   "_readme": {
-    "about": "Item data for the Drillbit & Co. wiki. One entry per item; null means not documented yet.",
-    "allItems": [
-      "name",
-      "type",
-      "rarity",
-      "size",
-      "description"
-    ],
-    "typeFields": {
-      "Dropper": [
-        "oreValue",
-        "dropSpeed",
-        "oreSize"
-      ],
-      "Upgrader": [
-        "multi",
-        "additive",
-        "maxUpgrades",
-        "minOreValue",
-        "maxOreValue",
-        "conveyorSpeed"
-      ],
-      "Furnace": [
-        "multi"
-      ],
-      "Conveyor": [
-        "conveyorSpeed"
-      ],
-      "Decoration": []
+    "about": "Item data for the Drillbit & Co. wiki. One entry per item, in the order the in-game inventory shows them. null = not documented yet.",
+    "allItems": {
+      "name": "Exact in-game name, as shown in the item tooltip.",
+      "type": "One of: Dropper, Upgrader, Furnace, Conveyor, Decoration (the inventory tab it is under).",
+      "rarity": "The item tier, as shown in the tooltip: Shop, Rebirth, Secret, Limited, Premium, Collectible, Craftable.",
+      "size": "Item Size from the tooltip, written \"W x H\" without spaces, e.g. \"2x2\" for (2, 2).",
+      "description": "Tooltip description text. Some items have none: use null, never make one up.",
+      "icon": "Path to the 100x100 PNG icon in this repo: icons/items/<slug>.png (lowercase, words joined by \"-\").",
+      "extraInfo": "Any other tooltip info lines not covered by the fields for this type, as \"Label\": \"value as shown\".",
+      "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200uC\" }. null when the item cannot be bought."
     },
-    "types": [
-      "Dropper",
-      "Upgrader",
-      "Furnace",
-      "Conveyor",
-      "Decoration"
-    ],
-    "rarities": [
-      "Shop",
-      "Premium",
-      "Rebirth",
-      "Craftable",
-      "Collectable",
-      "Limited",
-      "Secret",
-      "Exotic"
-    ],
-    "cost": "Only Shop and Premium items can be bought. Shop items cost cash, Premium items cost gems: { \"currency\": \"cash\" | \"gems\", \"amount\": number }."
+    "typeFields": {
+      "Dropper": {
+        "oreValue": "number",
+        "dropSpeed": "number (seconds between drops, as shown)",
+        "oreSize": "number or text as shown"
+      },
+      "Upgrader": {
+        "multi": "number, e.g. 1.5 for x1.5",
+        "additive": "number, e.g. 5 for +5",
+        "maxUpgrades": "number",
+        "minOreValue": "number",
+        "maxOreValue": "number",
+        "conveyorSpeed": "number"
+      },
+      "Furnace": {
+        "multi": "number from \"Process Multiplier\", e.g. 1 for x1"
+      },
+      "Conveyor": {
+        "conveyorSpeed": "number"
+      },
+      "Decoration": {}
+    },
+    "numbers": "Store numbers as full numbers. Suffixes: K=1e3, M=1e6, B=1e9, T=1e12, qd=1e15, Qn=1e18, sx=1e21, Sp=1e24, Oc=1e27, No=1e30.",
+    "currencies": {
+      "cash": "Prices shown with \"$\"",
+      "gems": "Prices shown with \"uC\" or \"C\" (the gem currency)"
+    }
   },
   "items": [
     {
@@ -56,10 +46,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/blue-teleporter-receiver.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -68,10 +61,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/blue-teleporter-sender.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -80,10 +76,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/centering-conveyor.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -92,10 +91,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/conveyor-ramp.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -104,10 +106,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/conveyor-wall.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -116,10 +121,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/conveyor.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -128,10 +136,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/half-conveyor.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -140,10 +151,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/large-conveyor-wall.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -152,10 +166,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/quarter-conveyor.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -164,10 +181,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/raised-conveyor.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -176,10 +196,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/raised-half-conveyor.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -188,10 +211,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/raised-left-conveyor-converter.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -200,10 +226,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/raised-quarter-conveyor.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -212,10 +241,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/raised-right-conveyor-converter.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -224,10 +256,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/reversible-conveyor.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -236,10 +271,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/supercharged-conveyor.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -248,10 +286,13 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/ultracharged-conveyor.png",
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -260,12 +301,15 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/amethyst-dropper.png",
       "oreValue": null,
       "dropSpeed": null,
       "oreSize": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -274,12 +318,15 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/diamond-dropper.png",
       "oreValue": null,
       "dropSpeed": null,
       "oreSize": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -288,12 +335,15 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/emerald-dropper.png",
       "oreValue": null,
       "dropSpeed": null,
       "oreSize": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -302,12 +352,15 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/gold-dropper.png",
       "oreValue": null,
       "dropSpeed": null,
       "oreSize": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -316,12 +369,15 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/iron-dropper.png",
       "oreValue": null,
       "dropSpeed": null,
       "oreSize": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -330,12 +386,15 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/platinum-dropper.png",
       "oreValue": null,
       "dropSpeed": null,
       "oreSize": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -344,12 +403,15 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/ruby-dropper.png",
       "oreValue": null,
       "dropSpeed": null,
       "oreSize": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -358,12 +420,15 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/sapphire-dropper.png",
       "oreValue": null,
       "dropSpeed": null,
       "oreSize": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -372,12 +437,15 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/silver-dropper.png",
       "oreValue": null,
       "dropSpeed": null,
       "oreSize": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -386,12 +454,15 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/stone-dropper.png",
       "oreValue": null,
       "dropSpeed": null,
       "oreSize": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -400,12 +471,15 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/unobtainium-dropper.png",
       "oreValue": null,
       "dropSpeed": null,
       "oreSize": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -414,12 +488,15 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/uranium-dropper.png",
       "oreValue": null,
       "dropSpeed": null,
       "oreSize": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -428,15 +505,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/accelerator-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -445,15 +525,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/acid-plant.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -462,15 +545,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/advanced-ore-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -479,15 +565,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/basic-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -496,15 +585,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/big-ore-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -513,15 +605,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/enforced-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -530,15 +625,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/fine-point-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -547,15 +645,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/incremental-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -564,15 +665,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/lambda-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -581,15 +685,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/nuclear-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -598,15 +705,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/ore-expander.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -615,15 +725,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/ore-modernizer.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -632,15 +745,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/ore-purifier.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -649,15 +765,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/ore-shrinker.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -666,15 +785,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/ore-slump.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -683,15 +805,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/ore-wash.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -700,15 +825,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/pinpoint-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -717,15 +845,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/portable-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -734,15 +865,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/powered-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -751,15 +885,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/precision-ore-scanner.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -768,15 +905,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/quad-rays-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -785,15 +925,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/raised-powered-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -802,15 +945,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/raised-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -819,15 +965,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/rock-bottom.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -836,15 +985,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/selective-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -853,15 +1005,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/solar-upgrader.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -870,15 +1025,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/waste-refiner.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     },
     {
@@ -887,15 +1045,18 @@
       "rarity": "Shop",
       "size": null,
       "description": null,
+      "icon": "icons/items/x-ray-refiner.png",
       "multi": null,
       "additive": null,
       "maxUpgrades": null,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
+      "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null
+        "amount": null,
+        "display": null
       }
     }
   ]

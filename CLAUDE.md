@@ -1,0 +1,31 @@
+# Drillbit & Co. Wiki
+
+A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site (HTML/CSS/JS, no build step), hosted on GitHub Pages from the `main` branch at https://andrew-kitzan.github.io/Drillbit-Co-Wiki/. Its layout is modelled on the owner's other wiki, https://andrew-kitzan.github.io/Tycoon-Sim-Tools/.
+
+**Current task: see `TASK.md`.**
+
+## How the owner wants work done
+
+- Commit and push **straight to `main`**. Do not create branches or pull requests.
+- The owner is not a developer. Explain things in plain words, send screenshots of visual changes, and say what to click.
+- After a change, check it in a browser (open `index.html`) before pushing.
+
+## Files
+
+- `index.html`: the page. It has a home view (hero, Navigate grid, update panels), a single-page view and the Tool Menu.
+- `wiki.js`:
+  - `WIKI_PAGES` at the top defines every Navigate button and its page: `key`, `title`, `accent`/`accentHover` colours, an optional `image` (tile background), `keywords` (for search) and an optional `body` (page HTML; empty means "coming soon").
+  - `FATHER_TIME_ITEMS` is the list shown on the Father Time page.
+  - Routing is `#/<key>`. Moving between pages replaces the history entry, so Back always returns home.
+- `styles.css`: all styling. The gold `--accent` colour is set at the top.
+- `data/updates.js`: the Game Updates and Wiki & Tools Updates lists on the home page, newest first.
+- `data/items.json`: item data. Its `_readme` block explains the format.
+- `icons/wiki/`: the site background (`background.webp`) and Navigate tile pictures.
+- `icons/items/`: 100x100 item icons, named `<slug>.png` to match `data/items.json`.
+
+## Conventions
+
+- Navigate buttons: Index, Shop, P2W, Rebirth, Crates, Decorations, Conveyor, Father Time, ???. The ??? button stays last.
+- To give a button a picture, put it in `icons/wiki/` and set `image` on its `WIKI_PAGES` entry.
+- Item tiers: Shop, Rebirth, Secret, Limited, Premium, **Collectible** (spelled this way, as in the game), Craftable.
+- Currencies: cash (`$`) for Shop items, gems (`uC`/`C`) for Premium items.
