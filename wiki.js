@@ -11,17 +11,19 @@
   //   body      - page HTML (leave empty for a "coming soon" placeholder)
   // These categories are placeholders: rename, add or remove freely.
   // ---------------------------------------------------------------------
-  // Items Father Time holds from before the revamp. Each inner list is shown
-  // as its own column on the Father Time page.
+  // Items Father Time holds from before the revamp, one group per item type.
+  // Names must match data/items.json to show the item's icon and link to its
+  // page; a name that isn't there is shown as plain text.
   const FATHER_TIME_ITEMS = [
-    ['Crystalline Dropper', 'Tolenium Dropper', 'Ninja Dojo', 'Twitchium Dropper', 'Freedom Dropper',
-     'Hardhat Dropper', 'Gunium Mine', 'Bling Dropper'],
-    ['Derp Blaster', 'Castle Fortress', 'Dog Upgrader', 'Cat Upgrader', 'Sword Heights',
-     'Dojo Training Ground', 'Tiki Evaluator', 'Sunset Paradise', "Builder's Club Upgrader",
-     'Bling Upgrader', 'Ore Spill', 'Paint Spill', 'Ore Flamethrower', 'Hoarded Treasure'],
-    ['Sakura Promise', 'Krakatoa'],
-    ['Noob Conveyor', 'Zombie Conveyor', 'Crystalline Conveyor', 'VIP Conveyor', 'Patriotic Conveyor', 'Bling Conveyor'],
+    ['Droppers', ['Crystalline Dropper', 'Tolenium Dropper', 'Ninja Dojo', 'Twitchium Dropper', 'Freedom Dropper',
+      'Hardhat Dropper', 'Gunium Dropper', 'Bling Dropper']],
+    ['Upgraders', ['Derp Blaster', 'Castle Fortress', 'Dog Upgrader', 'Cat Upgrader', 'Sword Heights',
+      'Dojo Training Ground', 'Tiki Evaluator', 'Sunset Paradise', "Builder's Club Upgrader",
+      'Bling Upgrader', 'Ore Spill', 'Paint Spill', 'Ore Flamethrower', 'Hoarded Treasure']],
+    ['Furnaces', ["Sakura's Promise", 'Krakatoa']],
+    ['Conveyors', ['Noob Conveyor', 'Zombie Conveyor', 'Crystalline Conveyor', 'VIP Conveyor', 'Patriotic Conveyor', 'Bling Conveyor']],
   ];
+  const FATHER_TIME_NAMES = FATHER_TIME_ITEMS.flatMap(([, names]) => names);
 
   const WIKI_PAGES = [
     { key: 'index',        title: 'Index',        accent: '#c9541f', accentHover: '#ffb066', keywords: 'all items list database' },
@@ -34,15 +36,16 @@
     { key: 'conveyor',     title: 'Conveyor',     accent: '#b83fa0', accentHover: '#ff8fe0', keywords: 'conveyors belts skins',
       image: 'icons/wiki/conveyor-bg.png' },
     { key: 'father-time',  title: 'Father Time',  accent: '#a08a6a', accentHover: '#f3e6cf',
-      keywords: 'escrow revamp old items unlock life 10 secret collectable limited premium exotic ' + FATHER_TIME_ITEMS.flat().join(' '),
+      keywords: 'escrow revamp old items unlock life 10 secret collectible limited premium exotic ' + FATHER_TIME_NAMES.join(' '),
       image: 'icons/wiki/father-time-bg.webp',
       body: `
         <p><strong>Father Time</strong> is an escrow system that holds onto your items from before the revamp.</p>
-        <p>He holds any prior <strong>Secret</strong>, <strong>Collectable</strong>, <strong>Limited</strong>, <strong>Premium</strong> and <strong>Exotic</strong> tier items.</p>
+        <p>He holds any prior <strong>Secret</strong>, <strong>Collectible</strong>, <strong>Limited</strong>, <strong>Premium</strong> and <strong>Exotic</strong> tier items.</p>
         <p>These items will be unlocked once you are past <strong>Life 10</strong>, or one week after launch.</p>
         <h3 class="wiki-section-heading">Items held by Father Time</h3>
-        <div class="wiki-item-groups">
-          ${FATHER_TIME_ITEMS.map((group) => `<ul>${group.map((item) => `<li>${item}</li>`).join('')}</ul>`).join('')}
+        <p class="muted">${FATHER_TIME_NAMES.length} items. Hover an item for a quick look, or click it to open its page.</p>
+        <div id="father-time-items">
+          ${FATHER_TIME_ITEMS.map(([title, names]) => `<h4 class="ft-group-title">${title}</h4><ul>${names.map((n) => `<li>${n}</li>`).join('')}</ul>`).join('')}
         </div>` },
     { key: 'mystery',      title: '???',          accent: '#6b7480', accentHover: '#e7f0f3', keywords: 'secret mystery hidden question marks',
       image: 'icons/wiki/mystery-bg.png',
@@ -159,6 +162,48 @@
   const tierStyle = (tier) => `--tier: ${TIER_COLORS[tier] || '#93a8b1'}`;
   const tierChip = (tier) => `<span class="item-chip item-chip-tier" style="${tierStyle(tier)}">${escapeHtml(tier)}</span>`;
 
+  // One item card (used on the Index and the Father Time page).
+  const itemCard = (it) => `
+    <a class="idx-card" href="#/item/${it.slug}" data-slug="${it.slug}" style="${tierStyle(it.rarity)}">
+      <img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="100" height="100" />
+      <span class="idx-card-name">${escapeHtml(it.name)}</span>
+    </a>`;
+
+  // Card grids: hover shows the preview, click opens the item page.
+  let itemReturnKey = 'index';   // page the item page's Back button returns to
+  function wireCardGrid(grid, returnKey, beforeOpen) {
+    grid.addEventListener('click', (e) => {
+      const card = e.target.closest('.idx-card');
+      if (!card || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      hidePopover();
+      if (beforeOpen) beforeOpen();
+      itemReturnKey = returnKey;
+      navigate(`item/${card.dataset.slug}`);
+    });
+    grid.addEventListener('mouseover', (e) => {
+      const card = e.target.closest('.idx-card');
+      if (card) showPopover(card);
+    });
+    grid.addEventListener('mouseleave', hidePopover);
+  }
+
+  // ---- Father Time page: swap the plain name lists for item cards ----
+  function fillFatherTime(body) {
+    const box = body.querySelector('#father-time-items');
+    if (!box) return;
+    loadItems().then(() => {
+      const byName = new Map(ITEMS.map((it) => [it.name, it]));
+      box.innerHTML = FATHER_TIME_ITEMS.map(([title, names]) => `
+        <h4 class="ft-group-title">${escapeHtml(title)}</h4>
+        <div class="idx-grid">
+          ${names.map((n) => byName.has(n) ? itemCard(byName.get(n))
+            : `<div class="idx-card idx-card-unknown"><span class="idx-card-name">${escapeHtml(n)}</span><span class="idx-card-note">Not in the game's item list</span></div>`).join('')}
+        </div>`).join('');
+      wireCardGrid(box, 'father-time');
+    }).catch(() => {});   // keep the plain lists if the items can't load
+  }
+
   // ---- Index page ----
   const indexState = { q: '', type: '', tier: '', sort: 'game' };
   let indexScrollY = 0;   // where the Index was scrolled to before opening an item
@@ -214,11 +259,7 @@
       if (indexState.sort === 'za') list = [...list].sort((a, b) => b.name.localeCompare(a.name));
       count.textContent = `${list.length} of ${ITEMS.length} items`;
       grid.innerHTML = list.length
-        ? list.map((it) => `
-            <a class="idx-card" href="#/item/${it.slug}" data-slug="${it.slug}" style="${tierStyle(it.rarity)}">
-              <img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="100" height="100" />
-              <span class="idx-card-name">${escapeHtml(it.name)}</span>
-            </a>`).join('')
+        ? list.map(itemCard).join('')
         : '<p class="muted">No items match these filters.</p>';
     }
 
@@ -235,19 +276,7 @@
       fillTiers();
       drawGrid();
     });
-    grid.addEventListener('click', (e) => {
-      const card = e.target.closest('.idx-card');
-      if (!card || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
-      e.preventDefault();
-      hidePopover();
-      indexScrollY = window.scrollY;
-      navigate(`item/${card.dataset.slug}`);
-    });
-    grid.addEventListener('mouseover', (e) => {
-      const card = e.target.closest('.idx-card');
-      if (card) showPopover(card);
-    });
-    grid.addEventListener('mouseleave', hidePopover);
+    wireCardGrid(grid, 'index', () => { indexScrollY = window.scrollY; });
 
     loadItems().then(() => {
       fillTiers();
@@ -387,8 +416,9 @@
     const body = $('#wiki-page-body');
     hidePopover();
     if (isItemKey(key)) {
-      backButton.textContent = '← Back to Index';
-      backButton.dataset.target = 'index';
+      const back = pageByKey.get(itemReturnKey) || pageByKey.get('index');
+      backButton.textContent = `← Back to ${back.title}`;
+      backButton.dataset.target = back.key;
       $('#wiki-page-title').textContent = '';
       renderItemPage(body, key.slice('item/'.length));
     } else if (page) {
@@ -401,6 +431,7 @@
         body.innerHTML = page.body ||
           `<p>The <strong>${escapeHtml(page.title)}</strong> page is coming soon.</p>
            <p class="muted">Know something that belongs here? Let us know on the Discord.</p>`;
+        if (page.key === 'father-time') fillFatherTime(body);
       }
       document.title = `${page.title} | Drillbit & Co. Wiki`;
     } else {
@@ -461,6 +492,7 @@
   }
 
   function choose(key) {
+    itemReturnKey = 'index';
     input.value = '';
     closeResults();
     input.blur();
