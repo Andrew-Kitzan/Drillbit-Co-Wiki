@@ -581,8 +581,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 100,
+        "display": "$100"
       }
     },
     {
@@ -601,8 +601,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 1250,
+        "display": "$1.25K"
       }
     },
     {
@@ -621,8 +621,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 5000,
+        "display": "$5K"
       }
     },
     {
@@ -641,8 +641,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 9000,
+        "display": "$9K"
       }
     },
     {
@@ -661,8 +661,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 10000,
+        "display": "$10K"
       }
     },
     {
@@ -681,8 +681,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 65000,
+        "display": "$65K"
       }
     },
     {
@@ -701,8 +701,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 400000,
+        "display": "$400K"
       }
     },
     {
@@ -721,8 +721,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 800000,
+        "display": "$800K"
       }
     },
     {
@@ -741,8 +741,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 1250000,
+        "display": "$1.25M"
       }
     },
     {
@@ -761,8 +761,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 2500000,
+        "display": "$2.5M"
       }
     },
     {
@@ -781,8 +781,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 2500000,
+        "display": "$2.5M"
       }
     },
     {
@@ -801,8 +801,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 5000000,
+        "display": "$5M"
       }
     },
     {
@@ -821,8 +821,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 10000000,
+        "display": "$10M"
       }
     },
     {
@@ -841,8 +841,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 20000000,
+        "display": "$20M"
       }
     },
     {
@@ -861,8 +861,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 25000000,
+        "display": "$25M"
       }
     },
     {
@@ -881,8 +881,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 80000000,
+        "display": "$80M"
       }
     },
     {
@@ -901,8 +901,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 175000000,
+        "display": "$175M"
       }
     },
     {
@@ -921,8 +921,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 5000000000,
+        "display": "$5B"
       }
     },
     {
@@ -941,8 +941,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 200000000000,
+        "display": "$200B"
       }
     },
     {
@@ -963,8 +963,8 @@
       },
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 40000000000000,
+        "display": "$40T"
       }
     },
     {
@@ -985,8 +985,8 @@
       },
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 600000000000000,
+        "display": "$600T"
       }
     },
     {
@@ -1009,8 +1009,8 @@
       },
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 1400000000000000,
+        "display": "$1.4qd"
       }
     },
     {
@@ -1029,8 +1029,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 50000000000000000,
+        "display": "$50qd"
       }
     },
     {
@@ -1051,8 +1051,8 @@
       },
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 800000000000000000,
+        "display": "$800qd"
       }
     },
     {
@@ -1071,8 +1071,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 10000000000000000000,
+        "display": "$10Qn"
       }
     },
     {
@@ -1093,8 +1093,8 @@
       },
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 40000000000000000000000,
+        "display": "$40sx"
       }
     },
     {
@@ -1113,8 +1113,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 50000000000000000000000000,
+        "display": "$50Sp"
       }
     },
     {
@@ -1133,8 +1133,8 @@
       "extraInfo": {},
       "cost": {
         "currency": "cash",
-        "amount": null,
-        "display": null
+        "amount": 500000000000000000000000000,
+        "display": "$500Sp"
       }
     },
     {
