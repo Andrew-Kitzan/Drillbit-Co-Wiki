@@ -3248,7 +3248,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "From crates."
     },
     {
       "name": "Legacy Trophy",
