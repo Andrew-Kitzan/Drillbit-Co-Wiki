@@ -8,6 +8,7 @@
 //   notes:      extra text, or null
 //   gamepass:   true for game passes (listed in the Game Passes section)
 //   pack:       true for crystal packs (listed in the Crystal Packs section)
+//   storm:      true for crate storms (listed in the Crate Storms section)
 window.P2W_PRODUCTS = [
   { name: 'Ninja Dojo',           robux: 'N/A', obtainable: false, gives: ['Ninja Dojo'],           notes: null },
   { name: 'Dojo Training Ground', robux: 'N/A', obtainable: false, gives: ['Dojo Training Ground'], notes: null },
@@ -20,6 +21,9 @@ window.P2W_PRODUCTS = [
   { name: 'Noob Conveyor',        robux: 'N/A', obtainable: false, gives: ['Noob Conveyor'],        notes: null },
   { name: 'Zombie Conveyor',      robux: 'N/A', obtainable: false, gives: ['Zombie Conveyor'],      notes: null },
   { name: 'VIP Conveyor',         robux: 'N/A', obtainable: false, gives: ['VIP Conveyor'],         notes: null },
+  // Crate storms (shown in their own section)
+  { storm: true, name: 'Server Crate Storm', robux: 199,  obtainable: true, notes: null, gives: [{ text: 'A crate storm in the server you are in' }] },
+  { storm: true, name: 'Global Crate Storm', robux: 1999, obtainable: true, notes: null, gives: [{ text: 'A crate storm in every server' }] },
   // Current P2W items and bundles (shown in the P2W Items section)
   { name: 'Autumn Purifier', robux: 499, obtainable: true, gives: ['Autumn Purifier'], notes: 'Can also rarely be obtained from crates.' },
   { name: 'Autumn Twister',  robux: 499, obtainable: true, gives: ['Autumn Twister'],  notes: 'Can also rarely be obtained from crates.' },
