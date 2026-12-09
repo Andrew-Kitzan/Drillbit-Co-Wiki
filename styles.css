@@ -276,3 +276,18 @@ input[type="search"] { -webkit-text-fill-color: var(--text); }
 .p2w-give img { flex-shrink: 0; border: 2px solid var(--tier); border-radius: 7px; }
 a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 .p2w-give img.p2w-give-icon { border: 0; border-radius: 0; object-fit: contain; }
+
+/* ---- Rebirth page ---- */
+.rb-calc { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 6px 0 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: rgba(19,33,45,.6); }
+.rb-label { font-weight: 800; }
+.rb-input { width: 130px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: rgba(8,14,18,.85); color: var(--text); font: inherit; font-weight: 800; }
+.rb-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rb-result { flex-basis: 100%; line-height: 1.6; }
+.rb-price { color: #8ff096; font-size: 1.15rem; font-weight: 900; }
+.rb-table td { white-space: nowrap; }
+.rb-table td:last-child { white-space: normal; }
+.rb-life-cell { color: var(--accent); font-weight: 900; }
+.rb-item-list { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+.rb-table tr.is-unlocked td { background: rgba(95,232,106,.08); }
+.rb-table tr.is-unlocked .rb-life-cell::after { content: ' \2713'; color: #8ff096; }
+.rb-next .rb-table { width: auto; min-width: 420px; }

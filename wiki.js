@@ -31,7 +31,8 @@
       image: 'icons/wiki/index-bg.webp' },
     { key: 'p2w',          title: 'P2W',          accent: '#2f8fd6', accentHover: '#8fd6ff', keywords: 'pay to win robux gamepasses packs',
       image: 'icons/wiki/p2w-bg.webp' },
-    { key: 'rebirth',      title: 'Rebirth',      accent: '#b8802f', accentHover: '#ffcf7e', keywords: 'prestige reset' },
+    { key: 'rebirth',      title: 'Rebirth',      accent: '#b8802f', accentHover: '#ffcf7e', keywords: 'prestige reset life cost calculator',
+      image: 'icons/wiki/rebirth-bg.webp' },
     { key: 'crates',       title: 'Crates',       accent: '#a03fd6', accentHover: '#e0a6ff', keywords: 'boxes unbox loot luck' },
     { key: 'decorations',  title: 'Decorations',  accent: '#c9a227', accentHover: '#ffe066', keywords: 'decoration decor cosmetics furniture',
       image: 'icons/wiki/decorations-bg.png' },
@@ -70,7 +71,7 @@
     Premium: '#ee82dc', Collectible: '#eee27c', Craftable: '#44eeea',
   };
   const TIERS = Object.keys(TIER_COLORS).filter((t) => !HIDDEN_TIERS.has(t));
-  const SUFFIXES = ['', 'K', 'M', 'B', 'T', 'qd', 'Qn', 'sx', 'Sp', 'Oc', 'No'];
+  const SUFFIXES = ['', 'K', 'M', 'B', 'T', 'qd', 'Qn', 'sx', 'Sp', 'Oc', 'No', 'De', 'UDe', 'DDe', 'TDe', 'QdDe', 'QnDe', 'SxDe', 'SpDe', 'OcDe', 'NoDe'];
 
   let itemsPromise = null;
   let ITEMS = [];               // shown items, in game order
@@ -244,6 +245,101 @@
   const obtainCell = (it) => cellText(it.obtain);
   const tierCell = (it) => tierChip(it.rarity);
 
+  // ---- Rebirth page ----
+  // Same formula as the game's Rebirth.GetPriceToRebirth(life): the cash needed to
+  // rebirth while on this Life (taking you to the next one).
+  const REBIRTH_EARLY = { 1: 100e3, 2: 25e6, 3: 50e9, 4: 100e12, 5: 25e15, 6: 25e18, 7: 250e18 };
+  function rebirthPrice(life) {
+    if (REBIRTH_EARLY[life] !== undefined) return REBIRTH_EARLY[life];
+    let price;
+    if (life <= 25) {
+      const startValue = 250e18;
+      const endValue = 2e21;
+      price = startValue + (endValue - startValue) * ((life - 6) / 22);
+    } else {
+      const linearBase = 1.2e22 + (life - 25) * 8e18;
+      const growth = 1 / (1 + Math.exp(-0.017 * (life - 250)));
+      price = linearBase * Math.pow(1e51 / linearBase, growth);
+    }
+    const digits = Math.floor(Math.log10(price));
+    const factor = Math.pow(10, digits - 2);
+    return Math.floor(price / factor + 0.5) * factor;
+  }
+  const sciNumber = (n) => n < 1e6 ? n.toLocaleString('en-US') : n.toExponential(2).replace('e+', 'e');
+
+  function renderRebirthPage(body) {
+    body.innerHTML = `
+      <p>Rebirthing resets your progress and moves you to the next Life. Each rebirth costs more cash than the last, and reaching higher Lives unlocks more Rebirth items.</p>
+      <h3 class="wiki-section-heading">Rebirth Cost Calculator</h3>
+      <div class="rb-calc">
+        <label class="rb-label" for="rb-life">Your current Life</label>
+        <input id="rb-life" class="rb-input" type="number" min="1" max="100000" step="1" value="1" inputmode="numeric" />
+        <div class="rb-result" aria-live="polite"></div>
+      </div>
+      <div class="item-table-wrap rb-next"></div>
+      <h3 class="wiki-section-heading">Rebirth Items</h3>
+      <p class="muted">Items you can get from rebirthing, by the Life you must be on. Items you can already get at the Life entered above are highlighted.</p>
+      <div class="item-table-wrap rb-items"><p class="muted">Loading items...</p></div>`;
+    const input = body.querySelector('#rb-life');
+    const result = body.querySelector('.rb-result');
+    const next = body.querySelector('.rb-next');
+    const itemsWrap = body.querySelector('.rb-items');
+    let groups = null;
+
+    const lifeOf = (it) => parseInt((it.extraInfo || {})['Rebirth Life'], 10);
+    function drawItems(life) {
+      if (!groups) return;
+      itemsWrap.innerHTML = `
+        <table class="item-table rb-table">
+          <thead><tr><th>Life</th><th>Items</th></tr></thead>
+          <tbody>${groups.map(([need, list]) => `
+            <tr class="${life >= need ? 'is-unlocked' : ''}">
+              <td class="rb-life-cell">${need}+</td>
+              <td><div class="rb-item-list">${list.map((it) => `
+                <a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}"><img src="${escapeHtml(it.icon)}" alt="" width="36" height="36" style="${tierStyle(it.rarity)}" />${escapeHtml(it.name)}</a>`).join('')}
+              </div></td>
+            </tr>`).join('')}
+          </tbody>
+        </table>`;
+    }
+    function update() {
+      const life = Math.floor(Number(input.value));
+      if (!Number.isFinite(life) || life < 1 || life > 100000) {
+        result.innerHTML = '<span class="muted">Enter a Life from 1 to 100,000.</span>';
+        next.innerHTML = '';
+        drawItems(0);
+        return;
+      }
+      const price = rebirthPrice(life);
+      result.innerHTML = `Rebirthing from Life <strong>${life}</strong> to Life <strong>${life + 1}</strong> costs
+        <span class="rb-price">$${shortNumber(price)}</span> <span class="muted">(${sciNumber(price)})</span>`;
+      const rows = [];
+      for (let l = life; l < life + 10; l++) rows.push(l);
+      next.innerHTML = `
+        <table class="item-table rb-table">
+          <thead><tr><th>From Life</th><th>To Life</th><th>Cost</th></tr></thead>
+          <tbody>${rows.map((l) => `<tr><td>${l}</td><td>${l + 1}</td><td>$${shortNumber(rebirthPrice(l))} <span class="muted">(${sciNumber(rebirthPrice(l))})</span></td></tr>`).join('')}</tbody>
+        </table>`;
+      drawItems(life);
+    }
+    input.addEventListener('input', update);
+    update();
+
+    loadItems().then(() => {
+      const map = new Map();
+      ITEMS.filter((it) => it.rarity === 'Rebirth' && lifeOf(it)).forEach((it) => {
+        const need = lifeOf(it);
+        if (!map.has(need)) map.set(need, []);
+        map.get(need).push(it);
+      });
+      groups = [...map.entries()].sort((a, b) => a[0] - b[0]);
+      update();
+      wireCardGrid(itemsWrap, currentKey());
+    }).catch(() => {
+      itemsWrap.innerHTML = '<p class="muted">The item list could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+    });
+  }
+
   // ---- P2W page ----
   function renderP2WPage(body) {
     body.innerHTML = `
@@ -302,6 +398,7 @@
 
   const PAGE_RENDERERS = {
     p2w: renderP2WPage,
+    rebirth: renderRebirthPage,
     conveyor: (body) => renderItemTable(body, 'Conveyor',
       'Every conveyor in the game, with its size, tier, conveyor speed and price.',
       [['Size', sizeCell], ['Tier', tierCell], ['Speed', (it) => cellText(it.conveyorSpeed)], ['Price', priceCell], ['How to get', obtainCell], ['Notes', notesCell]]),
