@@ -174,7 +174,7 @@
   let itemReturnKey = 'index';   // page the item page's Back button returns to
   function wireCardGrid(grid, returnKey, beforeOpen) {
     grid.addEventListener('click', (e) => {
-      const card = e.target.closest('.idx-card');
+      const card = e.target.closest('[data-slug]');
       if (!card || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
       e.preventDefault();
       hidePopover();
@@ -183,11 +183,63 @@
       navigate(`item/${card.dataset.slug}`);
     });
     grid.addEventListener('mouseover', (e) => {
-      const card = e.target.closest('.idx-card');
+      const card = e.target.closest('[data-slug]');
       if (card) showPopover(card);
     });
     grid.addEventListener('mouseleave', hidePopover);
   }
+
+  // ---- Item tables (Conveyor and Decorations pages) ----
+  // columns: list of [heading, (item) => cell HTML]
+  function renderItemTable(body, type, intro, columns) {
+    body.innerHTML = `<p>${intro}</p><div class="item-table-wrap"><p class="muted">Loading items...</p></div>`;
+    const wrap = body.querySelector('.item-table-wrap');
+    loadItems().then(() => {
+      const list = ITEMS.filter((it) => it.type === type);
+      wrap.innerHTML = `
+        <p class="muted">${list.length} items, in the order the game lists them. Hover a name for a quick look, or click it to open its page.</p>
+        <table class="item-table">
+          <thead><tr><th>${escapeHtml(type)}</th>${columns.map(([h]) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+          <tbody>
+            ${list.map((it) => `
+              <tr>
+                <td><a class="item-link" href="#/item/${it.slug}" data-slug="${it.slug}">
+                  <img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(it.rarity)}" />
+                  <span>${escapeHtml(it.name)}</span></a></td>
+                ${columns.map(([, cell]) => `<td>${cell(it)}</td>`).join('')}
+              </tr>`).join('')}
+          </tbody>
+        </table>`;
+      wireCardGrid(wrap, currentKey());
+    }).catch(() => {
+      wrap.innerHTML = '<p class="muted">The item list could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+    });
+  }
+
+  const DASH = '<span class="muted">—</span>';
+  const cellText = (v) => (v === null || v === undefined || v === '') ? DASH : escapeHtml(v);
+  const priceCell = (it) => {
+    const from = (it.extraInfo || {})['Obtained from'];
+    return from ? `From ${escapeHtml(from.toLowerCase())}` : cellText(itemPrice(it));
+  };
+  const notesCell = (it) => {
+    const notes = [];
+    if (it.description) notes.push(escapeHtml(it.description));
+    const limit = (it.extraInfo || {})['Placement Limit'];
+    if (limit) notes.push(`Placement limit: ${escapeHtml(limit)}`);
+    return notes.length ? notes.join('<br>') : DASH;
+  };
+  const sizeCell = (it) => cellText(it.size);
+  const tierCell = (it) => tierChip(it.rarity);
+
+  const PAGE_RENDERERS = {
+    conveyor: (body) => renderItemTable(body, 'Conveyor',
+      'Every conveyor in the game, with its size, tier, conveyor speed and price.',
+      [['Size', sizeCell], ['Tier', tierCell], ['Speed', (it) => cellText(it.conveyorSpeed)], ['Price', priceCell], ['Notes', notesCell]]),
+    decorations: (body) => renderItemTable(body, 'Decoration',
+      'Every decoration in the game, with its size, tier, price and what it does.',
+      [['Size', sizeCell], ['Tier', tierCell], ['Price', priceCell], ['Notes', notesCell]]),
+  };
 
   // ---- Father Time page: swap the plain name lists for item cards ----
   function fillFatherTime(body) {
@@ -428,6 +480,8 @@
       $('#wiki-page-title').textContent = page.title;
       if (page.key === 'index') {
         renderIndexPage(body);
+      } else if (PAGE_RENDERERS[page.key]) {
+        PAGE_RENDERERS[page.key](body);
       } else {
         body.innerHTML = page.body ||
           `<p>The <strong>${escapeHtml(page.title)}</strong> page is coming soon.</p>

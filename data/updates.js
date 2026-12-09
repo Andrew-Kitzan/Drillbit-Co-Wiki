@@ -14,6 +14,14 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-08',
+    title: 'Conveyor, Decorations and Father Time pages',
+    highlights: [
+      'Conveyor and Decorations pages now list every item with its size, tier, price and notes',
+      'Father Time shows each held item with its icon, linked to its page',
+    ],
+  },
+  {
+    date: '2026-12-08',
     title: 'Item Index',
     highlights: [
       'New Index page: every item with its icon, stats and price, in game order',
