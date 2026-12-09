@@ -53,6 +53,267 @@
   const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const pageByKey = new Map(WIKI_PAGES.map((p) => [p.key, p]));
 
+  // ---------------------------------------------------------------------
+  // Item data (data/items.json) for the Index page and the item pages.
+  // ---------------------------------------------------------------------
+  // Tiers left out of the Index for now (Craftable comes after launch).
+  const HIDDEN_TIERS = new Set(['Craftable']);
+  const ITEM_TYPES = ['Dropper', 'Upgrader', 'Furnace', 'Conveyor', 'Decoration'];
+  // Tier colours, taken from the item icon backgrounds in the game.
+  const TIER_COLORS = {
+    Shop: '#dcdcdc', Rebirth: '#f0a045', Secret: '#ef4b4b', Limited: '#5fe86a',
+    Premium: '#ee82dc', Collectible: '#eee27c', Craftable: '#44eeea',
+  };
+  const TIERS = Object.keys(TIER_COLORS).filter((t) => !HIDDEN_TIERS.has(t));
+  const SUFFIXES = ['', 'K', 'M', 'B', 'T', 'qd', 'Qn', 'sx', 'Sp', 'Oc', 'No'];
+
+  let itemsPromise = null;
+  let ITEMS = [];               // shown items, in game order
+  const itemBySlug = new Map();
+
+  function loadItems() {
+    if (!itemsPromise) {
+      itemsPromise = fetch('data/items.json')
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then((data) => {
+          ITEMS = data.items.filter((it) => !HIDDEN_TIERS.has(it.rarity));
+          ITEMS.forEach((it, i) => {
+            it.slug = it.icon.replace(/^.*\//, '').replace(/\.png$/, '');
+            it.order = i;
+            itemBySlug.set(it.slug, it);
+          });
+          return ITEMS;
+        })
+        .catch((err) => { itemsPromise = null; throw err; });
+    }
+    return itemsPromise;
+  }
+
+  // 1500000 -> "1.5M", using the game's number suffixes.
+  function shortNumber(n) {
+    if (n === null || n === undefined || n === '') return '';
+    if (typeof n !== 'number') return String(n);
+    let i = 0;
+    let v = Math.abs(n);
+    while (v >= 1000 && i < SUFFIXES.length - 1) { v /= 1000; i++; }
+    const text = (Math.round(v * 100) / 100).toString();
+    return (n < 0 ? '-' : '') + text + SUFFIXES[i];
+  }
+  const money = (n) => '$' + shortNumber(n);
+
+  // The stats shown for an item, as [label, value] pairs.
+  function itemStats(it) {
+    const extra = it.extraInfo || {};
+    const stats = [];
+    const add = (label, value) => { if (value !== null && value !== undefined && value !== '') stats.push([label, value]); };
+    if (it.type === 'Dropper') {
+      add('Ore Value', it.oreValue != null ? money(it.oreValue) : null);
+      add('Drop Rate', extra['Drop Rate'] || (it.dropSpeed != null ? `1 ore / ${it.dropSpeed} sec` : null));
+      add('Ore Size', it.oreSize);
+    } else if (it.type === 'Upgrader') {
+      add('Multiplier', it.multi != null ? `x${it.multi}` : null);
+      add('Additive', it.additive != null ? `+${money(it.additive)}` : null);
+      add('Max Upgrades', it.maxUpgrades);
+      add('Upgrade Range', extra['Upgrade Range'] ||
+        (it.minOreValue != null || it.maxOreValue != null
+          ? `${money(it.minOreValue ?? 0)} - ${it.maxOreValue != null ? money(it.maxOreValue) : '$inf'}` : null));
+      add('Conveyor Speed', it.conveyorSpeed);
+    } else if (it.type === 'Furnace') {
+      add('Multiplier', it.multi != null ? `x${it.multi}` : null);
+    } else if (it.type === 'Conveyor') {
+      add('Conveyor Speed', it.conveyorSpeed);
+    }
+    add('Size', it.size ? it.size.replace('x', ' x ') : null);
+    return stats;
+  }
+
+  function itemPrice(it) {
+    if (it.cost) return it.cost.display || null;
+    // Free Shop items have no cost section; crate items say where they come from.
+    if (it.rarity === 'Shop' && !(it.extraInfo || {})['Obtained from']) return 'Free';
+    return null;
+  }
+
+  // extraInfo lines that are not already shown as a stat.
+  const SHOWN_EXTRA = new Set(['Drop Rate', 'Upgrade Range', 'Created by']);
+  function extraLines(it) {
+    return Object.entries(it.extraInfo || {}).filter(([k]) => !SHOWN_EXTRA.has(k));
+  }
+
+  // Long info text: "intro: 1. a, 2. b" becomes a numbered list, "a; b" becomes lines.
+  function formatInfo(text) {
+    const listMatch = text.match(/^(.*?):\s*(1\. .*)$/);
+    if (listMatch) {
+      const parts = listMatch[2].split(/,\s*(?=\d+\.\s)/).map((p) => p.replace(/^\d+\.\s*/, ''));
+      return `<p>${escapeHtml(listMatch[1])}:</p><ol>${parts.map((p) => `<li>${escapeHtml(p)}</li>`).join('')}</ol>`;
+    }
+    // New line at each "; " and before labels such as "Good:" / "Bad:".
+    return text.split(/;\s*|(?<=\.)\s+(?=[A-Z][a-z]+:)/)
+      .map((line) => line.charAt(0).toUpperCase() + line.slice(1))
+      .map((line) => {
+        const label = line.match(/^([A-Z][a-z]+):\s*(.*)$/);
+        return label ? `<p><strong>${escapeHtml(label[1])}:</strong> ${escapeHtml(label[2])}</p>` : `<p>${escapeHtml(line)}</p>`;
+      }).join('');
+  }
+
+  const tierStyle = (tier) => `--tier: ${TIER_COLORS[tier] || '#93a8b1'}`;
+  const tierChip = (tier) => `<span class="item-chip item-chip-tier" style="${tierStyle(tier)}">${escapeHtml(tier)}</span>`;
+
+  // ---- Index page ----
+  const indexState = { q: '', type: '', tier: '', sort: 'game' };
+  let indexScrollY = 0;   // where the Index was scrolled to before opening an item
+
+  function renderIndexPage(body) {
+    body.innerHTML = `
+      <p>Every Dropper, Upgrader, Furnace, Conveyor and Decoration in the game, one card per item, in the order the game lists them.
+         Hover a card for a quick look, or click it to open its page.</p>
+      <div class="idx-toolbar">
+        <input type="search" class="idx-search" placeholder="Search items..." aria-label="Search items" value="${escapeHtml(indexState.q)}" />
+        <select class="idx-type" aria-label="Type">
+          <option value="">All types</option>
+          ${ITEM_TYPES.map((t) => `<option value="${t}"${indexState.type === t ? ' selected' : ''}>${t}s</option>`).join('')}
+        </select>
+        <select class="idx-tier" aria-label="Tier">
+          <option value="">All tiers</option>
+          ${TIERS.map((t) => `<option value="${t}"${indexState.tier === t ? ' selected' : ''}>${t}</option>`).join('')}
+        </select>
+        <select class="idx-sort" aria-label="Sort">
+          <option value="game"${indexState.sort === 'game' ? ' selected' : ''}>Game order</option>
+          <option value="az"${indexState.sort === 'az' ? ' selected' : ''}>A-Z</option>
+          <option value="za"${indexState.sort === 'za' ? ' selected' : ''}>Z-A</option>
+        </select>
+        <button type="button" class="idx-reset">Reset</button>
+        <span class="idx-count"></span>
+      </div>
+      <div class="idx-grid"><p class="muted">Loading items...</p></div>`;
+
+    const grid = body.querySelector('.idx-grid');
+    const count = body.querySelector('.idx-count');
+    const controls = {
+      q: body.querySelector('.idx-search'), type: body.querySelector('.idx-type'),
+      tier: body.querySelector('.idx-tier'), sort: body.querySelector('.idx-sort'),
+    };
+
+    function drawGrid() {
+      const q = indexState.q.trim().toLowerCase();
+      let list = ITEMS.filter((it) =>
+        (!indexState.type || it.type === indexState.type) &&
+        (!indexState.tier || it.rarity === indexState.tier) &&
+        (!q || `${it.name} ${it.type} ${it.rarity}`.toLowerCase().includes(q)));
+      if (indexState.sort === 'az') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+      if (indexState.sort === 'za') list = [...list].sort((a, b) => b.name.localeCompare(a.name));
+      count.textContent = `${list.length} of ${ITEMS.length} items`;
+      grid.innerHTML = list.length
+        ? list.map((it) => `
+            <a class="idx-card" href="#/item/${it.slug}" data-slug="${it.slug}" style="${tierStyle(it.rarity)}">
+              <img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="100" height="100" />
+              <span class="idx-card-name">${escapeHtml(it.name)}</span>
+            </a>`).join('')
+        : '<p class="muted">No items match these filters.</p>';
+    }
+
+    for (const [key, el] of Object.entries(controls)) {
+      el.addEventListener(key === 'q' ? 'input' : 'change', () => { indexState[key] = el.value; drawGrid(); });
+    }
+    body.querySelector('.idx-reset').addEventListener('click', () => {
+      Object.assign(indexState, { q: '', type: '', tier: '', sort: 'game' });
+      controls.q.value = ''; controls.type.value = ''; controls.tier.value = ''; controls.sort.value = 'game';
+      drawGrid();
+    });
+    grid.addEventListener('click', (e) => {
+      const card = e.target.closest('.idx-card');
+      if (!card || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      hidePopover();
+      indexScrollY = window.scrollY;
+      navigate(`item/${card.dataset.slug}`);
+    });
+    grid.addEventListener('mouseover', (e) => {
+      const card = e.target.closest('.idx-card');
+      if (card) showPopover(card);
+    });
+    grid.addEventListener('mouseleave', hidePopover);
+
+    loadItems().then(() => {
+      drawGrid();
+      if (indexScrollY) { window.scrollTo(0, indexScrollY); indexScrollY = 0; }
+    }).catch(() => {
+      grid.innerHTML = '<p class="muted">The item list could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+    });
+  }
+
+  // Hover preview for Index cards.
+  const popover = document.createElement('div');
+  popover.className = 'idx-popover';
+  popover.hidden = true;
+  document.body.appendChild(popover);
+
+  function showPopover(card) {
+    const it = itemBySlug.get(card.dataset.slug);
+    if (!it || !window.matchMedia('(hover: hover)').matches) return;
+    const stats = itemStats(it).filter(([label]) => label !== 'Size').slice(0, 3);
+    const price = itemPrice(it);
+    if (price) stats.push(['Price', price]);
+    popover.innerHTML = `
+      <div class="idx-pop-head"><strong>${escapeHtml(it.name)}</strong>${tierChip(it.rarity)}</div>
+      <div class="idx-pop-type">${escapeHtml(it.type)}</div>
+      ${stats.length ? `<dl class="idx-pop-stats">${stats.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>` : ''}
+      ${it.description ? `<p class="idx-pop-desc">${escapeHtml(it.description)}</p>` : ''}
+      <p class="idx-pop-hint">Click for full details</p>`;
+    popover.hidden = false;
+    const r = card.getBoundingClientRect();
+    const pw = popover.offsetWidth;
+    const ph = popover.offsetHeight;
+    let left = r.right + 8;
+    if (left + pw > window.innerWidth - 8) left = r.left - pw - 8;
+    if (left < 8) left = Math.max(8, Math.min(window.innerWidth - pw - 8, r.left));
+    let top = r.top;
+    if (top + ph > window.innerHeight - 8) top = Math.max(8, window.innerHeight - ph - 8);
+    popover.style.left = `${left}px`;
+    popover.style.top = `${top}px`;
+  }
+  function hidePopover() { popover.hidden = true; }
+  window.addEventListener('scroll', hidePopover, { passive: true });
+
+  // ---- Item page ----
+  function renderItemPage(body, slug) {
+    body.innerHTML = '<p class="muted">Loading item...</p>';
+    loadItems().then(() => {
+      const it = itemBySlug.get(slug);
+      if (!it) {
+        $('#wiki-page-title').textContent = 'Item not found';
+        document.title = 'Item not found | Drillbit & Co. Wiki';
+        body.innerHTML = '<p>This item is not in the wiki yet.</p>';
+        return;
+      }
+      $('#wiki-page-title').textContent = it.name;
+      document.title = `${it.name} | Drillbit & Co. Wiki`;
+      const stats = itemStats(it);
+      const price = itemPrice(it);
+      if (price) stats.push(['Price', price]);
+      const credit = (it.extraInfo || {})['Created by'];
+      const extras = extraLines(it);
+      const shortExtras = extras.filter(([, v]) => String(v).length <= 40);
+      const longExtras = extras.filter(([, v]) => String(v).length > 40);
+      stats.push(...shortExtras);
+      body.innerHTML = `
+        <div class="item-top">
+          <div class="item-icon" style="${tierStyle(it.rarity)}"><img src="${escapeHtml(it.icon)}" alt="${escapeHtml(it.name)}" width="100" height="100" /></div>
+          <div class="item-info">
+            <div class="item-chips">${tierChip(it.rarity)}<span class="item-chip">${escapeHtml(it.type)}</span></div>
+            ${credit ? `<p class="item-credit">Created by <strong>${escapeHtml(credit)}</strong></p>` : ''}
+            <div class="item-stats">
+              ${stats.map(([k, v]) => `<div class="item-stat"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('')}
+            </div>
+          </div>
+        </div>
+        ${it.description ? `<h3 class="wiki-section-heading">Description</h3><p class="item-desc">${escapeHtml(it.description)}</p>` : ''}
+        ${longExtras.map(([k, v]) => `<h3 class="wiki-section-heading">${escapeHtml(k)}</h3><div class="item-info-text">${formatInfo(String(v))}</div>`).join('')}`;
+    }).catch(() => {
+      body.innerHTML = '<p class="muted">The item could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+    });
+  }
+
   // ---- Navigate grid ----
   const grid = $('#wiki-nav-grid');
   for (const page of WIKI_PAGES) {
@@ -77,7 +338,8 @@
   const pageView = $('#wiki-page-view');
   const homeUrl = () => location.pathname + location.search;
   const currentKey = () => location.hash.replace(/^#\/?/, '');
-  const onPage = () => pageByKey.has(currentKey());
+  const isItemKey = (key) => /^item\/[a-z0-9-]+$/.test(key);
+  const onPage = () => pageByKey.has(currentKey()) || isItemKey(currentKey());
   const pageAboveHome = () => !!(history.state && history.state.wikiPage);
 
   function navigate(key) {
@@ -101,26 +363,43 @@
     history.pushState({ wikiPage: true }, '', `#/${key}`);
   }
 
+  const backButton = $('#wiki-page-back');
+
   function render() {
     const key = currentKey();
     const page = pageByKey.get(key);
-    if (!page) {
+    const body = $('#wiki-page-body');
+    hidePopover();
+    if (isItemKey(key)) {
+      backButton.textContent = '← Back to Index';
+      backButton.dataset.target = 'index';
+      $('#wiki-page-title').textContent = '';
+      renderItemPage(body, key.slice('item/'.length));
+    } else if (page) {
+      backButton.textContent = '← Back to Navigate';
+      backButton.dataset.target = '';
+      $('#wiki-page-title').textContent = page.title;
+      if (page.key === 'index') {
+        renderIndexPage(body);
+      } else {
+        body.innerHTML = page.body ||
+          `<p>The <strong>${escapeHtml(page.title)}</strong> page is coming soon.</p>
+           <p class="muted">Know something that belongs here? Let us know on the Discord.</p>`;
+      }
+      document.title = `${page.title} | Drillbit & Co. Wiki`;
+    } else {
+      indexScrollY = 0;
       homeView.hidden = false;
       pageView.hidden = true;
       document.title = 'Drillbit & Co. Wiki';
       return;
     }
-    $('#wiki-page-title').textContent = page.title;
-    $('#wiki-page-body').innerHTML = page.body ||
-      `<p>The <strong>${escapeHtml(page.title)}</strong> page is coming soon.</p>
-       <p class="muted">Know something that belongs here? Let us know on the Discord.</p>`;
     homeView.hidden = true;
     pageView.hidden = false;
-    document.title = `${page.title} | Drillbit & Co. Wiki`;
     window.scrollTo(0, 0);
   }
 
-  $('#wiki-page-back').addEventListener('click', () => navigate(''));
+  backButton.addEventListener('click', () => navigate(backButton.dataset.target || ''));
   window.addEventListener('popstate', render);
   render();
 
@@ -139,19 +418,28 @@
   function showResults() {
     const q = input.value.trim().toLowerCase();
     if (!q) { closeResults(); return; }
-    matches = WIKI_PAGES.filter((p) =>
-      `${p.title} ${p.key} ${p.keywords || ''}`.toLowerCase().includes(q));
+    const pageMatches = WIKI_PAGES.filter((p) =>
+      `${p.title} ${p.key} ${p.keywords || ''}`.toLowerCase().includes(q))
+      .map((p) => ({ key: p.key, label: p.title, sub: p.keywords || '', kind: 'Page' }));
+    // Items: names starting with the search first, then other matches.
+    const itemMatches = ITEMS
+      .filter((it) => it.name.toLowerCase().includes(q))
+      .sort((a, b) => (b.name.toLowerCase().startsWith(q) - a.name.toLowerCase().startsWith(q)) || a.order - b.order)
+      .slice(0, 8)
+      .map((it) => ({ key: `item/${it.slug}`, label: it.name, sub: `${it.rarity} ${it.type}`, kind: 'Item', icon: it.icon }));
+    matches = [...pageMatches, ...itemMatches];
     active = matches.length ? 0 : -1;
     results.innerHTML = matches.length
-      ? matches.map((p, i) => `
-          <button type="button" role="option" class="wiki-search-result${i === active ? ' is-active' : ''}" data-key="${p.key}">
+      ? matches.map((m, i) => `
+          <button type="button" role="option" class="wiki-search-result${i === active ? ' is-active' : ''}" data-key="${m.key}">
+            ${m.icon ? `<img class="wiki-search-icon" src="${escapeHtml(m.icon)}" alt="" width="32" height="32" />` : ''}
             <span class="wiki-search-text">
-              <span class="wiki-search-label">${escapeHtml(p.title)}</span>
-              ${p.keywords ? `<span class="wiki-search-sub">${escapeHtml(p.keywords)}</span>` : ''}
+              <span class="wiki-search-label">${escapeHtml(m.label)}</span>
+              ${m.sub ? `<span class="wiki-search-sub">${escapeHtml(m.sub)}</span>` : ''}
             </span>
-            <span class="wiki-search-kind">Page</span>
+            <span class="wiki-search-kind">${m.kind}</span>
           </button>`).join('')
-      : '<p class="wiki-search-empty">No matching pages.</p>';
+      : '<p class="wiki-search-empty">Nothing matches that search.</p>';
     results.hidden = false;
     input.setAttribute('aria-expanded', 'true');
   }
@@ -164,7 +452,11 @@
   }
 
   input.addEventListener('input', showResults);
-  input.addEventListener('focus', showResults);
+  input.addEventListener('focus', () => {
+    showResults();
+    // Load the items the first time someone uses search, then refresh the list.
+    if (!ITEMS.length) loadItems().then(() => { if (document.activeElement === input) showResults(); }).catch(() => {});
+  });
   input.addEventListener('keydown', (e) => {
     if (results.hidden) return;
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {

@@ -13,6 +13,15 @@ window.GAME_UPDATES = [
 
 window.WIKI_UPDATES = [
   {
+    date: '2026-12-08',
+    title: 'Item Index',
+    highlights: [
+      'New Index page: every item with its icon, stats and price, in game order',
+      'Filter by type and tier, hover a card for a quick look, click it for the full item page',
+      'The top search box now finds items too',
+    ],
+  },
+  {
     date: '2026-12-04',
     title: 'Wiki launched',
     highlights: [

@@ -16,6 +16,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 - `wiki.js`:
   - `WIKI_PAGES` at the top defines every Navigate button and its page: `key`, `title`, `accent`/`accentHover` colours, an optional `image` (tile background), `keywords` (for search) and an optional `body` (page HTML; empty means "coming soon").
   - `FATHER_TIME_ITEMS` is the list shown on the Father Time page.
+  - The Index page (`#/index`) and item pages (`#/item/<slug>`) are built from `data/items.json`. `HIDDEN_TIERS` lists tiers left out for now (Craftable, until after launch); `TIER_COLORS` sets each tier's colour.
   - Routing is `#/<key>`. Moving between pages replaces the history entry, so Back always returns home.
 - `styles.css`: all styling. The gold `--accent` colour is set at the top.
 - `data/updates.js`: the Game Updates and Wiki & Tools Updates lists on the home page, newest first.
