@@ -353,6 +353,7 @@
     body.innerHTML = `
       <p>The game shortens big numbers with these abbreviations. <strong>Capital letters matter</strong>: <strong>qd</strong> and <strong>Qn</strong> are different numbers, and so are <strong>sx</strong> and <strong>Sp</strong>.</p>
       <p>Each abbreviation is <strong>1,000 times</strong> the one before it. For example, 1 Qn = 1,000 qd.</p>
+      <p><strong>DERP</strong> is the biggest abbreviation in the game. Past it there are no more, so the number in front just keeps growing: 1,000 DERP shows as <strong>1000DERP</strong>, then 10000DERP, and so on.</p>
       <div class="item-table-wrap">
         <table class="item-table abbr-table">
           <thead><tr><th>Abbreviation</th><th>Number</th><th>Short form</th><th>Written out</th></tr></thead>
