@@ -560,10 +560,12 @@
       "oreValue": 50000,
       "dropSpeed": 1,
       "oreSize": 0.8,
-      "extraInfo": {},
+      "extraInfo": {
+        "Rebirth Life": "1+"
+      },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 1 onward."
     },
     {
       "name": "Kunzite Dropper",
@@ -575,10 +577,12 @@
       "oreValue": 500000000,
       "dropSpeed": 2,
       "oreSize": 1.8,
-      "extraInfo": {},
+      "extraInfo": {
+        "Rebirth Life": "7+"
+      },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 7 onward."
     },
     {
       "name": "Necrotite Dropper",
@@ -591,11 +595,12 @@
       "dropSpeed": 1,
       "oreSize": 1.5,
       "extraInfo": {
-        "Created by": "@taptap71"
+        "Created by": "@taptap71",
+        "Rebirth Life": "30+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 30 onward."
     },
     {
       "name": "Painite Dropper",
@@ -608,11 +613,12 @@
       "dropSpeed": 2,
       "oreSize": 1,
       "extraInfo": {
-        "Created by": "@PretendImDuck"
+        "Created by": "@PretendImDuck",
+        "Rebirth Life": "50+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 50 onward."
     },
     {
       "name": "Adurite Dropper",
@@ -625,11 +631,12 @@
       "dropSpeed": 1.5,
       "oreSize": 1.8,
       "extraInfo": {
-        "Created by": "@taptap71"
+        "Created by": "@taptap71",
+        "Rebirth Life": "15+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 15 onward."
     },
     {
       "name": "Corium Dropper",
@@ -641,10 +648,12 @@
       "oreValue": 3000000000,
       "dropSpeed": 1,
       "oreSize": 1.2,
-      "extraInfo": {},
+      "extraInfo": {
+        "Rebirth Life": "10+"
+      },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 10 onward."
     },
     {
       "name": "Meltdown Dropper",
@@ -656,10 +665,12 @@
       "oreValue": 15000000000,
       "dropSpeed": 1.5,
       "oreSize": 1.4,
-      "extraInfo": {},
+      "extraInfo": {
+        "Rebirth Life": "20+"
+      },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 20 onward."
     },
     {
       "name": "Godly Stone Dropper",
@@ -1832,11 +1843,12 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Placement Limit": "1"
+        "Placement Limit": "1",
+        "Rebirth Life": "10+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 10 onward."
     },
     {
       "name": "Prismatic Enhancer",
@@ -1851,10 +1863,12 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Rebirth Life": "4+"
+      },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 4 onward."
     },
     {
       "name": "Plasma Upgrader",
@@ -1869,10 +1883,12 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Rebirth Life": "1+"
+      },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 1 onward."
     },
     {
       "name": "Diamond Refiner",
@@ -1888,11 +1904,12 @@
       "maxOreValue": 15000000000000000,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Created by": "@taptap71"
+        "Created by": "@taptap71",
+        "Rebirth Life": "7+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 7 onward."
     },
     {
       "name": "Venomous Fang",
@@ -1908,11 +1925,12 @@
       "maxOreValue": null,
       "conveyorSpeed": 18,
       "extraInfo": {
-        "Created by": "@crusanfrye"
+        "Created by": "@crusanfrye",
+        "Rebirth Life": "20+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 20 onward."
     },
     {
       "name": "Crimsonsteel Archway",
@@ -1928,11 +1946,12 @@
       "maxOreValue": null,
       "conveyorSpeed": 19.2,
       "extraInfo": {
-        "Created by": "@valphex"
+        "Created by": "@valphex",
+        "Rebirth Life": "30+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 30 onward."
     },
     {
       "name": "Ore Sapper",
@@ -1948,11 +1967,12 @@
       "maxOreValue": null,
       "conveyorSpeed": 16.8,
       "extraInfo": {
-        "Created by": "@arabswordsman534"
+        "Created by": "@arabswordsman534",
+        "Rebirth Life": "15+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 15 onward."
     },
     {
       "name": "Enchanted Glade",
@@ -1968,11 +1988,12 @@
       "maxOreValue": null,
       "conveyorSpeed": 6,
       "extraInfo": {
-        "Created by": "@SorryWereClosed"
+        "Created by": "@SorryWereClosed",
+        "Rebirth Life": "10+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 10 onward."
     },
     {
       "name": "Ethereal Island",
@@ -1988,11 +2009,12 @@
       "maxOreValue": null,
       "conveyorSpeed": 16.8,
       "extraInfo": {
-        "Created by": "@McFanOfMcdonalds2"
+        "Created by": "@McFanOfMcdonalds2",
+        "Rebirth Life": "15+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 15 onward."
     },
     {
       "name": "Golden Blessing",
@@ -2009,11 +2031,12 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@Tnt0gamer2",
-        "Upgrade Range": "$25Qn - $inf"
+        "Upgrade Range": "$25Qn - $inf",
+        "Rebirth Life": "50+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 50 onward."
     },
     {
       "name": "Renewable Refiner",
@@ -2029,11 +2052,12 @@
       "maxOreValue": null,
       "conveyorSpeed": 24,
       "extraInfo": {
-        "Created by": "@pnmpki"
+        "Created by": "@pnmpki",
+        "Rebirth Life": "40+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 40 onward."
     },
     {
       "name": "Mystical Falls",
@@ -2049,11 +2073,12 @@
       "maxOreValue": null,
       "conveyorSpeed": 24,
       "extraInfo": {
-        "Created by": "@taptap71"
+        "Created by": "@taptap71",
+        "Rebirth Life": "40+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 40 onward."
     },
     {
       "name": "Fossil Enhancer",
@@ -2069,11 +2094,12 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Created by": "@crusanfrye"
+        "Created by": "@crusanfrye",
+        "Rebirth Life": "4+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 4 onward."
     },
     {
       "name": "High Throttle",
@@ -2089,11 +2115,12 @@
       "maxOreValue": null,
       "conveyorSpeed": 24,
       "extraInfo": {
-        "Created by": "@crusanfrye"
+        "Created by": "@crusanfrye",
+        "Rebirth Life": "4+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 4 onward."
     },
     {
       "name": "Snow Cap",
@@ -2109,11 +2136,12 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Created by": "@crusanfrye"
+        "Created by": "@crusanfrye",
+        "Rebirth Life": "10+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 10 onward."
     },
     {
       "name": "Sunset Paradise",
@@ -2355,10 +2383,12 @@
       "description": "A furnace that normally processes ore at 7x. However, ores with the Sparkles effect will be processed at 14x.",
       "icon": "icons/items/natures-touch.png",
       "multi": 7,
-      "extraInfo": {},
+      "extraInfo": {
+        "Rebirth Life": "1+"
+      },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 1 onward."
     },
     {
       "name": "Toxic Wasteland",
@@ -2368,10 +2398,12 @@
       "description": "This furnace will process an ore at 7x per effect on the ore. This furnace has a maximum multiplier of 35x.",
       "icon": "icons/items/toxic-wasteland.png",
       "multi": null,
-      "extraInfo": {},
+      "extraInfo": {
+        "Rebirth Life": "7+"
+      },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 7 onward."
     },
     {
       "name": "Periastron's Throne",
@@ -2382,11 +2414,12 @@
       "icon": "icons/items/periastrons-throne.png",
       "multi": null,
       "extraInfo": {
-        "Effect priority": "Processes ores based on effect priority: 1. Sparkles = 65x, 2. Rainbow = 45x, 3. Fire = 35x, 4. Corroded = 5x, 5. Nuclear = 40x, 6. Gold Ore = 50x, 7. Other = 10x"
+        "Effect priority": "Processes ores based on effect priority: 1. Sparkles = 65x, 2. Rainbow = 45x, 3. Fire = 35x, 4. Corroded = 5x, 5. Nuclear = 40x, 6. Gold Ore = 50x, 7. Other = 10x",
+        "Rebirth Life": "20+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 20 onward."
     },
     {
       "name": "Frozen Legacy",
@@ -2397,11 +2430,12 @@
       "icon": "icons/items/frozen-legacy.png",
       "multi": 65,
       "extraInfo": {
-        "Created by": "@arabswordsman534"
+        "Created by": "@arabswordsman534",
+        "Rebirth Life": "50+"
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Rebirthing, from Life 50 onward."
     },
     {
       "name": "Conveyor",
