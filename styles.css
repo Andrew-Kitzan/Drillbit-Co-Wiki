@@ -212,6 +212,10 @@ input[type="search"] { -webkit-text-fill-color: var(--text); }
 .item-chip-tier { border-color: var(--tier); background: color-mix(in srgb, var(--tier) 22%, #13212d); color: var(--tier); }
 .item-chip-buy { border-color: #5fe86a; background: rgba(95,232,106,.14); color: #8ff096; }
 .item-chip-nobuy { color: var(--muted); }
+.item-chip-legacy { border-color: #c79a5a; background: rgba(199,154,90,.18); color: #f0c98a; }
+.item-legacy-note { margin: 0 0 12px !important; color: #f0c98a; font-size: .86rem; }
+.idx-card { position: relative; }
+.idx-card-badge { position: absolute; top: 5px; right: 5px; z-index: 1; padding: 1px 7px; border: 1px solid #c79a5a; border-radius: 999px; background: rgba(40,28,12,.92); color: #f0c98a; font-size: .62rem; font-weight: 900; letter-spacing: .03em; }
 .item-top { display: flex; flex-wrap: wrap; gap: 22px; align-items: flex-start; }
 .item-icon { flex-shrink: 0; padding: 10px; border: 2px solid var(--tier); border-radius: 12px; background: color-mix(in srgb, var(--tier) 20%, rgba(8,14,18,.8)); }
 .item-icon img { display: block; width: 160px; height: 160px; border-radius: 8px; image-rendering: auto; }

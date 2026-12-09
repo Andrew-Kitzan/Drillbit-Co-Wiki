@@ -163,6 +163,8 @@
 
   const tierStyle = (tier) => `--tier: ${TIER_COLORS[tier] || '#93a8b1'}`;
   const tierChip = (tier) => `<span class="item-chip item-chip-tier" style="${tierStyle(tier)}">${escapeHtml(tier)}</span>`;
+  const LEGACY_NOTE = 'Legacy item: an old P2W item that can no longer be obtained.';
+  const legacyChip = (it) => it.legacy ? '<span class="item-chip item-chip-legacy">Legacy</span>' : '';
   const buyChip = (it) => it.buyable
     ? '<span class="item-chip item-chip-buy">Can be bought</span>'
     : '<span class="item-chip item-chip-nobuy">Can&#39;t be bought</span>';
@@ -170,6 +172,7 @@
   // One item card (used on the Index and the Father Time page).
   const itemCard = (it) => `
     <a class="idx-card" href="#/item/${it.slug}" data-slug="${it.slug}" style="${tierStyle(it.rarity)}">
+      ${it.legacy ? '<span class="idx-card-badge">Legacy</span>' : ''}
       <img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="100" height="100" />
       <span class="idx-card-name">${escapeHtml(it.name)}</span>
     </a>`;
@@ -225,11 +228,13 @@
   const priceCell = (it) => {
     const from = (it.extraInfo || {})['Obtained from'];
     if (from) return `From ${escapeHtml(from.toLowerCase())}`;
+    if (it.legacy) return '<span class="muted">No longer obtainable</span>';
     if (!it.buyable && (it.rarity === 'Shop' || it.rarity === 'Premium')) return '<span class="muted">Not sold</span>';
     return cellText(itemPrice(it));
   };
   const notesCell = (it) => {
     const notes = [];
+    if (it.legacy) notes.push('<span class="item-chip item-chip-legacy">Legacy</span>');
     if (it.description) notes.push(escapeHtml(it.description));
     const limit = (it.extraInfo || {})['Placement Limit'];
     if (limit) notes.push(`Placement limit: ${escapeHtml(limit)}`);
@@ -264,7 +269,7 @@
   }
 
   // ---- Index page ----
-  const indexState = { q: '', type: '', tier: '', buy: '', sort: 'game' };
+  const indexState = { q: '', type: '', tier: '', buy: '', legacy: '', sort: 'game' };
   let indexScrollY = 0;   // where the Index was scrolled to before opening an item
 
   function renderIndexPage(body) {
@@ -286,6 +291,11 @@
           <option value="yes"${indexState.buy === 'yes' ? ' selected' : ''}>Can be bought</option>
           <option value="no"${indexState.buy === 'no' ? ' selected' : ''}>Can't be bought</option>
         </select>
+        <select class="idx-legacy" aria-label="Legacy items">
+          <option value="">With legacy items</option>
+          <option value="hide"${indexState.legacy === 'hide' ? ' selected' : ''}>Hide legacy items</option>
+          <option value="only"${indexState.legacy === 'only' ? ' selected' : ''}>Only legacy items</option>
+        </select>
         <select class="idx-sort" aria-label="Sort">
           <option value="game"${indexState.sort === 'game' ? ' selected' : ''}>Game order</option>
           <option value="az"${indexState.sort === 'az' ? ' selected' : ''}>A-Z</option>
@@ -300,7 +310,7 @@
     const count = body.querySelector('.idx-count');
     const controls = {
       q: body.querySelector('.idx-search'), type: body.querySelector('.idx-type'),
-      tier: body.querySelector('.idx-tier'), buy: body.querySelector('.idx-buy'), sort: body.querySelector('.idx-sort'),
+      tier: body.querySelector('.idx-tier'), buy: body.querySelector('.idx-buy'), legacy: body.querySelector('.idx-legacy'), sort: body.querySelector('.idx-sort'),
     };
 
     // Only offer tiers that the chosen type actually has items in.
@@ -319,6 +329,7 @@
         (!indexState.type || it.type === indexState.type) &&
         (!indexState.tier || it.rarity === indexState.tier) &&
         (!indexState.buy || (indexState.buy === 'yes') === !!it.buyable) &&
+        (!indexState.legacy || (indexState.legacy === 'only') === !!it.legacy) &&
         (!q || `${it.name} ${it.type} ${it.rarity}`.toLowerCase().includes(q)));
       if (indexState.sort === 'az') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
       if (indexState.sort === 'za') list = [...list].sort((a, b) => b.name.localeCompare(a.name));
@@ -336,8 +347,8 @@
       });
     }
     body.querySelector('.idx-reset').addEventListener('click', () => {
-      Object.assign(indexState, { q: '', type: '', tier: '', buy: '', sort: 'game' });
-      controls.q.value = ''; controls.type.value = ''; controls.buy.value = ''; controls.sort.value = 'game';
+      Object.assign(indexState, { q: '', type: '', tier: '', buy: '', legacy: '', sort: 'game' });
+      controls.q.value = ''; controls.type.value = ''; controls.buy.value = ''; controls.legacy.value = ''; controls.sort.value = 'game';
       fillTiers();
       drawGrid();
     });
@@ -366,7 +377,7 @@
     if (price) stats.push(['Price', price]);
     popover.innerHTML = `
       <div class="idx-pop-head"><strong>${escapeHtml(it.name)}</strong>${tierChip(it.rarity)}</div>
-      <div class="idx-pop-type">${escapeHtml(it.type)} &middot; ${it.buyable ? 'Can be bought' : 'Can&#39;t be bought'}</div>
+      <div class="idx-pop-type">${escapeHtml(it.type)} &middot; ${it.legacy ? 'Legacy, no longer obtainable' : it.buyable ? 'Can be bought' : 'Can&#39;t be bought'}</div>
       ${stats.length ? `<dl class="idx-pop-stats">${stats.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>` : ''}
       ${it.description ? `<p class="idx-pop-desc">${escapeHtml(it.description)}</p>` : ''}
       <p class="idx-pop-hint">Click for full details</p>`;
@@ -410,7 +421,8 @@
         <div class="item-top">
           <div class="item-icon" style="${tierStyle(it.rarity)}"><img src="${escapeHtml(it.icon)}" alt="${escapeHtml(it.name)}" width="100" height="100" /></div>
           <div class="item-info">
-            <div class="item-chips">${tierChip(it.rarity)}<span class="item-chip">${escapeHtml(it.type)}</span>${buyChip(it)}</div>
+            <div class="item-chips">${tierChip(it.rarity)}<span class="item-chip">${escapeHtml(it.type)}</span>${legacyChip(it)}${buyChip(it)}</div>
+            ${it.legacy ? `<p class="item-legacy-note">${LEGACY_NOTE}</p>` : ''}
             ${credit ? `<p class="item-credit">Created by <strong>${escapeHtml(credit)}</strong></p>` : ''}
             <div class="item-stats">
               ${stats.map(([k, v]) => `<div class="item-stat"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('')}
