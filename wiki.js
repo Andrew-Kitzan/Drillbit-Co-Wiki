@@ -366,18 +366,19 @@
   }
 
   // ---- Crates page ----
-  // Tier odds (percent) for each crate. crystals: price in crystals, or null if not known.
+  // Tier odds (percent) for each crate. crystals: price in crystals, or null if it can't be bought.
+  // rebirthOnly: true if the crate only comes from rebirthing.
   const CRATES = [
     { name: 'Basic Crate',       crystals: 30,   odds: { Shop: 48.7, Premium: 24.6, Collectible: 24.6, Secret: 1.5, Limited: 0.5 } },
     { name: 'Unreal Crate',      crystals: 60,   odds: { Shop: 40.7, Premium: 27.6, Collectible: 27.6, Secret: 3, Limited: 1.1 } },
-    { name: 'Magnificent Crate', crystals: null, odds: { Premium: 46.4, Collectible: 46.4, Secret: 5.9, Limited: 1.3 } },
+    { name: 'Magnificent Crate', crystals: null, rebirthOnly: true, odds: { Premium: 46.4, Collectible: 46.4, Secret: 5.9, Limited: 1.3 } },
   ];
   const CRATE_TIERS = ['Shop', 'Premium', 'Collectible', 'Secret', 'Limited'];
 
   function renderCratesPage(body) {
     const crystal = '<img class="crate-crystal" src="icons/wiki/crystal-icon.png" alt="" width="22" height="22" />';
     const costCell = (c) => c.crystals == null
-      ? '<span class="muted">Not listed yet</span>'
+      ? `<span class="muted">${c.rebirthOnly ? 'Rebirth only' : 'Can&#39;t be bought'}</span>`
       : `<span class="crate-cost">${crystal}${c.crystals} Crystals</span>`;
     const oddsCell = (pct, tier) => pct == null
       ? '<span class="muted">Can&#39;t drop</span>'
@@ -387,7 +388,7 @@
       <h3 class="wiki-section-heading">How to get crates</h3>
       <ul class="crate-list">
         <li><strong>Buy them with crystals:</strong> Basic Crates cost 30 crystals and Unreal Crates cost 60 crystals.</li>
-        <li><strong>Rebirthing</strong> also gives crates. Basic Crates are the most common, Unreal Crates are next, and Magnificent Crates are the rarest.</li>
+        <li><strong>Rebirthing</strong> also gives crates. Basic Crates are the most common, Unreal Crates are next, and Magnificent Crates are the rarest. Magnificent Crates <strong>only</strong> come from rebirthing.</li>
         <li><strong>Crate storms</strong> can be bought with Robux. See the <a href="#/p2w">P2W page</a>.</li>
       </ul>
       <h3 class="wiki-section-heading">Crate odds</h3>
