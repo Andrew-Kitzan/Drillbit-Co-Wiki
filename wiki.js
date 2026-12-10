@@ -271,6 +271,30 @@
     const factor = Math.pow(10, digits - 2);
     return Math.floor(price / factor + 0.5) * factor;
   }
+  // Rebirth roll pool, from the game's lists. Each item has the Life it unlocks at and a
+  // tier; the tier's rate is the item's weight. Chance per roll = weight / total weight
+  // of every item unlocked at your Life. Each roll slot is one roll.
+  const REBIRTH_TIERS = {
+    1: { name: 'I', rate: 1, color: 'rgb(255,255,255)' },
+    2: { name: 'II', rate: 0.875, color: 'rgb(255,245,165)' },
+    3: { name: 'III', rate: 0.75, color: 'rgb(255,177,114)' },
+    4: { name: 'IV', rate: 0.625, color: 'rgb(255,175,62)' },
+    5: { name: 'X', rate: 0.5, color: 'rgb(255,87,87)' },
+  };
+  const REBIRTH_POOL = [
+    ["Nature's Touch", 1, 1], ['Firecrystal Dropper', 1, 1], ['Plasma Upgrader', 1, 1],
+    ['Prismatic Enhancer', 4, 2], ['Fossil Enhancer', 4, 1], ['High Throttle', 4, 1],
+    ['Kunzite Dropper', 7, 2], ['Toxic Wasteland', 7, 3], ['Diamond Refiner', 7, 2],
+    ['Hacksaw', 10, 2], ['Enchanted Glade', 10, 2], ['Snow Cap', 10, 2], ['Corium Dropper', 10, 3],
+    ['Adurite Dropper', 15, 3], ['Ore Sapper', 15, 4], ['Ethereal Island', 15, 2],
+    ['Venomous Fang', 20, 3], ["Periastron's Throne", 20, 4], ['Meltdown Dropper', 20, 3],
+    ['Crimsonsteel Archway', 30, 5], ['Necrotite Dropper', 30, 4],
+    ['Renewable Refiner', 40, 2], ['Mystical Falls', 40, 4],
+    ['Frozen Legacy', 50, 2], ['Golden Blessing', 50, 5], ['Painite Dropper', 50, 3],
+    ['Aerosol Dropper', 75, 3],
+  ].map(([name, life, tier]) => ({ name, life, tier }));
+  const pct = (p) => p >= 0.9995 ? '100%' : p < 0.0005 ? '<0.1%' : `${(p * 100).toFixed(p < 0.1 ? 2 : 1)}%`;
+
   const sciNumber = (n) => n < 1e6 ? n.toLocaleString('en-US') : n.toExponential(2).replace('e+', 'e');
 
   function renderRebirthPage(body) {
@@ -283,6 +307,13 @@
         <div class="rb-result" aria-live="polite"></div>
       </div>
       <div class="item-table-wrap rb-next"></div>
+      <h3 class="wiki-section-heading">Rebirth Item Chances</h3>
+      <div class="rb-calc">
+        <label class="rb-label" for="rb-slots">Your roll slots</label>
+        <input id="rb-slots" class="rb-input" type="number" min="1" max="20" step="1" value="1" inputmode="numeric" />
+        <span class="muted">Uses the Life entered above. Each roll slot is one roll for an item.</span>
+      </div>
+      <div class="item-table-wrap rb-odds"></div>
       <h3 class="wiki-section-heading">Rebirth Items</h3>
       <p class="muted">Items you can get from rebirthing, by the Life you must be on. Items you can already get at the Life entered above are highlighted.</p>
       <div class="item-table-wrap rb-items"><p class="muted">Loading items...</p></div>`;
@@ -290,6 +321,38 @@
     const result = body.querySelector('.rb-result');
     const next = body.querySelector('.rb-next');
     const itemsWrap = body.querySelector('.rb-items');
+    const slotsInput = body.querySelector('#rb-slots');
+    const oddsWrap = body.querySelector('.rb-odds');
+    function drawOdds(life) {
+      const slots = Math.floor(Number(slotsInput.value));
+      if (!life) { oddsWrap.innerHTML = ''; return; }
+      if (!Number.isFinite(slots) || slots < 1 || slots > 20) {
+        oddsWrap.innerHTML = '<p class="muted">Enter roll slots from 1 to 20.</p>'; return;
+      }
+      const pool = REBIRTH_POOL.filter((r) => life >= r.life);
+      const total = pool.reduce((sum, r) => sum + REBIRTH_TIERS[r.tier].rate, 0);
+      const byName = new Map((ITEMS || []).map((it) => [it.name, it]));
+      const rows = REBIRTH_POOL.map((r) => {
+        const t = REBIRTH_TIERS[r.tier];
+        const it = byName.get(r.name);
+        const icon = it ? `<img src="${escapeHtml(it.icon)}" alt="" width="32" height="32" style="${tierStyle(it.rarity)}" />` : '';
+        const name = it ? `<a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}">${icon}${escapeHtml(r.name)}</a>`
+          : `<span class="p2w-give">${escapeHtml(r.name)}</span>`;
+        const tier = `<span class="rb-tier" style="color:${t.color};border-color:${t.color}">${t.name}</span>`;
+        if (life < r.life) return `<tr class="is-locked"><td>${name}</td><td>${tier}</td><td colspan="3" class="muted">Unlocks at Life ${r.life}</td></tr>`;
+        const p = t.rate / total;
+        const atLeastOne = 1 - Math.pow(1 - p, slots);
+        const perCopy = 1 / (p * slots);
+        return `<tr><td>${name}</td><td>${tier}</td><td>${pct(p)}</td><td>${pct(atLeastOne)}</td><td>${perCopy < 10 ? perCopy.toFixed(1) : Math.round(perCopy)}</td></tr>`;
+      }).join('');
+      oddsWrap.innerHTML = `
+        <table class="item-table rb-table rb-odds-table">
+          <thead><tr><th>Item</th><th>Tier</th><th>Chance per roll</th><th>Chance per rebirth</th><th>Avg. rebirths per copy</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <p class="muted rb-odds-note">Chance per rebirth = the chance of getting the item at least once from your ${slots} roll slot${slots === 1 ? '' : 's'}. Avg. rebirths per copy: multiply by how many you want (for 3 copies, times 3).</p>`;
+    }
+    slotsInput.addEventListener('input', () => update());
     let groups = null;
 
     const lifeOf = (it) => parseInt((it.extraInfo || {})['Rebirth Life'], 10);
@@ -314,6 +377,7 @@
         result.innerHTML = '<span class="muted">Enter a Life from 1 to 100,000.</span>';
         next.innerHTML = '';
         drawItems(0);
+        drawOdds(0);
         return;
       }
       const price = rebirthPrice(life);
@@ -327,6 +391,7 @@
           <tbody>${rows.map((l) => `<tr><td>${l}</td><td>${l + 1}</td><td>$${shortNumber(rebirthPrice(l))} <span class="muted">(${sciNumber(rebirthPrice(l))})</span></td></tr>`).join('')}</tbody>
         </table>`;
       drawItems(life);
+      drawOdds(life);
     }
     input.addEventListener('input', update);
     update();
@@ -341,6 +406,7 @@
       groups = [...map.entries()].sort((a, b) => a[0] - b[0]);
       update();
       wireCardGrid(itemsWrap, currentKey());
+      wireCardGrid(oddsWrap, currentKey());
     }).catch(() => {
       itemsWrap.innerHTML = '<p class="muted">The item list could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
     });

@@ -14,6 +14,14 @@ window.GAME_UPDATES = [
 
 window.WIKI_UPDATES = [
   {
+    date: '2026-12-10',
+    title: 'Rebirth item chances',
+    highlights: [
+      'Rebirth page: enter your Life and roll slots to see each Rebirth item\u2019s tier, its chance per roll and per rebirth, and about how many rebirths each copy takes',
+      'Ore effects are searchable, and item pages explain the effects they mention',
+    ],
+  },
+  {
     date: '2026-12-09',
     title: 'Crates page and better search',
     highlights: [
