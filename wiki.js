@@ -290,7 +290,7 @@
     ['Venomous Fang', 20, 3], ["Periastron's Throne", 20, 4], ['Meltdown Dropper', 20, 3],
     ['Crimsonsteel Archway', 30, 5], ['Necrotite Dropper', 30, 4],
     ['Renewable Refiner', 40, 2], ['Mystical Falls', 40, 4],
-    ['Frozen Legacy', 50, 2], ['Golden Blessing', 50, 5], ['Painite Dropper', 50, 3],
+    ['Winterheart', 50, 2], ['Golden Blessing', 50, 5], ['Painite Dropper', 50, 3],
     ['Aerosol Dropper', 75, 3],
   ].map(([name, life, tier]) => ({ name, life, tier }));
   const pct = (p) => p >= 0.9995 ? '100%' : p < 0.0005 ? '<0.1%' : `${(p * 100).toFixed(p < 0.1 ? 2 : 1)}%`;

@@ -14,6 +14,13 @@ window.GAME_UPDATES = [
 
 window.WIKI_UPDATES = [
   {
+    date: '2026-12-11',
+    title: 'Winterheart',
+    highlights: [
+      'Winterheart replaces Frozen Legacy (Rebirth furnace, Life 50+)',
+    ],
+  },
+  {
     date: '2026-12-10',
     title: 'Rebirth item chances',
     highlights: [
