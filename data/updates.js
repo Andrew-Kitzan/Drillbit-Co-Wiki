@@ -21,6 +21,7 @@ window.WIKI_UPDATES = [
       'Godly Stone Dropper nerfed: ore value $5B to $3.5B',
       'First rebirth (Life 1 to 2) now costs $25K',
       'P2W: Crystal Packs now show how many Crystalline Conveyors they give (25)',
+      'The site now remembers what you type into the Rebirth calculator and the Index filters, so they are still there when you come back',
       'New Rebirth item: Aerosol Dropper (Life 75+, made by @crusanfrye), whose ore starts with the Frost effect',
     ],
   },

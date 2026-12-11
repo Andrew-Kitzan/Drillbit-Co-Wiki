@@ -295,6 +295,16 @@
     ['Winterheart', 50, 2], ['Golden Blessing', 50, 5], ['Painite Dropper', 50, 3],
     ['Aerosol Dropper', 75, 3],
   ].map(([name, life, tier]) => ({ name, life, tier }));
+  // Remember what visitors type into the tools (kept in their browser, so it's there when they come back).
+  const STORE_PREFIX = 'drillbit-wiki:';
+  function loadSaved(key, fallback) {
+    try { const v = localStorage.getItem(STORE_PREFIX + key); return v == null ? fallback : JSON.parse(v); }
+    catch (e) { return fallback; }
+  }
+  function saveValue(key, value) {
+    try { localStorage.setItem(STORE_PREFIX + key, JSON.stringify(value)); } catch (e) { /* storage blocked: just don't remember */ }
+  }
+
   const pct = (p) => p >= 0.9995 ? '100%' : p < 0.0005 ? '<0.1%' : `${(p * 100).toFixed(p < 0.1 ? 2 : 1)}%`;
 
   const sciNumber = (n) => n < 1e6 ? n.toLocaleString('en-US') : n.toExponential(2).replace('e+', 'e');
@@ -354,7 +364,9 @@
         </table>
         <p class="muted rb-odds-note">Chance per rebirth = the chance of getting the item at least once from your ${slots} roll slot${slots === 1 ? '' : 's'}. Avg. rebirths per copy: multiply by how many you want (for 3 copies, times 3).</p>`;
     }
-    slotsInput.addEventListener('input', () => update());
+    input.value = loadSaved('rebirth-life', '1');
+    slotsInput.value = loadSaved('rebirth-slots', '1');
+    slotsInput.addEventListener('input', () => { saveValue('rebirth-slots', slotsInput.value); update(); });
     let groups = null;
 
     const lifeOf = (it) => parseInt((it.extraInfo || {})['Rebirth Life'], 10);
@@ -395,7 +407,7 @@
       drawItems(life);
       drawOdds(life);
     }
-    input.addEventListener('input', update);
+    input.addEventListener('input', () => { saveValue('rebirth-life', input.value); update(); });
     update();
 
     loadItems().then(() => {
@@ -611,7 +623,8 @@
   }
 
   // ---- Index page ----
-  const indexState = { q: '', type: '', tier: '', buy: '', legacy: '', sort: 'game' };
+  const INDEX_DEFAULTS = { q: '', type: '', tier: '', buy: '', legacy: '', sort: 'game' };
+  const indexState = Object.assign({}, INDEX_DEFAULTS, loadSaved('index-filters', {}));
   let indexScrollY = 0;   // where the Index was scrolled to before opening an item
 
   function renderIndexPage(body) {
@@ -685,11 +698,13 @@
       el.addEventListener(key === 'q' ? 'input' : 'change', () => {
         indexState[key] = el.value;
         if (key === 'type') fillTiers();
+        saveValue('index-filters', indexState);
         drawGrid();
       });
     }
     body.querySelector('.idx-reset').addEventListener('click', () => {
-      Object.assign(indexState, { q: '', type: '', tier: '', buy: '', legacy: '', sort: 'game' });
+      Object.assign(indexState, INDEX_DEFAULTS);
+      saveValue('index-filters', indexState);
       controls.q.value = ''; controls.type.value = ''; controls.buy.value = ''; controls.legacy.value = ''; controls.sort.value = 'game';
       fillTiers();
       drawGrid();
