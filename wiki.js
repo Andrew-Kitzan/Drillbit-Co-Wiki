@@ -256,7 +256,7 @@
   // ---- Rebirth page ----
   // Same formula as the game's Rebirth.GetPriceToRebirth(life): the cash needed to
   // rebirth while on this Life (taking you to the next one).
-  const REBIRTH_EARLY = { 1: 100e3, 2: 25e6, 3: 50e9, 4: 100e12, 5: 25e15, 6: 25e18, 7: 250e18 };
+  const REBIRTH_EARLY = { 1: 25e3, 2: 25e6, 3: 50e9, 4: 100e12, 5: 25e15, 6: 25e18, 7: 250e18 };
   function rebirthPrice(life) {
     if (REBIRTH_EARLY[life] !== undefined) return REBIRTH_EARLY[life];
     let price;

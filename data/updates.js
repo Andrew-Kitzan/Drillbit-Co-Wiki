@@ -19,6 +19,7 @@ window.WIKI_UPDATES = [
     highlights: [
       'Winterheart replaces Frozen Legacy (Rebirth furnace, Life 50+)',
       'Godly Stone Dropper nerfed: ore value $5B to $3.5B',
+      'First rebirth (Life 1 to 2) now costs $25K',
       'New Rebirth item: Aerosol Dropper (Life 75+, made by @crusanfrye), whose ore starts with the Frost effect',
     ],
   },
