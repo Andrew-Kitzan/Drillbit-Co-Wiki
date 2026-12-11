@@ -19,7 +19,7 @@
     "typeFields": {
       "Dropper": {
         "oreValue": "number",
-        "dropSpeed": "number (seconds between drops, as shown)",
+        "dropSpeed": "number (seconds between drops, as shown). If a drop has more than 1 ore, also put the game text in extraInfo \"Drop Rate\", e.g. \"2ore/sec\" (2 ores every second).",
         "oreSize": "number or text as shown"
       },
       "Upgrader": {
@@ -682,9 +682,10 @@
       "description": "Ore starts with the Frost effect.",
       "icon": "icons/items/aerosol-dropper.png",
       "oreValue": 250000000000,
-      "dropSpeed": 2,
+      "dropSpeed": 1,
       "oreSize": 1,
       "extraInfo": {
+        "Drop Rate": "2ore/sec",
         "Rebirth Life": "75+"
       },
       "buyable": false,

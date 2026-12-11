@@ -120,7 +120,9 @@
     const add = (label, value) => { if (value !== null && value !== undefined && value !== '') stats.push([label, value]); };
     if (it.type === 'Dropper') {
       add('Ore Value', it.oreValue != null ? money(it.oreValue) : null);
-      add('Drop Rate', extra['Drop Rate'] || (it.dropSpeed != null ? `1 ore / ${it.dropSpeed} sec` : null));
+      // The game shows "2ore/3sec": ores per drop / seconds between drops ("2ore/sec" = 2 ores every second).
+      add('Drop Rate', extra['Drop Rate'] ? extra['Drop Rate'].replace(/(\d+)\s*ore\s*\/\s*([\d.]*)\s*sec/i, (m, n, t) => `${n} ore / ${t || 1} sec`)
+        : (it.dropSpeed != null ? `1 ore / ${it.dropSpeed} sec` : null));
       add('Ore Size', it.oreSize);
     } else if (it.type === 'Upgrader') {
       add('Multiplier', it.multi != null ? `x${it.multi}` : null);
