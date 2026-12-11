@@ -548,10 +548,12 @@
         ? '<span class="p2w-status is-yes">Obtainable</span>'
         : '<span class="p2w-status is-no">Unobtainable</span>';
       const givesCell = (p) => `<div class="p2w-gives">${p.gives.map((g) => {
-        if (typeof g === 'string') {
-          const it = byName.get(g);
-          if (!it) return `<span class="p2w-give">${escapeHtml(g)}</span>`;
-          return `<a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}"><img src="${escapeHtml(it.icon)}" alt="" width="36" height="36" style="${tierStyle(it.rarity)}" />${escapeHtml(it.name)}</a>`;
+        if (typeof g === 'string' || g.item) {
+          const name = typeof g === 'string' ? g : g.item;
+          const count = g.count ? `<strong>${escapeHtml(g.count)}x</strong> ` : '';
+          const it = byName.get(name);
+          if (!it) return `<span class="p2w-give">${count}${escapeHtml(name)}</span>`;
+          return `<a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}"><img src="${escapeHtml(it.icon)}" alt="" width="36" height="36" style="${tierStyle(it.rarity)}" /><span>${count}${escapeHtml(it.name)}</span></a>`;
         }
         return `<span class="p2w-give">${g.icon ? `<img class="p2w-give-icon" src="${escapeHtml(g.icon)}" alt="" width="36" height="36" />` : ''}<span>${g.amount ? `<strong>${escapeHtml(g.amount)}</strong> ` : ''}${escapeHtml(g.text)}</span></span>`;
       }).join('')}</div>`;
