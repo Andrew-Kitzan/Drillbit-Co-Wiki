@@ -686,7 +686,8 @@
       "oreSize": 1,
       "extraInfo": {
         "Drop Rate": "2ore/sec",
-        "Rebirth Life": "75+"
+        "Rebirth Life": "75+",
+        "Created by": "@crusanfrye"
       },
       "buyable": false,
       "legacy": false,
@@ -1847,6 +1848,65 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Created by": "@C0nitex"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": null
+    },
+    {
+      "name": "Enchanted Falls",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "6x5",
+      "description": "Multiplies ore value by 3x up to 3 times and applies a random Effect. Will not apply Frost to burning ore or Fire to frozen ore.",
+      "icon": "icons/items/enchanted-falls.png",
+      "multi": 3,
+      "additive": null,
+      "maxUpgrades": 3,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "obtain": null,
+      "allEffects": true
+    },
+    {
+      "name": "Diamondgate Archway",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "6x3",
+      "description": "Multiplies ore value by 2x, or 6x for ore from the Diamond Dropper.",
+      "icon": "icons/items/diamondgate-archway.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 10000000000000000000000,
+      "maxOreValue": 50000000000000000000000000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@crusanfrye"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": null
+    },
+    {
+      "name": "Plasma Turbine",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "6x5",
+      "description": "Multiplies ore value by 25x once and applies the Frost effect.",
+      "icon": "icons/items/plasma-turbine.png",
+      "multi": 25,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@crusanfrye"
       },
       "buyable": false,
       "legacy": false,
