@@ -2436,7 +2436,6 @@
       "icon": "icons/items/winterheart.png",
       "multi": 65,
       "extraInfo": {
-        "Created by": "@arabswordsman534",
         "Rebirth Life": "50+"
       },
       "buyable": false,
