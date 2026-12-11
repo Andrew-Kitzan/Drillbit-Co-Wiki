@@ -15,10 +15,11 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-11',
-    title: 'Winterheart and Godly Stone Dropper',
+    title: 'Aerosol Dropper, Winterheart and more',
     highlights: [
       'Winterheart replaces Frozen Legacy (Rebirth furnace, Life 50+)',
       'Godly Stone Dropper nerfed: ore value $5B to $3.5B',
+      'New Rebirth item: Aerosol Dropper (Life 75+), whose ore starts with the Frost effect',
     ],
   },
   {

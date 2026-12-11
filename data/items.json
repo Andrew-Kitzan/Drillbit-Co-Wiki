@@ -675,6 +675,23 @@
       "obtain": "Rebirthing, from Life 20 onward."
     },
     {
+      "name": "Aerosol Dropper",
+      "type": "Dropper",
+      "rarity": "Rebirth",
+      "size": "4x4",
+      "description": "Ore starts with the Frost effect.",
+      "icon": "icons/items/aerosol-dropper.png",
+      "oreValue": 250000000000,
+      "dropSpeed": 2,
+      "oreSize": 1,
+      "extraInfo": {
+        "Rebirth Life": "75+"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Rebirthing, from Life 75 onward."
+    },
+    {
       "name": "Godly Stone Dropper",
       "type": "Dropper",
       "rarity": "Collectible",
