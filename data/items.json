@@ -681,7 +681,7 @@
       "size": "3x3",
       "description": "You unlocked this for rebirthing in OG Drillbit!",
       "icon": "icons/items/godly-stone-dropper.png",
-      "oreValue": 5000000000,
+      "oreValue": 3500000000,
       "dropSpeed": 1,
       "oreSize": 2,
       "extraInfo": {},

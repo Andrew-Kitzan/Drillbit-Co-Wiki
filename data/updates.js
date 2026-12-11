@@ -15,9 +15,10 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-11',
-    title: 'Winterheart',
+    title: 'Winterheart and Godly Stone Dropper',
     highlights: [
       'Winterheart replaces Frozen Legacy (Rebirth furnace, Life 50+)',
+      'Godly Stone Dropper nerfed: ore value $5B to $3.5B',
     ],
   },
   {
