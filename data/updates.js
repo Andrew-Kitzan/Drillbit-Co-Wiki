@@ -4,12 +4,36 @@
 // opened straight from disk, where browsers block fetch().
 
 window.GAME_UPDATES = [
-  // {
-  //   version: 'v1.0',
-  //   date: '2026-12-01',
-  //   title: 'Release',
-  //   highlights: ['First public release'],
-  // },
+  {
+    version: 'v2.0.1',
+    date: '2026-12-12',
+    title: 'Release fixes and suggestions',
+    highlights: [
+      'Clockwork Upgrader nerfed from 4x to 2x, and it works now',
+      'Autumn Twister nerfed from 4x to 2.75x',
+      'Rebirths are now seeded: rejoining no longer gives a new rebirth item',
+      'Rare rolls can\'t be skipped any more (the full animation plays)',
+      'Ore Slump\'s conveyor works now, and console players no longer select the wrong item',
+      'Build Mode on PC shows a label for advanced actions, and 3 more Tobu songs were added',
+    ],
+  },
+  {
+    version: 'v2.0.0',
+    date: '2026-12-11',
+    title: 'Drillbit 2.0 launch',
+    highlights: [
+      'Data reset, with Legacy Rewards for past players (Aether Gate, Godly Stone Dropper, Clockwork Upgrader, Legacy Trophy)',
+      'New: Rebirth Rolls (two options each rebirth), Crafting and the Index',
+      'New items: 2 Shop, 4 Rebirth, 8 Craftable, 2 Secret, the Fall Manor (Limited) and lots of decorations',
+      'Global goal: reach 10K Global Rebirths to unlock Crafting. Everyone who plays this update gets the Cupcake-inator',
+      'Fall-themed map, a rewritten game, a new UI and item icons, and remappable keybinds on PC and console',
+      'Build Mode: box select (Ctrl on PC), undo/redo, upgraders can be placed over each other, and up to 3 saved layouts per base',
+      'Boxes replaced by Regular, Unreal and Magnificent crates; plot size upgrades are now permanent',
+      'Lower rebirth prices at early Lives, plus many dropper and upgrader balance changes',
+      'Removed: XP, Research, Rebirth Rerolls, Cell Furnaces and Tole Tole mode',
+      'Premium: new Fall Set, cheaper game passes, Crate Storms in the shop and Global Gifting',
+    ],
+  },
 ];
 
 window.WIKI_UPDATES = [
