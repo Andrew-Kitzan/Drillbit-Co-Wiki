@@ -5,6 +5,22 @@
 
 window.GAME_UPDATES = [
   {
+    version: 'v2.0.2',
+    date: '2026-12-13',
+    title: 'Layouts and more bug fixes',
+    highlights: [
+      'Renewable Refiner nerfed from 10x to 5x (cloned ore: 5x to 2.5x)',
+      'Magnificent Crate buffed from a 1% to a 5% chance per rebirth',
+      'New setting to stay in placement when you run out of an item',
+      '\'+1 Rebirth Item\' renamed \'+1 Rebirth Slot\' in the shop',
+      'Cash/sec is now an average over the last 10 seconds',
+      'Map tweaked ahead of the Winter Update, and the Index is now shown on your plot',
+      'Cupcake-inator is given to everyone who plays until the next big update',
+      'Hoarded Treasure is now given to private server owners (join your private server to claim it)',
+      'Chat [MVP] tag, name colours that match your plot, and auto-rejoin keeps you playing',
+    ],
+  },
+  {
     version: 'v2.0.1',
     date: '2026-12-12',
     title: 'Release fixes and suggestions',
@@ -41,7 +57,7 @@ window.WIKI_UPDATES = [
     date: '2026-12-13',
     title: 'Patch notes and v2.0.1 nerfs',
     highlights: [
-      'Game Updates now lists the v2.0.0 launch and the v2.0.1 patch',
+      'Game Updates now lists the v2.0.0 launch and the v2.0.1 and v2.0.2 patches',
       'Clockwork Upgrader is now 2x and Autumn Twister 2.75x (v2.0.1 nerfs)',
     ],
   },
