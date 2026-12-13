@@ -38,6 +38,14 @@ window.GAME_UPDATES = [
 
 window.WIKI_UPDATES = [
   {
+    date: '2026-12-13',
+    title: 'Patch notes and v2.0.1 nerfs',
+    highlights: [
+      'Game Updates now lists the v2.0.0 launch and the v2.0.1 patch',
+      'Clockwork Upgrader is now 2x and Autumn Twister 2.75x (v2.0.1 nerfs)',
+    ],
+  },
+  {
     date: '2026-12-11',
     title: 'Aerosol Dropper, Winterheart and more',
     highlights: [
