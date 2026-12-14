@@ -694,6 +694,21 @@
       "obtain": "Rebirthing, from Life 75 onward."
     },
     {
+      "name": "Colossal Stone Dropper",
+      "type": "Dropper",
+      "rarity": "Rebirth",
+      "size": "6x5",
+      "description": "You unlocked this for rebirthing with only a Stone Dropper",
+      "icon": "icons/items/colossal-stone-dropper.png",
+      "oreValue": 250000000000,
+      "dropSpeed": 1,
+      "oreSize": 2.2,
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Secret challenge: rebirth in a Life where you only use a Stone Dropper."
+    },
+    {
       "name": "Godly Stone Dropper",
       "type": "Dropper",
       "rarity": "Collectible",

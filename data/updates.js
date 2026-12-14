@@ -70,6 +70,7 @@ window.WIKI_UPDATES = [
       'Game Updates now lists the v2.0.0 launch and the v2.0.1, v2.0.2 and v2.0.3 patches',
       'Clockwork Upgrader is now 2x and Autumn Twister 2.75x (v2.0.1 nerfs)',
       'v2.0.2 changes: Renewable Refiner is now 5x (2.5x for cloned ore), Magnificent Crates are a 5% chance per rebirth, and Cupcake-inator and Hoarded Treasure have updated how-to-get notes',
+      'New item: Colossal Stone Dropper, the reward for the secret Stone Dropper challenge',
     ],
   },
   {
