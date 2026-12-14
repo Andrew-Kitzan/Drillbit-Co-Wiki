@@ -9,11 +9,12 @@ window.GAME_UPDATES = [
     date: '2026-12-13',
     title: 'Layouts and more bug fixes',
     highlights: [
+      'Layouts and base sharing added',
+      'Rebirth cooldown cut from 60 to 20 seconds',
       'Renewable Refiner nerfed from 10x to 5x (cloned ore: 5x to 2.5x)',
       'Magnificent Crate buffed from a 1% to a 5% chance per rebirth',
-      'New setting to stay in placement when you run out of an item',
+      'New setting to stay in placement when you run out of an item, and Build Mode scales up on bigger screens',
       '\'+1 Rebirth Item\' renamed \'+1 Rebirth Slot\' in the shop',
-      'Cash/sec is now an average over the last 10 seconds',
       'Map tweaked ahead of the Winter Update, and the Index is now shown on your plot',
       'Cupcake-inator is given to everyone who plays until the next big update',
       'Hoarded Treasure is now given to private server owners (join your private server to claim it)',
@@ -59,6 +60,7 @@ window.WIKI_UPDATES = [
     highlights: [
       'Game Updates now lists the v2.0.0 launch and the v2.0.1 and v2.0.2 patches',
       'Clockwork Upgrader is now 2x and Autumn Twister 2.75x (v2.0.1 nerfs)',
+      'v2.0.2 changes: Renewable Refiner is now 5x (2.5x for cloned ore), Magnificent Crates are a 5% chance per rebirth, and Cupcake-inator and Hoarded Treasure have updated how-to-get notes',
     ],
   },
   {

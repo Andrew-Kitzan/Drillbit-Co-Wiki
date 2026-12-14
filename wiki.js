@@ -468,7 +468,7 @@
       <h3 class="wiki-section-heading">How to get crates</h3>
       <ul class="crate-list">
         <li><strong>Buy them with crystals:</strong> Basic Crates cost 30 crystals and Unreal Crates cost 60 crystals.</li>
-        <li><strong>Rebirthing</strong> also gives crates. Basic Crates are the most common, Unreal Crates are next, and Magnificent Crates are the rarest. Magnificent Crates <strong>only</strong> come from rebirthing.</li>
+        <li><strong>Rebirthing</strong> also gives crates. Basic Crates are the most common, Unreal Crates are next, and Magnificent Crates are the rarest (a 5% chance each rebirth). Magnificent Crates <strong>only</strong> come from rebirthing.</li>
         <li><strong>Crate storms</strong> can be bought with Robux. See the <a href="#/p2w">P2W page</a>.</li>
       </ul>
       <h3 class="wiki-section-heading">Crate odds</h3>

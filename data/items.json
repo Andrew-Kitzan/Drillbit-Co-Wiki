@@ -1398,7 +1398,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": "Given to players who own a private server."
+      "obtain": "Given to players who own a private server. Join your private server to claim it."
     },
     {
       "name": "Bling Upgrader",
@@ -2127,9 +2127,9 @@
       "type": "Upgrader",
       "rarity": "Rebirth",
       "size": "6x4",
-      "description": "Multiplies ore value by 10x, or 5x for cloned ore.",
+      "description": null,
       "icon": "icons/items/renewable-refiner.png",
-      "multi": 10,
+      "multi": 5,
       "additive": null,
       "maxUpgrades": 1,
       "minOreValue": null,
@@ -2137,6 +2137,7 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@pnmpki",
+        "Cloned Ore": "Multiplied by 2.5x instead of 5x",
         "Rebirth Life": "40+"
       },
       "buyable": false,
@@ -2279,7 +2280,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": "Given to players who played after the release."
+      "obtain": "Given to everyone who plays before the next big update."
     },
     {
       "name": "Aether Gate",
