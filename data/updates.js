@@ -5,6 +5,15 @@
 
 window.GAME_UPDATES = [
   {
+    version: 'v2.0.3',
+    date: '2026-12-13',
+    title: 'Secret challenge',
+    highlights: [
+      'Added a secret challenge: try rebirthing in a life where you only use a Stone Dropper (a test for Index achievements and challenges, coming later this week)',
+      'Your name in chat now matches your team/dropper colour',
+    ],
+  },
+  {
     version: 'v2.0.2',
     date: '2026-12-13',
     title: 'Layouts and more bug fixes',
@@ -58,7 +67,7 @@ window.WIKI_UPDATES = [
     date: '2026-12-13',
     title: 'Patch notes and v2.0.1 nerfs',
     highlights: [
-      'Game Updates now lists the v2.0.0 launch and the v2.0.1 and v2.0.2 patches',
+      'Game Updates now lists the v2.0.0 launch and the v2.0.1, v2.0.2 and v2.0.3 patches',
       'Clockwork Upgrader is now 2x and Autumn Twister 2.75x (v2.0.1 nerfs)',
       'v2.0.2 changes: Renewable Refiner is now 5x (2.5x for cloned ore), Magnificent Crates are a 5% chance per rebirth, and Cupcake-inator and Hoarded Treasure have updated how-to-get notes',
     ],
