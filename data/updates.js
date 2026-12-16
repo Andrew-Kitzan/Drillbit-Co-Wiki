@@ -86,6 +86,13 @@ window.GAME_UPDATES = [
 
 window.WIKI_UPDATES = [
   {
+    date: '2026-12-16',
+    title: 'MPA page fix',
+    highlights: [
+      'MPA page: Incremental Upgrader and Mystical Falls now count every copy you place. The 2nd use counts 2 of them, with their total multi and total space',
+    ],
+  },
+  {
     date: '2026-12-15',
     title: 'Crafting page, MPA page and Random Page button',
     highlights: [

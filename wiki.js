@@ -588,14 +588,24 @@
     return ITEMS.filter((it) => it.type === 'Upgrader' && it.size).flatMap((it) => {
       const [width, length] = it.size.split('x').map(Number);
       const tiles = (size) => size.split('x').reduce((a, b) => a * b, 1);
-      const seconds = it.conveyorSpeed ? (length * STUDS_PER_TILE) / it.conveyorSpeed : null;
       const cases = it.multiCases || (it.multi ? [{ multi: it.multi }] : []);
-      return cases.map((c) => ({ ...c, area: width * length + (c.needsSize ? tiles(c.needsSize) : 0) })).map((c) => ({
-        it, when: c.when || '', needsSize: c.needsSize, name: it.name, multi: c.multi, length, area: c.area, speed: it.conveyorSpeed || null, seconds,
-        mpu: c.multi ** (1 / length),
-        mpa: c.multi ** (1 / c.area),
-        mps: seconds ? c.multi ** (1 / seconds) : null,
-      }));
+      return cases.map((c) => {
+        // "use: 2" means the 2nd copy an ore goes through: count 2 of them placed in a row,
+        // with their total multi, length, area and time.
+        const placed = c.use || 1;
+        const steps = c.use ? cases.filter((o) => o.use && o.use <= c.use).map((o) => o.multi) : [c.multi];
+        const multi = steps.reduce((a, b) => a * b, 1);
+        const totalLength = length * placed;
+        const area = width * length * placed + (c.needsSize ? tiles(c.needsSize) : 0);
+        const seconds = it.conveyorSpeed ? (totalLength * STUDS_PER_TILE) / it.conveyorSpeed : null;
+        return {
+          it, when: c.use ? `${placed} placed` : c.when || '', needsSize: c.needsSize, name: it.name, multi, steps, placed,
+          length: totalLength, area, speed: it.conveyorSpeed || null, seconds,
+          mpu: multi ** (1 / totalLength),
+          mpa: multi ** (1 / area),
+          mps: seconds ? multi ** (1 / seconds) : null,
+        };
+      });
     });
   }
 
@@ -613,7 +623,7 @@
           </tbody>
         </table>
       </div>
-      <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA.</p>
+      <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. If the multi changes with each use (Incremental Upgrader and Mystical Falls), each row counts that many placed in a row, with their total multi, length, area and time. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA.</p>
       <div class="mpa-list"><p class="muted">Loading upgraders...</p></div>`;
     const wrap = body.querySelector('.mpa-list');
     loadItems().then(() => {
@@ -642,7 +652,7 @@
                 <td><a class="item-link" href="#/item/${r.it.slug}" data-slug="${r.it.slug}">
                   <img src="${escapeHtml(r.it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(r.it.rarity)}" />
                   <span>${escapeHtml(r.name)}</span></a>${r.when ? `<div class="mpa-when">${escapeHtml(r.when)}</div>` : ''}</td>
-                <td>x${r.multi}</td><td>${r.it.size.replace('x', ' x ')}${r.needsSize ? `<div class="mpa-extra">+ ${r.needsSize.replace('x', ' x ')}</div>` : ''}</td>
+                <td>x${Number(r.multi.toFixed(3))}${r.steps.length > 1 ? `<div class="mpa-extra">${r.steps.join(' x ')}</div>` : ''}</td><td>${r.it.size.replace('x', ' x ')}${r.placed > 1 ? `<div class="mpa-extra">${r.placed} of them</div>` : ''}${r.needsSize ? `<div class="mpa-extra">+ ${r.needsSize.replace('x', ' x ')}</div>` : ''}</td>
                 <td>${r.speed === null ? DASH : r.speed}</td><td>${r.seconds === null ? DASH : num(r.seconds)}</td>
                 ${score(r, 'mpu')}${score(r, 'mpa')}${score(r, 'mps')}
               </tr>`).join('')}

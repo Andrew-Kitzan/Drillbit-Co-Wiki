@@ -31,7 +31,7 @@
         "minOreValue": "number",
         "maxOreValue": "number",
         "conveyorSpeed": "number",
-        "multiCases": "Optional. For upgraders whose multiplier depends on something: every multiplier from the description, as [{ \"multi\": number, \"when\": \"condition\" }] (no \"when\" = the normal multiplier). Used by the MPA page; without it the page uses \"multi\". \"needsSize\": optional size of another item it needs to work, e.g. \"2x2\"; its tiles are added to the area."
+        "multiCases": "Optional. For upgraders whose multiplier depends on something: every multiplier from the description, as [{ \"multi\": number, \"when\": \"condition\" }] (no \"when\" = the normal multiplier). Used by the MPA page; without it the page uses \"multi\". \"needsSize\": optional size of another item it needs to work, e.g. \"2x2\"; its tiles are added to the area. \"use\": 1, 2, 3... instead of \"when\" if the multiplier changes each time an ore uses one; give the multiplier of that use alone, and the page counts that many placed and totals them."
       },
       "Furnace": {
         "multi": "number from \"Process Multiplier\", e.g. 1 for x1"
@@ -909,15 +909,15 @@
       "multiCases": [
         {
           "multi": 1.1,
-          "when": "1st use"
+          "use": 1
         },
         {
           "multi": 1.25,
-          "when": "2nd use"
+          "use": 2
         },
         {
           "multi": 1.75,
-          "when": "3rd use"
+          "use": 3
         }
       ]
     },
@@ -2546,15 +2546,15 @@
       "multiCases": [
         {
           "multi": 1.1,
-          "when": "1st use"
+          "use": 1
         },
         {
           "multi": 1.25,
-          "when": "2nd use"
+          "use": 2
         },
         {
           "multi": 8,
-          "when": "3rd use"
+          "use": 3
         }
       ]
     },
