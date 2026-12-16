@@ -345,6 +345,7 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 .mpa-table th button { width: 100%; padding: 10px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
 .mpa-table th button:hover, .mpa-table th button:focus-visible { background: rgba(242,184,75,.14); outline: none; }
 .mpa-when { margin: 2px 0 0 50px; color: var(--muted); font-size: .78rem; }
+.mpa-extra { color: var(--muted); font-size: .78rem; white-space: nowrap; }
 .mpa-score { font-weight: 800; }
 .mpa-score.is-sorted { color: #8ff096; }
 .mpa-left { margin-top: 12px !important; }

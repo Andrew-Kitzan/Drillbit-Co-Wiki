@@ -90,7 +90,7 @@ window.WIKI_UPDATES = [
     date: '2026-12-15',
     title: 'Crafting page, MPA page and Random Page button',
     highlights: [
-      'New MPA page: MPU, MPA and MPS for every upgrader with a multiplier, to help you fit more into your base',
+      'New MPA page: MPU, MPA and MPS for every upgrader with a multiplier, to help you fit more into your base. The Powered Upgraders count the dropper that powers them',
       'New Crafting page (it replaces the ??? button): every recipe, with the items needed and the crystal cost',
       'All 15 Craftable items are now on the Index, and their pages show the recipe',
       'New Random Page button next to the search bar: it opens a random page, item or key term',
