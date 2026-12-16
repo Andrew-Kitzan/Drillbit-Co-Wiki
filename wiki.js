@@ -589,17 +589,19 @@
       const [width, length] = it.size.split('x').map(Number);
       const tiles = (size) => size.split('x').reduce((a, b) => a * b, 1);
       const cases = it.multiCases || (it.multi ? [{ multi: it.multi }] : []);
-      return cases.map((c) => {
-        // "use: 2" means the 2nd copy an ore goes through: count 2 of them placed in a row,
-        // with their total multi, length, area and time.
-        const placed = c.use || 1;
+      // "use: 2" means the ore's 2nd time through one. That gets two rows: 2 of them placed in a
+      // row (total multi, length, area and time), and 1 of them looped (total multi and time,
+      // but the space of one).
+      return cases.flatMap((c) => c.use > 1 ? [c, { ...c, looped: true }] : [c]).map((c) => {
+        const passes = c.use || 1;
+        const placed = c.looped ? 1 : passes;
         const steps = c.use ? cases.filter((o) => o.use && o.use <= c.use).map((o) => o.multi) : [c.multi];
         const multi = steps.reduce((a, b) => a * b, 1);
         const totalLength = length * placed;
         const area = width * length * placed + (c.needsSize ? tiles(c.needsSize) : 0);
-        const seconds = it.conveyorSpeed ? (totalLength * STUDS_PER_TILE) / it.conveyorSpeed : null;
+        const seconds = it.conveyorSpeed ? (length * passes * STUDS_PER_TILE) / it.conveyorSpeed : null;
         return {
-          it, when: c.use ? `${placed} placed` : c.when || '', needsSize: c.needsSize, name: it.name, multi, steps, placed,
+          it, when: c.looped ? `1 placed, looped (ore goes through ${passes} times)` : c.use ? `${placed} placed` : c.when || '', needsSize: c.needsSize, name: it.name, multi, steps, placed,
           length: totalLength, area, speed: it.conveyorSpeed || null, seconds,
           mpu: multi ** (1 / totalLength),
           mpa: multi ** (1 / area),
@@ -623,7 +625,7 @@
           </tbody>
         </table>
       </div>
-      <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. If the multi changes with each use (Incremental Upgrader and Mystical Falls), each row counts that many placed in a row, with their total multi, length, area and time. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA.</p>
+      <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. If the multi changes with each use (Incremental Upgrader and Mystical Falls), the "placed" rows count that many in a row, with their total multi, length, area and time. The "looped" rows send the ore through the same one again, so they only use the space of one. The conveyors you need to loop the ore back are not counted. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA.</p>
       <div class="mpa-list"><p class="muted">Loading upgraders...</p></div>`;
     const wrap = body.querySelector('.mpa-list');
     loadItems().then(() => {

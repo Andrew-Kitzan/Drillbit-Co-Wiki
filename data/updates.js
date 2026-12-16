@@ -90,6 +90,7 @@ window.WIKI_UPDATES = [
     title: 'MPA page fix',
     highlights: [
       'MPA page: Incremental Upgrader and Mystical Falls now count every copy you place. The 2nd use counts 2 of them, with their total multi and total space',
+      'MPA page: those two also have "looped" rows, for sending the ore back through the same one',
     ],
   },
   {
