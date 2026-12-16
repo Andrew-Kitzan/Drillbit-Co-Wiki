@@ -488,7 +488,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Painite Goliath",
@@ -505,7 +505,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Netrozite Dropper",
@@ -520,7 +520,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Necrocrystal Dropper",
@@ -535,7 +535,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Prismakunzite Dropper",
@@ -552,7 +552,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Firecrystal Dropper",
@@ -1752,7 +1752,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Hot Rod",
@@ -1772,7 +1772,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Plasma Reducer",
@@ -1790,7 +1790,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Recyclable Refiner",
@@ -1810,14 +1810,14 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Plas-Diamond Refiner",
       "type": "Upgrader",
       "rarity": "Craftable",
       "size": "4x4",
-      "description": null,
+      "description": "Multiplies ore value by 1.8x, or 5.4x for ore from the Diamond Dropper.",
       "icon": "icons/items/plas-diamond-refiner.png",
       "multi": 1.8,
       "additive": null,
@@ -1830,7 +1830,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Viper's Pit",
@@ -1850,7 +1850,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Crimsonsteel Causeway",
@@ -1870,7 +1870,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Enchanted Falls",
@@ -1885,10 +1885,12 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@taptap71"
+      },
       "buyable": false,
       "legacy": false,
-      "obtain": null,
+      "obtain": "Made at the Crafting station on your plot.",
       "allEffects": true
     },
     {
@@ -1909,7 +1911,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Plasma Turbine",
@@ -1929,7 +1931,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": null
+      "obtain": "Made at the Crafting station on your plot."
     },
     {
       "name": "Hacksaw",

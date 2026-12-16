@@ -70,8 +70,8 @@
   // ---------------------------------------------------------------------
   // Item data (data/items.json) for the Index page and the item pages.
   // ---------------------------------------------------------------------
-  // Tiers left out of the Index for now (Craftable comes after launch).
-  const HIDDEN_TIERS = new Set(['Craftable']);
+  // Tiers left out of the wiki, e.g. new Set(['Craftable']). None right now.
+  const HIDDEN_TIERS = new Set();
   const ITEM_TYPES = ['Dropper', 'Upgrader', 'Furnace', 'Conveyor', 'Decoration'];
   // Tier colours, taken from the item icon backgrounds in the game.
   const TIER_COLORS = {

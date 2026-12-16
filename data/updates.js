@@ -88,8 +88,9 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-15',
-    title: 'Random Page button',
+    title: 'Craftable items and Random Page button',
     highlights: [
+      'All 15 Craftable items are now on the Index, with their stats. Recipes and costs are coming next',
       'New Random Page button next to the search bar: it opens a random page, item or key term',
       'Father Time now lists Godly Stone Dropper, Clockwork Upgrader and Aether Gate',
       'Game Updates now lists v2.0.4 (Crafting) and v2.0.5 (partially released)',
