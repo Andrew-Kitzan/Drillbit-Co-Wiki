@@ -2263,8 +2263,12 @@
       "obtain": "Rebirthing, from Life 10 onward.",
       "multiCases": [
         {
+          "multi": 2,
+          "when": "Not at the ore limit (duplicates the ore, so it counts as 2x)"
+        },
+        {
           "multi": 1.25,
-          "when": "If no clone is made"
+          "when": "At the ore limit (no duplicate made)"
         }
       ]
     },
