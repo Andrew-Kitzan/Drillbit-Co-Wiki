@@ -30,7 +30,8 @@
         "maxUpgrades": "number",
         "minOreValue": "number",
         "maxOreValue": "number",
-        "conveyorSpeed": "number"
+        "conveyorSpeed": "number",
+        "multiCases": "Optional. For upgraders whose multiplier depends on something: every multiplier from the description, as [{ \"multi\": number, \"when\": \"condition\" }] (no \"when\" = the normal multiplier). Used by the MPA page; without it the page uses \"multi\"."
       },
       "Furnace": {
         "multi": "number from \"Process Multiplier\", e.g. 1 for x1"
@@ -904,7 +905,21 @@
         "currency": "cash",
         "amount": 10000,
         "display": "$10K"
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 1.1,
+          "when": "1st use"
+        },
+        {
+          "multi": 1.25,
+          "when": "2nd use"
+        },
+        {
+          "multi": 1.75,
+          "when": "3rd use"
+        }
+      ]
     },
     {
       "name": "Quad Rays Upgrader",
@@ -996,7 +1011,13 @@
         "currency": "cash",
         "amount": 1250000,
         "display": "$1.25M"
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 2,
+          "when": "Ore size 1 or less"
+        }
+      ]
     },
     {
       "name": "Waste Refiner",
@@ -1042,7 +1063,13 @@
         "currency": "cash",
         "amount": 2500000,
         "display": "$2.5M"
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 1.6,
+          "when": "Ore size 1.75 or bigger"
+        }
+      ]
     },
     {
       "name": "Solar Upgrader",
@@ -1134,7 +1161,13 @@
         "currency": "cash",
         "amount": 25000000,
         "display": "$25M"
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 2,
+          "when": "Ore size 1.7 or more"
+        }
+      ]
     },
     {
       "name": "Raised Upgrader",
@@ -1251,7 +1284,17 @@
         "currency": "cash",
         "amount": 40000000000000,
         "display": "$40T"
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 4,
+          "when": "If it is the ore's first upgrade"
+        },
+        {
+          "multi": 1.5,
+          "when": "Otherwise"
+        }
+      ]
     },
     {
       "name": "Precision Ore Scanner",
@@ -1303,7 +1346,13 @@
         "currency": "cash",
         "amount": 1400000000000000,
         "display": "$1.4qd"
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 2.2,
+          "when": "Most common outcome"
+        }
+      ]
     },
     {
       "name": "Fine Point Upgrader",
@@ -1422,7 +1471,17 @@
         "currency": "cash",
         "amount": 50000000000000000000000000,
         "display": "$50Sp"
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 1.3,
+          "when": "While powered"
+        },
+        {
+          "multi": 3.5,
+          "when": "While overcharged"
+        }
+      ]
     },
     {
       "name": "Raised Powered Upgrader",
@@ -1445,7 +1504,17 @@
         "currency": "cash",
         "amount": 500000000000000000000000000,
         "display": "$500Sp"
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 1.2,
+          "when": "While powered"
+        },
+        {
+          "multi": 3,
+          "when": "While overcharged"
+        }
+      ]
     },
     {
       "name": "Builder's Club Upgrader",
@@ -1594,7 +1663,16 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "From the old Summer event."
+      "obtain": "From the old Summer event.",
+      "multiCases": [
+        {
+          "multi": 1.6
+        },
+        {
+          "multi": 2.5,
+          "when": "With Fire"
+        }
+      ]
     },
     {
       "name": "Dog Upgrader",
@@ -1860,7 +1938,20 @@
             "count": 7
           }
         ]
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 5
+        },
+        {
+          "multi": 15,
+          "when": "With Fire or Corroded"
+        },
+        {
+          "multi": 25,
+          "when": "With Fire and Corroded"
+        }
+      ]
     },
     {
       "name": "Plasma Reducer",
@@ -1916,7 +2007,17 @@
             "count": 4
           }
         ]
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 25,
+          "when": "No effects removed"
+        },
+        {
+          "multi": 15,
+          "when": "Cloned ore, no effects removed"
+        }
+      ]
     },
     {
       "name": "Plas-Diamond Refiner",
@@ -1949,7 +2050,16 @@
             "count": 3
           }
         ]
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 1.8
+        },
+        {
+          "multi": 5.4,
+          "when": "Ore from the Diamond Dropper"
+        }
+      ]
     },
     {
       "name": "Viper's Pit",
@@ -1978,7 +2088,16 @@
             "count": 5
           }
         ]
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 3
+        },
+        {
+          "multi": 6,
+          "when": "Corroded with less than 1 second left"
+        }
+      ]
     },
     {
       "name": "Crimsonsteel Causeway",
@@ -2074,7 +2193,16 @@
             "count": 3
           }
         ]
-      }
+      },
+      "multiCases": [
+        {
+          "multi": 2
+        },
+        {
+          "multi": 6,
+          "when": "Ore from the Diamond Dropper"
+        }
+      ]
     },
     {
       "name": "Plasma Turbine",
@@ -2128,7 +2256,13 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 10 onward."
+      "obtain": "Rebirthing, from Life 10 onward.",
+      "multiCases": [
+        {
+          "multi": 1.25,
+          "when": "If no clone is made"
+        }
+      ]
     },
     {
       "name": "Prismatic Enhancer",
@@ -2189,7 +2323,16 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 7 onward."
+      "obtain": "Rebirthing, from Life 7 onward.",
+      "multiCases": [
+        {
+          "multi": 1.3
+        },
+        {
+          "multi": 3.9,
+          "when": "Ore from the Diamond Dropper"
+        }
+      ]
     },
     {
       "name": "Venomous Fang",
@@ -2210,7 +2353,16 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 20 onward."
+      "obtain": "Rebirthing, from Life 20 onward.",
+      "multiCases": [
+        {
+          "multi": 1.5
+        },
+        {
+          "multi": 2.5,
+          "when": "With Corroded"
+        }
+      ]
     },
     {
       "name": "Crimsonsteel Archway",
@@ -2317,7 +2469,20 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 50 onward."
+      "obtain": "Rebirthing, from Life 50 onward.",
+      "multiCases": [
+        {
+          "multi": 5
+        },
+        {
+          "multi": 10,
+          "when": "With Golden"
+        },
+        {
+          "multi": 25,
+          "when": "With Golden and Sparkles"
+        }
+      ]
     },
     {
       "name": "Renewable Refiner",
@@ -2339,7 +2504,16 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 40 onward."
+      "obtain": "Rebirthing, from Life 40 onward.",
+      "multiCases": [
+        {
+          "multi": 5
+        },
+        {
+          "multi": 2.5,
+          "when": "Cloned ore"
+        }
+      ]
     },
     {
       "name": "Mystical Falls",
@@ -2360,7 +2534,21 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 40 onward."
+      "obtain": "Rebirthing, from Life 40 onward.",
+      "multiCases": [
+        {
+          "multi": 1.1,
+          "when": "1st use"
+        },
+        {
+          "multi": 1.25,
+          "when": "2nd use"
+        },
+        {
+          "multi": 8,
+          "when": "3rd use"
+        }
+      ]
     },
     {
       "name": "Fossil Enhancer",
@@ -2381,7 +2569,16 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 4 onward."
+      "obtain": "Rebirthing, from Life 4 onward.",
+      "multiCases": [
+        {
+          "multi": 2
+        },
+        {
+          "multi": 4,
+          "when": "Ore with no effects"
+        }
+      ]
     },
     {
       "name": "High Throttle",
@@ -2402,7 +2599,16 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 4 onward."
+      "obtain": "Rebirthing, from Life 4 onward.",
+      "multiCases": [
+        {
+          "multi": 2
+        },
+        {
+          "multi": 4,
+          "when": "With Fire"
+        }
+      ]
     },
     {
       "name": "Snow Cap",
@@ -2442,7 +2648,13 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "From the old Summer event."
+      "obtain": "From the old Summer event.",
+      "multiCases": [
+        {
+          "multi": 1.5,
+          "when": "With Fire"
+        }
+      ]
     },
     {
       "name": "Clockwork Upgrader",

@@ -60,6 +60,7 @@
         </div>` },
     { key: 'crafting',     title: 'Crafting',     accent: '#2fa8a5', accentHover: '#8ffaf7', keywords: 'craft craftable recipe recipes ingredients requirements crystals gems',
       image: 'icons/wiki/mystery-bg.png' },
+    { key: 'mpa',          title: 'MPA',          accent: '#8a5cd6', accentHover: '#d3b5ff', keywords: 'mpu mps multi per unit area second compounding upgrader upgraders base building efficiency best' },
   ];
 
   const $ = (sel) => document.querySelector(sel);
@@ -578,6 +579,92 @@
     });
   }
 
+  // ---- MPA page ----
+  // Formulas from the owner. Sizes are in tiles ("6x5" = 6 wide, 5 long) and conveyor
+  // speed is in studs per second; one tile is 3 studs.
+  //   MPU = multi ^ (1 / length)   MPA = multi ^ (1 / area)   MPS = multi ^ (1 / seconds)
+  const STUDS_PER_TILE = 3;
+  function mpaRows() {
+    return ITEMS.filter((it) => it.type === 'Upgrader' && it.size).flatMap((it) => {
+      const [width, length] = it.size.split('x').map(Number);
+      const area = width * length;
+      const seconds = it.conveyorSpeed ? (length * STUDS_PER_TILE) / it.conveyorSpeed : null;
+      const cases = it.multiCases || (it.multi ? [{ multi: it.multi }] : []);
+      return cases.map((c) => ({
+        it, when: c.when || '', name: it.name, multi: c.multi, length, area, speed: it.conveyorSpeed || null, seconds,
+        mpu: c.multi ** (1 / length),
+        mpa: c.multi ** (1 / area),
+        mps: seconds ? c.multi ** (1 / seconds) : null,
+      }));
+    });
+  }
+
+  let mpaSort = { key: 'mpa', dir: -1 };
+  function renderMpaPage(body) {
+    body.innerHTML = `
+      <p>For late-game base building, when you are trying to fit in as much as you can. These numbers show how much multiplier each upgrader gives for the space or time it takes up. <strong>Higher is better.</strong></p>
+      <div class="item-table-wrap">
+        <table class="item-table mpa-formulas">
+          <thead><tr><th></th><th>What it is</th><th>Formula</th></tr></thead>
+          <tbody>
+            <tr><td><strong>MPU</strong></td><td>The compounding multi for one tile along the <strong>length</strong> of an upgrader.</td><td>Multi ^ (1 / Length)</td></tr>
+            <tr><td><strong>MPA</strong></td><td>The compounding multi for one tile of the <strong>entire area</strong> of an upgrader.</td><td>Multi ^ (1 / Area)</td></tr>
+            <tr><td><strong>MPS</strong></td><td>The compounding multi based on <strong>how long it takes</strong> an ore to get through the upgrader.</td><td>Multi ^ (1 / Seconds)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each.</p>
+      <div class="mpa-list"><p class="muted">Loading upgraders...</p></div>`;
+    const wrap = body.querySelector('.mpa-list');
+    loadItems().then(() => {
+      const rows = mpaRows();
+      const included = new Set(rows.map((r) => r.it));
+      const left = ITEMS.filter((it) => it.type === 'Upgrader' && !included.has(it));
+      const num = (n) => String(Math.round(n * 100) / 100);
+      const cols = [
+        ['name', 'Upgrader'], ['multi', 'Multi'], ['length', 'Size (W x L)'], ['speed', 'Conveyor Speed'], ['seconds', 'Seconds'],
+        ['mpu', 'MPU'], ['mpa', 'MPA'], ['mps', 'MPS'],
+      ];
+      const score = (r, key) => `<td class="mpa-score${mpaSort.key === key ? ' is-sorted' : ''}">${r[key] === null ? '<span class="muted">NULL</span>' : r[key].toFixed(3)}</td>`;
+      function draw() {
+        const { key, dir } = mpaSort;
+        const sorted = [...rows].sort((a, b) => {
+          if (key === 'name') return dir * a.name.localeCompare(b.name);
+          if (a[key] === null || b[key] === null) return (a[key] === null) - (b[key] === null);   // NULL always last
+          return dir * (a[key] - b[key]) || a.name.localeCompare(b.name);
+        });
+        wrap.innerHTML = `
+          <p class="muted">Click a column heading to sort by it. Click an upgrader to open its page.</p>
+          <div class="item-table-wrap"><table class="item-table mpa-table">
+            <thead><tr>${cols.map(([k, label]) => `<th aria-sort="${k === key ? (dir < 0 ? 'descending' : 'ascending') : 'none'}"><button type="button" data-sort="${k}">${label}${k === key ? (dir < 0 ? ' &#9660;' : ' &#9650;') : ''}</button></th>`).join('')}</tr></thead>
+            <tbody>${sorted.map((r) => `
+              <tr>
+                <td><a class="item-link" href="#/item/${r.it.slug}" data-slug="${r.it.slug}">
+                  <img src="${escapeHtml(r.it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(r.it.rarity)}" />
+                  <span>${escapeHtml(r.name)}</span></a>${r.when ? `<div class="mpa-when">${escapeHtml(r.when)}</div>` : ''}</td>
+                <td>x${r.multi}</td><td>${r.it.size.replace('x', ' x ')}</td>
+                <td>${r.speed === null ? DASH : r.speed}</td><td>${r.seconds === null ? DASH : num(r.seconds)}</td>
+                ${score(r, 'mpu')}${score(r, 'mpa')}${score(r, 'mps')}
+              </tr>`).join('')}
+            </tbody>
+          </table></div>
+          ${left.length ? `<p class="muted mpa-left">Not listed, because they have no set multiplier: ${left.map((it) => escapeHtml(it.name)).join(', ')}.</p>` : ''}`;
+      }
+      draw();
+      wrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-sort]');
+        if (!btn) return;
+        const key = btn.dataset.sort;
+        mpaSort = { key, dir: mpaSort.key === key ? -mpaSort.dir : (key === 'name' ? 1 : -1) };
+        draw();
+        wrap.querySelector(`[data-sort="${key}"]`).focus();
+      });
+      wireCardGrid(wrap, currentKey());
+    }).catch(() => {
+      wrap.innerHTML = '<p class="muted">The upgraders could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+    });
+  }
+
   // ---- P2W page ----
   function renderP2WPage(body) {
     body.innerHTML = `
@@ -639,6 +726,7 @@
   const PAGE_RENDERERS = {
     p2w: renderP2WPage,
     crafting: renderCraftingPage,
+    mpa: renderMpaPage,
     crates: renderCratesPage,
     abbreviations: renderAbbreviationsPage,
     rebirth: renderRebirthPage,

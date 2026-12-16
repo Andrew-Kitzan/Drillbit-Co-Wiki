@@ -336,3 +336,15 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 /* ---- Crafting ---- */
 .craft-cost { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; white-space: nowrap; vertical-align: middle; }
 .item-recipe p { margin: 12px 0 0; }
+
+/* ---- MPA page ---- */
+.item-table.mpa-formulas td:first-child { min-width: 60px; color: var(--accent); }
+.mpa-formulas td:last-child { white-space: nowrap; font-weight: 800; }
+.mpa-list { margin-top: 18px; }
+.mpa-table th { padding: 0; }
+.mpa-table th button { width: 100%; padding: 10px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
+.mpa-table th button:hover, .mpa-table th button:focus-visible { background: rgba(242,184,75,.14); outline: none; }
+.mpa-when { margin: 2px 0 0 50px; color: var(--muted); font-size: .78rem; }
+.mpa-score { font-weight: 800; }
+.mpa-score.is-sorted { color: #8ff096; }
+.mpa-left { margin-top: 12px !important; }
