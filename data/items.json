@@ -15,7 +15,8 @@
       "obtain": "How the item is (or was) obtained, in plain words. null if not filled in yet.",
       "allEffects": "Optional. true if the item can give an ore any effect (its page then lists every effect).",
       "effects": "Optional. Effects the item gives that its description doesn't name, e.g. [\"Derpy\"]. Shown on its page.",
-      "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200uC\" }. Left out when the item cannot be bought or is free."
+      "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200uC\" }. Left out when the item cannot be bought or is free.",
+      "recipe": "Only Craftable items. { \"crystals\": crafting cost in crystals, \"needs\": [{ \"item\": exact item name, \"count\": number }] }. Shown on the Crafting page and the item's page."
     },
     "typeFields": {
       "Dropper": {
@@ -488,7 +489,20 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 600,
+        "needs": [
+          {
+            "item": "Plasma Upgrader",
+            "count": 2
+          },
+          {
+            "item": "Firecrystal Dropper",
+            "count": 2
+          }
+        ]
+      }
     },
     {
       "name": "Painite Goliath",
@@ -505,7 +519,16 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 8700,
+        "needs": [
+          {
+            "item": "Painite Dropper",
+            "count": 5
+          }
+        ]
+      }
     },
     {
       "name": "Netrozite Dropper",
@@ -520,7 +543,24 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 15000,
+        "needs": [
+          {
+            "item": "Prismakunzite Dropper",
+            "count": 4
+          },
+          {
+            "item": "Necrocrystal Dropper",
+            "count": 4
+          },
+          {
+            "item": "Painite Goliath",
+            "count": 4
+          }
+        ]
+      }
     },
     {
       "name": "Necrocrystal Dropper",
@@ -535,7 +575,20 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 4800,
+        "needs": [
+          {
+            "item": "Necrotite Dropper",
+            "count": 3
+          },
+          {
+            "item": "Firecrystal Dropper",
+            "count": 3
+          }
+        ]
+      }
     },
     {
       "name": "Prismakunzite Dropper",
@@ -552,7 +605,20 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 2000,
+        "needs": [
+          {
+            "item": "Prismatic Enhancer",
+            "count": 3
+          },
+          {
+            "item": "Kunzite Dropper",
+            "count": 3
+          }
+        ]
+      }
     },
     {
       "name": "Firecrystal Dropper",
@@ -1752,7 +1818,20 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 3200,
+        "needs": [
+          {
+            "item": "Toxic Wasteland",
+            "count": 4
+          },
+          {
+            "item": "Prismatic Enhancer",
+            "count": 3
+          }
+        ]
+      }
     },
     {
       "name": "Hot Rod",
@@ -1772,7 +1851,16 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 2200,
+        "needs": [
+          {
+            "item": "High Throttle",
+            "count": 7
+          }
+        ]
+      }
     },
     {
       "name": "Plasma Reducer",
@@ -1790,7 +1878,16 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 400,
+        "needs": [
+          {
+            "item": "Plasma Upgrader",
+            "count": 3
+          }
+        ]
+      }
     },
     {
       "name": "Recyclable Refiner",
@@ -1810,7 +1907,16 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 5300,
+        "needs": [
+          {
+            "item": "Renewable Refiner",
+            "count": 4
+          }
+        ]
+      }
     },
     {
       "name": "Plas-Diamond Refiner",
@@ -1830,7 +1936,20 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 1400,
+        "needs": [
+          {
+            "item": "Plasma Upgrader",
+            "count": 3
+          },
+          {
+            "item": "Diamond Refiner",
+            "count": 3
+          }
+        ]
+      }
     },
     {
       "name": "Viper's Pit",
@@ -1850,7 +1969,16 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 4300,
+        "needs": [
+          {
+            "item": "Venomous Fang",
+            "count": 5
+          }
+        ]
+      }
     },
     {
       "name": "Crimsonsteel Causeway",
@@ -1870,7 +1998,16 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 5800,
+        "needs": [
+          {
+            "item": "Crimsonsteel Archway",
+            "count": 3
+          }
+        ]
+      }
     },
     {
       "name": "Enchanted Falls",
@@ -1891,7 +2028,20 @@
       "buyable": false,
       "legacy": false,
       "obtain": "Made at the Crafting station on your plot.",
-      "allEffects": true
+      "allEffects": true,
+      "recipe": {
+        "crystals": 6900,
+        "needs": [
+          {
+            "item": "Mystical Falls",
+            "count": 3
+          },
+          {
+            "item": "Enchanted Glade",
+            "count": 3
+          }
+        ]
+      }
     },
     {
       "name": "Diamondgate Archway",
@@ -1911,7 +2061,20 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 6700,
+        "needs": [
+          {
+            "item": "Diamond Refiner",
+            "count": 3
+          },
+          {
+            "item": "Crimsonsteel Archway",
+            "count": 3
+          }
+        ]
+      }
     },
     {
       "name": "Plasma Turbine",
@@ -1931,7 +2094,20 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Made at the Crafting station on your plot."
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 10000,
+        "needs": [
+          {
+            "item": "Plasma Upgrader",
+            "count": 3
+          },
+          {
+            "item": "Aerosol Dropper",
+            "count": 3
+          }
+        ]
+      }
     },
     {
       "name": "Hacksaw",

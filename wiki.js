@@ -58,9 +58,8 @@
         <div id="father-time-items">
           ${FATHER_TIME_ITEMS.map(([title, names]) => `<h4 class="ft-group-title">${title}</h4><ul>${names.map((n) => `<li>${n}</li>`).join('')}</ul>`).join('')}
         </div>` },
-    { key: 'mystery',      title: '???',          accent: '#6b7480', accentHover: '#e7f0f3', keywords: 'secret mystery hidden question marks',
-      image: 'icons/wiki/mystery-bg.png',
-      body: '<p>maybe king cube has something to do with this...</p>' },
+    { key: 'crafting',     title: 'Crafting',     accent: '#2fa8a5', accentHover: '#8ffaf7', keywords: 'craft craftable recipe recipes ingredients requirements crystals gems',
+      image: 'icons/wiki/mystery-bg.png' },
   ];
 
   const $ = (sel) => document.querySelector(sel);
@@ -541,6 +540,44 @@
     });
   }
 
+  // ---- Crafting page ----
+  // Recipes come from each Craftable item's "recipe" in data/items.json.
+  const craftCost = (r) => `<span class="craft-cost"><img src="icons/wiki/crystal-icon.png" alt="" width="22" height="22" />${r.crystals.toLocaleString('en-US')}</span>`;
+  const craftNeeds = (r) => `<div class="p2w-gives">${r.needs.map((n) => {
+    const it = ITEMS.find((i) => i.name === n.item);
+    const label = `<span><strong>${n.count}x</strong> ${escapeHtml(n.item)}</span>`;
+    return it
+      ? `<a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}"><img src="${escapeHtml(it.icon)}" alt="" width="36" height="36" style="${tierStyle(it.rarity)}" />${label}</a>`
+      : `<span class="p2w-give">${label}</span>`;
+  }).join('')}</div>`;
+
+  function renderCraftingPage(body) {
+    body.innerHTML = `
+      <p>Craft stronger items at the <strong>Crafting</strong> station on your plot. Each recipe needs other items and costs crystals.</p>
+      <div class="item-table-wrap"><p class="muted">Loading recipes...</p></div>`;
+    const wrap = body.querySelector('.item-table-wrap');
+    loadItems().then(() => {
+      const list = ITEMS.filter((it) => it.recipe).sort((a, b) => a.recipe.crystals - b.recipe.crystals);
+      wrap.innerHTML = `
+        <p class="muted">${list.length} recipes, cheapest first. Hover an item for a quick look, or click it to open its page.</p>
+        <table class="item-table">
+          <thead><tr><th>Item</th><th>Items needed</th><th>Crystal cost</th></tr></thead>
+          <tbody>${list.map((it) => `
+            <tr>
+              <td><a class="item-link" href="#/item/${it.slug}" data-slug="${it.slug}">
+                <img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(it.rarity)}" />
+                <span>${escapeHtml(it.name)}</span></a></td>
+              <td>${craftNeeds(it.recipe)}</td>
+              <td>${craftCost(it.recipe)}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>`;
+      wireCardGrid(wrap, currentKey());
+    }).catch(() => {
+      wrap.innerHTML = '<p class="muted">The recipes could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+    });
+  }
+
   // ---- P2W page ----
   function renderP2WPage(body) {
     body.innerHTML = `
@@ -601,6 +638,7 @@
 
   const PAGE_RENDERERS = {
     p2w: renderP2WPage,
+    crafting: renderCraftingPage,
     crates: renderCratesPage,
     abbreviations: renderAbbreviationsPage,
     rebirth: renderRebirthPage,
@@ -806,6 +844,7 @@
           </div>
         </div>
         ${it.obtain ? `<h3 class="wiki-section-heading">How to get</h3><p class="item-desc">${escapeHtml(it.obtain)}</p>` : ''}
+        ${it.recipe ? `<h3 class="wiki-section-heading">Recipe</h3><div class="item-recipe">${craftNeeds(it.recipe)}<p>Crafting cost: ${craftCost(it.recipe)}</p></div>` : ''}
         ${it.description ? `<h3 class="wiki-section-heading">Description</h3><p class="item-desc">${escapeHtml(it.description)}</p>` : ''}
         ${(() => {
           const effects = itemEffects(it);

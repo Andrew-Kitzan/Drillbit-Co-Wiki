@@ -18,6 +18,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
   - `FATHER_TIME_ITEMS` is the list shown on the Father Time page.
   - The Index page (`#/index`) and item pages (`#/item/<slug>`) are built from `data/items.json`. `HIDDEN_TIERS` lists tiers to leave out (none right now); `TIER_COLORS` sets each tier's colour.
   - Routing is `#/<key>`. Moving between pages replaces the history entry, so Back always returns home. The "← Back" button: anything opened from the search bar goes back to Navigate; an item opened from a page (Index, Father Time, ...) goes back to that page.
+  - The Crafting page (`#/crafting`) is built from each Craftable item's `recipe` in `data/items.json`.
 - `styles.css`: all styling. The gold `--accent` colour is set at the top.
 - `data/updates.js`: the Game Updates and Wiki & Tools Updates lists on the home page, newest first. Only one entry per day: add to that day's entry rather than adding a second.
 - `data/items.json`: item data. Its `_readme` block explains the format.
@@ -28,7 +29,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 
 ## Conventions
 
-- Navigate buttons: Index, P2W, Rebirth, Crates, Abbreviations, Father Time, ???. The ??? button stays last.
+- Navigate buttons: Index, P2W, Rebirth, Crates, Abbreviations, Father Time, Crafting (it replaced the ??? button).
 - Decorations and Conveyor have no button (`searchOnly: true` in `WIKI_PAGES`); their pages are reached through the search bar.
 - To give a button a picture, put it in `icons/wiki/` and set `image` on its `WIKI_PAGES` entry.
 - Item tiers: Shop, Rebirth, Secret, Limited, Premium, **Collectible** (spelled this way, as in the game), Craftable.
