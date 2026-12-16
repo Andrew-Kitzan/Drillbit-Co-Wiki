@@ -8,6 +8,7 @@
   //   accent    - tile border colour; accentHover - hover outline colour
   //   image     - optional tile background, e.g. 'icons/wiki/drills-bg.png'
   //   imageFit  - 'label-bottom' puts the title at the bottom so it doesn't cover text in the picture
+  //   imageSize, imagePosition - zoom in on part of the picture (CSS background-size / background-position)
   //   keywords  - extra words the search box should match
   //   body      - page HTML (leave empty for a "coming soon" placeholder)
   // These categories are placeholders: rename, add or remove freely.
@@ -46,7 +47,7 @@
       image: 'icons/wiki/abbreviations-bg.svg', imageFit: 'label-bottom' },
     { key: 'father-time',  title: 'Father Time',  accent: '#a08a6a', accentHover: '#f3e6cf',
       keywords: 'escrow revamp old items unlock life 10 secret collectible limited premium exotic ' + FATHER_TIME_NAMES.join(' '),
-      image: 'icons/wiki/father-time-bg.webp',
+      image: 'icons/wiki/father-time-bg.webp', imageFit: 'label-bottom', imageSize: '162%', imagePosition: '54% 46%',
       body: `
         <p><strong>Father Time</strong> is an escrow system that holds onto your items from before the revamp.</p>
         <p>He holds any prior <strong>Secret</strong>, <strong>Collectible</strong>, <strong>Limited</strong>, <strong>Premium</strong> and <strong>Exotic</strong> tier items.</p>
@@ -816,6 +817,8 @@
     if (page.accentHover) tile.style.setProperty('--tile-accent-hover', page.accentHover);
     if (page.image) tile.style.backgroundImage = `url('${page.image}')`;
     if (page.imageFit === 'label-bottom') tile.classList.add('is-label-bottom');
+    if (page.imageSize) tile.style.backgroundSize = page.imageSize;
+    if (page.imagePosition) tile.style.backgroundPosition = page.imagePosition;
     tile.innerHTML = `<span>${escapeHtml(page.title)}</span>`;
     tile.addEventListener('click', () => navigate(page.key));
     grid.appendChild(tile);

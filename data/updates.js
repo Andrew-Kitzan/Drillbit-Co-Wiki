@@ -94,6 +94,7 @@ window.WIKI_UPDATES = [
       'Father Time now lists Godly Stone Dropper, Clockwork Upgrader and Aether Gate',
       'Game Updates now lists v2.0.4 (Crafting) and v2.0.5 (partially released)',
       'Colossal Stone Dropper is now $250M (v2.0.5 nerf)',
+      'New picture on the Father Time button',
     ],
   },
   {
