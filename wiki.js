@@ -174,8 +174,10 @@
 
   const tierStyle = (tier) => `--tier: ${TIER_COLORS[tier] || '#93a8b1'}`;
   const tierChip = (tier) => `<span class="item-chip item-chip-tier" style="${tierStyle(tier)}">${escapeHtml(tier)}</span>`;
-  const LEGACY_NOTE = 'Legacy item: an old P2W item that can no longer be obtained. It may come back during very limited-time events, at the dev&#39;s discretion.';
+  const LEGACY_NOTE = 'Legacy item: an old item that can no longer be obtained. Old P2W items may come back during very limited-time events, at the dev&#39;s discretion.';
+  const SEASONAL_NOTE = 'Seasonal item: it comes from a seasonal event, like Summer or Halloween.';
   const legacyChip = (it) => it.legacy ? '<span class="item-chip item-chip-legacy">Legacy</span>' : '';
+  const seasonalChip = (it) => it.seasonal ? '<span class="item-chip item-chip-seasonal">Seasonal</span>' : '';
   const buyChip = (it) => it.buyable
     ? '<span class="item-chip item-chip-buy">Can be bought</span>'
     : '<span class="item-chip item-chip-nobuy">Can&#39;t be bought</span>';
@@ -183,7 +185,7 @@
   // One item card (used on the Index and the Father Time page).
   const itemCard = (it) => `
     <a class="idx-card" href="#/item/${it.slug}" data-slug="${it.slug}" style="${tierStyle(it.rarity)}">
-      ${it.legacy ? '<span class="idx-card-badge">Legacy</span>' : ''}
+      ${it.legacy ? '<span class="idx-card-badge">Legacy</span>' : it.seasonal ? '<span class="idx-card-badge is-seasonal">Seasonal</span>' : ''}
       <img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="100" height="100" />
       <span class="idx-card-name">${escapeHtml(it.name)}</span>
     </a>`;
@@ -245,7 +247,8 @@
   };
   const notesCell = (it) => {
     const notes = [];
-    if (it.legacy) notes.push('<span class="item-chip item-chip-legacy">Legacy</span>');
+    if (it.legacy) notes.push(legacyChip(it));
+    if (it.seasonal) notes.push(seasonalChip(it));
     if (it.description) notes.push(escapeHtml(it.description));
     const limit = (it.extraInfo || {})['Placement Limit'];
     if (limit) notes.push(`Placement limit: ${escapeHtml(limit)}`);
@@ -648,10 +651,12 @@
           <option value="yes"${indexState.buy === 'yes' ? ' selected' : ''}>Can be bought</option>
           <option value="no"${indexState.buy === 'no' ? ' selected' : ''}>Can't be bought</option>
         </select>
-        <select class="idx-legacy" aria-label="Legacy items">
-          <option value="">With legacy items</option>
+        <select class="idx-legacy" aria-label="Legacy and seasonal items">
+          <option value="">Legacy &amp; seasonal</option>
           <option value="hide"${indexState.legacy === 'hide' ? ' selected' : ''}>Hide legacy items</option>
           <option value="only"${indexState.legacy === 'only' ? ' selected' : ''}>Only legacy items</option>
+          <option value="seasonal-hide"${indexState.legacy === 'seasonal-hide' ? ' selected' : ''}>Hide seasonal items</option>
+          <option value="seasonal-only"${indexState.legacy === 'seasonal-only' ? ' selected' : ''}>Only seasonal items</option>
         </select>
         <select class="idx-sort" aria-label="Sort">
           <option value="game"${indexState.sort === 'game' ? ' selected' : ''}>Game order</option>
@@ -680,13 +685,23 @@
         available.map((t) => `<option value="${t}"${indexState.tier === t ? ' selected' : ''}>${t}</option>`).join('');
     }
 
+    function labelMatches(it) {
+      switch (indexState.legacy) {
+        case 'hide': return !it.legacy;
+        case 'only': return !!it.legacy;
+        case 'seasonal-hide': return !it.seasonal;
+        case 'seasonal-only': return !!it.seasonal;
+        default: return true;
+      }
+    }
+
     function drawGrid() {
       const q = indexState.q.trim().toLowerCase();
       let list = ITEMS.filter((it) =>
         (!indexState.type || it.type === indexState.type) &&
         (!indexState.tier || it.rarity === indexState.tier) &&
         (!indexState.buy || (indexState.buy === 'yes') === !!it.buyable) &&
-        (!indexState.legacy || (indexState.legacy === 'only') === !!it.legacy) &&
+        labelMatches(it) &&
         (!q || `${it.name} ${it.type} ${it.rarity}`.toLowerCase().includes(q)));
       if (indexState.sort === 'az') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
       if (indexState.sort === 'za') list = [...list].sort((a, b) => b.name.localeCompare(a.name));
@@ -736,7 +751,7 @@
     if (price) stats.push(['Price', price]);
     popover.innerHTML = `
       <div class="idx-pop-head"><strong>${escapeHtml(it.name)}</strong>${tierChip(it.rarity)}</div>
-      <div class="idx-pop-type">${escapeHtml(it.type)} &middot; ${it.legacy ? 'Legacy, no longer obtainable' : it.buyable ? 'Can be bought' : 'Can&#39;t be bought'}</div>
+      <div class="idx-pop-type">${escapeHtml(it.type)} &middot; ${it.seasonal ? 'Seasonal &middot; ' : ''}${it.legacy ? 'Legacy, no longer obtainable' : it.buyable ? 'Can be bought' : 'Can&#39;t be bought'}</div>
       ${stats.length ? `<dl class="idx-pop-stats">${stats.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>` : ''}
       ${it.description ? `<p class="idx-pop-desc">${escapeHtml(it.description)}</p>` : ''}
       <p class="idx-pop-hint">Click for full details</p>`;
@@ -780,8 +795,9 @@
         <div class="item-top">
           <div class="item-icon" style="${tierStyle(it.rarity)}"><img src="${escapeHtml(it.icon)}" alt="${escapeHtml(it.name)}" width="100" height="100" /></div>
           <div class="item-info">
-            <div class="item-chips">${tierChip(it.rarity)}<span class="item-chip">${escapeHtml(it.type)}</span>${legacyChip(it)}${buyChip(it)}</div>
+            <div class="item-chips">${tierChip(it.rarity)}<span class="item-chip">${escapeHtml(it.type)}</span>${legacyChip(it)}${seasonalChip(it)}${buyChip(it)}</div>
             ${it.legacy ? `<p class="item-legacy-note">${LEGACY_NOTE}</p>` : ''}
+            ${it.seasonal ? `<p class="item-legacy-note is-seasonal">${SEASONAL_NOTE}</p>` : ''}
             ${credit ? `<p class="item-credit">Created by <strong>${escapeHtml(credit)}</strong></p>` : ''}
             <div class="item-stats">
               ${stats.map(([k, v]) => `<div class="item-stat"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('')}

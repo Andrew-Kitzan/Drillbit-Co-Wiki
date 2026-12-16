@@ -95,6 +95,7 @@ window.WIKI_UPDATES = [
       'Game Updates now lists v2.0.4 (Crafting) and v2.0.5 (partially released)',
       'Colossal Stone Dropper is now $250M (v2.0.5 nerf)',
       'New picture on the Father Time button',
+      'New Seasonal label for event items, and more items marked as Legacy. You can filter by both on the Index',
     ],
   },
   {

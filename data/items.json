@@ -10,7 +10,8 @@
       "icon": "Path to the 100x100 PNG icon in this repo: icons/items/<slug>.png (lowercase, words joined by \"-\").",
       "extraInfo": "Any other tooltip info lines not covered by the fields for this type, as \"Label\": \"value as shown\".",
       "buyable": "true if the item can be bought in the game (Shop and Premium items, apart from a few that are no longer sold), false if not.",
-      "legacy": "true for old P2W items that can no longer be obtained, false otherwise.",
+      "legacy": "true for old items that can no longer be obtained (old P2W items, and rewards from before or around the revamp), false otherwise.",
+      "seasonal": "Optional. true for items from a seasonal event (Summer, 4th of July, Halloween, ...).",
       "obtain": "How the item is (or was) obtained, in plain words. null if not filled in yet.",
       "allEffects": "Optional. true if the item can give an ore any effect (its page then lists every effect).",
       "effects": "Optional. Effects the item gives that its description doesn't name, e.g. [\"Derpy\"]. Shown on its page.",
@@ -390,6 +391,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
+      "seasonal": true,
       "obtain": "From the old 4th of July event."
     },
     {
@@ -720,7 +722,7 @@
       "oreSize": 2,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false,
+      "legacy": true,
       "obtain": "Given to players who rebirthed before the revamp."
     },
     {
@@ -1525,6 +1527,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
+      "seasonal": true,
       "obtain": "From the old Summer event."
     },
     {
@@ -1651,6 +1654,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
+      "seasonal": true,
       "obtain": "A Halloween limited, obtainable during the Halloween event."
     },
     {
@@ -1668,7 +1672,7 @@
       "conveyorSpeed": null,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false,
+      "legacy": true,
       "obtain": "Given to alpha players and select game testers.",
       "effects": [
         "Derpy"
@@ -2259,6 +2263,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
+      "seasonal": true,
       "obtain": "From the old Summer event."
     },
     {
@@ -2276,7 +2281,7 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false,
+      "legacy": true,
       "obtain": "Given to players who played for 12 hours before the revamp."
     },
     {
@@ -2312,7 +2317,7 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false,
+      "legacy": true,
       "obtain": "Given to players who were on the leaderboards before the revamp."
     },
     {
@@ -2447,6 +2452,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
+      "seasonal": true,
       "obtain": "From the old Summer event."
     },
     {
@@ -2910,6 +2916,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
+      "seasonal": true,
       "obtain": "From the old 4th of July event."
     },
     {
@@ -3251,6 +3258,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
+      "seasonal": true,
       "obtain": "From the old 4th of July event."
     },
     {
@@ -3262,7 +3270,7 @@
       "icon": "icons/items/release-trophy.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": false,
+      "legacy": true,
       "obtain": "Given to players who played after the revamp."
     },
     {
@@ -3287,6 +3295,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
+      "seasonal": true,
       "obtain": "From the old Summer event."
     },
     {
@@ -3299,6 +3308,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
+      "seasonal": true,
       "obtain": "From the old Summer event."
     },
     {
@@ -3358,7 +3368,7 @@
       "icon": "icons/items/legacy-trophy.png",
       "extraInfo": {},
       "buyable": false,
-      "legacy": false,
+      "legacy": true,
       "obtain": "Given to players who played before the revamp."
     }
   ]

@@ -15,7 +15,8 @@ window.SEARCH_TERMS = [
   { term: 'Life',        type: 'Term', aliases: ['Lives'],         description: 'Your rebirth level. Rebirthing moves you to the next Life.', page: 'rebirth' },
   { term: 'Crystals',    type: 'Term', aliases: ['Crystal'],       description: null, page: 'p2w' },
   { term: 'Crate Storm', type: 'Term', aliases: ['Crate Storms'],  description: null, page: 'p2w' },
-  { term: 'Legacy',      type: 'Term', aliases: [], flag: 'legacy', description: 'Old P2W items that can no longer be obtained. They may come back during very limited-time events, at the dev’s discretion.', page: 'p2w' },
+  { term: 'Legacy',      type: 'Term', aliases: [], flag: 'legacy', description: 'Old items that can no longer be obtained. Old P2W items may come back during very limited-time events, at the dev’s discretion.', page: 'p2w' },
+  { term: 'Seasonal',    type: 'Term', aliases: ['Season', 'Event items'], flag: 'seasonal', description: 'Items from seasonal events, like Summer, 4th of July and Halloween.', page: null },
   { term: 'Robux',       type: 'Term', aliases: ['Game Pass', 'Game Passes'], description: null, page: 'p2w' },
 
   // Ore effects. Item pages that mention an effect show what it does.
