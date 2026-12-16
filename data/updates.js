@@ -5,6 +5,41 @@
 
 window.GAME_UPDATES = [
   {
+    version: 'v2.1.0',
+    date: '2026-12-15',
+    title: 'Winter Update',
+    highlights: [
+      'New snowy Winter Map for the next month',
+      'Advent calendar: for the next week, finish a daily quest to unlock a gift (48 hours per quest). Gifts open on January 1st, 2027',
+      'Crystal Santa flies over the map every 3 hours for the next month, dropping Crystal Crates for everybody. A countdown is near the center of the map',
+      'The Index is out: complete it for rewards like crystals and chat tags',
+      'Challenges are out: complete them for unique items and to fill out your Index',
+      'You can sit in chairs again (Periastron\'s Throne, decorations and more)',
+    ],
+  },
+  {
+    version: 'v2.0.5',
+    date: '2026-12-15',
+    title: 'Balance changes and fixes',
+    highlights: [
+      'Colossal Stone Dropper nerfed: ore value $250B to $250M',
+      'The box-exclusive Limited item is now much more common than the shop-exclusive Limited items',
+      'New board in the center of the map showing all global events',
+      'Ore Limit is now shown on the HUD, and the Box UI shows rates, price and name',
+      'Crystals are now named the same way throughout the UI',
+      'Fixed cloned ore still showing its effects after the Ore Sapper, X-Bow base colors, and an error with very old save files',
+    ],
+  },
+  {
+    version: 'v2.0.4',
+    date: '2026-12-15',
+    title: 'Crafting',
+    highlights: [
+      'Crafting added to the game',
+      'Preparations for the Index',
+    ],
+  },
+  {
     version: 'v2.0.3',
     date: '2026-12-13',
     title: 'Secret challenge',
@@ -63,6 +98,15 @@ window.GAME_UPDATES = [
 ];
 
 window.WIKI_UPDATES = [
+  {
+    date: '2026-12-15',
+    title: 'Random Page button',
+    highlights: [
+      'New Random Page button next to the search bar: it opens a random page, item or key term',
+      'Father Time now lists Godly Stone Dropper, Clockwork Upgrader and Aether Gate',
+      'Game Updates now lists v2.0.4 (Crafting), v2.0.5 and v2.1.0 (Winter Update)',
+    ],
+  },
   {
     date: '2026-12-13',
     title: 'Patch notes and v2.0.1 nerfs',

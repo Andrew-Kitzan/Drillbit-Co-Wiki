@@ -17,10 +17,11 @@
   // page; a name that isn't there is shown as plain text.
   const FATHER_TIME_ITEMS = [
     ['Droppers', ['Crystalline Dropper', 'Tolenium Dropper', 'Ninja Dojo', 'Twitchium Dropper', 'Freedom Dropper',
-      'Hardhat Dropper', 'Gunium Dropper', 'Bling Dropper']],
+      'Hardhat Dropper', 'Gunium Dropper', 'Bling Dropper', 'Godly Stone Dropper']],
     ['Upgraders', ['Derp Blaster', 'Castle Fortress', 'Dog Upgrader', 'Cat Upgrader', 'Sword Heights',
       'Dojo Training Ground', 'Tiki Evaluator', 'Sunset Paradise', "Builder's Club Upgrader",
-      'Bling Upgrader', 'Oil Well', 'Paint Spill', 'Ore Flamethrower', 'Hoarded Treasure']],
+      'Bling Upgrader', 'Oil Well', 'Paint Spill', 'Ore Flamethrower', 'Hoarded Treasure',
+      'Clockwork Upgrader', 'Aether Gate']],
     ['Furnaces', ["Sakura's Promise", 'Krakatoa']],
     ['Conveyors', ['Noob Conveyor', 'Zombie Conveyor', 'Crystalline Conveyor', 'VIP Conveyor', 'Patriotic Conveyor', 'Bling Conveyor']],
     ['Decorations', ['Shadow Ninja Infuser', 'Light Ninja Infuser', 'Fireworks', 'Beach Chair', 'Tiki Infuser']],
@@ -993,11 +994,22 @@
     if (!e.target.closest('.wiki-search')) closeResults();
   });
 
+  // ---- Random Page button: any page, shown item or key term except the one already open ----
+  $('#wiki-random').addEventListener('click', async () => {
+    try { await loadItems(); } catch (e) { /* items can't load: pick from the rest */ }
+    const keys = [
+      ...WIKI_PAGES.map((p) => p.key),
+      ...ITEMS.map((it) => `item/${it.slug}`),
+      ...TERMS.map((t) => `term/${t.slug}`),
+    ].filter((k) => k !== currentKey());
+    choose(keys[Math.floor(Math.random() * keys.length)]);   // like search: Back goes to Navigate
+  });
+
   // ---- Update panels ----
-  function renderUpdates(containerSel, entries) {
+  function renderUpdates(containerSel, entries, limit) {
     const box = $(containerSel);
     if (!Array.isArray(entries) || !entries.length) return;
-    box.innerHTML = entries.slice(0, 5).map((u) => `
+    box.innerHTML = entries.slice(0, limit).map((u) => `
       <div class="wiki-update-entry">
         <div class="wiki-update-meta">
           ${u.version ? `<span class="wiki-update-version">${escapeHtml(u.version)}</span>` : ''}
@@ -1009,8 +1021,8 @@
           : ''}
       </div>`).join('');
   }
-  renderUpdates('#game-updates', window.GAME_UPDATES);
-  renderUpdates('#wiki-tools-updates', window.WIKI_UPDATES);
+  renderUpdates('#game-updates', window.GAME_UPDATES, 10);
+  renderUpdates('#wiki-tools-updates', window.WIKI_UPDATES, 5);
 
   // ---- Tool menu ----
   const menu = $('#tool-nav-menu');
