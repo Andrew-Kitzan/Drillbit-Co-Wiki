@@ -96,6 +96,7 @@ window.WIKI_UPDATES = [
       'Colossal Stone Dropper is now $250M (v2.0.5 nerf)',
       'New picture on the Father Time button',
       'New Seasonal label for event items, and more items marked as Legacy. You can filter by both on the Index',
+      'Release Trophy: corrected how it was obtained (from the game\'s first launch)',
       'Conveyor and Decorations no longer have buttons. Their pages are still in the search bar',
     ],
   },
