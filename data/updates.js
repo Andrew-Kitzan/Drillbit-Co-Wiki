@@ -93,6 +93,7 @@ window.WIKI_UPDATES = [
       'New Random Page button next to the search bar: it opens a random page, item or key term',
       'Father Time now lists Godly Stone Dropper, Clockwork Upgrader and Aether Gate',
       'Game Updates now lists v2.0.4 (Crafting) and v2.0.5 (partially released)',
+      'Colossal Stone Dropper is now $250M (v2.0.5 nerf)',
     ],
   },
   {

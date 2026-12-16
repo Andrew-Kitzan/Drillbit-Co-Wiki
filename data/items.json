@@ -700,7 +700,7 @@
       "size": "6x5",
       "description": "You unlocked this for rebirthing with only a Stone Dropper",
       "icon": "icons/items/colossal-stone-dropper.png",
-      "oreValue": 250000000000,
+      "oreValue": 250000000,
       "dropSpeed": 1,
       "oreSize": 2.2,
       "extraInfo": {},
