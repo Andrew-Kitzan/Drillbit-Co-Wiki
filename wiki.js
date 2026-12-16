@@ -10,6 +10,7 @@
   //   imageFit  - 'label-bottom' puts the title at the bottom so it doesn't cover text in the picture
   //   imageSize, imagePosition - zoom in on part of the picture (CSS background-size / background-position)
   //   keywords  - extra words the search box should match
+  //   searchOnly - true: no Navigate button, but the page still works and shows up in search
   //   body      - page HTML (leave empty for a "coming soon" placeholder)
   // These categories are placeholders: rename, add or remove freely.
   // ---------------------------------------------------------------------
@@ -39,9 +40,9 @@
     { key: 'crates',       title: 'Crates',       accent: '#a03fd6', accentHover: '#e0a6ff', keywords: 'boxes unbox loot luck crate storm',
       image: 'icons/wiki/crates-bg.webp' },
     { key: 'decorations',  title: 'Decorations',  accent: '#c9a227', accentHover: '#ffe066', keywords: 'decoration decor cosmetics furniture',
-      image: 'icons/wiki/decorations-bg.png' },
+      image: 'icons/wiki/decorations-bg.png', searchOnly: true },
     { key: 'conveyor',     title: 'Conveyor',     accent: '#b83fa0', accentHover: '#ff8fe0', keywords: 'conveyors belts skins',
-      image: 'icons/wiki/conveyor-bg.png' },
+      image: 'icons/wiki/conveyor-bg.png', searchOnly: true },
     { key: 'abbreviations', title: 'Abbreviations', accent: '#3f9e8a', accentHover: '#8ff0d6',
       keywords: 'abbreviation abbreviations numbers suffix suffixes notation k m b t qd qn sx sp oc de derp',
       image: 'icons/wiki/abbreviations-bg.svg', imageFit: 'label-bottom' },
@@ -825,6 +826,7 @@
   // ---- Navigate grid ----
   const grid = $('#wiki-nav-grid');
   for (const page of WIKI_PAGES) {
+    if (page.searchOnly) continue;
     const tile = document.createElement('button');
     tile.type = 'button';
     tile.className = 'wiki-nav-tile';
