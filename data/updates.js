@@ -5,6 +5,20 @@
 
 window.GAME_UPDATES = [
   {
+    version: 'v2.0.5',
+    date: '2026-12-15',
+    title: 'Balance changes and fixes (partially released)',
+    highlights: [
+      'Only part of this patch is in the game so far. The rest of this list is still in development',
+      'Colossal Stone Dropper nerfed: ore value $250B to $250M',
+      'The box-exclusive Limited item is now much more common than the shop-exclusive Limited items',
+      'New board in the center of the map showing all global events',
+      'Ore Limit is now shown on the HUD, and the Box UI shows rates, price and name',
+      'Crystals are now named the same way throughout the UI',
+      'Fixed cloned ore still showing its effects after the Ore Sapper, X-Bow base colors, and an error with very old save files',
+    ],
+  },
+  {
     version: 'v2.0.4',
     date: '2026-12-15',
     title: 'Crafting',
@@ -78,7 +92,7 @@ window.WIKI_UPDATES = [
     highlights: [
       'New Random Page button next to the search bar: it opens a random page, item or key term',
       'Father Time now lists Godly Stone Dropper, Clockwork Upgrader and Aether Gate',
-      'Game Updates now lists v2.0.4 (Crafting)',
+      'Game Updates now lists v2.0.4 (Crafting) and v2.0.5 (partially released)',
     ],
   },
   {
