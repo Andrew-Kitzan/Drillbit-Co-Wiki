@@ -34,5 +34,5 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 - Decorations and Conveyor have no button (`searchOnly: true` in `WIKI_PAGES`); their pages are reached through the search bar.
 - To give a button a picture, put it in `icons/wiki/` and set `image` on its `WIKI_PAGES` entry.
 - Item tiers: Shop, Rebirth, Secret, Limited, Premium, **Collectible** (spelled this way, as in the game), Craftable.
-- Currencies: cash (`$`) for Shop items, gems (`uC`/`C`) for Premium items.
+- Currencies: cash (`$`) for Shop items, crystals (`c`, e.g. `200c`) for Premium items.
 - Number abbreviations are the game's own list (`SUFFIXES` in wiki.js, shown on the Abbreviations page). Capitals matter.

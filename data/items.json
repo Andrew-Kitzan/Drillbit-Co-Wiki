@@ -15,7 +15,7 @@
       "obtain": "How the item is (or was) obtained, in plain words. null if not filled in yet.",
       "allEffects": "Optional. true if the item can give an ore any effect (its page then lists every effect).",
       "effects": "Optional. Effects the item gives that its description doesn't name, e.g. [\"Derpy\"]. Shown on its page.",
-      "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200uC\" }. Left out when the item cannot be bought or is free.",
+      "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200c\" }. Left out when the item cannot be bought or is free.",
       "recipe": "Only Craftable items. { \"crystals\": crafting cost in crystals, \"needs\": [{ \"item\": exact item name, \"count\": number }] }. Shown on the Crafting page and the item's page."
     },
     "typeFields": {
@@ -44,7 +44,7 @@
     "numbers": "Store numbers as full numbers. Suffixes: K=1e3, M=1e6, B=1e9, T=1e12, qd=1e15, Qn=1e18, sx=1e21, Sp=1e24, Oc=1e27, No=1e30.",
     "currencies": {
       "cash": "Prices shown with \"$\"",
-      "gems": "Prices shown with \"uC\" or \"C\" (the gem currency)"
+      "gems": "Prices shown with \"c\" (crystals, the gem currency)"
     }
   },
   "items": [
@@ -342,7 +342,7 @@
       "cost": {
         "currency": "gems",
         "amount": 200,
-        "display": "200uC"
+        "display": "200c"
       }
     },
     {
@@ -362,7 +362,7 @@
       "cost": {
         "currency": "gems",
         "amount": 600,
-        "display": "600uC"
+        "display": "600c"
       }
     },
     {
@@ -1576,7 +1576,7 @@
       "cost": {
         "currency": "gems",
         "amount": 75,
-        "display": "75uC"
+        "display": "75c"
       }
     },
     {
@@ -1599,7 +1599,7 @@
       "cost": {
         "currency": "gems",
         "amount": 100,
-        "display": "100uC"
+        "display": "100c"
       }
     },
     {
@@ -1624,7 +1624,7 @@
       "cost": {
         "currency": "gems",
         "amount": 125,
-        "display": "125uC"
+        "display": "125c"
       }
     },
     {
@@ -1647,7 +1647,7 @@
       "cost": {
         "currency": "gems",
         "amount": 200,
-        "display": "200uC"
+        "display": "200c"
       }
     },
     {
@@ -3202,7 +3202,7 @@
       "cost": {
         "currency": "gems",
         "amount": 10,
-        "display": "10uC"
+        "display": "10c"
       }
     },
     {
@@ -3220,7 +3220,7 @@
       "cost": {
         "currency": "gems",
         "amount": 50,
-        "display": "50uC"
+        "display": "50c"
       }
     },
     {
@@ -3238,7 +3238,7 @@
       "cost": {
         "currency": "gems",
         "amount": 75,
-        "display": "75uC"
+        "display": "75c"
       }
     },
     {
@@ -3256,7 +3256,7 @@
       "cost": {
         "currency": "gems",
         "amount": 250,
-        "display": "250uC"
+        "display": "250c"
       }
     },
     {
@@ -3274,7 +3274,7 @@
       "cost": {
         "currency": "gems",
         "amount": 275,
-        "display": "275uC"
+        "display": "275c"
       }
     },
     {
@@ -3585,7 +3585,7 @@
       "cost": {
         "currency": "gems",
         "amount": 100,
-        "display": "100uC"
+        "display": "100c"
       }
     },
     {
@@ -3602,7 +3602,7 @@
       "cost": {
         "currency": "gems",
         "amount": 200,
-        "display": "200uC"
+        "display": "200c"
       }
     },
     {
@@ -3619,7 +3619,7 @@
       "cost": {
         "currency": "gems",
         "amount": 999,
-        "display": "999uC"
+        "display": "999c"
       }
     },
     {
