@@ -1859,7 +1859,7 @@
       "buyable": false,
       "legacy": true,
       "seasonal": true,
-      "obtain": "A Halloween limited from the Halloween event. Out of circulation since v2.1.0, when Arctic Odyssey replaced it."
+      "obtain": "A Halloween limited from the Halloween event. Still in the game, but no longer obtainable since v2.1.0."
     },
     {
       "name": "Santa's Sleigh",
@@ -3075,7 +3075,7 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "The winter event's Limited item. It replaced Fall Manor in v2.1.0."
+      "obtain": "A Limited item from crates, only during the winter season."
     },
     {
       "name": "Ice Fishing Lake",
