@@ -61,6 +61,7 @@
     { key: 'crafting',     title: 'Crafting',     accent: '#2fa8a5', accentHover: '#8ffaf7', keywords: 'craft craftable recipe recipes ingredients requirements crystals gems',
       image: 'icons/wiki/mystery-bg.png' },
     { key: 'mpa',          title: 'MPA',          accent: '#8a5cd6', accentHover: '#d3b5ff', keywords: 'mpu mps multi per unit area second compounding upgrader upgraders base building efficiency best' },
+    { key: 'presents',     title: 'Presents',     accent: '#c93a3a', accentHover: '#8ff0a4', keywords: 'present gift gifts advent calendar daily quest quests christmas winter event' },
   ];
 
   const $ = (sel) => document.querySelector(sel);
@@ -262,6 +263,9 @@
   // ---- Rebirth page ----
   // Same formula as the game's Rebirth.GetPriceToRebirth(life): the cash needed to
   // rebirth while on this Life (taking you to the next one).
+  // v2.1.0 changed the prices, so the cost calculator is switched off until the new formula
+  // is in here. To turn it back on: update the formula, then set this to true.
+  const REBIRTH_COST_READY = false;
   const REBIRTH_EARLY = { 1: 25e3, 2: 25e6, 3: 50e9, 4: 100e12, 5: 25e15, 6: 25e18, 7: 250e18 };
   function rebirthPrice(life) {
     if (REBIRTH_EARLY[life] !== undefined) return REBIRTH_EARLY[life];
@@ -316,20 +320,24 @@
   const sciNumber = (n) => n < 1e6 ? n.toLocaleString('en-US') : n.toExponential(2).replace('e+', 'e');
 
   function renderRebirthPage(body) {
+    const lifeInput = `<label class="rb-label" for="rb-life">Your current Life</label>
+        <input id="rb-life" class="rb-input" type="number" min="1" max="100000" step="1" value="1" inputmode="numeric" />`;
     body.innerHTML = `
       <p>Rebirthing resets your progress and moves you to the next Life. Each rebirth costs more cash than the last, and reaching higher Lives unlocks more Rebirth items.</p>
       <h3 class="wiki-section-heading">Rebirth Cost Calculator</h3>
-      <div class="rb-calc">
-        <label class="rb-label" for="rb-life">Your current Life</label>
-        <input id="rb-life" class="rb-input" type="number" min="1" max="100000" step="1" value="1" inputmode="numeric" />
+      ${REBIRTH_COST_READY ? `<div class="rb-calc">
+        ${lifeInput}
         <div class="rb-result" aria-live="polite"></div>
       </div>
-      <div class="item-table-wrap rb-next"></div>
+      <div class="item-table-wrap rb-next"></div>`
+      : '<p class="rb-off"><strong>Temporarily unavailable.</strong> Rebirth prices were lowered a lot in v2.1.0. The calculator will be back once we have the new prices.</p>'}
       <h3 class="wiki-section-heading">Rebirth Item Chances</h3>
+      ${REBIRTH_COST_READY ? '' : '<p class="muted">v2.1.0 added 3 new Rebirth items that are not in this list yet, so the real chances may be a little lower.</p>'}
       <div class="rb-calc">
+        ${REBIRTH_COST_READY ? '' : lifeInput}
         <label class="rb-label" for="rb-slots">Your roll slots</label>
         <input id="rb-slots" class="rb-input" type="number" min="1" max="20" step="1" value="1" inputmode="numeric" />
-        <span class="muted">Uses the Life entered above. Each roll slot is one roll for an item.</span>
+        <span class="muted">${REBIRTH_COST_READY ? 'Uses the Life entered above. ' : ''}Each roll slot is one roll for an item.</span>
       </div>
       <div class="item-table-wrap rb-odds"></div>
       <h3 class="wiki-section-heading">Rebirth Items</h3>
@@ -394,12 +402,17 @@
     function update() {
       const life = Math.floor(Number(input.value));
       if (!Number.isFinite(life) || life < 1 || life > 100000) {
-        result.innerHTML = '<span class="muted">Enter a Life from 1 to 100,000.</span>';
-        next.innerHTML = '';
+        if (REBIRTH_COST_READY) { result.innerHTML = '<span class="muted">Enter a Life from 1 to 100,000.</span>'; next.innerHTML = ''; }
         drawItems(0);
         drawOdds(0);
+        if (!REBIRTH_COST_READY) oddsWrap.innerHTML = '<p class="muted">Enter a Life from 1 to 100,000.</p>';
         return;
       }
+      if (REBIRTH_COST_READY) drawCost(life);
+      drawItems(life);
+      drawOdds(life);
+    }
+    function drawCost(life) {
       const price = rebirthPrice(life);
       result.innerHTML = `Rebirthing from Life <strong>${life}</strong> to Life <strong>${life + 1}</strong> costs
         <span class="rb-price">$${shortNumber(price)}</span> <span class="muted">(${sciNumber(price)})</span>`;
@@ -410,8 +423,6 @@
           <thead><tr><th>From Life</th><th>To Life</th><th>Cost</th></tr></thead>
           <tbody>${rows.map((l) => `<tr><td>${l}</td><td>${l + 1}</td><td>$${shortNumber(rebirthPrice(l))} <span class="muted">(${sciNumber(rebirthPrice(l))})</span></td></tr>`).join('')}</tbody>
         </table>`;
-      drawItems(life);
-      drawOdds(life);
     }
     input.addEventListener('input', () => { saveValue('rebirth-life', input.value); update(); });
     update();
@@ -677,6 +688,35 @@
     });
   }
 
+  // ---- Presents page (data/presents.js) ----
+  function renderPresentsPage(body) {
+    const icon = (p) => p.icon
+      ? `<img class="present-icon" src="${escapeHtml(p.icon)}" alt="" width="64" height="64" />`
+      : '<span class="present-icon is-unknown" aria-hidden="true">?</span>';
+    const quest = (p) => p.how
+      ? `${escapeHtml(p.how)}${p.page ? ` See the <a class="term-page-link" href="#/${p.page}">${escapeHtml(pageByKey.get(p.page).title)} page</a>.` : ''}`
+      : p.quest ? `<strong>${escapeHtml(p.quest)}</strong>` : '<span class="muted">Quest not known yet</span>';
+    body.innerHTML = `
+      <p>For one week, the winter update has an <strong>advent calendar</strong>. Finish each day's quest to get that day's present.</p>
+      <ul class="crate-list">
+        <li>Each quest is available for <strong>48 hours</strong>. If you miss a quest, you miss its present.</li>
+        <li>Presents can't be opened yet. On <strong>January 1st, 2027</strong> they open into items you can use.</li>
+      </ul>
+      <div class="item-table-wrap">
+        <table class="item-table present-table">
+          <thead><tr><th>Present</th><th>How to get it</th><th>Available</th></tr></thead>
+          <tbody>${(window.PRESENTS || []).map((p) => `
+            <tr>
+              <td><div class="present-name">${icon(p)}<strong>${escapeHtml(p.name)}</strong></div></td>
+              <td>${quest(p)}</td>
+              <td>${p.from ? `${escapeHtml(p.from)} to ${escapeHtml(p.until)}` : DASH}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Dates can be a day off depending on your time zone. The timer in the game is the one to trust.</p>`;
+  }
+
   // ---- P2W page ----
   function renderP2WPage(body) {
     body.innerHTML = `
@@ -739,6 +779,7 @@
     p2w: renderP2WPage,
     crafting: renderCraftingPage,
     mpa: renderMpaPage,
+    presents: renderPresentsPage,
     crates: renderCratesPage,
     abbreviations: renderAbbreviationsPage,
     rebirth: renderRebirthPage,

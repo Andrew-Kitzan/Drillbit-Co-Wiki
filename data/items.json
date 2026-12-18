@@ -1747,8 +1747,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false,
-      "obtain": "Bought for 499 Robux (P2W), or with the Final Harvest bundle (999 Robux). Can also rarely be obtained from crates."
+      "legacy": true,
+      "obtain": "Was sold for 499 Robux (P2W), or with the Final Harvest bundle (999 Robux). No longer obtainable."
     },
     {
       "name": "Autumn Twister",
@@ -1765,8 +1765,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false,
-      "obtain": "Bought for 499 Robux (P2W), or with the Final Harvest bundle (999 Robux). Can also rarely be obtained from crates."
+      "legacy": true,
+      "obtain": "Was sold for 499 Robux (P2W), or with the Final Harvest bundle (999 Robux). No longer obtainable."
     },
     {
       "name": "Dojo Training Ground",
@@ -1793,7 +1793,7 @@
       "size": "6x3",
       "description": null,
       "icon": "icons/items/fall-manor.png",
-      "multi": 2,
+      "multi": 3,
       "additive": null,
       "maxUpgrades": 1,
       "minOreValue": null,
@@ -1801,9 +1801,9 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false,
+      "legacy": true,
       "seasonal": true,
-      "obtain": "A Halloween limited, obtainable during the Halloween event."
+      "obtain": "A Halloween limited from the Halloween event. Out of circulation since the v2.1.0 winter update."
     },
     {
       "name": "Derp Blaster",
@@ -2876,8 +2876,8 @@
       "multi": 55,
       "extraInfo": {},
       "buyable": false,
-      "legacy": false,
-      "obtain": "Comes with the Final Harvest bundle (999 Robux, P2W). Can also rarely be obtained from crates."
+      "legacy": true,
+      "obtain": "Came with the Final Harvest bundle (999 Robux, P2W). No longer obtainable."
     },
     {
       "name": "Nature's Touch",

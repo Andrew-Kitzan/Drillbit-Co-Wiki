@@ -26,9 +26,10 @@ window.P2W_PRODUCTS = [
   { storm: true, name: 'Server Crate Storm', robux: 199,  obtainable: true, notes: null, gives: [{ text: 'A crate storm in the server you are in' }] },
   { storm: true, name: 'Global Crate Storm', robux: 1999, obtainable: true, notes: null, gives: [{ text: 'A crate storm in every server' }] },
   // Current P2W items and bundles (shown in the P2W Items section)
-  { name: 'Autumn Purifier', robux: 499, obtainable: true, gives: ['Autumn Purifier'], notes: 'Can also rarely be obtained from crates.' },
-  { name: 'Autumn Twister',  robux: 499, obtainable: true, gives: ['Autumn Twister'],  notes: 'Can also rarely be obtained from crates.' },
-  { name: 'Final Harvest',   robux: 999, obtainable: true, gives: ['Autumn Purifier', 'Autumn Twister', 'Final Harvest'], notes: 'All three can also rarely be obtained from crates.' },
+  { name: 'Autumn Purifier', robux: 499, obtainable: false, gives: ['Autumn Purifier'], notes: 'Sold at this price until the v2.1.0 winter update.' },
+  { name: 'Autumn Twister',  robux: 499, obtainable: false, gives: ['Autumn Twister'],  notes: 'Sold at this price until the v2.1.0 winter update.' },
+  { name: 'Final Harvest',   robux: 999, obtainable: false, gives: ['Autumn Purifier', 'Autumn Twister', 'Final Harvest'], notes: 'Sold at this price until the v2.1.0 winter update.' },
+  { name: 'Gift of Limited Items', robux: null, obtainable: true, gives: [{ text: 'Not known yet' }], notes: 'New winter pack from v2.1.0. Price and contents will be added soon.' },
   // Game passes (shown in their own section above the items)
   { gamepass: true, name: 'MVP Game Pass',     robux: 999, obtainable: true, notes: null, gives: [
     'MVP Upgrader', { amount: '[MVP]', text: 'Chat tag' }, { amount: '1.5x', text: 'Crystal multi', icon: 'icons/wiki/crystal-icon.png' }, { amount: '+8', text: 'Walkspeed' }] },
@@ -42,5 +43,5 @@ window.P2W_PRODUCTS = [
   { pack: true, name: '500 Crystal Pack',   robux: 399,  obtainable: true, notes: null, gives: [{ amount: '+500', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, { item: 'Crystalline Conveyor', count: 25 }] },
   { pack: true, name: '1250 Crystal Pack',  robux: 799,  obtainable: true, notes: null, gives: [{ amount: '+1,250', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, { item: 'Crystalline Conveyor', count: 25 }] },
   { pack: true, name: '3000 Crystal Pack',  robux: 1699, obtainable: true, notes: null, gives: [{ amount: '+3,000', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, 'Crystalline Infuser', { item: 'Crystalline Conveyor', count: 25 }] },
-  { pack: true, name: '8000 Crystal Pack',  robux: 4499, obtainable: true, notes: null, gives: [{ amount: '+8,000', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, 'Crystalline Dropper', 'Crystalline Infuser', { item: 'Crystalline Conveyor', count: 25 }] },
+  { pack: true, name: '8000 Crystal Pack',  robux: 4499, obtainable: true, notes: null, gives: [{ amount: '+8,000', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, 'Crystalline Dropper', 'Crystalline Infuser', { item: 'Crystalline Conveyor', count: 25 }, { text: 'Global Crate Storm' }] },
 ];

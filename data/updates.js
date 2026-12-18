@@ -5,6 +5,23 @@
 
 window.GAME_UPDATES = [
   {
+    version: 'v2.1.0',
+    date: '2026-12-18',
+    title: 'Winter Update',
+    highlights: [
+      'New snowy Winter Map for the next month',
+      'Advent calendar: do a daily quest for a week to get presents (48 hours per quest). They open on January 1st, 2027',
+      'Crystal Santa flies over the map every 3 hours for the next month, dropping Crystal Crates for everybody',
+      'Item hunt: up to 6 unique collectible items are hidden around the map',
+      'Rebirth prices lowered a lot',
+      '3 new shop upgraders and 3 new Rebirth items',
+      'Fall Manor is out of circulation, replaced by a new Limited furnace. It was also buffed to 3x',
+      'The Limited set is now winter themed, and Crystal Pack V also starts a Global Crate Storm',
+      'New setting to pause your droppers, Ore Limit shown on the HUD, and you can sit in chairs again',
+      'Coming in a few days: the Index and Challenges, with rewards like crystals, chat tags and unique items',
+    ],
+  },
+  {
     version: 'v2.0.5',
     date: '2026-12-15',
     title: 'Balance changes and fixes',
@@ -85,6 +102,17 @@ window.GAME_UPDATES = [
 ];
 
 window.WIKI_UPDATES = [
+  {
+    date: '2026-12-18',
+    title: 'Winter Update',
+    highlights: [
+      'New Presents page: the daily quests, when each one is available, and when the presents open',
+      'Game Updates now lists v2.1.0',
+      'The rebirth cost calculator is off for now, because v2.1.0 changed the prices. It will be back with the new ones',
+      'P2W page: the autumn items are now unobtainable, the Gift of Limited Items pack is added (details coming soon), and the 8000 Crystal Pack now gives a Global Crate Storm',
+      'Fall Manor is now 3x, and marked as no longer obtainable',
+    ],
+  },
   {
     date: '2026-12-16',
     title: 'MPA page fix',

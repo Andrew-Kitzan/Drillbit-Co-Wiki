@@ -25,12 +25,13 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 - `data/items.json`: item data. Its `_readme` block explains the format.
 - `data/search-terms.js`: key terms for the search box (game words, and effects once they're in the game). Each gets a page at `#/term/<name>` listing the items that mention it. The comment at the top explains the format.
 - `data/p2w.js`: the P2W page's list of Robux purchases (price, obtainable, what each gives). The comment at the top explains the format.
+- `data/presents.js`: the Presents page's advent calendar (quest, dates and picture for each day). The comment at the top explains the format.
 - `icons/wiki/`: the site background (`background.webp`) and Navigate tile pictures.
 - `icons/items/`: 100x100 item icons, named `<slug>.png` to match `data/items.json`.
 
 ## Conventions
 
-- Navigate buttons: Index, P2W, Rebirth, Crates, Abbreviations, Father Time, Crafting (it replaced the ??? button), MPA.
+- Navigate buttons: Index, P2W, Rebirth, Crates, Abbreviations, Father Time, Crafting (it replaced the ??? button), MPA, Presents.
 - Decorations and Conveyor have no button (`searchOnly: true` in `WIKI_PAGES`); their pages are reached through the search bar.
 - To give a button a picture, put it in `icons/wiki/` and set `image` on its `WIKI_PAGES` entry.
 - Item tiers: Shop, Rebirth, Secret, Limited, Premium, **Collectible** (spelled this way, as in the game), Craftable.
