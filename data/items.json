@@ -2640,6 +2640,46 @@
       "obtain": "Rebirthing, from Life 10 onward."
     },
     {
+      "name": "Electric Overdrive",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x5",
+      "description": "Multiplies ore value by 5x.",
+      "icon": "icons/items/electric-overdrive.png",
+      "multi": 5,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Rebirth Life": "75+"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Rebirthing, from Life 75 onward."
+    },
+    {
+      "name": "Alien Invasion",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x4",
+      "description": "Multiplies ore value by 4x. Has a 20% chance each to apply Corroded, Nuclear, Fire, Sparkles, or no effect.",
+      "icon": "icons/items/alien-invasion.png",
+      "multi": 4,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Rebirth Life": "100+"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Rebirthing, from Life 100 onward."
+    },
+    {
       "name": "Sunset Paradise",
       "type": "Upgrader",
       "rarity": "Collectible",

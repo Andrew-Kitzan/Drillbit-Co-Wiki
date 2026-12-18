@@ -303,7 +303,9 @@
     ['Crimsonsteel Archway', 30, 5], ['Necrotite Dropper', 30, 4],
     ['Renewable Refiner', 40, 2], ['Mystical Falls', 40, 4],
     ['Winterheart', 50, 2], ['Golden Blessing', 50, 5], ['Painite Dropper', 50, 3],
-    ['Aerosol Dropper', 75, 3],
+    ['Aerosol Dropper', 75, 3], ['Electric Overdrive', 75, 2],
+    ['Alien Invasion', 100, 4],
+    ["Dragon's Breath", 500, null],   // tier not known yet: listed, but left out of the odds
   ].map(([name, life, tier]) => ({ name, life, tier }));
   // Remember what visitors type into the tools (kept in their browser, so it's there when they come back).
   const STORE_PREFIX = 'drillbit-wiki:';
@@ -332,7 +334,6 @@
       <div class="item-table-wrap rb-next"></div>`
       : '<p class="rb-off"><strong>Temporarily unavailable.</strong> Rebirth prices were lowered a lot in v2.1.0. The calculator will be back once we have the new prices.</p>'}
       <h3 class="wiki-section-heading">Rebirth Item Chances</h3>
-      ${REBIRTH_COST_READY ? '' : '<p class="muted">v2.1.0 added 3 new Rebirth items that are not in this list yet, so the real chances may be a little lower.</p>'}
       <div class="rb-calc">
         ${REBIRTH_COST_READY ? '' : lifeInput}
         <label class="rb-label" for="rb-slots">Your roll slots</label>
@@ -355,7 +356,7 @@
       if (!Number.isFinite(slots) || slots < 1 || slots > 20) {
         oddsWrap.innerHTML = '<p class="muted">Enter roll slots from 1 to 20.</p>'; return;
       }
-      const pool = REBIRTH_POOL.filter((r) => life >= r.life);
+      const pool = REBIRTH_POOL.filter((r) => r.tier && life >= r.life);
       const total = pool.reduce((sum, r) => sum + REBIRTH_TIERS[r.tier].rate, 0);
       const byName = new Map((ITEMS || []).map((it) => [it.name, it]));
       const rows = REBIRTH_POOL.map((r) => {
@@ -364,6 +365,7 @@
         const icon = it ? `<img src="${escapeHtml(it.icon)}" alt="" width="32" height="32" style="${tierStyle(it.rarity)}" />` : '';
         const name = it ? `<a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}">${icon}${escapeHtml(r.name)}</a>`
           : `<span class="p2w-give">${escapeHtml(r.name)}</span>`;
+        if (!t) return `<tr class="is-locked"><td>${name}</td><td>${DASH}</td><td colspan="3" class="muted">Unlocks at Life ${r.life}. Tier and chances not known yet</td></tr>`;
         const tier = `<span class="rb-tier" style="color:${t.color};border-color:${t.color}">${t.name}</span>`;
         if (life < r.life) return `<tr class="is-locked"><td>${name}</td><td>${tier}</td><td colspan="3" class="muted">Unlocks at Life ${r.life}</td></tr>`;
         const p = t.rate / total;
@@ -376,7 +378,7 @@
           <thead><tr><th>Item</th><th>Tier</th><th>Chance per roll</th><th>Chance per rebirth</th><th>Avg. rebirths per copy</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
-        <p class="muted rb-odds-note">Chance per rebirth = the chance of getting the item at least once from your ${slots} roll slot${slots === 1 ? '' : 's'}. Avg. rebirths per copy: multiply by how many you want (for 3 copies, times 3).</p>`;
+        <p class="muted rb-odds-note">Chance per rebirth = the chance of getting the item at least once from your ${slots} roll slot${slots === 1 ? '' : 's'}. Avg. rebirths per copy: multiply by how many you want (for 3 copies, times 3).${REBIRTH_POOL.some((r) => !r.tier && life >= r.life) ? " From Life 500 the real chances are a little lower, because Dragon's Breath is not counted yet." : ''}</p>`;
     }
     input.value = loadSaved('rebirth-life', '1');
     slotsInput.value = loadSaved('rebirth-slots', '1');
@@ -392,7 +394,7 @@
           <tbody>${groups.map(([need, list]) => `
             <tr class="${life >= need ? 'is-unlocked' : ''}">
               <td class="rb-life-cell">${need}+</td>
-              <td><div class="rb-item-list">${list.map((it) => `
+              <td><div class="rb-item-list">${list.map((it) => !it.slug ? `<span class="p2w-give">${escapeHtml(it.name)}</span>` : `
                 <a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}"><img src="${escapeHtml(it.icon)}" alt="" width="36" height="36" style="${tierStyle(it.rarity)}" />${escapeHtml(it.name)}</a>`).join('')}
               </div></td>
             </tr>`).join('')}
@@ -433,6 +435,12 @@
         const need = lifeOf(it);
         if (!map.has(need)) map.set(need, []);
         map.get(need).push(it);
+      });
+      // Pool items with no data in items.json yet: shown by name only.
+      const known = new Set(ITEMS.map((it) => it.name));
+      REBIRTH_POOL.filter((r) => !known.has(r.name)).forEach((r) => {
+        if (!map.has(r.life)) map.set(r.life, []);
+        map.get(r.life).push({ name: r.name });
       });
       groups = [...map.entries()].sort((a, b) => a[0] - b[0]);
       update();
