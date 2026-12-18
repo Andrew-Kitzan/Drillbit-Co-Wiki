@@ -1859,7 +1859,7 @@
       "buyable": false,
       "legacy": true,
       "seasonal": true,
-      "obtain": "A Halloween limited from the Halloween event. Out of circulation since the v2.1.0 winter update."
+      "obtain": "A Halloween limited from the Halloween event. Out of circulation since v2.1.0, when Arctic Odyssey replaced it."
     },
     {
       "name": "Santa's Sleigh",
@@ -3060,6 +3060,22 @@
       "buyable": false,
       "legacy": true,
       "obtain": "Came with the Final Harvest bundle (999 Robux, P2W). No longer obtainable."
+    },
+    {
+      "name": "Arctic Odyssey",
+      "type": "Furnace",
+      "rarity": "Limited",
+      "size": "5x6",
+      "description": "Multiplies ore value by 85x.",
+      "icon": "icons/items/arctic-odyssey.png",
+      "multi": 85,
+      "extraInfo": {
+        "Created by": "@C0nitex"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "The winter event's Limited item. It replaced Fall Manor in v2.1.0."
     },
     {
       "name": "Ice Fishing Lake",
