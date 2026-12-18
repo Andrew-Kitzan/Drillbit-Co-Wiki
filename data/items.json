@@ -3808,6 +3808,19 @@
       "buyable": false,
       "legacy": true,
       "obtain": "Given to players who played before the revamp."
+    },
+    {
+      "name": "Gift of Daily Placement",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": "This item will open into a brand new item on January 1st, 2027!",
+      "icon": "icons/items/gift-of-daily-placement.png",
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Advent calendar, Day 1 quest: place an item on your plot."
     }
   ]
 }

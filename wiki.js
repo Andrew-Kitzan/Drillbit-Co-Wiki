@@ -698,9 +698,12 @@
 
   // ---- Presents page (data/presents.js) ----
   function renderPresentsPage(body) {
-    const icon = (p) => p.icon
-      ? `<img class="present-icon" src="${escapeHtml(p.icon)}" alt="" width="64" height="64" />`
-      : '<span class="present-icon is-unknown" aria-hidden="true">?</span>';
+    const nameCell = (p) => {
+      const it = p.item && (ITEMS || []).find((i) => i.name === p.item);
+      return it
+        ? `<a class="present-name" href="#/item/${it.slug}" data-slug="${it.slug}"><img class="present-icon" src="${escapeHtml(it.icon)}" alt="" width="64" height="64" /><span><strong>${escapeHtml(p.name)}</strong><br>${escapeHtml(it.name)}</span></a>`
+        : `<div class="present-name"><span class="present-icon is-unknown" aria-hidden="true">?</span><span><strong>${escapeHtml(p.name)}</strong>${p.item ? `<br>${escapeHtml(p.item)}` : ''}</span></div>`;
+    };
     const quest = (p) => p.how
       ? `${escapeHtml(p.how)}${p.page ? ` See the <a class="term-page-link" href="#/${p.page}">${escapeHtml(pageByKey.get(p.page).title)} page</a>.` : ''}`
       : p.quest ? `<strong>${escapeHtml(p.quest)}</strong>` : '<span class="muted">Quest not known yet</span>';
@@ -713,16 +716,21 @@
       <div class="item-table-wrap">
         <table class="item-table present-table">
           <thead><tr><th>Present</th><th>How to get it</th><th>Available</th></tr></thead>
-          <tbody>${(window.PRESENTS || []).map((p) => `
-            <tr>
-              <td><div class="present-name">${icon(p)}<strong>${escapeHtml(p.name)}</strong></div></td>
-              <td>${quest(p)}</td>
-              <td>${p.from ? `${escapeHtml(p.from)} to ${escapeHtml(p.until)}` : DASH}</td>
-            </tr>`).join('')}
-          </tbody>
+          <tbody></tbody>
         </table>
       </div>
       <p class="muted">Dates can be a day off depending on your time zone. The timer in the game is the one to trust.</p>`;
+    const tbody = body.querySelector('.present-table tbody');
+    const draw = () => {
+      tbody.innerHTML = (window.PRESENTS || []).map((p) => `
+        <tr>
+          <td>${nameCell(p)}</td>
+          <td>${quest(p)}</td>
+          <td>${p.from ? `${escapeHtml(p.from)} to ${escapeHtml(p.until)}` : DASH}</td>
+        </tr>`).join('');
+    };
+    draw();
+    loadItems().then(() => { draw(); wireCardGrid(tbody, 'presents'); }).catch(() => {});   // keep the plain names if the items can't load
   }
 
   // ---- P2W page ----
