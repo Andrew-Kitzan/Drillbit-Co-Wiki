@@ -1577,6 +1577,75 @@
       ]
     },
     {
+      "name": "Plasma Junction",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "6x6",
+      "description": null,
+      "icon": "icons/items/plasma-junction.png",
+      "multi": 3,
+      "additive": null,
+      "maxUpgrades": 4,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 18,
+      "extraInfo": {},
+      "buyable": true,
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
+      "cost": {
+        "currency": "cash",
+        "amount": 1000000000000000000000000000,
+        "display": "$1Oc"
+      }
+    },
+    {
+      "name": "Helio-Device",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "4x3",
+      "description": null,
+      "icon": "icons/items/helio-device.png",
+      "multi": 3,
+      "additive": null,
+      "maxUpgrades": null,
+      "minOreValue": 20000000000000000,
+      "maxOreValue": 1000000000000000000000,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "buyable": true,
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
+      "cost": {
+        "currency": "cash",
+        "amount": 500000000000000000000000000000,
+        "display": "$500Oc"
+      }
+    },
+    {
+      "name": "Satellite Enhancer",
+      "type": "Upgrader",
+      "rarity": "Shop",
+      "size": "4x3",
+      "description": null,
+      "icon": "icons/items/satellite-enhancer.png",
+      "multi": null,
+      "additive": 1000000000000000,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "buyable": true,
+      "legacy": false,
+      "obtain": "Bought in the Shop with cash.",
+      "cost": {
+        "currency": "cash",
+        "amount": 1000000000000000000000000000000,
+        "display": "$1N"
+      }
+    },
+    {
       "name": "Builder's Club Upgrader",
       "type": "Upgrader",
       "rarity": "Premium",
