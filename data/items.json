@@ -412,6 +412,21 @@
       "obtain": "Was sold in the P2W shop. No longer obtainable."
     },
     {
+      "name": "Globe Dropper",
+      "type": "Dropper",
+      "rarity": "Limited",
+      "size": "4x3",
+      "description": "Ore starts with the Frost effect.",
+      "icon": "icons/items/globe-dropper.png",
+      "oreValue": 200000000000,
+      "dropSpeed": 0.2,
+      "oreSize": 1.2,
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Comes with the Gift of Limited Items pack (P2W)."
+    },
+    {
       "name": "Crystalline Dropper",
       "type": "Dropper",
       "rarity": "Secret",
@@ -1804,6 +1819,24 @@
       "legacy": true,
       "seasonal": true,
       "obtain": "A Halloween limited from the Halloween event. Out of circulation since the v2.1.0 winter update."
+    },
+    {
+      "name": "Santa's Sleigh",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "4x4",
+      "description": null,
+      "icon": "icons/items/santas-sleigh.png",
+      "multi": 4,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Comes with the Gift of Limited Items pack (P2W)."
     },
     {
       "name": "Derp Blaster",
@@ -3685,6 +3718,19 @@
       "buyable": false,
       "legacy": true,
       "obtain": "Was sold in the P2W shop. No longer obtainable."
+    },
+    {
+      "name": "Gift of Limited Items",
+      "type": "Decoration",
+      "rarity": "Limited",
+      "size": "2x2",
+      "description": "This item will open into a brand new item on January 1st, 2027!",
+      "icon": "icons/items/gift-of-limited-items.png",
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Comes with the Gift of Limited Items pack (P2W)."
     },
     {
       "name": "Fireworks",
