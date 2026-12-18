@@ -215,6 +215,7 @@ input[type="search"] { -webkit-text-fill-color: var(--text); }
 .item-chip-tier { border-color: var(--tier); background: color-mix(in srgb, var(--tier) 22%, #13212d); color: var(--tier); }
 .item-chip-buy { border-color: #5fe86a; background: rgba(95,232,106,.14); color: #8ff096; }
 .item-chip-nobuy { color: var(--muted); }
+.item-chip-gone { border-color: #e86a5f; background: rgba(232,106,95,.14); color: #f0968f; }
 .item-chip-legacy { border-color: #c79a5a; background: rgba(199,154,90,.18); color: #f0c98a; }
 .item-legacy-note { margin: 0 0 12px !important; color: #f0c98a; font-size: .86rem; }
 .item-chip-seasonal { border-color: #5fae7a; background: rgba(95,174,122,.18); color: #a5ecbd; }

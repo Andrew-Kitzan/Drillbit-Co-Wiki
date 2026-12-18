@@ -180,7 +180,9 @@
   const SEASONAL_NOTE = 'Seasonal item: it comes from a seasonal event, like Summer or Halloween.';
   const legacyChip = (it) => it.legacy ? '<span class="item-chip item-chip-legacy">Legacy</span>' : '';
   const seasonalChip = (it) => it.seasonal ? '<span class="item-chip item-chip-seasonal">Seasonal</span>' : '';
-  const buyChip = (it) => it.buyable
+  const buyChip = (it) => it.unobtainable
+    ? '<span class="item-chip item-chip-gone">No longer obtainable</span>'
+    : it.buyable
     ? '<span class="item-chip item-chip-buy">Can be bought</span>'
     : '<span class="item-chip item-chip-nobuy">Can&#39;t be bought</span>';
 
@@ -972,7 +974,7 @@
     if (price) stats.push(['Price', price]);
     popover.innerHTML = `
       <div class="idx-pop-head"><strong>${escapeHtml(it.name)}</strong>${tierChip(it.rarity)}</div>
-      <div class="idx-pop-type">${escapeHtml(it.type)} &middot; ${it.seasonal ? 'Seasonal &middot; ' : ''}${it.legacy ? 'Legacy, no longer obtainable' : it.buyable ? 'Can be bought' : 'Can&#39;t be bought'}</div>
+      <div class="idx-pop-type">${escapeHtml(it.type)} &middot; ${it.seasonal ? 'Seasonal &middot; ' : ''}${it.legacy ? 'Legacy, no longer obtainable' : it.unobtainable ? 'No longer obtainable' : it.buyable ? 'Can be bought' : 'Can&#39;t be bought'}</div>
       ${stats.length ? `<dl class="idx-pop-stats">${stats.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>` : ''}
       ${it.description ? `<p class="idx-pop-desc">${escapeHtml(it.description)}</p>` : ''}
       <p class="idx-pop-hint">Click for full details</p>`;

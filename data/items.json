@@ -12,6 +12,7 @@
       "buyable": "true if the item can be bought in the game (Shop and Premium items, apart from a few that are no longer sold), false if not.",
       "legacy": "true for old items that can no longer be obtained (old P2W items, and rewards from before or around the revamp), false otherwise.",
       "seasonal": "Optional. true for items from a seasonal event (Summer, 4th of July, Halloween, ...).",
+      "unobtainable": "Optional. true for an item that can't be obtained any more but isn't a legacy item (e.g. last season's). Its page says \"No longer obtainable\".",
       "obtain": "How the item is (or was) obtained, in plain words. null if not filled in yet.",
       "allEffects": "Optional. true if the item can give an ore any effect (its page then lists every effect).",
       "effects": "Optional. Effects the item gives that its description doesn't name, e.g. [\"Derpy\"]. Shown on its page.",
@@ -1926,8 +1927,9 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": true,
+      "legacy": false,
       "seasonal": true,
+      "unobtainable": true,
       "obtain": "A Halloween limited from the Halloween event. Still in the game, but no longer obtainable since v2.1.0."
     },
     {
