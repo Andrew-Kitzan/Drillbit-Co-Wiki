@@ -10,7 +10,7 @@
       "icon": "Path to the 100x100 PNG icon in this repo: icons/items/<slug>.png (lowercase, words joined by \"-\").",
       "extraInfo": "Any other tooltip info lines not covered by the fields for this type, as \"Label\": \"value as shown\".",
       "buyable": "true if the item can be bought in the game (Shop and Premium items, apart from a few that are no longer sold), false if not.",
-      "legacy": "true for old items that can no longer be obtained (old P2W items, and rewards from before or around the revamp), false otherwise.",
+      "legacy": "true only for old items from before the big revamp (old P2W items and rewards) that can no longer be obtained, false otherwise. For newer items that stopped being obtainable, use unobtainable.",
       "seasonal": "Optional. true for items from a seasonal event (Summer, 4th of July, Halloween, ...).",
       "unobtainable": "Optional. true for an item that can't be obtained any more but isn't a legacy item (e.g. last season's). Its page says \"No longer obtainable\".",
       "obtain": "How the item is (or was) obtained, in plain words. null if not filled in yet.",
@@ -1873,7 +1873,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": true,
+      "legacy": false,
+      "unobtainable": true,
       "obtain": "Was sold for 499 Robux (P2W), or with the Final Harvest bundle (999 Robux). No longer obtainable."
     },
     {
@@ -1891,7 +1892,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {},
       "buyable": false,
-      "legacy": true,
+      "legacy": false,
+      "unobtainable": true,
       "obtain": "Was sold for 499 Robux (P2W), or with the Final Harvest bundle (999 Robux). No longer obtainable."
     },
     {
@@ -3129,7 +3131,8 @@
       "multi": 55,
       "extraInfo": {},
       "buyable": false,
-      "legacy": true,
+      "legacy": false,
+      "unobtainable": true,
       "obtain": "Came with the Final Harvest bundle (999 Robux, P2W). No longer obtainable."
     },
     {

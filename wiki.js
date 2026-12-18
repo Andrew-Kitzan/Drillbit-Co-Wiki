@@ -176,7 +176,7 @@
 
   const tierStyle = (tier) => `--tier: ${TIER_COLORS[tier] || '#93a8b1'}`;
   const tierChip = (tier) => `<span class="item-chip item-chip-tier" style="${tierStyle(tier)}">${escapeHtml(tier)}</span>`;
-  const LEGACY_NOTE = 'Legacy item: an old item that can no longer be obtained. Old P2W items may come back during very limited-time events, at the dev&#39;s discretion.';
+  const LEGACY_NOTE = 'Legacy item: an old item from before the big revamp that can no longer be obtained. Old P2W items may come back during very limited-time events, at the dev&#39;s discretion.';
   const SEASONAL_NOTE = 'Seasonal item: it comes from a seasonal event, like Summer or Halloween.';
   const legacyChip = (it) => it.legacy ? '<span class="item-chip item-chip-legacy">Legacy</span>' : '';
   const seasonalChip = (it) => it.seasonal ? '<span class="item-chip item-chip-seasonal">Seasonal</span>' : '';
@@ -245,7 +245,7 @@
   const priceCell = (it) => {
     const from = (it.extraInfo || {})['Obtained from'];
     if (from) return `From ${escapeHtml(from.toLowerCase())}`;
-    if (it.legacy) return '<span class="muted">No longer obtainable</span>';
+    if (it.legacy || it.unobtainable) return '<span class="muted">No longer obtainable</span>';
     if (!it.buyable && (it.rarity === 'Shop' || it.rarity === 'Premium')) return '<span class="muted">Not sold</span>';
     return cellText(itemPrice(it));
   };
@@ -765,7 +765,7 @@
     body.innerHTML = `
       <p>Real-money purchases: game passes and packs bought with Robux.</p>
       <p><strong>Robux prices shown are the base price.</strong> Roblox uses regional pricing, so what you pay can be lower depending on where you live, and <strong>Roblox Premium members pay less on top of that</strong>. Don't be surprised if your price is different from the one listed here.</p>
-      <p><strong>Unobtainable</strong> products are legacy items. They may come back during very limited-time events, at the dev's discretion.</p>
+      <p><strong>Unobtainable</strong> products are no longer sold. <strong>Legacy</strong> ones are from before the big revamp. They may come back during very limited-time events, at the dev's discretion.</p>
       <div class="item-table-wrap"><p class="muted">Loading...</p></div>`;
     const wrap = body.querySelector('.item-table-wrap');
     loadItems().then(() => {
@@ -801,6 +801,9 @@
             <tr><td>${productCell(p)}</td><td>${costCell(p)}</td><td>${statusCell(p)}</td><td>${givesCell(p)}</td><td>${cellText(p.notes)}</td></tr>`).join('')}
           </tbody>
         </table>`;
+      const items = products.filter((p) => !p.gamepass && !p.pack && !p.storm);
+      const isLegacy = (p) => p.gives.some((g) => (byName.get(typeof g === 'string' ? g : g.item) || {}).legacy);
+      const past = items.filter((p) => !p.obtainable && !isLegacy(p));   // sold after the revamp, but not any more
       wrap.innerHTML = `
         <h3 class="wiki-section-heading">Game Passes</h3>
         ${table(products.filter((p) => p.gamepass))}
@@ -809,9 +812,10 @@
         <h3 class="wiki-section-heading">Crate Storms</h3>
         ${table(products.filter((p) => p.storm))}
         <h3 class="wiki-section-heading">P2W Items</h3>
-        ${table(products.filter((p) => !p.gamepass && !p.pack && !p.storm && p.obtainable))}
+        ${table(items.filter((p) => p.obtainable))}
+        ${past.length ? `<h3 class="wiki-section-heading">Past P2W Items</h3>${table(past)}` : ''}
         <h3 class="wiki-section-heading">Legacy P2W Items</h3>
-        ${table(products.filter((p) => !p.gamepass && !p.pack && !p.storm && !p.obtainable))}`;
+        ${table(items.filter((p) => !p.obtainable && isLegacy(p)))}`;
       wireCardGrid(wrap, currentKey());
     }).catch(() => {
       wrap.innerHTML = '<p class="muted">The P2W list could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
