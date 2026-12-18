@@ -2,11 +2,12 @@
 //   name:  what the present is called on the page
 //   day:   calendar day, 1 to 7 (leave out for presents that don't come from a daily quest)
 //   quest: the daily quest word for word from the game, or null while it isn't known yet
-//   how:   how to get it, for presents without a daily quest
+//   skip:  Robux price to skip that day's quest (leave out while it isn't known yet)
+//   how:   how to get it,for presents without a daily quest
 //   from, until: the day the quest starts and the day it ends (48 hours later)
 //   item:  the present's name in data/items.json, once it's in there (gives it its picture and link)
 window.PRESENTS = [
-  { name: 'Day 1', day: 1, quest: 'Place an item on your plot.', from: 'Dec 18', until: 'Dec 20', item: 'Gift of Daily Placement' },
+  { name: 'Day 1', day: 1, quest: 'Place an item on your plot.', skip: 14, from: 'Dec 18', until: 'Dec 20', item: 'Gift of Daily Placement' },
   { name: 'Day 2', day: 2, quest: null, from: 'Dec 19', until: 'Dec 21' },
   { name: 'Day 3', day: 3, quest: null, from: 'Dec 20', until: 'Dec 22' },
   { name: 'Day 4', day: 4, quest: null, from: 'Dec 21', until: 'Dec 23' },

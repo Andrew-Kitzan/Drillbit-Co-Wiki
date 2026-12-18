@@ -708,11 +708,13 @@
     };
     const quest = (p) => p.how
       ? `${escapeHtml(p.how)}${p.page ? ` See the <a class="term-page-link" href="#/${p.page}">${escapeHtml(pageByKey.get(p.page).title)} page</a>.` : ''}`
-      : p.quest ? `<strong>${escapeHtml(p.quest)}</strong>` : '<span class="muted">Quest not known yet</span>';
+      : (p.quest ? `<strong>${escapeHtml(p.quest)}</strong>` : '<span class="muted">Quest not known yet</span>')
+        + (p.skip ? `<br>Or skip it for ${Number(p.skip)} Robux.` : '');
     body.innerHTML = `
       <p>For one week, the winter update has an <strong>advent calendar</strong>. Finish each day's quest to get that day's present.</p>
       <ul class="crate-list">
         <li>Each quest is available for <strong>48 hours</strong>. If you miss a quest, you miss its present.</li>
+        <li>You can also <strong>skip a quest with Robux</strong> instead of doing it.</li>
         <li>Presents can't be opened yet. On <strong>January 1st, 2027</strong> they open into items you can use.</li>
       </ul>
       <div class="item-table-wrap">
