@@ -425,7 +425,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": "Bought for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux)."
+      "obtain": "Bought for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux). Also a rare drop from crates."
     },
     {
       "name": "Crystalline Dropper",
@@ -1950,7 +1950,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": "Bought for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux)."
+      "obtain": "Bought for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux). Also a rare drop from crates."
     },
     {
       "name": "ROFLCOPTER",
@@ -3946,7 +3946,7 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": "Comes with the Gift of Limited Items pack (999 Robux, P2W)."
+      "obtain": "A rare drop from crates, or comes with the Gift of Limited Items pack (999 Robux, P2W)."
     },
     {
       "name": "Fireworks",

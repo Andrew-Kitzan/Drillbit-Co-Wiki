@@ -111,7 +111,7 @@ window.WIKI_UPDATES = [
       'The rebirth cost calculator is off for now, because v2.1.0 changed the prices. It will be back with the new ones',
       'P2W page: the autumn items are now unobtainable, the Gift of Limited Items pack (999 Robux) is added, and the 8000 Crystal Pack now also causes a Global Crate Storm',
       'New Winter Item Hunt list on the Presents page: all 6 event items, with their spawn chances and how many you can have. They are on the Index too',
-      'New Limited items from that pack: Santa\'s Sleigh, Globe Dropper and Gift of Limited Items. The first two are also sold on their own for 499 Robux',
+      'New Limited items from that pack: Santa\'s Sleigh, Globe Dropper and Gift of Limited Items. The first two are also sold on their own for 499 Robux, and all three are rare drops from crates',
       'New Shop upgraders: Plasma Junction ($1Oc), Helio-Device ($500Oc) and Satellite Enhancer ($1N)',
       'New Rebirth items: Electric Overdrive (Life 75+) and Alien Invasion (Life 100+). Dragon\'s Breath (Life 500+) is on the Rebirth page, with its stats coming later',
       'New Limited furnace: Arctic Odyssey (85x)',

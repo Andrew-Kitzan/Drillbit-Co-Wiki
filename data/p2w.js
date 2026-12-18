@@ -29,9 +29,9 @@ window.P2W_PRODUCTS = [
   { name: 'Autumn Purifier', robux: 499, obtainable: false, gives: ['Autumn Purifier'], notes: 'Sold at this price until the v2.1.0 winter update.' },
   { name: 'Autumn Twister',  robux: 499, obtainable: false, gives: ['Autumn Twister'],  notes: 'Sold at this price until the v2.1.0 winter update.' },
   { name: 'Final Harvest',   robux: 999, obtainable: false, gives: ['Autumn Purifier', 'Autumn Twister', 'Final Harvest'], notes: 'Sold at this price until the v2.1.0 winter update.' },
-  { name: "Santa's Sleigh", robux: 499, obtainable: true, gives: ["Santa's Sleigh"], notes: null },
-  { name: 'Globe Dropper',  robux: 499, obtainable: true, gives: ['Globe Dropper'],  notes: null },
-  { name: 'Gift of Limited Items', robux: 999, obtainable: true, gives: ['Gift of Limited Items', "Santa's Sleigh", 'Globe Dropper'], notes: 'The gift opens into a brand new item on January 1st, 2027.' },
+  { name: "Santa's Sleigh", robux: 499, obtainable: true, gives: ["Santa's Sleigh"], notes: 'Also a rare drop from crates.' },
+  { name: 'Globe Dropper',  robux: 499, obtainable: true, gives: ['Globe Dropper'],  notes: 'Also a rare drop from crates.' },
+  { name: 'Gift of Limited Items', robux: 999, obtainable: true, gives: ['Gift of Limited Items', "Santa's Sleigh", 'Globe Dropper'], notes: 'The gift opens into a brand new item on January 1st, 2027. All three items are also rare drops from crates.' },
   // Game passes (shown in their own section above the items)
   { gamepass: true, name: 'MVP Game Pass',     robux: 999, obtainable: true, notes: null, gives: [
     'MVP Upgrader', { amount: '[MVP]', text: 'Chat tag' }, { amount: '1.5x', text: 'Crystal multi', icon: 'icons/wiki/crystal-icon.png' }, { amount: '+8', text: 'Walkspeed' }] },

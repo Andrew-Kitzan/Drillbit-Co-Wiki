@@ -13,7 +13,7 @@ window.PRESENTS = [
   { name: 'Day 5', day: 5, quest: null, from: 'Dec 22', until: 'Dec 24' },
   { name: 'Day 6', day: 6, quest: null, from: 'Dec 23', until: 'Dec 25' },
   { name: 'Day 7', day: 7, quest: null, from: 'Dec 24', until: 'Dec 26' },
-  { name: 'Limited Pack', how: 'Comes with the Gift of Limited Items pack.', page: 'p2w', item: 'Gift of Limited Items' },
+  { name: 'Limited Present', how: 'A rare drop from crates. It also comes with the Gift of Limited Items pack.', page: 'p2w', item: 'Gift of Limited Items' },
 ];
 
 // Winter item hunt (shown under the presents), most common first. Names from data/items.json;
