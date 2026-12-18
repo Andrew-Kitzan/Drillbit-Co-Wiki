@@ -723,7 +723,7 @@
       </div>
       <p class="muted">Dates can be a day off depending on your time zone. The timer in the game is the one to trust.</p>
       <h3 class="wiki-section-heading">Winter Item Hunt</h3>
-      <p>These 6 items spawn around the map during the winter event. There is a limit to how many of each you can have.</p>
+      <p>These 6 items spawn around the map during the winter event. The game tries to spawn them <strong>every 3 seconds</strong>, except the Wrapped Present. There is a limit to how many of each you can have.</p>
       <div class="item-table-wrap hunt-items"><p class="muted">Loading items...</p></div>`;
     const hunt = body.querySelector('.hunt-items');
     const tbody = body.querySelector('.present-table tbody');
