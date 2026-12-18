@@ -808,6 +808,47 @@
       "obtain": "Given to players who rebirthed before the revamp."
     },
     {
+      "name": "Emperor Dropper",
+      "type": "Dropper",
+      "rarity": "Collectible",
+      "size": "3x3",
+      "description": null,
+      "icon": "icons/items/emperor-dropper.png",
+      "oreValue": 1000000,
+      "dropSpeed": 0.5,
+      "oreSize": 1.2,
+      "extraInfo": {
+        "Spawn Chance": "80%",
+        "Most You Can Have": "5",
+        "Created by": "@crusanfrye"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Winter item hunt: find it on the map (80% chance to spawn)."
+    },
+    {
+      "name": "Mammoth Dropper",
+      "type": "Dropper",
+      "rarity": "Collectible",
+      "size": "5x6",
+      "description": null,
+      "icon": "icons/items/mammoth-dropper.png",
+      "oreValue": 1000000000,
+      "dropSpeed": 2.5,
+      "oreSize": 1.2,
+      "extraInfo": {
+        "Drop Rate": "2ore/2.5sec",
+        "Spawn Chance": "1%",
+        "Most You Can Have": "4",
+        "Created by": "@C0nitex"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Winter item hunt: find it on the map (1% chance to spawn)."
+    },
+    {
       "name": "Basic Upgrader",
       "type": "Upgrader",
       "rarity": "Shop",
@@ -1839,6 +1880,29 @@
       "obtain": "Comes with the Gift of Limited Items pack (P2W)."
     },
     {
+      "name": "ROFLCOPTER",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "4x4",
+      "description": null,
+      "icon": "icons/items/roflcopter.png",
+      "multi": 2.5,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Spawn Chance": "0.5%",
+        "Most You Can Have": "2",
+        "Created by": "@crusanfrye"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Winter item hunt: find it on the map (0.5% chance to spawn)."
+    },
+    {
       "name": "Derp Blaster",
       "type": "Upgrader",
       "rarity": "Secret",
@@ -2792,6 +2856,51 @@
       "obtain": "Given to players who were on the leaderboards before the revamp."
     },
     {
+      "name": "Snow Traveler",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "3x3",
+      "description": null,
+      "icon": "icons/items/snow-traveler.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Spawn Chance": "10%",
+        "Most You Can Have": "2",
+        "Created by": "@crusanfrye"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Winter item hunt: find it on the map (10% chance to spawn)."
+    },
+    {
+      "name": "Wrapped Present",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/wrapped-present.png",
+      "multi": 1.5,
+      "additive": null,
+      "maxUpgrades": 4,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Most You Can Have": "4",
+        "Created by": "@C0nitex"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Spawns in every server when someone buys a P2W item during the winter event."
+    },
+    {
       "name": "Basic Furnace",
       "type": "Furnace",
       "rarity": "Shop",
@@ -2951,6 +3060,24 @@
       "buyable": false,
       "legacy": true,
       "obtain": "Came with the Final Harvest bundle (999 Robux, P2W). No longer obtainable."
+    },
+    {
+      "name": "Ice Fishing Lake",
+      "type": "Furnace",
+      "rarity": "Limited",
+      "size": "6x4",
+      "description": "Processes ore at 20x, 150x with Frost, or 100x with Fire.",
+      "icon": "icons/items/ice-fishing-lake.png",
+      "multi": 20,
+      "extraInfo": {
+        "Spawn Chance": "0.05%",
+        "Most You Can Have": "1",
+        "Created by": "@crusanfrye"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Winter item hunt: find it on the map (0.05% chance to spawn)."
     },
     {
       "name": "Nature's Touch",

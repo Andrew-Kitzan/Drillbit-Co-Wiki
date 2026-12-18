@@ -25,7 +25,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 - `data/items.json`: item data. Its `_readme` block explains the format.
 - `data/search-terms.js`: key terms for the search box (game words, and effects once they're in the game). Each gets a page at `#/term/<name>` listing the items that mention it. The comment at the top explains the format.
 - `data/p2w.js`: the P2W page's list of Robux purchases (price, obtainable, what each gives). The comment at the top explains the format.
-- `data/presents.js`: the Presents page's advent calendar (quest, dates and item for each day). The comment at the top explains the format.
+- `data/presents.js`: the Presents page's advent calendar (quest, dates and item for each day) and the list of winter item hunt items. The comment at the top explains the format.
 - `icons/wiki/`: the site background (`background.webp`) and Navigate tile pictures.
 - `icons/items/`: 100x100 item icons, named `<slug>.png` to match `data/items.json`.
 

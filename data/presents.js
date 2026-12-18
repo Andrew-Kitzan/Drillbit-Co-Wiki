@@ -15,3 +15,7 @@ window.PRESENTS = [
   { name: 'Day 7', day: 7, quest: null, from: 'Dec 24', until: 'Dec 26' },
   { name: 'Limited Pack', how: 'Comes with the Gift of Limited Items pack.', page: 'p2w', item: 'Gift of Limited Items' },
 ];
+
+// Winter item hunt (shown under the presents), most common first. Names from data/items.json;
+// the spawn chance and limit come from each item's extraInfo there.
+window.ITEM_HUNT = ['Emperor Dropper', 'Snow Traveler', 'Mammoth Dropper', 'ROFLCOPTER', 'Ice Fishing Lake', 'Wrapped Present'];

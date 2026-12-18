@@ -61,7 +61,7 @@
     { key: 'crafting',     title: 'Crafting',     accent: '#2fa8a5', accentHover: '#8ffaf7', keywords: 'craft craftable recipe recipes ingredients requirements crystals gems',
       image: 'icons/wiki/mystery-bg.png' },
     { key: 'mpa',          title: 'MPA',          accent: '#8a5cd6', accentHover: '#d3b5ff', keywords: 'mpu mps multi per unit area second compounding upgrader upgraders base building efficiency best' },
-    { key: 'presents',     title: 'Presents',     accent: '#c93a3a', accentHover: '#8ff0a4', keywords: 'present gift gifts advent calendar daily quest quests christmas winter event' },
+    { key: 'presents',     title: 'Presents',     accent: '#c93a3a', accentHover: '#8ff0a4', keywords: 'present gift gifts advent calendar daily quest quests christmas winter event item hunt map spawn' },
   ];
 
   const $ = (sel) => document.querySelector(sel);
@@ -494,7 +494,7 @@
       <ul class="crate-list">
         <li><strong>Buy them with crystals:</strong> Basic Crates cost 30 crystals and Unreal Crates cost 60 crystals.</li>
         <li><strong>Rebirthing</strong> also gives crates. Basic Crates are the most common, Unreal Crates are next, and Magnificent Crates are the rarest (a 5% chance each rebirth). Magnificent Crates <strong>only</strong> come from rebirthing.</li>
-        <li><strong>Crate storms</strong> can be bought with Robux. See the <a href="#/p2w">P2W page</a>.</li>
+        <li><strong>Crate storms</strong> can be bought with Robux. Buying the 8000 Crystal Pack also causes a Global Crate Storm. See the <a href="#/p2w">P2W page</a>.</li>
       </ul>
       <h3 class="wiki-section-heading">Crate odds</h3>
       <p class="muted">The chance of each crate giving an item of each tier. The items each crate can drop are not documented yet.</p>
@@ -719,7 +719,11 @@
           <tbody></tbody>
         </table>
       </div>
-      <p class="muted">Dates can be a day off depending on your time zone. The timer in the game is the one to trust.</p>`;
+      <p class="muted">Dates can be a day off depending on your time zone. The timer in the game is the one to trust.</p>
+      <h3 class="wiki-section-heading">Winter Item Hunt</h3>
+      <p>These 6 items spawn around the map during the winter event. There is a limit to how many of each you can have.</p>
+      <div class="item-table-wrap hunt-items"><p class="muted">Loading items...</p></div>`;
+    const hunt = body.querySelector('.hunt-items');
     const tbody = body.querySelector('.present-table tbody');
     const draw = () => {
       tbody.innerHTML = (window.PRESENTS || []).map((p) => `
@@ -730,7 +734,28 @@
         </tr>`).join('');
     };
     draw();
-    loadItems().then(() => { draw(); wireCardGrid(tbody, 'presents'); }).catch(() => {});   // keep the plain names if the items can't load
+    loadItems().then(() => {
+      draw();
+      wireCardGrid(tbody, 'presents');
+      const items = (window.ITEM_HUNT || []).map((n) => ITEMS.find((i) => i.name === n)).filter(Boolean);
+      hunt.innerHTML = `
+        <table class="item-table">
+          <thead><tr><th>Item</th><th>Tier</th><th>Chance to spawn</th><th>Most you can have</th></tr></thead>
+          <tbody>${items.map((it) => `
+            <tr>
+              <td><a class="item-link" href="#/item/${it.slug}" data-slug="${it.slug}">
+                <img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(it.rarity)}" />
+                <span>${escapeHtml(it.name)}</span></a></td>
+              <td>${tierChip(it.rarity)}</td>
+              <td>${it.extraInfo['Spawn Chance'] ? `<strong>${escapeHtml(it.extraInfo['Spawn Chance'])}</strong>` : escapeHtml(it.obtain)}</td>
+              <td>${cellText(it.extraInfo['Most You Can Have'])}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>`;
+      wireCardGrid(hunt, 'presents');
+    }).catch(() => {   // keep the plain present names if the items can't load
+      hunt.innerHTML = '<p class="muted">The items could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+    });
   }
 
   // ---- P2W page ----

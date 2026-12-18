@@ -43,5 +43,5 @@ window.P2W_PRODUCTS = [
   { pack: true, name: '500 Crystal Pack',   robux: 399,  obtainable: true, notes: null, gives: [{ amount: '+500', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, { item: 'Crystalline Conveyor', count: 25 }] },
   { pack: true, name: '1250 Crystal Pack',  robux: 799,  obtainable: true, notes: null, gives: [{ amount: '+1,250', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, { item: 'Crystalline Conveyor', count: 25 }] },
   { pack: true, name: '3000 Crystal Pack',  robux: 1699, obtainable: true, notes: null, gives: [{ amount: '+3,000', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, 'Crystalline Infuser', { item: 'Crystalline Conveyor', count: 25 }] },
-  { pack: true, name: '8000 Crystal Pack',  robux: 4499, obtainable: true, notes: null, gives: [{ amount: '+8,000', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, 'Crystalline Dropper', 'Crystalline Infuser', { item: 'Crystalline Conveyor', count: 25 }, { text: 'Global Crate Storm' }] },
+  { pack: true, name: '8000 Crystal Pack',  robux: 4499, obtainable: true, notes: null, gives: [{ amount: '+8,000', text: 'Crystals', icon: 'icons/wiki/crystal-icon.png' }, 'Crystalline Dropper', 'Crystalline Infuser', { item: 'Crystalline Conveyor', count: 25 }, { text: 'Causes a Global Crate Storm (in every server)' }] },
 ];
