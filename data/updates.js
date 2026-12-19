@@ -5,6 +5,24 @@
 
 window.GAME_UPDATES = [
   {
+    version: 'v2.1.1',
+    date: '2026-12-18',
+    title: 'Bug fixes and balancing',
+    highlights: [
+      'New craftable item: Plasma Overdrive, which takes your last upgrade and applies it again, twice',
+      'Electric Overdrive reworked: instead of a 5x upgrade, it takes your last upgrade and applies it again. It also moved from Tier II to Tier III',
+      'Buffed: Futuristic Furnace (8x to 10x), Galactic Furnace (10x to 14x), and Paint Spill, which now does a 1.2x upgrade up to 3 times',
+      'Emperor Dropper: ore value lowered from $1M to $350K, but its ore now has the Golden effect',
+      'Prismakunzite ore now has the Rainbow effect',
+      'Recyclable Refiner no longer removes effects, and no longer gives a bonus for each one',
+      'New plot size upgrade for $10Oc',
+      'The Ore Limit is now shown on the HUD, and conveyor beams always show while placing',
+      'New settings: show other items\' hitboxes while placing, and stop your droppers (this one turns back off when you rejoin)',
+      'Fixed ores exploding after they started being processed, the Money Moves badge, the \'Open inventory when moving items\' setting, and sitting in chairs',
+      'Coming later: Index rewards, Challenges, and Crystal Santa dropping Crystal Crates every 3 hours',
+    ],
+  },
+  {
     version: 'v2.1.0',
     date: '2026-12-18',
     title: 'Winter Update',
@@ -115,6 +133,7 @@ window.WIKI_UPDATES = [
       'New Rebirth items: Electric Overdrive (Life 75+) and Alien Invasion (Life 100+). Dragon\'s Breath (Life 500+) is on the Rebirth page, with its stats coming later',
       'New Limited furnace: Arctic Odyssey (85x)',
       'Fall Manor is now 3x, and marked as no longer obtainable',
+      'Updated for v2.1.1: new stats for Electric Overdrive, Paint Spill, Recyclable Refiner, Emperor Dropper, Prismakunzite Dropper, Futuristic Furnace and Galactic Furnace. The MPA page is updated too. Plasma Overdrive is coming soon',
     ],
   },
   {

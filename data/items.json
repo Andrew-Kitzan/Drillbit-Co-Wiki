@@ -635,7 +635,10 @@
             "count": 3
           }
         ]
-      }
+      },
+      "effects": [
+        "Rainbow"
+      ]
     },
     {
       "name": "Firecrystal Dropper",
@@ -815,7 +818,7 @@
       "size": "3x3",
       "description": null,
       "icon": "icons/items/emperor-dropper.png",
-      "oreValue": 1000000,
+      "oreValue": 350000,
       "dropSpeed": 0.5,
       "oreSize": 1.2,
       "extraInfo": {
@@ -826,7 +829,10 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "Winter item hunt: find it on the map (80% chance to spawn)."
+      "obtain": "Winter item hunt: find it on the map (80% chance to spawn).",
+      "effects": [
+        "Golden"
+      ]
     },
     {
       "name": "Mammoth Dropper",
@@ -1735,9 +1741,9 @@
       "size": "4x2",
       "description": "Make your ore a random color!",
       "icon": "icons/items/paint-spill.png",
-      "multi": null,
+      "multi": 1.2,
       "additive": null,
-      "maxUpgrades": null,
+      "maxUpgrades": 3,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
@@ -2159,16 +2165,17 @@
       "type": "Upgrader",
       "rarity": "Craftable",
       "size": "6x5",
-      "description": "Removes washable effects and multiplies ore value by 15x for cloned ore or 25x otherwise, plus 2.5x per effect removed.",
+      "description": null,
       "icon": "icons/items/recyclable-refiner.png",
-      "multi": null,
+      "multi": 25,
       "additive": null,
       "maxUpgrades": 1,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 24,
       "extraInfo": {
-        "Created by": "@C0nitex"
+        "Created by": "@C0nitex",
+        "Cloned Ore": "Multiplied by 15x instead of 25x"
       },
       "buyable": false,
       "legacy": false,
@@ -2184,12 +2191,11 @@
       },
       "multiCases": [
         {
-          "multi": 25,
-          "when": "No effects removed"
+          "multi": 25
         },
         {
           "multi": 15,
-          "when": "Cloned ore, no effects removed"
+          "when": "Cloned ore"
         }
       ]
     },
@@ -2814,15 +2820,16 @@
       "type": "Upgrader",
       "rarity": "Rebirth",
       "size": "6x5",
-      "description": "Multiplies ore value by 5x.",
+      "description": null,
       "icon": "icons/items/electric-overdrive.png",
-      "multi": 5,
+      "multi": null,
       "additive": null,
       "maxUpgrades": 1,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "Ability": "Takes the ore's last upgrade and applies it again",
         "Rebirth Life": "75+"
       },
       "buyable": false,
@@ -3065,7 +3072,7 @@
       "size": "5x4",
       "description": null,
       "icon": "icons/items/futuristic-furnace.png",
-      "multi": 8,
+      "multi": 10,
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
@@ -3083,7 +3090,7 @@
       "size": "6x4",
       "description": null,
       "icon": "icons/items/galactic-furnace.png",
-      "multi": 10,
+      "multi": 14,
       "extraInfo": {},
       "buyable": true,
       "legacy": false,

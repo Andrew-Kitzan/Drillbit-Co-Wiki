@@ -308,7 +308,7 @@
     ['Crimsonsteel Archway', 30, 5], ['Necrotite Dropper', 30, 4],
     ['Renewable Refiner', 40, 2], ['Mystical Falls', 40, 4],
     ['Winterheart', 50, 2], ['Golden Blessing', 50, 5], ['Painite Dropper', 50, 3],
-    ['Aerosol Dropper', 75, 3], ['Electric Overdrive', 75, 2],
+    ['Aerosol Dropper', 75, 3], ['Electric Overdrive', 75, 3],
     ['Alien Invasion', 100, 4],
     ["Dragon's Breath", 500, null],   // tier not known yet: listed, but left out of the odds
   ].map(([name, life, tier]) => ({ name, life, tier }));
