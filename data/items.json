@@ -2890,6 +2890,32 @@
       "obtain": "Rebirthing, from Life 100 onward."
     },
     {
+      "name": "Dragon's Breath",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "3x3",
+      "description": "Multiplies ore value by 3x up to 2 times and applies Fire. Each upgrade has a 40% chance to explode and destroy the ore.",
+      "icon": "icons/items/dragons-breath.png",
+      "multi": 3,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "extraInfo": {
+        "Rebirth Life": "500+"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Rebirthing, from Life 500 onward.",
+      "multiCases": [
+        {
+          "multi": 3,
+          "when": "If the ore survives (40% chance to destroy it each time)"
+        }
+      ]
+    },
+    {
       "name": "Sunset Paradise",
       "type": "Upgrader",
       "rarity": "Collectible",
