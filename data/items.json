@@ -4148,7 +4148,20 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "Advent calendar, Day 1 quest: place an item on your plot."
+      "obtain": "Advent calendar, Day 1 quest: place an item on your plot. Or skip it / buy it later for 19 Robux."
+    },
+    {
+      "name": "Gift of Mechanical Ascension",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": "This item will open into a brand new item on January 1st, 2027!",
+      "icon": "icons/items/gift-of-mechanical-ascension.png",
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Advent calendar, Day 2 quest: rebirth. Or skip it / buy it later for 39 Robux."
     }
   ]
 }
