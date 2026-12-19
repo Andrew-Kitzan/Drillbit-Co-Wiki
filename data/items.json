@@ -2165,17 +2165,16 @@
       "type": "Upgrader",
       "rarity": "Craftable",
       "size": "6x5",
-      "description": null,
+      "description": "Multiplies ore value by 15x for cloned ore or 25x otherwise, preserving all effects.",
       "icon": "icons/items/recyclable-refiner.png",
-      "multi": 25,
+      "multi": null,
       "additive": null,
       "maxUpgrades": 1,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 24,
       "extraInfo": {
-        "Created by": "@C0nitex",
-        "Cloned Ore": "Multiplied by 15x instead of 25x"
+        "Created by": "@C0nitex"
       },
       "buyable": false,
       "legacy": false,
@@ -3210,7 +3209,7 @@
       "type": "Furnace",
       "rarity": "Rebirth",
       "size": "6x5",
-      "description": "Ask Lord Periastron to bless your ore, and it may be processed at up 65x. Changes multiplier based on your ore's effect.",
+      "description": "Ask Lord Periastron to bless your ore, and it may be processed at up to 65x. Changes multiplier based on your ore's effect.",
       "icon": "icons/items/periastrons-throne.png",
       "multi": null,
       "extraInfo": {
