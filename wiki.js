@@ -310,7 +310,7 @@
     ['Winterheart', 50, 2], ['Golden Blessing', 50, 5], ['Painite Dropper', 50, 3],
     ['Aerosol Dropper', 75, 3], ['Electric Overdrive', 75, 3],
     ['Alien Invasion', 100, 4],
-    ["Dragon's Breath", 500, null],   // tier not known yet: listed, but left out of the odds
+    ["Dragon's Breath", 500, 5],
   ].map(([name, life, tier]) => ({ name, life, tier }));
   // Remember what visitors type into the tools (kept in their browser, so it's there when they come back).
   const STORE_PREFIX = 'drillbit-wiki:';
@@ -380,7 +380,7 @@
           <thead><tr><th>Item</th><th>Tier</th><th>Chance per roll</th><th>Chance per rebirth</th><th>Avg. rebirths per copy</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
-        <p class="muted rb-odds-note">Chance per rebirth = the chance of getting the item at least once from your ${slots} roll slot${slots === 1 ? '' : 's'}. Avg. rebirths per copy: multiply by how many you want (for 3 copies, times 3).${REBIRTH_POOL.some((r) => !r.tier && life >= r.life) ? " From Life 500 the real chances are a little lower, because Dragon's Breath is not counted yet." : ''}</p>`;
+        <p class="muted rb-odds-note">Chance per rebirth = the chance of getting the item at least once from your ${slots} roll slot${slots === 1 ? '' : 's'}. Avg. rebirths per copy: multiply by how many you want (for 3 copies, times 3).</p>`;
     }
     input.value = loadSaved('rebirth-life', '1');
     slotsInput.value = loadSaved('rebirth-slots', '1');

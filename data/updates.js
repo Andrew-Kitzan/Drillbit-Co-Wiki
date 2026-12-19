@@ -130,7 +130,7 @@ window.WIKI_UPDATES = [
       'New Winter Item Hunt list on the Presents page: all 6 event items, with their spawn chances and how many you can have. They are on the Index too',
       'New Limited items from that pack: Santa\'s Sleigh, Globe Dropper and Gift of Limited Items. The first two are also sold on their own for 499 Robux, and all three are rare drops from crates',
       'New Shop upgraders: Plasma Junction ($1Oc), Helio-Device ($500Oc) and Satellite Enhancer ($1N)',
-      'New Rebirth items: Electric Overdrive (Life 75+), Alien Invasion (Life 100+) and Dragon\'s Breath (Life 500+)',
+      'New Rebirth items: Electric Overdrive (Life 75+), Alien Invasion (Life 100+) and Dragon\'s Breath (Life 500+). All three are in the rebirth item chances',
       'New Limited furnace: Arctic Odyssey (85x)',
       'Fall Manor is now 3x, and marked as no longer obtainable',
       'Updated for v2.1.1: new stats for Electric Overdrive, Paint Spill, Recyclable Refiner, Emperor Dropper, Prismakunzite Dropper, Futuristic Furnace and Galactic Furnace. The MPA page is updated too. New Craftable item: Plasma Overdrive, with its recipe on the Crafting page',
