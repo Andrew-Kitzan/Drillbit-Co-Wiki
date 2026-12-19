@@ -133,7 +133,7 @@ window.WIKI_UPDATES = [
       'New Rebirth items: Electric Overdrive (Life 75+) and Alien Invasion (Life 100+). Dragon\'s Breath (Life 500+) is on the Rebirth page, with its stats coming later',
       'New Limited furnace: Arctic Odyssey (85x)',
       'Fall Manor is now 3x, and marked as no longer obtainable',
-      'Updated for v2.1.1: new stats for Electric Overdrive, Paint Spill, Recyclable Refiner, Emperor Dropper, Prismakunzite Dropper, Futuristic Furnace and Galactic Furnace. The MPA page is updated too. Plasma Overdrive is coming soon',
+      'Updated for v2.1.1: new stats for Electric Overdrive, Paint Spill, Recyclable Refiner, Emperor Dropper, Prismakunzite Dropper, Futuristic Furnace and Galactic Furnace. The MPA page is updated too. New Craftable item: Plasma Overdrive, with its recipe on the Crafting page',
     ],
   },
   {

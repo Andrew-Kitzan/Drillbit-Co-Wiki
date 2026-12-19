@@ -2417,6 +2417,41 @@
       }
     },
     {
+      "name": "Plasma Overdrive",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "6x5",
+      "description": "Repeats the previous upgrader's effect twice. Ore with no previous upgrade explodes and is destroyed.",
+      "icon": "icons/items/plasma-overdrive.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 25000,
+        "needs": [
+          {
+            "item": "Electric Overdrive",
+            "count": 25
+          },
+          {
+            "item": "Plasma Upgrader",
+            "count": 20
+          },
+          {
+            "item": "Alien Invasion",
+            "count": 7
+          }
+        ]
+      }
+    },
+    {
       "name": "Hacksaw",
       "type": "Upgrader",
       "rarity": "Rebirth",
