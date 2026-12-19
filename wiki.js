@@ -265,9 +265,7 @@
   // ---- Rebirth page ----
   // Same formula as the game's Rebirth.GetPriceToRebirth(life): the cash needed to
   // rebirth while on this Life (taking you to the next one).
-  // v2.1.0 changed the prices, so the cost calculator is switched off until the new formula
-  // is in here. To turn it back on: update the formula, then set this to true.
-  const REBIRTH_COST_READY = false;
+  // These are the v2.1.0 prices.
   const REBIRTH_EARLY = { 1: 25e3, 2: 25e6, 3: 50e9, 4: 100e12, 5: 25e15, 6: 25e18, 7: 250e18 };
   function rebirthPrice(life) {
     if (REBIRTH_EARLY[life] !== undefined) return REBIRTH_EARLY[life];
@@ -276,10 +274,15 @@
       const startValue = 250e18;
       const endValue = 2e21;
       price = startValue + (endValue - startValue) * ((life - 6) / 22);
+    } else if (life <= 700) {
+      const progress = (life - 26) / (700 - 26);
+      const startGrowth = 1 / (1 + Math.exp(4.5));
+      let growth = 1 / (1 + Math.exp(-9 * (progress - 0.5)));
+      growth = (growth - startGrowth) / (1 - 2 * startGrowth);
+      price = 5.1e22 * Math.pow(1e48 / 5.1e22, growth);
     } else {
-      const linearBase = 1.2e22 + (life - 25) * 8e18;
-      const growth = 1 / (1 + Math.exp(-0.017 * (life - 250)));
-      price = linearBase * Math.pow(1e51 / linearBase, growth);
+      const progress = Math.min((life - 700) / (1001 - 700), 1);   // stops going up at Life 1001
+      price = 1e48 * Math.pow(1e51 / 1e48, progress);
     }
     const digits = Math.floor(Math.log10(price));
     const factor = Math.pow(10, digits - 2);
@@ -324,23 +327,20 @@
   const sciNumber = (n) => n < 1e6 ? n.toLocaleString('en-US') : n.toExponential(2).replace('e+', 'e');
 
   function renderRebirthPage(body) {
-    const lifeInput = `<label class="rb-label" for="rb-life">Your current Life</label>
-        <input id="rb-life" class="rb-input" type="number" min="1" max="100000" step="1" value="1" inputmode="numeric" />`;
     body.innerHTML = `
-      <p>Rebirthing resets your progress and moves you to the next Life. Each rebirth costs more cash than the last, and reaching higher Lives unlocks more Rebirth items.</p>
+      <p>Rebirthing resets your progress and moves you to the next Life. Rebirthing costs more cash as you go (the price stops going up at Life 1001), and reaching higher Lives unlocks more Rebirth items.</p>
       <h3 class="wiki-section-heading">Rebirth Cost Calculator</h3>
-      ${REBIRTH_COST_READY ? `<div class="rb-calc">
-        ${lifeInput}
+      <div class="rb-calc">
+        <label class="rb-label" for="rb-life">Your current Life</label>
+        <input id="rb-life" class="rb-input" type="number" min="1" max="100000" step="1" value="1" inputmode="numeric" />
         <div class="rb-result" aria-live="polite"></div>
       </div>
-      <div class="item-table-wrap rb-next"></div>`
-      : '<p class="rb-off"><strong>Temporarily unavailable.</strong> Rebirth prices were lowered a lot in v2.1.0. The calculator will be back once we have the new prices.</p>'}
+      <div class="item-table-wrap rb-next"></div>
       <h3 class="wiki-section-heading">Rebirth Item Chances</h3>
       <div class="rb-calc">
-        ${REBIRTH_COST_READY ? '' : lifeInput}
         <label class="rb-label" for="rb-slots">Your roll slots</label>
         <input id="rb-slots" class="rb-input" type="number" min="1" max="20" step="1" value="1" inputmode="numeric" />
-        <span class="muted">${REBIRTH_COST_READY ? 'Uses the Life entered above. ' : ''}Each roll slot is one roll for an item.</span>
+        <span class="muted">Uses the Life entered above. Each roll slot is one roll for an item.</span>
       </div>
       <div class="item-table-wrap rb-odds"></div>
       <h3 class="wiki-section-heading">Rebirth Items</h3>
@@ -406,13 +406,13 @@
     function update() {
       const life = Math.floor(Number(input.value));
       if (!Number.isFinite(life) || life < 1 || life > 100000) {
-        if (REBIRTH_COST_READY) { result.innerHTML = '<span class="muted">Enter a Life from 1 to 100,000.</span>'; next.innerHTML = ''; }
+        result.innerHTML = '<span class="muted">Enter a Life from 1 to 100,000.</span>';
+        next.innerHTML = '';
         drawItems(0);
         drawOdds(0);
-        if (!REBIRTH_COST_READY) oddsWrap.innerHTML = '<p class="muted">Enter a Life from 1 to 100,000.</p>';
         return;
       }
-      if (REBIRTH_COST_READY) drawCost(life);
+      drawCost(life);
       drawItems(life);
       drawOdds(life);
     }

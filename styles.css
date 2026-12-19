@@ -357,4 +357,3 @@ a.present-name:hover strong { color: var(--accent); }
 .present-icon { width: 64px; height: 64px; flex: none; border-radius: 8px; object-fit: cover; }
 .present-icon.is-unknown { display: grid; place-items: center; border: 1px dashed var(--line); background: rgba(8,14,18,.6); color: var(--muted); font-size: 1.5rem; font-weight: 900; }
 .present-table td { vertical-align: middle; }
-.rb-off { margin: 6px 0 14px; padding: 14px 16px; border: 1px solid #c79a5a; border-radius: 10px; background: rgba(199,154,90,.12); }
