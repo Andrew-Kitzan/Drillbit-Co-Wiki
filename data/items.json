@@ -2820,7 +2820,7 @@
       "type": "Upgrader",
       "rarity": "Rebirth",
       "size": "6x5",
-      "description": null,
+      "description": "Repeats the previous upgrader's effect. Ore with no previous upgrade explodes and is destroyed.",
       "icon": "icons/items/electric-overdrive.png",
       "multi": null,
       "additive": null,
@@ -2829,7 +2829,6 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Ability": "Takes the ore's last upgrade and applies it again",
         "Rebirth Life": "75+"
       },
       "buyable": false,
