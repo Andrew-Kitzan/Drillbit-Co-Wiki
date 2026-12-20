@@ -718,6 +718,21 @@
         <span><b class="spawn-key spawn-4">4</b> Ice Fishing Lake (pink areas around the edge)</span>
       </figcaption>
     </figure>`;
+  // Item hunt timing: the game tries to spawn each item every HUNT_TRY seconds, and an item
+  // stays for HUNT_STAY seconds. Average wait = HUNT_TRY / chance. One is on the map right now if
+  // any try in the last HUNT_STAY seconds worked: 1 - (1 - chance) ^ (HUNT_STAY / HUNT_TRY).
+  const HUNT_TRY = 3, HUNT_STAY = 150;
+  function huntTimes(it) {
+    const chance = parseFloat(it.extraInfo['Spawn Chance']) / 100;
+    if (!chance) return null;
+    const s = HUNT_TRY / chance;
+    const mins = Math.round(s / 60);
+    const wait = s < 60 ? `${Number(s.toFixed(1))} seconds`
+      : mins < 60 ? `${mins} minutes`
+      : `${Math.floor(mins / 60)} hour${mins >= 120 ? 's' : ''}${mins % 60 ? ` ${mins % 60} minutes` : ''}`;
+    return { wait, outNow: pct(1 - (1 - chance) ** (HUNT_STAY / HUNT_TRY)) };
+  }
+
   function renderPresentsPage(body) {
     const nameCell = (p) => {
       const it = p.item && (ITEMS || []).find((i) => i.name === p.item);
@@ -767,19 +782,22 @@
       const items = (window.ITEM_HUNT || []).map((n) => ITEMS.find((i) => i.name === n)).filter(Boolean);
       hunt.innerHTML = `
         <table class="item-table">
-          <thead><tr><th>Item</th><th>Tier</th><th>Chance to spawn</th><th>Where it spawns</th><th>Most you can have</th></tr></thead>
-          <tbody>${items.map((it) => `
+          <thead><tr><th>Item</th><th>Tier</th><th>Chance to spawn</th><th>Average wait</th><th>On the map right now</th><th>Where it spawns</th><th>Most you can have</th></tr></thead>
+          <tbody>${items.map((it) => ({ it, t: huntTimes(it) })).map(({ it, t }) => `
             <tr>
               <td><a class="item-link" href="#/item/${it.slug}" data-slug="${it.slug}">
                 <img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(it.rarity)}" />
                 <span>${escapeHtml(it.name)}</span></a></td>
               <td>${tierChip(it.rarity)}</td>
               <td>${it.extraInfo['Spawn Chance'] ? `<strong>${escapeHtml(it.extraInfo['Spawn Chance'])}</strong>` : escapeHtml(it.obtain)}</td>
+              <td>${t ? `<strong>${t.wait}</strong>` : DASH}</td>
+              <td>${t ? t.outNow : DASH}</td>
               <td>${cellText(it.extraInfo['Where It Spawns'])}</td>
               <td>${cellText(it.extraInfo['Most You Can Have'])}</td>
             </tr>`).join('')}
           </tbody>
-        </table>`;
+        </table>
+        <p class="muted"><strong>Average wait</strong> = how long it takes on average for one to spawn. It's luck, so it can be much shorter or longer. <strong>On the map right now</strong> = the chance that at least one is out at any moment, if nobody has picked it up.</p>`;
       wireCardGrid(hunt, 'presents');
     }).catch(() => {   // keep the plain present names if the items can't load
       hunt.innerHTML = '<p class="muted">The items could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';

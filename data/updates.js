@@ -124,6 +124,7 @@ window.WIKI_UPDATES = [
     title: 'Winter item despawn time',
     highlights: [
       'Winter Event page: the item hunt items despawn after 2.5 minutes',
+      'Winter Event page: the item hunt now shows the average wait for each item to spawn, and the chance that one is on the map right now',
       'Plasma Overdrive now has its real icon',
     ],
   },
