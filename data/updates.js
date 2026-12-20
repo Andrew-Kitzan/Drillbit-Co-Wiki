@@ -121,8 +121,9 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-20',
-    title: 'Plasma Overdrive icon',
+    title: 'Winter item despawn time',
     highlights: [
+      'Winter Event page: the item hunt items despawn after 2.5 minutes',
       'Plasma Overdrive now has its real icon',
     ],
   },
