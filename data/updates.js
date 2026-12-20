@@ -120,6 +120,13 @@ window.GAME_UPDATES = [
 
 window.WIKI_UPDATES = [
   {
+    date: '2026-12-20',
+    title: 'Plasma Overdrive icon',
+    highlights: [
+      'Plasma Overdrive now has its real icon',
+    ],
+  },
+  {
     date: '2026-12-19',
     title: 'Winter Event page',
     highlights: [
