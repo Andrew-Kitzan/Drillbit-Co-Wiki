@@ -1943,24 +1943,6 @@
       "obtain": "A Halloween limited from the Halloween event. Still in the game, but no longer obtainable since v2.1.0."
     },
     {
-      "name": "Santa's Sleigh",
-      "type": "Upgrader",
-      "rarity": "Limited",
-      "size": "4x4",
-      "description": null,
-      "icon": "icons/items/santas-sleigh.png",
-      "multi": 4,
-      "additive": null,
-      "maxUpgrades": 1,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": 12,
-      "extraInfo": {},
-      "buyable": false,
-      "legacy": false,
-      "obtain": "Bought for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux). Also a rare drop from crates."
-    },
-    {
       "name": "ROFLCOPTER",
       "type": "Upgrader",
       "rarity": "Limited",
@@ -1983,6 +1965,24 @@
       "legacy": false,
       "seasonal": true,
       "obtain": "Winter item hunt: find it on the map (0.5% chance to spawn)."
+    },
+    {
+      "name": "Santa's Sleigh",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "4x4",
+      "description": null,
+      "icon": "icons/items/santas-sleigh.png",
+      "multi": 4,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Bought for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux). Also a rare drop from crates."
     },
     {
       "name": "Derp Blaster",
@@ -2853,26 +2853,6 @@
       "obtain": "Rebirthing, from Life 10 onward."
     },
     {
-      "name": "Electric Overdrive",
-      "type": "Upgrader",
-      "rarity": "Rebirth",
-      "size": "6x5",
-      "description": "Repeats the previous upgrader's effect. Ore with no previous upgrade explodes and is destroyed.",
-      "icon": "icons/items/electric-overdrive.png",
-      "multi": null,
-      "additive": null,
-      "maxUpgrades": 1,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": 12,
-      "extraInfo": {
-        "Rebirth Life": "75+"
-      },
-      "buyable": false,
-      "legacy": false,
-      "obtain": "Rebirthing, from Life 75 onward."
-    },
-    {
       "name": "Alien Invasion",
       "type": "Upgrader",
       "rarity": "Rebirth",
@@ -2917,6 +2897,26 @@
           "when": "If the ore survives (40% chance to destroy it each time)"
         }
       ]
+    },
+    {
+      "name": "Electric Overdrive",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x5",
+      "description": "Repeats the previous upgrader's effect. Ore with no previous upgrade explodes and is destroyed.",
+      "icon": "icons/items/electric-overdrive.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Rebirth Life": "75+"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Rebirthing, from Life 75 onward."
     },
     {
       "name": "Sunset Paradise",
@@ -2998,6 +2998,29 @@
       "obtain": "Given to players who were on the leaderboards before the revamp."
     },
     {
+      "name": "Wrapped Present",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": null,
+      "icon": "icons/items/wrapped-present.png",
+      "multi": 1.5,
+      "additive": null,
+      "maxUpgrades": 4,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Most You Can Have": "4",
+        "Created by": "@C0nitex",
+        "Where It Spawns": "The center of the map, by the live event board"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Spawns in every server when someone buys a P2W item during the winter event."
+    },
+    {
       "name": "Snow Traveler",
       "type": "Upgrader",
       "rarity": "Collectible",
@@ -3020,29 +3043,6 @@
       "legacy": false,
       "seasonal": true,
       "obtain": "Winter item hunt: find it on the map (10% chance to spawn)."
-    },
-    {
-      "name": "Wrapped Present",
-      "type": "Upgrader",
-      "rarity": "Collectible",
-      "size": "2x2",
-      "description": null,
-      "icon": "icons/items/wrapped-present.png",
-      "multi": 1.5,
-      "additive": null,
-      "maxUpgrades": 4,
-      "minOreValue": null,
-      "maxOreValue": null,
-      "conveyorSpeed": 12,
-      "extraInfo": {
-        "Most You Can Have": "4",
-        "Created by": "@C0nitex",
-        "Where It Spawns": "The center of the map, by the live event board"
-      },
-      "buyable": false,
-      "legacy": false,
-      "seasonal": true,
-      "obtain": "Spawns in every server when someone buys a P2W item during the winter event."
     },
     {
       "name": "Basic Furnace",

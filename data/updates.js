@@ -127,6 +127,7 @@ window.WIKI_UPDATES = [
       'Winter Event page: the item hunt now shows the average wait for each item to spawn, and the chance that one is on the map right now',
       'Plasma Overdrive now has its real icon',
       'Winter Event page: added the Day 3 quest (visit ten different players\' bases, or 79 Robux to skip) and its present, Gift of Slight Annoyance. It is on the Index too',
+      'Index: ROFLCOPTER, Electric Overdrive and Wrapped Present are now in the same order as in the game',
     ],
   },
   {
