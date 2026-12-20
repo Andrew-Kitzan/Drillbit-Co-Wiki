@@ -824,7 +824,8 @@
       "extraInfo": {
         "Spawn Chance": "80%",
         "Most You Can Have": "5",
-        "Created by": "@crusanfrye"
+        "Created by": "@crusanfrye",
+        "Where It Spawns": "On the ground, in the four areas around the center"
       },
       "buyable": false,
       "legacy": false,
@@ -848,7 +849,8 @@
         "Drop Rate": "2ore/2.5sec",
         "Spawn Chance": "1%",
         "Most You Can Have": "4",
-        "Created by": "@C0nitex"
+        "Created by": "@C0nitex",
+        "Where It Spawns": "On the ground, in the four areas around the center"
       },
       "buyable": false,
       "legacy": false,
@@ -1974,7 +1976,8 @@
       "extraInfo": {
         "Spawn Chance": "0.5%",
         "Most You Can Have": "2",
-        "Created by": "@crusanfrye"
+        "Created by": "@crusanfrye",
+        "Where It Spawns": "Up in the air, in two spots"
       },
       "buyable": false,
       "legacy": false,
@@ -3010,7 +3013,8 @@
       "extraInfo": {
         "Spawn Chance": "10%",
         "Most You Can Have": "2",
-        "Created by": "@crusanfrye"
+        "Created by": "@crusanfrye",
+        "Where It Spawns": "On the ground, in the four areas around the center"
       },
       "buyable": false,
       "legacy": false,
@@ -3032,7 +3036,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Most You Can Have": "4",
-        "Created by": "@C0nitex"
+        "Created by": "@C0nitex",
+        "Where It Spawns": "The center of the map, by the live event board"
       },
       "buyable": false,
       "legacy": false,
@@ -3228,7 +3233,8 @@
       "extraInfo": {
         "Spawn Chance": "0.05%",
         "Most You Can Have": "1",
-        "Created by": "@crusanfrye"
+        "Created by": "@crusanfrye",
+        "Where It Spawns": "Around the outer edge of the map"
       },
       "buyable": false,
       "legacy": false,

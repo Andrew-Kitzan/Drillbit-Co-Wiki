@@ -61,7 +61,7 @@
     { key: 'crafting',     title: 'Crafting',     accent: '#2fa8a5', accentHover: '#8ffaf7', keywords: 'craft craftable recipe recipes ingredients requirements crystals gems',
       image: 'icons/wiki/mystery-bg.png' },
     { key: 'mpa',          title: 'MPA',          accent: '#8a5cd6', accentHover: '#d3b5ff', keywords: 'mpu mps multi per unit area second compounding upgrader upgraders base building efficiency best' },
-    { key: 'presents',     title: 'Presents',     accent: '#c93a3a', accentHover: '#8ff0a4', keywords: 'present gift gifts advent calendar daily quest quests christmas winter event item hunt map spawn' },
+    { key: 'presents',     title: 'Winter Event', accent: '#c93a3a', accentHover: '#8ff0a4', keywords: 'presents present gift gifts advent calendar daily quest quests christmas winter event item hunt map spawn' },
   ];
 
   const $ = (sel) => document.querySelector(sel);
@@ -698,7 +698,26 @@
     });
   }
 
-  // ---- Presents page (data/presents.js) ----
+  // ---- Winter Event page (data/presents.js; its address is still #/presents so old links work) ----
+  // Spawn map: markers are in the picture's own pixels (1029 x 735).
+  const SPAWN_MAP = `
+    <figure class="spawn-map">
+      <svg viewBox="0 0 1029 735" role="img" aria-label="Map of where the winter items spawn">
+        <image href="icons/wiki/winter-spawn-map.webp" width="1029" height="735" />
+        <g class="spawn-air"><polygon points="317,96 418,103 409,185 307,176" /><polygon points="583,321 687,329 687,441 580,431" /></g>
+        <circle class="spawn-center" cx="463" cy="345" r="36" />
+        ${[[1, 475, 215], [1, 372, 318], [1, 546, 335], [1, 446, 436],
+          [2, 362, 140], [2, 634, 381], [3, 463, 345],
+          [4, 458, 82], [4, 514, 82], [4, 551, 101], [4, 605, 79], [4, 223, 280], [4, 201, 468], [4, 252, 495], [4, 737, 521], [4, 418, 654], [4, 520, 649]]
+          .map(([n, x, y]) => `<g class="spawn-pin spawn-${n}" transform="translate(${x} ${y})"><circle r="16" /><text y="7">${n}</text></g>`).join('')}
+      </svg>
+      <figcaption>
+        <span><b class="spawn-key spawn-1">1</b> Emperor Dropper, Snow Traveler and Mammoth Dropper (on the ground)</span>
+        <span><b class="spawn-key spawn-2">2</b> ROFLCOPTER (up in the air)</span>
+        <span><b class="spawn-key spawn-3">3</b> Wrapped Present (center, by the live event board)</span>
+        <span><b class="spawn-key spawn-4">4</b> Ice Fishing Lake (pink areas around the edge)</span>
+      </figcaption>
+    </figure>`;
   function renderPresentsPage(body) {
     const nameCell = (p) => {
       const it = p.item && (ITEMS || []).find((i) => i.name === p.item);
@@ -711,6 +730,7 @@
       : (p.quest ? `<strong>${escapeHtml(p.quest)}</strong>` : '<span class="muted">Quest not known yet</span>')
         + (p.skip ? `<br>Or skip it / buy it later for ${Number(p.skip)} Robux.` : '');
     body.innerHTML = `
+      <h3 class="wiki-section-heading">Presents</h3>
       <p>For one week, the winter update has an <strong>advent calendar</strong>. Finish each day's quest to get that day's present.</p>
       <ul class="crate-list">
         <li>Each quest is available for <strong>48 hours</strong>.</li>
@@ -726,7 +746,10 @@
       <p class="muted">Dates can be a day off depending on your time zone. The timer in the game is the one to trust.</p>
       <h3 class="wiki-section-heading">Winter Item Hunt</h3>
       <p>These 6 items spawn around the map during the winter event. The game tries to spawn them <strong>every 3 seconds</strong>, except the Wrapped Present. There is a limit to how many of each you can have.</p>
-      <div class="item-table-wrap hunt-items"><p class="muted">Loading items...</p></div>`;
+      <div class="item-table-wrap hunt-items"><p class="muted">Loading items...</p></div>
+      <h3 class="wiki-section-heading">Spawn Locations</h3>
+      <p>The map from above. Match the number to the item in the list under it.</p>
+      ${SPAWN_MAP}`;
     const hunt = body.querySelector('.hunt-items');
     const tbody = body.querySelector('.present-table tbody');
     const draw = () => {
@@ -744,7 +767,7 @@
       const items = (window.ITEM_HUNT || []).map((n) => ITEMS.find((i) => i.name === n)).filter(Boolean);
       hunt.innerHTML = `
         <table class="item-table">
-          <thead><tr><th>Item</th><th>Tier</th><th>Chance to spawn</th><th>Most you can have</th></tr></thead>
+          <thead><tr><th>Item</th><th>Tier</th><th>Chance to spawn</th><th>Where it spawns</th><th>Most you can have</th></tr></thead>
           <tbody>${items.map((it) => `
             <tr>
               <td><a class="item-link" href="#/item/${it.slug}" data-slug="${it.slug}">
@@ -752,6 +775,7 @@
                 <span>${escapeHtml(it.name)}</span></a></td>
               <td>${tierChip(it.rarity)}</td>
               <td>${it.extraInfo['Spawn Chance'] ? `<strong>${escapeHtml(it.extraInfo['Spawn Chance'])}</strong>` : escapeHtml(it.obtain)}</td>
+              <td>${cellText(it.extraInfo['Where It Spawns'])}</td>
               <td>${cellText(it.extraInfo['Most You Can Have'])}</td>
             </tr>`).join('')}
           </tbody>

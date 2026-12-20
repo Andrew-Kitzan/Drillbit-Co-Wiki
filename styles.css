@@ -351,9 +351,21 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 .mpa-score.is-sorted { color: #8ff096; }
 .mpa-left { margin-top: 12px !important; }
 
-/* Presents page */
+/* Winter Event page (was Presents) */
 .present-name { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
 a.present-name:hover strong { color: var(--accent); }
 .present-icon { width: 64px; height: 64px; flex: none; border-radius: 8px; object-fit: cover; }
 .present-icon.is-unknown { display: grid; place-items: center; border: 1px dashed var(--line); background: rgba(8,14,18,.6); color: var(--muted); font-size: 1.5rem; font-weight: 900; }
 .present-table td { vertical-align: middle; }
+.spawn-map { max-width: 860px; margin: 0; }
+.spawn-map svg { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+.spawn-air polygon { fill: rgba(255,120,0,.45); stroke: #c24a00; stroke-width: 3; }
+.spawn-center { fill: rgba(255,50,50,.25); stroke: #d22; stroke-width: 4; }
+.spawn-pin circle { stroke: #fff; stroke-width: 2.5; }
+.spawn-pin text { fill: #fff; font-size: 20px; font-weight: 900; text-anchor: middle; }
+.spawn-1 { --pin: #7a6a00; } .spawn-2 { --pin: #c24a00; } .spawn-3 { --pin: #c01f1f; } .spawn-4 { --pin: #a4339a; }
+.spawn-pin circle { fill: var(--pin); }
+@media (max-width: 640px) { .spawn-pin circle { r: 24px; } .spawn-pin text { font-size: 32px; transform: translateY(4px); } }
+.spawn-map figcaption { display: grid; gap: 8px; margin-top: 12px; }
+.spawn-map figcaption span { display: flex; align-items: center; gap: 10px; }
+.spawn-key { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border: 2px solid #fff; border-radius: 50%; background: var(--pin); color: #fff; font-size: .9rem; }

@@ -1,4 +1,4 @@
-// Presents page: the advent calendar from the v2.1.0 winter update (December 2026).
+// Winter Event page: the advent calendar from the v2.1.0 winter update (December 2026).
 //   name:  what the present is called on the page
 //   day:   calendar day, 1 to 7 (leave out for presents that don't come from a daily quest)
 //   quest: the daily quest word for word from the game, or null while it isn't known yet

@@ -121,10 +121,12 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-19',
-    title: 'Day 2 present',
+    title: 'Winter Event page',
     highlights: [
-      'Presents page: added the Day 2 quest (rebirth) and its present, Gift of Mechanical Ascension. It is on the Index too',
-      'Presents page: you can pay Robux to skip a quest or buy its present later (Day 1 is 19 Robux, Day 2 is 39 Robux)',
+      'The Presents page is now called Winter Event',
+      'New map on the Winter Event page showing where each winter item spawns',
+      'Winter Event page: added the Day 2 quest (rebirth) and its present, Gift of Mechanical Ascension. It is on the Index too',
+      'Winter Event page: you can pay Robux to skip a quest or buy its present later (Day 1 is 19 Robux, Day 2 is 39 Robux)',
     ],
   },
   {
