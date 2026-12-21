@@ -5,7 +5,7 @@
 
 window.GAME_UPDATES = [
   {
-    version: 'v2.1.2',
+    version: 'v2.1.2 / v2.1.3',
     date: '2026-12-20',
     title: 'Bug fixes and balancing',
     highlights: [
@@ -138,7 +138,7 @@ window.WIKI_UPDATES = [
     date: '2026-12-20',
     title: 'Colossal Stone Dropper tutorial',
     highlights: [
-      'Updated for v2.1.2: Plasma Turbine is now 15x, Recyclable Refiner is now 12x (6x for cloned ore), Hoarded Treasure gives the Golden effect, and Cupcake-inator is marked as no longer obtainable',
+      'Updated for v2.1.2 (also called v2.1.3): Plasma Turbine is now 15x, Recyclable Refiner is now 12x (6x for cloned ore), Hoarded Treasure gives the Golden effect, and Cupcake-inator is marked as no longer obtainable',
       'Colossal Stone Dropper page: new tutorial. Type in your Life and Ore Limit and it shows a step-by-step plan (loops, capgraders and the items to buy) up to your rebirth cost, plus the items you own that help',
       'Winter Event page: the item hunt items despawn after 2.5 minutes',
       'Winter Event page: the item hunt now shows the average wait for each item to spawn, and the chance that one is on the map right now',
