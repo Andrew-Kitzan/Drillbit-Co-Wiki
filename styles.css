@@ -410,3 +410,6 @@ a.present-name:hover strong { color: var(--accent); }
 .cg-owned > p { margin: 14px 0 8px; line-height: 1.6; }
 .cg-diagram-wrap { overflow-x: auto; }
 @media (max-width: 640px) { .cg-diagram { min-width: 620px; } }
+.cg-fields { display: flex; flex-wrap: wrap; gap: 14px 28px; flex-basis: 100%; }
+.cg-field { display: flex; flex-direction: column; gap: 6px; }
+.cg-hint { font-size: .82rem; }

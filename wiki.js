@@ -1108,11 +1108,17 @@
         <p><strong>Each Life</strong> you lose all your cash and Shop items and start again with $500. Your crystals, Premium items and everything else stay.</p>
       </div>
       <div class="rb-calc">
-        <label class="rb-label" for="cg-life">Your current Life</label>
-        <input id="cg-life" class="rb-input" type="number" min="1" max="100000" step="1" inputmode="numeric" />
-        <label class="rb-label" for="cg-ores">Your Ore Limit</label>
-        <input id="cg-ores" class="rb-input" type="number" min="1" max="${guide.maxOresCap || 150}" step="1" inputmode="numeric" />
-        <span class="muted">${guide.maxOres} by default, up to ${guide.maxOresCap || 150}</span>
+        <div class="cg-fields">
+          <div class="cg-field">
+            <label class="rb-label" for="cg-life">Your current Life</label>
+            <input id="cg-life" class="rb-input" type="number" min="1" max="100000" step="1" inputmode="numeric" />
+          </div>
+          <div class="cg-field">
+            <label class="rb-label" for="cg-ores">Your Ore Limit</label>
+            <input id="cg-ores" class="rb-input" type="number" min="1" max="${guide.maxOresCap || 150}" step="1" inputmode="numeric" />
+            <span class="muted cg-hint">${guide.maxOres} by default, up to ${guide.maxOresCap || 150}</span>
+          </div>
+        </div>
         <div class="rb-result cg-summary" aria-live="polite"></div>
       </div>
       <h3 class="wiki-section-heading">How to build a loop</h3>
