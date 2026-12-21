@@ -5,8 +5,10 @@
 // Anywhere in the text, [[Item Name]] shows that item's icon and links to its page.
 // The name must match data/items.json exactly.
 //
-// maxOres: the most ores we expect a player to loop and sell in one go. A stage counts as
-//          "enough to rebirth" when that many ores, at the stage's top value, pay for it.
+// maxOres:    the game's default Ore Limit (how many ores can exist at once). A stage counts as
+//             "enough to rebirth" when that many ores, at the stage's top value, pay for it.
+//             Visitors can change it on the page, up to maxOresCap.
+// maxOresCap: the highest the Ore Limit can go.
 //
 // Each stage:
 //   title:    short name for the stage
@@ -15,13 +17,14 @@
 //   oreValue: the value one looped Stone Dropper ore can reach by the end of the stage
 //   furnace:  the best furnace you have by then (its multiplier comes from data/items.json)
 window.COLOSSAL_GUIDE = {
-  maxOres: 20,
+  maxOres: 50,
+  maxOresCap: 150,
   stages: [
     {
       title: 'Your first loop',
       buy: ['Stone Dropper', 'Basic Upgrader', 'Blue Teleport Sender', 'Blue Teleport Receiver', 'Reversible Conveyor', 'Selective Upgrader'],
       text: [
-        'You start with $500. Buy a few [[Stone Dropper]]s ($50 each) and a [[Basic Upgrader]] ($100), and build your first blue loop (see "How to build a loop" above). The [[Basic Upgrader]] adds +$10 every time ore goes through it.',
+        'You start with $500. Buy a few [[Stone Dropper]]s ($50 each) and a [[Basic Upgrader]] ($100), and build your first blue loop (see "How to build a loop" above). The [[Basic Upgrader]] adds +$10 every time ore goes through it, with no limit.',
         'Sell a few ores to buy a [[Selective Upgrader]] (+$100 each pass, up to $1K). Put it in the loop too.',
       ],
       oreValue: 1e3,

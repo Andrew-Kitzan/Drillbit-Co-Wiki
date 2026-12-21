@@ -383,6 +383,8 @@
         <p class="muted rb-odds-note">Chance per rebirth = the chance of getting the item at least once from your ${slots} roll slot${slots === 1 ? '' : 's'}. Avg. rebirths per copy: multiply by how many you want (for 3 copies, times 3).</p>`;
     }
     input.value = loadSaved('rebirth-life', '1');
+    oresInput.value = loadSaved('colossal-ore-limit', String(guide.maxOres));
+    oresInput.addEventListener('input', () => { saveValue('colossal-ore-limit', oresInput.value); update(); });
     slotsInput.value = loadSaved('rebirth-slots', '1');
     slotsInput.addEventListener('input', () => { saveValue('rebirth-slots', slotsInput.value); update(); });
     let groups = null;
@@ -1108,6 +1110,9 @@
       <div class="rb-calc">
         <label class="rb-label" for="cg-life">Your current Life</label>
         <input id="cg-life" class="rb-input" type="number" min="1" max="100000" step="1" inputmode="numeric" />
+        <label class="rb-label" for="cg-ores">Your Ore Limit</label>
+        <input id="cg-ores" class="rb-input" type="number" min="1" max="${guide.maxOresCap || 150}" step="1" inputmode="numeric" />
+        <span class="muted">${guide.maxOres} by default, up to ${guide.maxOresCap || 150}</span>
         <div class="rb-result cg-summary" aria-live="polite"></div>
       </div>
       <h3 class="wiki-section-heading">How to build a loop</h3>
@@ -1124,6 +1129,8 @@
       <h3 class="wiki-section-heading">Use what you own</h3>
       <div class="cg-owned"></div>`;
     const input = host.querySelector('#cg-life');
+    const oresInput = host.querySelector('#cg-ores');
+    const cap = guide.maxOresCap || 150;
     const summary = host.querySelector('.cg-summary');
     const stagesBox = host.querySelector('.cg-stages');
     const ownedBox = host.querySelector('.cg-owned');
@@ -1141,15 +1148,19 @@
         return;
       }
       const target = rebirthPrice(life);
-      let last = stages.findIndex((st) => st.sell * guide.maxOres >= target);
+      let limit = Math.floor(Number(oresInput.value));
+      if (!Number.isFinite(limit) || limit < 1) limit = guide.maxOres;
+      limit = Math.min(limit, cap);
+      let last = stages.findIndex((st) => st.sell * limit >= target);
       const shopEnough = last !== -1;
       if (!shopEnough) last = stages.length - 1;
-      const hard = life >= 26 ? 'Very hard: Shop items alone are not enough, so you will lean on the items you own.'
+      const hard = !shopEnough ? 'Very hard: Shop items alone are not enough, so you will lean on the items you own.'
+        : life >= 26 ? 'Very hard: you will need every Shop upgrader and a full Ore Limit.'
         : life >= 8 ? 'Hard: you will need almost every Shop upgrader.'
         : life >= 4 ? 'Medium: you will need to get past the $5B wall.'
         : 'Easy: this is the best time to do it.';
       summary.innerHTML = `On Life <strong>${life}</strong> you need <span class="rb-price">$${shortNumber(target)}</span> to rebirth.
-        That's <strong>${last + 1}</strong> stage${last ? 's' : ''} below. <br><span class="cg-difficulty">${hard}</span>
+        With an Ore Limit of <strong>${limit}</strong>, that's <strong>${last + 1}</strong> stage${last ? 's' : ''} below. <br><span class="cg-difficulty">${hard}</span>
         ${life > 1 ? '<br><span class="muted">The reward is the same at every Life, and Life 1 is the cheapest ($25K), so if you haven\'t rebirthed much yet, do it early.</span>' : ''}`;
       stagesBox.innerHTML = stages.slice(0, last + 1).map((st, i) => {
         const isLast = i === last;
@@ -1159,7 +1170,7 @@
         if (isLast && shopEnough) {
           end = `<p class="cg-goal">🏁 <strong>Rebirth here.</strong> Sell ${oresText(ores(target, st.sell))} to reach $${shortNumber(target)}, then rebirth. Still only Stone Droppers!</p>`;
         } else if (isLast) {
-          end = `<p class="cg-goal is-warn">⚠️ With Shop items only, you'd need to sell ${oresText(ores(target, st.sell))} to reach $${shortNumber(target)}. Use the items you own (below) to push your ore higher.</p>`;
+          end = `<p class="cg-goal is-warn">⚠️ With Shop items only, you'd need to sell ${oresText(ores(target, st.sell))} to reach $${shortNumber(target)}. That's more than your Ore Limit of ${limit}, so sell in several batches, or use the items you own (below) to push your ore higher.</p>`;
         } else {
           end = `<p class="cg-goal">Next stage costs about <strong>$${shortNumber(nextCost)}</strong>: sell ${oresText(ores(nextCost, st.sell))}, then move on.</p>`;
         }
