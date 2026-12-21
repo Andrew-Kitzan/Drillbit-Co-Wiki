@@ -26,6 +26,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 - `data/search-terms.js`: key terms for the search box (game words, and effects once they're in the game). Each gets a page at `#/term/<name>` listing the items that mention it. The comment at the top explains the format.
 - `data/p2w.js`: the P2W page's list of Robux purchases (price, obtainable, what each gives). The comment at the top explains the format.
 - `data/presents.js`: the Winter Event page's (`#/presents`) advent calendar (quest, dates and item for each day) and the list of winter item hunt items. The comment at the top explains the format.
+- `data/colossal-guide.js`: the Colossal Stone Dropper tutorial on that item's page (stages, items to buy, ore value reached, best furnace). The page picks how many stages to show from the visitor's Life and rebirth cost. The comment at the top explains the format.
 - `icons/wiki/`: the site background (`background.webp`) and Navigate tile pictures.
 - `icons/items/`: 100x100 item icons, named `<slug>.png` to match `data/items.json`.
 

@@ -1042,6 +1042,169 @@
   window.addEventListener('scroll', hidePopover, { passive: true });
 
   // ---- Item page ----
+
+  // ---- Colossal Stone Dropper tutorial (data in data/colossal-guide.js) ----
+  // Shown on the Colossal Stone Dropper's item page. The visitor types their Life; the
+  // stages are shown up to the first one where their rebirth is affordable.
+  const COLOSSAL_SLUG = 'colossal-stone-dropper';
+  function guideItem(name) { return ITEMS.find((it) => it.name === name); }
+  function guideIcon(name) {
+    const it = guideItem(name);
+    if (!it) return `<strong>${escapeHtml(name)}</strong>`;
+    return `<a class="cg-item" href="#/item/${it.slug}" style="${tierStyle(it.rarity)}"><img src="${escapeHtml(it.icon)}" alt="" width="24" height="24" /><span>${escapeHtml(it.name)}</span></a>`;
+  }
+  // "[[Item Name]]" in guide text becomes that item's icon and link.
+  const guideText = (t) => escapeHtml(t).replace(/\[\[(.+?)\]\]/g, (m, name) => guideIcon(name.replace(/&#39;/g, "'").replace(/&amp;/g, '&')));
+  const furnaceMulti = (name) => { const f = guideItem(name); return (f && f.multi) || 1; };
+
+  function colossalLoopDiagram() {
+    const ic = (slug, x, y, s = 44) => `<image href="icons/items/${slug}.png" x="${x - s / 2}" y="${y - s / 2}" width="${s}" height="${s}" />`;
+    const label = (x, y, t, cls = '') => `<text x="${x}" y="${y}" class="cg-svg-label ${cls}">${t}</text>`;
+    const arrow = (x1, y1, x2, y2, cls = '') => `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="cg-svg-arrow ${cls}" marker-end="url(#cg-head)" />`;
+    const lane = (y, colour, name) => `
+      <rect x="95" y="${y - 78}" width="560" height="134" rx="12" class="cg-svg-lane is-${colour}" />
+      <text x="97" y="${y - 88}" class="cg-svg-title is-${colour}">${name} loop</text>
+      <path d="M 590 ${y - 24} C 590 ${y - 80}, 160 ${y - 80}, 160 ${y - 26}" class="cg-svg-teleport is-${colour}" marker-end="url(#cg-head-${colour})" />
+      ${label(375, y - 34, 'teleports back to the start', `is-small is-${colour}`)}
+      ${ic(`${colour}-teleport-receiver`, 160, y)}${label(160, y + 40, 'Receiver')}
+      ${arrow(186, y, 232, y)}
+      ${ic(colour === 'blue' ? 'quad-rays-upgrader' : 'ore-purifier', 270, y)}${ic(colour === 'blue' ? 'advanced-ore-upgrader' : 'big-ore-upgrader', 326, y)}
+      ${label(298, y + 40, 'Capgraders')}
+      ${arrow(352, y, 412, y)}
+      ${ic('reversible-conveyor', 440, y)}${label(440, y + 40, 'Switch')}
+      ${arrow(468, y, 556, y)}${label(512, y - 8, 'loop', 'is-small')}
+      ${ic(`${colour}-teleport-sender`, 590, y)}${label(590, y + 40, 'Sender')}`;
+    return `
+      <svg class="cg-diagram" viewBox="0 0 760 490" role="img" aria-label="Two loops: ore loops through blue, then the switch is flipped to send it into the red loop, and finally into the furnace">
+        <defs>
+          <marker id="cg-head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e8eef2" /></marker>
+          <marker id="cg-head-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5fb4ff" /></marker>
+          <marker id="cg-head-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff6b6b" /></marker>
+        </defs>
+        ${ic('stone-dropper', 45, 120)}${label(45, 160, 'Stone Droppers')}
+        ${arrow(70, 120, 132, 120)}
+        ${lane(120, 'blue', 'Blue')}
+        ${lane(340, 'red', 'Red')}
+        ${arrow(466, 140, 572, 316, 'is-flip')}
+        ${label(540, 214, 'flip the switch:', 'is-flip is-left')}
+        ${label(540, 230, 'ore moves into red', 'is-flip is-left')}
+        ${arrow(462, 358, 512, 432, 'is-flip')}
+        ${ic('basic-furnace', 532, 456, 40)}
+        ${label(560, 452, 'flip it to sell', 'is-flip is-left')}
+        ${label(560, 468, '(or into a rebuilt blue loop)', 'is-left')}
+      </svg>`;
+  }
+
+  function renderColossalGuide(host) {
+    const guide = window.COLOSSAL_GUIDE;
+    if (!guide) return;
+    host.innerHTML = `
+      <h3 class="wiki-section-heading">Tutorial: how to get it</h3>
+      <div class="cg-warnings">
+        <p><strong>The one rule:</strong> for this whole Life, the only dropper you can place is the ${guideIcon('Stone Dropper')}. Upgraders, furnaces and conveyors are all fine.</p>
+        <p><strong>Your only money</strong> is Stone Dropper ore. Whenever you need cash for the next Shop item, sell some of the ore you've been looping.</p>
+        <p><strong>Each Life</strong> you lose all your cash and Shop items and start again with $500. Your crystals, Premium items and everything else stay.</p>
+      </div>
+      <div class="rb-calc">
+        <label class="rb-label" for="cg-life">Your current Life</label>
+        <input id="cg-life" class="rb-input" type="number" min="1" max="100000" step="1" inputmode="numeric" />
+        <div class="rb-result cg-summary" aria-live="polite"></div>
+      </div>
+      <h3 class="wiki-section-heading">How to build a loop</h3>
+      <div class="item-info-text cg-howto">
+        <p>A <strong>loop</strong> sends the same ore through your upgraders again and again. Ore goes into a ${guideIcon('Blue Teleport Receiver')}, through your upgraders, onto a ${guideIcon('Reversible Conveyor')} and into a ${guideIcon('Blue Teleport Sender')}, which teleports it back to the start.</p>
+        <p>The ${guideIcon('Reversible Conveyor')} is your <strong>switch</strong>. One way, ore keeps looping. Flip it and ore leaves the loop: into your next loop, or into your furnace to sell.</p>
+        <p>The best upgraders for looping are <strong>capgraders</strong>: multipliers with a value range (like $10K to $100K). They work again and again, but only while the ore's value is inside their range.</p>
+        <p><strong>Use two loops, blue and red.</strong> While ore loops in blue, build the red loop next to it with the next capgraders. When blue's ore has reached the top of its range, flip blue's switch so the ore moves into red. While it loops red, take blue apart and rebuild it with the next capgraders. Keep swapping like this until your ore is high enough.</p>
+        <p class="muted">The red teleporters are Premium items, bought with crystals: ${guideIcon('Red Teleport Sender')} 50c and ${guideIcon('Red Teleport Receiver')} 75c. You keep them every Life.</p>
+        <div class="cg-diagram-wrap">${colossalLoopDiagram()}</div>
+      </div>
+      <h3 class="wiki-section-heading">Your plan</h3>
+      <div class="cg-stages"></div>
+      <h3 class="wiki-section-heading">Use what you own</h3>
+      <div class="cg-owned"></div>`;
+    const input = host.querySelector('#cg-life');
+    const summary = host.querySelector('.cg-summary');
+    const stagesBox = host.querySelector('.cg-stages');
+    const ownedBox = host.querySelector('.cg-owned');
+    const stages = guide.stages.map((st) => ({ ...st, sell: st.oreValue * furnaceMulti(st.furnace) }));
+    const costOf = (st) => st.buy.reduce((sum, n) => { const it = guideItem(n); return sum + ((it && it.cost && it.cost.currency === 'cash' && it.cost.amount) || 0); }, 0);
+    const ores = (cash, sell) => Math.max(1, Math.ceil(cash / sell));
+    const oresText = (n) => `about <strong>${n.toLocaleString('en-US')}</strong> ore${n === 1 ? '' : 's'}`;
+
+    function update() {
+      const life = Math.floor(Number(input.value));
+      if (!Number.isFinite(life) || life < 1 || life > 100000) {
+        summary.innerHTML = '<span class="muted">Enter a Life from 1 to 100,000.</span>';
+        stagesBox.innerHTML = '';
+        drawOwned(0);
+        return;
+      }
+      const target = rebirthPrice(life);
+      let last = stages.findIndex((st) => st.sell * guide.maxOres >= target);
+      const shopEnough = last !== -1;
+      if (!shopEnough) last = stages.length - 1;
+      const hard = life >= 26 ? 'Very hard: Shop items alone are not enough, so you will lean on the items you own.'
+        : life >= 8 ? 'Hard: you will need almost every Shop upgrader.'
+        : life >= 4 ? 'Medium: you will need to get past the $5B wall.'
+        : 'Easy: this is the best time to do it.';
+      summary.innerHTML = `On Life <strong>${life}</strong> you need <span class="rb-price">$${shortNumber(target)}</span> to rebirth.
+        That's <strong>${last + 1}</strong> stage${last ? 's' : ''} below. <br><span class="cg-difficulty">${hard}</span>
+        ${life > 1 ? '<br><span class="muted">The reward is the same at every Life, and Life 1 is the cheapest ($25K), so if you haven\'t rebirthed much yet, do it early.</span>' : ''}`;
+      stagesBox.innerHTML = stages.slice(0, last + 1).map((st, i) => {
+        const isLast = i === last;
+        const next = stages[i + 1];
+        const nextCost = next ? costOf(next) : 0;
+        let end;
+        if (isLast && shopEnough) {
+          end = `<p class="cg-goal">🏁 <strong>Rebirth here.</strong> Sell ${oresText(ores(target, st.sell))} to reach $${shortNumber(target)}, then rebirth. Still only Stone Droppers!</p>`;
+        } else if (isLast) {
+          end = `<p class="cg-goal is-warn">⚠️ With Shop items only, you'd need to sell ${oresText(ores(target, st.sell))} to reach $${shortNumber(target)}. Use the items you own (below) to push your ore higher.</p>`;
+        } else {
+          end = `<p class="cg-goal">Next stage costs about <strong>$${shortNumber(nextCost)}</strong>: sell ${oresText(ores(nextCost, st.sell))}, then move on.</p>`;
+        }
+        return `
+          <div class="cg-stage${isLast ? ' is-last' : ''}">
+            <div class="cg-stage-head"><span class="cg-stage-num">${i + 1}</span><strong>${escapeHtml(st.title)}</strong></div>
+            <div class="cg-buy">${st.buy.map(guideIcon).join('')}</div>
+            ${st.text.map((t) => `<p>${guideText(t)}</p>`).join('')}
+            <p class="cg-value">Ore reaches about <strong>$${shortNumber(st.oreValue)}</strong>. With your ${guideIcon(st.furnace)}, one ore sells for about <strong>$${shortNumber(st.sell)}</strong>.</p>
+            ${end}
+          </div>`;
+      }).join('');
+      drawOwned(life);
+    }
+
+    // Non-Shop items that help: capgraders, big one-time boosts and furnaces.
+    function drawOwned(life) {
+      const lifeOf = (it) => parseInt((it.extraInfo || {})['Rebirth Life'], 10);
+      const own = ITEMS.filter((it) => it.rarity !== 'Shop');
+      const capgraders = own.filter((it) => it.type === 'Upgrader' && it.multi && !it.maxUpgrades && it.maxOreValue);
+      const boosts = own.filter((it) => it.type === 'Upgrader' && it.multi && it.maxUpgrades && Math.pow(it.multi, it.maxUpgrades) >= 4)
+        .sort((a, b) => Math.pow(b.multi, b.maxUpgrades) - Math.pow(a.multi, a.maxUpgrades));
+      const furnaces = own.filter((it) => it.type === 'Furnace' && it.multi >= 7).sort((a, b) => b.multi - a.multi);
+      const row = (it, boost) => {
+        const l = lifeOf(it);
+        const note = l ? `<span class="${life && life >= l ? 'cg-unlocked' : 'muted'}">Rebirth item, Life ${l}+</span>` : tierChip(it.rarity);
+        return `<tr><td>${guideIcon(it.name)}</td><td>${boost}</td><td>${note}${it.description ? `<br><span class="muted">${escapeHtml(it.description)}</span>` : ''}</td></tr>`;
+      };
+      const table = (head, rows) => `<div class="item-table-wrap"><table class="item-table cg-table"><thead><tr><th>Item</th><th>${head}</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      ownedBox.innerHTML = `
+        <p>Every upgrader and furnace you own still counts, as long as your only dropper is the Stone Dropper. The higher your Life, the more you'll need them. Use them the same way as the Shop items:</p>
+        <p><strong>Capgraders</strong> go in your loops. ${guideIcon('Diamond Refiner')} is the big one early on: it fills the $1B to $15qd gap that the Shop can't, so you can skip most of the finishing line.</p>
+        ${table('Boost and range', capgraders.map((it) => row(it, `${it.multi}x, $${shortNumber(it.minOreValue || 0)} to $${shortNumber(it.maxOreValue)}`)).join(''))}
+        <p><strong>One-time boosts</strong> go in the finishing line, once the ore is as high as your loops can take it. Put ${guideIcon('Electric Overdrive')} or ${guideIcon('Plasma Overdrive')} right after your biggest one to repeat it. ${guideIcon('Hacksaw')} copies ore, which doubles what you sell.</p>
+        ${table('Boost', boosts.map((it) => row(it, `${it.multi}x${it.maxUpgrades > 1 ? `, up to ${it.maxUpgrades} times (${shortNumber(Math.round(Math.pow(it.multi, it.maxUpgrades) * 100) / 100)}x)` : ''}`)).join(''))}
+        <p><strong>Furnaces:</strong> sell through the best one you own.</p>
+        ${table('Multiplier', furnaces.map((it) => row(it, `${it.multi}x`)).join(''))}
+        <p class="muted">Watch for effects: Fire, Corroded and Nuclear destroy ore after a few seconds. Sell it quickly or send it through an ${guideIcon('Ore Wash')}.</p>`;
+    }
+
+    input.value = loadSaved('rebirth-life', '1');
+    input.addEventListener('input', () => { saveValue('rebirth-life', input.value); update(); });
+    update();
+  }
+
   function renderItemPage(body, slug) {
     body.innerHTML = '<p class="muted">Loading item...</p>';
     loadItems().then(() => {
@@ -1088,7 +1251,9 @@
                   return d ? escapeHtml(d) : '<span class="muted">No details yet.</span>'; })()}</span></div>`).join('')}
             </div>` : '';
         })()}
-        ${longExtras.map(([k, v]) => `<h3 class="wiki-section-heading">${escapeHtml(k)}</h3><div class="item-info-text">${formatInfo(String(v))}</div>`).join('')}`;
+        ${longExtras.map(([k, v]) => `<h3 class="wiki-section-heading">${escapeHtml(k)}</h3><div class="item-info-text">${formatInfo(String(v))}</div>`).join('')}
+        ${slug === COLOSSAL_SLUG ? '<div class="cg-guide"></div>' : ''}`;
+      if (slug === COLOSSAL_SLUG) renderColossalGuide(body.querySelector('.cg-guide'));
     }).catch(() => {
       body.innerHTML = '<p class="muted">The item could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
     });

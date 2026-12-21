@@ -369,3 +369,44 @@ a.present-name:hover strong { color: var(--accent); }
 .spawn-map figcaption { display: grid; gap: 8px; margin-top: 12px; }
 .spawn-map figcaption span { display: flex; align-items: center; gap: 10px; }
 .spawn-key { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border: 2px solid #fff; border-radius: 50%; background: var(--pin); color: #fff; font-size: .9rem; }
+
+/* ---- Colossal Stone Dropper tutorial ---- */
+.cg-item { display: inline-flex; align-items: center; gap: 5px; vertical-align: middle; color: var(--text); font-weight: 800; text-decoration: none; white-space: nowrap; }
+.cg-item img { width: 24px; height: 24px; border: 2px solid var(--tier); border-radius: 5px; }
+.cg-item:hover span { color: var(--accent); text-decoration: underline; }
+.cg-warnings { margin: 6px 0 14px; padding: 12px 16px; border: 1px solid #c9541f; border-radius: 10px; background: rgba(201,84,31,.12); }
+.cg-warnings p { margin: 4px 0; line-height: 1.6; }
+.cg-summary { line-height: 1.7; }
+.cg-difficulty { color: #f0c98a; font-weight: 800; }
+.cg-howto p { line-height: 1.6; margin: 0 0 10px; }
+.cg-diagram { display: block; width: 100%; max-width: 760px; margin: 10px auto 0; }
+.cg-svg-lane { fill: rgba(8,14,18,.55); stroke-width: 2; }
+.cg-svg-lane.is-blue { stroke: #5fb4ff; }
+.cg-svg-lane.is-red { stroke: #ff6b6b; }
+.cg-svg-title { font: 900 15px system-ui, sans-serif; }
+.cg-svg-title.is-blue, .cg-svg-label.is-blue { fill: #5fb4ff; }
+.cg-svg-title.is-red { fill: #ff6b6b; }
+.cg-svg-label { fill: #e8eef2; font: 700 12px system-ui, sans-serif; text-anchor: middle; }
+.cg-svg-label.is-small { font-size: 11px; }
+.cg-svg-label.is-left { text-anchor: start; }
+.cg-svg-label.is-flip { fill: #f2b84b; }
+.cg-svg-arrow { stroke: #e8eef2; stroke-width: 2.5; }
+.cg-svg-arrow.is-flip { stroke: #f2b84b; stroke-dasharray: 6 4; }
+.cg-svg-teleport { fill: none; stroke-width: 2.5; stroke-dasharray: 5 5; }
+.cg-svg-teleport.is-blue { stroke: #5fb4ff; }
+.cg-svg-teleport.is-red { stroke: #ff6b6b; }
+.cg-stages { display: flex; flex-direction: column; gap: 12px; }
+.cg-stage { padding: 12px 16px; border: 1px solid var(--line); border-radius: 10px; background: rgba(19,33,45,.6); }
+.cg-stage.is-last { border-color: #5fe86a; }
+.cg-stage p { margin: 8px 0 0; line-height: 1.6; }
+.cg-stage-head { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; }
+.cg-stage-num { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: #111; font-weight: 900; }
+.cg-buy { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; }
+.cg-value { color: #c8d4da; }
+.cg-goal { padding: 8px 12px; border-radius: 8px; background: rgba(95,232,106,.08); }
+.cg-goal.is-warn { background: rgba(240,160,69,.12); }
+.cg-unlocked { color: #8ff096; font-weight: 800; }
+.cg-table td:nth-child(2) { white-space: nowrap; }
+.cg-owned > p { margin: 14px 0 8px; line-height: 1.6; }
+.cg-diagram-wrap { overflow-x: auto; }
+@media (max-width: 640px) { .cg-diagram { min-width: 620px; } }

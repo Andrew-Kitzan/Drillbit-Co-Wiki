@@ -121,8 +121,9 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-20',
-    title: 'Winter item despawn time',
+    title: 'Colossal Stone Dropper tutorial',
     highlights: [
+      'Colossal Stone Dropper page: new tutorial. Type in your Life and it shows a step-by-step plan (loops, capgraders and the items to buy) up to your rebirth cost, plus the items you own that help',
       'Winter Event page: the item hunt items despawn after 2.5 minutes',
       'Winter Event page: the item hunt now shows the average wait for each item to spawn, and the chance that one is on the map right now',
       'Plasma Overdrive now has its real icon',

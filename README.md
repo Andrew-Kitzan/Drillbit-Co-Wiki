@@ -8,6 +8,8 @@ A community wiki for Drillbit &amp; Co., hosted on GitHub Pages. Plain HTML/CSS/
 - `styles.css`: all styling
 - `wiki.js`: wiki categories (`WIKI_PAGES` at the top), search, routing, tool menu
 - `data/updates.js`: the "Game Updates" and "Wiki & Tools Updates" lists on the home page
+- `data/search-terms.js`, `data/p2w.js`, `data/presents.js`: search terms, the P2W page and the Winter Event page
+- `data/colossal-guide.js`: the Colossal Stone Dropper tutorial
 - `data/items.json`: item data (name, type, rarity, size, description, cost and per-type stats). The `_readme` block at the top explains the fields.
 - `icons/wiki/background.webp`: full-page background image
 - `icons/items/`: 100x100 item icons, named to match `data/items.json`
