@@ -383,8 +383,6 @@
         <p class="muted rb-odds-note">Chance per rebirth = the chance of getting the item at least once from your ${slots} roll slot${slots === 1 ? '' : 's'}. Avg. rebirths per copy: multiply by how many you want (for 3 copies, times 3).</p>`;
     }
     input.value = loadSaved('rebirth-life', '1');
-    oresInput.value = loadSaved('colossal-ore-limit', String(guide.maxOres));
-    oresInput.addEventListener('input', () => { saveValue('colossal-ore-limit', oresInput.value); update(); });
     slotsInput.value = loadSaved('rebirth-slots', '1');
     slotsInput.addEventListener('input', () => { saveValue('rebirth-slots', slotsInput.value); update(); });
     let groups = null;
@@ -1219,6 +1217,8 @@
 
     input.value = loadSaved('rebirth-life', '1');
     input.addEventListener('input', () => { saveValue('rebirth-life', input.value); update(); });
+    oresInput.value = loadSaved('colossal-ore-limit', String(guide.maxOres));
+    oresInput.addEventListener('input', () => { saveValue('colossal-ore-limit', oresInput.value); update(); });
     update();
   }
 

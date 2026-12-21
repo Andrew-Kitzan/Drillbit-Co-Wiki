@@ -139,6 +139,7 @@ window.WIKI_UPDATES = [
     date: '2026-12-21',
     title: 'Winter Event: Day 4',
     highlights: [
+      'Fixed: the Rebirth button opens the Rebirth page again, and the Colossal Stone Dropper tutorial\'s Ore Limit box remembers what you typed',
       'Necrotite Breath recipe: the unknown ingredient is 30x Dragon\'s Breath',
       'Winter Event page: added the Day 4 quest (upgrade a single ore 500 times with a Basic Upgrader, or 199 Robux to skip) and its present, Gift of Looping. It is on the Index too',
     ],
