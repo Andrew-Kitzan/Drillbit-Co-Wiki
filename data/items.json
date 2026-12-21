@@ -2458,6 +2458,39 @@
       }
     },
     {
+      "name": "Necrotite Breath",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "4x3",
+      "description": "Multiplies ore value by 8x up to 2 times. The first use ignites black Fire that cannot be extinguished and destroys the ore after 2 seconds.",
+      "icon": "icons/items/necrotite-breath.png",
+      "multi": 8,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "extraInfo": {
+        "Created by": "@taptap71"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 20000,
+        "needs": [
+          {
+            "item": "???",
+            "count": 30
+          },
+          {
+            "item": "Necrotite Dropper",
+            "count": 40
+          }
+        ]
+      }
+    },
+    {
       "name": "Hacksaw",
       "type": "Upgrader",
       "rarity": "Rebirth",

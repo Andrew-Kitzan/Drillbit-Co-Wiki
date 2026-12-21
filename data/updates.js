@@ -138,6 +138,7 @@ window.WIKI_UPDATES = [
     date: '2026-12-20',
     title: 'Colossal Stone Dropper tutorial',
     highlights: [
+      'New Craftable item: Necrotite Breath (8x up to 2 times, with black Fire), with its recipe on the Crafting page. Its icon is a placeholder until it is unlocked',
       'Updated for v2.1.2 (also called v2.1.3): Plasma Turbine is now 15x, Recyclable Refiner is now 12x (6x for cloned ore), Hoarded Treasure gives the Golden effect, and Cupcake-inator is marked as no longer obtainable',
       'Colossal Stone Dropper page: new tutorial. Type in your Life and Ore Limit and it shows a step-by-step plan (loops, capgraders and the items to buy) up to your rebirth cost, plus the items you own that help',
       'Winter Event page: the item hunt items despawn after 2.5 minutes',
