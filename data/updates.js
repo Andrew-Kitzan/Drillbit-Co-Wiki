@@ -5,6 +5,21 @@
 
 window.GAME_UPDATES = [
   {
+    version: 'v2.1.2',
+    date: '2026-12-20',
+    title: 'Bug fixes and balancing',
+    highlights: [
+      'New craftable item: Necrotite Breath',
+      'Hoarded Treasure now gives the Golden effect',
+      'Nerfed: Plasma Turbine (25x to 15x), and Recyclable Refiner (25x to 12x, or 15x to 6x for cloned ore)',
+      'Cupcake-inator is no longer given to every player',
+      'The Wrapped Present has a new model that lines up with other conveyors',
+      'Fixed: the selection box now shows over other players\' items, the Shop counter ticks down, and the Snow Traveler\'s eyes no longer fall off',
+      'Another fix for ore getting stuck on conveyors',
+      'Coming later: the Index with rewards (crystals and chat tags), new chat tags ([SUBMITTER], [PRO], [MVP], [Alpha]), Challenges, and Crystal Santa dropping Crystal Crates every 3 hours',
+    ],
+  },
+  {
     version: 'v2.1.1',
     date: '2026-12-18',
     title: 'Bug fixes and balancing',
@@ -123,6 +138,7 @@ window.WIKI_UPDATES = [
     date: '2026-12-20',
     title: 'Colossal Stone Dropper tutorial',
     highlights: [
+      'Updated for v2.1.2: Plasma Turbine is now 15x, Recyclable Refiner is now 12x (6x for cloned ore), Hoarded Treasure gives the Golden effect, and Cupcake-inator is marked as no longer obtainable',
       'Colossal Stone Dropper page: new tutorial. Type in your Life and Ore Limit and it shows a step-by-step plan (loops, capgraders and the items to buy) up to your rebirth cost, plus the items you own that help',
       'Winter Event page: the item hunt items despawn after 2.5 minutes',
       'Winter Event page: the item hunt now shows the average wait for each item to spawn, and the chance that one is on the map right now',

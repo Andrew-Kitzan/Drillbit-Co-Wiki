@@ -1688,7 +1688,10 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": "Given to players who own a private server. Join your private server to claim it."
+      "obtain": "Given to players who own a private server. Join your private server to claim it.",
+      "effects": [
+        "Golden"
+      ]
     },
     {
       "name": "Bling Upgrader",
@@ -2168,7 +2171,7 @@
       "type": "Upgrader",
       "rarity": "Craftable",
       "size": "6x5",
-      "description": "Multiplies ore value by 15x for cloned ore or 25x otherwise, preserving all effects.",
+      "description": "Multiplies ore value by 6x for cloned ore or 12x otherwise, preserving all effects.",
       "icon": "icons/items/recyclable-refiner.png",
       "multi": null,
       "additive": null,
@@ -2193,10 +2196,10 @@
       },
       "multiCases": [
         {
-          "multi": 25
+          "multi": 12
         },
         {
-          "multi": 15,
+          "multi": 6,
           "when": "Cloned ore"
         }
       ]
@@ -2391,9 +2394,9 @@
       "type": "Upgrader",
       "rarity": "Craftable",
       "size": "6x5",
-      "description": "Multiplies ore value by 25x once and applies the Frost effect.",
+      "description": "Multiplies ore value by 15x once and applies the Frost effect.",
       "icon": "icons/items/plasma-turbine.png",
-      "multi": 25,
+      "multi": 15,
       "additive": null,
       "maxUpgrades": 1,
       "minOreValue": null,
@@ -2977,7 +2980,8 @@
       "extraInfo": {},
       "buyable": false,
       "legacy": false,
-      "obtain": "Given to everyone who plays before the next big update."
+      "unobtainable": true,
+      "obtain": "Was given to everyone who played from the revamp until v2.1.2. No longer given out."
     },
     {
       "name": "Aether Gate",
