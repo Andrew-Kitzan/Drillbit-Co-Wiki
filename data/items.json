@@ -4217,6 +4217,19 @@
       "legacy": false,
       "seasonal": true,
       "obtain": "Advent calendar, Day 3 quest: visit ten different players' bases. Or skip it / buy it later for 79 Robux."
+    },
+    {
+      "name": "Gift of Looping",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": "This item will open into a brand new item on January 1st, 2027!",
+      "icon": "icons/items/gift-of-looping.png",
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Advent calendar, Day 4 quest: upgrade a single ore 500 times with a Basic Upgrader. Or skip it / buy it later for 199 Robux."
     }
   ]
 }

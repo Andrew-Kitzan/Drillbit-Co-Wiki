@@ -10,7 +10,7 @@ window.PRESENTS = [
   { name: 'Day 1', day: 1, quest: 'Place an item on your plot.', skip: 19, from: 'Dec 18', until: 'Dec 20', item: 'Gift of Daily Placement' },
   { name: 'Day 2', day: 2, quest: 'Rebirth.', skip: 39, from: 'Dec 19', until: 'Dec 21', item: 'Gift of Mechanical Ascension' },
   { name: 'Day 3', day: 3, quest: "Visit ten different players' bases.", skip: 79, from: 'Dec 20', until: 'Dec 22', item: 'Gift of Slight Annoyance' },
-  { name: 'Day 4', day: 4, quest: null, from: 'Dec 21', until: 'Dec 23' },
+  { name: 'Day 4', day: 4, quest: 'Upgrade a single ore 500 times with a Basic Upgrader.', skip: 199, from: 'Dec 21', until: 'Dec 23', item: 'Gift of Looping' },
   { name: 'Day 5', day: 5, quest: null, from: 'Dec 22', until: 'Dec 24' },
   { name: 'Day 6', day: 6, quest: null, from: 'Dec 23', until: 'Dec 25' },
   { name: 'Day 7', day: 7, quest: null, from: 'Dec 24', until: 'Dec 26' },
