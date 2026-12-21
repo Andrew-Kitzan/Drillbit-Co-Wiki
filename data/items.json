@@ -2171,7 +2171,7 @@
       "type": "Upgrader",
       "rarity": "Craftable",
       "size": "6x5",
-      "description": "Multiplies ore value by 6x for cloned ore or 12x otherwise, preserving all effects.",
+      "description": "Multiplies ore value by 10x for cloned ore and 6x for non-cloned ore.",
       "icon": "icons/items/recyclable-refiner.png",
       "multi": null,
       "additive": null,
@@ -2196,10 +2196,10 @@
       },
       "multiCases": [
         {
-          "multi": 12
+          "multi": 6
         },
         {
-          "multi": 6,
+          "multi": 10,
           "when": "Cloned ore"
         }
       ]
@@ -2746,9 +2746,9 @@
       "type": "Upgrader",
       "rarity": "Rebirth",
       "size": "6x4",
-      "description": null,
+      "description": "Multiplies ore value by 5x for cloned ore and 2.5x for non-cloned ore.",
       "icon": "icons/items/renewable-refiner.png",
-      "multi": 5,
+      "multi": null,
       "additive": null,
       "maxUpgrades": 1,
       "minOreValue": null,
@@ -2756,7 +2756,6 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@pnmpki",
-        "Cloned Ore": "Multiplied by 2.5x instead of 5x",
         "Rebirth Life": "40+"
       },
       "buyable": false,
@@ -2764,10 +2763,10 @@
       "obtain": "Rebirthing, from Life 40 onward.",
       "multiCases": [
         {
-          "multi": 5
+          "multi": 2.5
         },
         {
-          "multi": 2.5,
+          "multi": 5,
           "when": "Cloned ore"
         }
       ]
