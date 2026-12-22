@@ -328,7 +328,7 @@
 
   function renderRebirthPage(body) {
     body.innerHTML = `
-      <p>Rebirthing resets your progress and moves you to the next Life. Rebirthing costs more cash as you go (the price stops going up at Life 1001), and reaching higher Lives unlocks more Rebirth items.</p>
+      <p>Rebirthing resets your progress and moves you to the next Life. Rebirthing costs more cash as you go (the price stops going up at Life 1001), and reaching higher Lives unlocks more Rebirth items. There is a 30-second cooldown between rebirths.</p>
       <h3 class="wiki-section-heading">Rebirth Cost Calculator</h3>
       <div class="rb-calc">
         <label class="rb-label" for="rb-life">Your current Life</label>
