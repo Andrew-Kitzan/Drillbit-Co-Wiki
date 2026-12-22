@@ -758,6 +758,7 @@
           <tbody></tbody>
         </table>
       </div>
+      <div class="present-guides"></div>
       <p class="muted">Dates can be a day off depending on your time zone. The timer in the game is the one to trust.</p>
       <h3 class="wiki-section-heading">Winter Item Hunt</h3>
       <p>These 6 items spawn around the map during the winter event. The game tries to spawn them <strong>every 3 seconds</strong>, except the Wrapped Present. An item <strong>despawns after 2.5 minutes</strong> if nobody picks it up. There is a limit to how many of each you can have.</p>
@@ -779,6 +780,15 @@
     loadItems().then(() => {
       draw();
       wireCardGrid(tbody, 'presents');
+      const guides = body.querySelector('.present-guides');
+      guides.innerHTML = (window.PRESENTS || []).filter((p) => p.guide).map((p) => `
+        <h3 class="wiki-section-heading">How to do ${escapeHtml(p.name)}</h3>
+        <div class="item-info-text present-guide">
+          <p>${guideText(p.guide.intro)}</p>
+          <ol>${p.guide.steps.map((t) => `<li>${guideText(t)}</li>`).join('')}</ol>
+          ${p.guide.notes.map((t) => `<p>${guideText(t)}</p>`).join('')}
+        </div>`).join('');
+      wireCardGrid(guides, 'presents');
       const items = (window.ITEM_HUNT || []).map((n) => ITEMS.find((i) => i.name === n)).filter(Boolean);
       hunt.innerHTML = `
         <table class="item-table">
@@ -1051,7 +1061,7 @@
   function guideIcon(name) {
     const it = guideItem(name);
     if (!it) return `<strong>${escapeHtml(name)}</strong>`;
-    return `<a class="cg-item" href="#/item/${it.slug}" style="${tierStyle(it.rarity)}"><img src="${escapeHtml(it.icon)}" alt="" width="24" height="24" /><span>${escapeHtml(it.name)}</span></a>`;
+    return `<a class="cg-item" href="#/item/${it.slug}" data-slug="${it.slug}" style="${tierStyle(it.rarity)}"><img src="${escapeHtml(it.icon)}" alt="" width="24" height="24" /><span>${escapeHtml(it.name)}</span></a>`;
   }
   // "[[Item Name]]" in guide text becomes that item's icon and link.
   const guideText = (t) => escapeHtml(t).replace(/\[\[(.+?)\]\]/g, (m, name) => guideIcon(name.replace(/&#39;/g, "'").replace(/&amp;/g, '&')));

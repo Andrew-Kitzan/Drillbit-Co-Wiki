@@ -420,3 +420,9 @@ a.present-name:hover strong { color: var(--accent); }
 .item-table.tips-table td:first-child { min-width: 0; }
 .tips-table .is-best td { background: rgba(95,232,106,.14); font-weight: 800; }
 .tips-note { margin: 8px 0 0; font-size: .85rem; line-height: 1.5; }
+
+/* ---- Quest guides on the Winter Event page ---- */
+.present-guide { line-height: 1.7; margin-bottom: 12px; }
+.present-guide ol { margin: 0 0 12px; }
+.present-guide li { margin-bottom: 8px; }
+.present-guide p { margin-bottom: 10px; }
