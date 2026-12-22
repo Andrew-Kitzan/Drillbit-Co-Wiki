@@ -6,7 +6,7 @@
 //   how:   how to get it, for presents without a daily quest
 //   from, until: the day the quest starts and the day it ends (48 hours later)
 //   item:  the present's name in data/items.json, once it's in there (gives it its picture and link)
-//   guide: optional "how to do it" section under the calendar: steps (numbered) and notes.
+//   guide: optional "how to do it" section on the present's own item page (not on the Winter Event page): steps (numbered) and notes.
 //          [[Item Name]] shows that item's icon and links to its page.
 window.PRESENTS = [
   { name: 'Day 1', day: 1, quest: 'Place an item on your plot.', skip: 19, from: 'Dec 18', until: 'Dec 20', item: 'Gift of Daily Placement' },

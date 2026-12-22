@@ -151,7 +151,7 @@ window.WIKI_UPDATES = [
     title: 'Updated for v2.1.3 and Winter Event Day 5',
     highlights: [
       'Winter Event page: added the Day 5 quest (process an ore with 6+ different effects in a Toxic Wasteland, or 399 Robux to skip) and its present, Gift of Abysmal Creation. It is on the Index too',
-      'Winter Event page: new step-by-step guide for the Day 5 quest',
+      'Gift of Abysmal Creation page: new step-by-step guide for the Day 5 quest',
       'Game Updates: added v2.1.3',
       'Rebirth page: added the rebirth cooldown (30 seconds)',
       'New icons for Plas-Diamond Refiner and Wrapped Present, and Plas-Diamond Refiner\'s size is now 3x4 (the MPA page uses it too)',

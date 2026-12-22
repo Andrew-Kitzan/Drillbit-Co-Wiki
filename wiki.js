@@ -758,7 +758,6 @@
           <tbody></tbody>
         </table>
       </div>
-      <div class="present-guides"></div>
       <p class="muted">Dates can be a day off depending on your time zone. The timer in the game is the one to trust.</p>
       <h3 class="wiki-section-heading">Winter Item Hunt</h3>
       <p>These 6 items spawn around the map during the winter event. The game tries to spawn them <strong>every 3 seconds</strong>, except the Wrapped Present. An item <strong>despawns after 2.5 minutes</strong> if nobody picks it up. There is a limit to how many of each you can have.</p>
@@ -780,15 +779,6 @@
     loadItems().then(() => {
       draw();
       wireCardGrid(tbody, 'presents');
-      const guides = body.querySelector('.present-guides');
-      guides.innerHTML = (window.PRESENTS || []).filter((p) => p.guide).map((p) => `
-        <h3 class="wiki-section-heading">How to do ${escapeHtml(p.name)}</h3>
-        <div class="item-info-text present-guide">
-          <p>${guideText(p.guide.intro)}</p>
-          <ol>${p.guide.steps.map((t) => `<li>${guideText(t)}</li>`).join('')}</ol>
-          ${p.guide.notes.map((t) => `<p>${guideText(t)}</p>`).join('')}
-        </div>`).join('');
-      wireCardGrid(guides, 'presents');
       const items = (window.ITEM_HUNT || []).map((n) => ITEMS.find((i) => i.name === n)).filter(Boolean);
       hunt.innerHTML = `
         <table class="item-table">
@@ -1232,6 +1222,18 @@
     update();
   }
 
+  // "How to do Day N" on a present's page: its quest guide from data/presents.js.
+  function presentGuide(it) {
+    const p = (window.PRESENTS || []).find((x) => x.item === it.name && x.guide);
+    if (!p) return '';
+    return `<h3 class="wiki-section-heading">How to do the ${escapeHtml(p.name)} quest</h3>
+      <div class="item-info-text present-guide">
+        <p>${guideText(p.guide.intro)}</p>
+        <ol>${p.guide.steps.map((t) => `<li>${guideText(t)}</li>`).join('')}</ol>
+        ${p.guide.notes.map((t) => `<p>${guideText(t)}</p>`).join('')}
+      </div>`;
+  }
+
   // Optional advice section on an item's page ("tips" in data/items.json).
   function itemTips(t) {
     if (!t) return '';
@@ -1290,6 +1292,7 @@
                   return d ? escapeHtml(d) : '<span class="muted">No details yet.</span>'; })()}</span></div>`).join('')}
             </div>` : '';
         })()}
+        ${presentGuide(it)}
         ${itemTips(it.tips)}
         ${longExtras.map(([k, v]) => `<h3 class="wiki-section-heading">${escapeHtml(k)}</h3><div class="item-info-text">${formatInfo(String(v))}</div>`).join('')}
         ${slug === COLOSSAL_SLUG ? '<div class="cg-guide"></div>' : ''}`;
