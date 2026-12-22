@@ -1222,6 +1222,18 @@
     update();
   }
 
+  // Optional advice section on an item's page ("tips" in data/items.json).
+  function itemTips(t) {
+    if (!t) return '';
+    const table = t.table ? `<div class="item-table-wrap"><table class="item-table tips-table">
+      <thead><tr>${t.table.head.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
+      <tbody>${t.table.rows.map((r, i) => `<tr${i === t.table.best ? ' class="is-best"' : ''}>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>` : '';
+    return `<h3 class="wiki-section-heading">${escapeHtml(t.title)}</h3>
+      <div class="item-info-text"><p><strong>${escapeHtml(t.lead)}</strong></p>${t.text.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</div>
+      ${table}${t.note ? `<p class="muted tips-note">${escapeHtml(t.note)}</p>` : ''}`;
+  }
+
   function renderItemPage(body, slug) {
     body.innerHTML = '<p class="muted">Loading item...</p>';
     loadItems().then(() => {
@@ -1268,6 +1280,7 @@
                   return d ? escapeHtml(d) : '<span class="muted">No details yet.</span>'; })()}</span></div>`).join('')}
             </div>` : '';
         })()}
+        ${itemTips(it.tips)}
         ${longExtras.map(([k, v]) => `<h3 class="wiki-section-heading">${escapeHtml(k)}</h3><div class="item-info-text">${formatInfo(String(v))}</div>`).join('')}
         ${slug === COLOSSAL_SLUG ? '<div class="cg-guide"></div>' : ''}`;
       if (slug === COLOSSAL_SLUG) renderColossalGuide(body.querySelector('.cg-guide'));

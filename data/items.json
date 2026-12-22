@@ -17,7 +17,8 @@
       "allEffects": "Optional. true if the item can give an ore any effect (its page then lists every effect).",
       "effects": "Optional. Effects the item gives that its description doesn't name, e.g. [\"Derpy\"]. Shown on its page.",
       "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200c\" }. Left out when the item cannot be bought or is free.",
-      "recipe": "Only Craftable items. { \"crystals\": crafting cost in crystals, \"needs\": [{ \"item\": exact item name, \"count\": number }] }. Shown on the Crafting page and the item's page."
+      "recipe": "Only Craftable items. { \"crystals\": crafting cost in crystals, \"needs\": [{ \"item\": exact item name, \"count\": number }] }. Shown on the Crafting page and the item's page.",
+      "tips": "Optional. An advice section on the item's page: { \"title\": heading, \"lead\": short answer in bold, \"text\": [paragraphs], \"table\": { \"head\": [column names], \"rows\": [[cells]], \"best\": number of the row to highlight, counting from 0 } }. \"note\" is small grey text under it. \"table\" and \"note\" are optional."
     },
     "typeFields": {
       "Dropper": {
@@ -1417,7 +1418,53 @@
           "multi": 2.2,
           "when": "Most common outcome"
         }
-      ]
+      ],
+      "tips": {
+        "title": "How many Lambdas should you use?",
+        "lead": "Use 2 for each ore.",
+        "text": [
+          "3 Lambdas has the highest average, but only by about 2%, and you lose far more ore: about 22% gets through instead of 53%. That tiny gain costs another $1.4qd and 12 more tiles.",
+          "Never use 4 or more. The 4th Lambda destroys 62.5% of the ore that reaches it, so your average goes down.",
+          "Use just 1, or none, if you can't afford to lose the ore, like one you spent a long time looping. Even 1 Lambda ruins about 16% of ore.",
+          "Don't put a Lambda in a loop. Every pass counts as another Lambda upgrade, so the ore soon gets destroyed."
+        ],
+        "table": {
+          "head": [
+            "Lambdas",
+            "Ore that gets through",
+            "Average boost"
+          ],
+          "rows": [
+            [
+              "1",
+              "84%",
+              "2.04x"
+            ],
+            [
+              "2 (best)",
+              "53%",
+              "3.13x"
+            ],
+            [
+              "3",
+              "22%",
+              "3.19x"
+            ],
+            [
+              "4",
+              "7%",
+              "2.45x"
+            ],
+            [
+              "5",
+              "2%",
+              "1.50x"
+            ]
+          ],
+          "best": 1
+        },
+        "note": "Average boost counts lost ore as 0x, so it is what you get per ore over many ores. Ore that is flung off, set to 1 or exploded counts as lost, and +1K is ignored because it is tiny at this point."
+      }
     },
     {
       "name": "Fine Point Upgrader",

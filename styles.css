@@ -413,3 +413,10 @@ a.present-name:hover strong { color: var(--accent); }
 .cg-fields { display: flex; flex-wrap: wrap; gap: 14px 28px; flex-basis: 100%; }
 .cg-field { display: flex; flex-direction: column; gap: 6px; }
 .cg-hint { font-size: .82rem; }
+
+/* ---- Advice section on item pages ---- */
+.tips-table { margin-top: 10px; }
+.item-table.tips-table th { white-space: normal; }
+.item-table.tips-table td:first-child { min-width: 0; }
+.tips-table .is-best td { background: rgba(95,232,106,.14); font-weight: 800; }
+.tips-note { margin: 8px 0 0; font-size: .85rem; line-height: 1.5; }
