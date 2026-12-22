@@ -4277,6 +4277,19 @@
       "legacy": false,
       "seasonal": true,
       "obtain": "Advent calendar, Day 4 quest: upgrade a single ore 500 times with a Basic Upgrader. Or skip it / buy it later for 199 Robux."
+    },
+    {
+      "name": "Gift of Abysmal Creation",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": "This item will open into a brand new item on January 1st, 2027!",
+      "icon": "icons/items/gift-of-abysmal-creation.png",
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Advent calendar, Day 5 quest: use a Toxic Wasteland furnace to process an ore with 6+ different effects. Or skip it / buy it later for 399 Robux."
     }
   ]
 }
