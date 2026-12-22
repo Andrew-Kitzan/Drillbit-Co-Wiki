@@ -2255,7 +2255,7 @@
       "name": "Plas-Diamond Refiner",
       "type": "Upgrader",
       "rarity": "Craftable",
-      "size": "4x4",
+      "size": "3x4",
       "description": "Multiplies ore value by 1.8x, or 5.4x for ore from the Diamond Dropper.",
       "icon": "icons/items/plas-diamond-refiner.png",
       "multi": 1.8,

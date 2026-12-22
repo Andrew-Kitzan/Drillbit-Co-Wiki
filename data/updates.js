@@ -10,7 +10,7 @@ window.GAME_UPDATES = [
     title: 'Small update',
     highlights: [
       'Rebirth cooldown raised from 20 to 30 seconds',
-      'Plas-Diamond Refiner has an updated model',
+      'Plas-Diamond Refiner has an updated model and is now 3x4 (was 4x4)',
       'Advent calendar: the requirements for Days 5 and 6 were changed',
       'Behind the scenes: getting ready for the Index',
     ],
@@ -152,6 +152,7 @@ window.WIKI_UPDATES = [
     highlights: [
       'Game Updates: added v2.1.3',
       'Rebirth page: added the rebirth cooldown (30 seconds)',
+      'New icons for Plas-Diamond Refiner and Wrapped Present, and Plas-Diamond Refiner\'s size is now 3x4 (the MPA page uses it too)',
     ],
   },
   {
