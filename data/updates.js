@@ -154,6 +154,7 @@ window.WIKI_UPDATES = [
       'Gift of Abysmal Creation page: new step-by-step guide for the Day 5 quest',
       'Game Updates: added v2.1.3',
       'Rebirth page: added the rebirth cooldown (30 seconds)',
+      'Necrotite Breath now has its real icon',
       'New icons for Plas-Diamond Refiner and Wrapped Present, and Plas-Diamond Refiner\'s size is now 3x4 (the MPA page uses it too)',
     ],
   },
@@ -171,7 +172,7 @@ window.WIKI_UPDATES = [
     date: '2026-12-20',
     title: 'Colossal Stone Dropper tutorial',
     highlights: [
-      'New Craftable item: Necrotite Breath (8x up to 2 times, with black Fire), with its recipe on the Crafting page. Its icon is a placeholder until it is unlocked',
+      'New Craftable item: Necrotite Breath (8x up to 2 times, with black Fire), with its recipe on the Crafting page',
       'Updated for v2.1.2: Plasma Turbine is now 15x, Recyclable Refiner is now 6x (10x for cloned ore), Renewable Refiner is now 2.5x (5x for cloned ore), both with their new descriptions, Hoarded Treasure gives the Golden effect, and Cupcake-inator is marked as no longer obtainable',
       'Colossal Stone Dropper page: new tutorial. Type in your Life and Ore Limit and it shows a step-by-step plan (loops, capgraders and the items to buy) up to your rebirth cost, plus the items you own that help',
       'Winter Event page: the item hunt items despawn after 2.5 minutes',
