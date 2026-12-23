@@ -147,6 +147,13 @@ window.GAME_UPDATES = [
 
 window.WIKI_UPDATES = [
   {
+    date: '2026-12-23',
+    title: 'Colossal Stone Dropper tutorial fixes',
+    highlights: [
+      'Colossal Stone Dropper tutorial: Acid Plants need an Ore Wash between them, and the "Use what you own" lists now include Hot Rod, Mystical Falls, Periastron\'s Throne and other items that were missing',
+    ],
+  },
+  {
     date: '2026-12-22',
     title: 'Updated for v2.1.3 and Winter Event Day 5',
     highlights: [

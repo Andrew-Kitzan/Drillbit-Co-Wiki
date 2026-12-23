@@ -1173,6 +1173,8 @@
         let end;
         if (isLast && shopEnough) {
           end = `<p class="cg-goal">🏁 <strong>Rebirth here.</strong> Sell ${oresText(ores(target, st.sell))} to reach $${shortNumber(target)}, then rebirth. Still only Stone Droppers!</p>`;
+        } else if (isLast && ores(target, st.sell) > limit * 10) {
+          end = `<p class="cg-goal is-warn">⚠️ Shop items only can't realistically reach $${shortNumber(target)}. Use the items you own (below) to push your ore higher. To rebirth from one full Ore Limit of ${limit}, each ore has to sell for about <strong>$${shortNumber(target / limit)}</strong>.</p>`;
         } else if (isLast) {
           end = `<p class="cg-goal is-warn">⚠️ With Shop items only, you'd need to sell ${oresText(ores(target, st.sell))} to reach $${shortNumber(target)}. That's more than your Ore Limit of ${limit}, so sell in several batches, or use the items you own (below) to push your ore higher.</p>`;
         } else {
@@ -1195,8 +1197,18 @@
       const lifeOf = (it) => parseInt((it.extraInfo || {})['Rebirth Life'], 10);
       const own = ITEMS.filter((it) => it.rarity !== 'Shop');
       const capgraders = own.filter((it) => it.type === 'Upgrader' && it.multi && !it.maxUpgrades && it.maxOreValue);
-      const boosts = own.filter((it) => it.type === 'Upgrader' && it.multi && it.maxUpgrades && Math.pow(it.multi, it.maxUpgrades) >= 4)
-        .sort((a, b) => Math.pow(b.multi, b.maxUpgrades) - Math.pow(a.multi, a.maxUpgrades));
+      // Total boost from every use. Items without one fixed multiplier use their multiCases:
+      // either one multiplier per use, or the normal case (the one with no condition).
+      const usesOf = (it) => (it.multiCases || []).filter((c) => c.use);
+      const baseOf = (it) => it.multi || ((it.multiCases || []).find((c) => !c.when && !c.use) || {}).multi || 0;
+      const totalOf = (it) => (usesOf(it).length ? usesOf(it).reduce((p, c) => p * c.multi, 1) : Math.pow(baseOf(it), it.maxUpgrades));
+      const boostText = (it) => {
+        const total = `${shortNumber(Math.round(totalOf(it) * 100) / 100)}x`;
+        if (usesOf(it).length) return `${usesOf(it).map((c) => `${c.multi}x`).join(', then ')} (${total})`;
+        return `${baseOf(it)}x${it.maxUpgrades > 1 ? `, up to ${it.maxUpgrades} times (${total})` : ''}`;
+      };
+      const boosts = own.filter((it) => it.type === 'Upgrader' && it.maxUpgrades && totalOf(it) >= 4)
+        .sort((a, b) => totalOf(b) - totalOf(a));
       const furnaces = own.filter((it) => it.type === 'Furnace' && it.multi >= 7).sort((a, b) => b.multi - a.multi);
       const row = (it, boost) => {
         const l = lifeOf(it);
@@ -1209,9 +1221,9 @@
         <p><strong>Capgraders</strong> go in your loops. ${guideIcon('Diamond Refiner')} is the big one early on: it fills the $1B to $15qd gap that the Shop can't, so you can skip most of the finishing line.</p>
         ${table('Boost and range', capgraders.map((it) => row(it, `${it.multi}x, $${shortNumber(it.minOreValue || 0)} to $${shortNumber(it.maxOreValue)}`)).join(''))}
         <p><strong>One-time boosts</strong> go in the finishing line, once the ore is as high as your loops can take it. Put ${guideIcon('Electric Overdrive')} or ${guideIcon('Plasma Overdrive')} right after your biggest one to repeat it. ${guideIcon('Hacksaw')} copies ore, which doubles what you sell.</p>
-        ${table('Boost', boosts.map((it) => row(it, `${it.multi}x${it.maxUpgrades > 1 ? `, up to ${it.maxUpgrades} times (${shortNumber(Math.round(Math.pow(it.multi, it.maxUpgrades) * 100) / 100)}x)` : ''}`)).join(''))}
+        ${table('Boost', boosts.map((it) => row(it, boostText(it))).join(''))}
         <p><strong>Furnaces:</strong> sell through the best one you own.</p>
-        ${table('Multiplier', furnaces.map((it) => row(it, `${it.multi}x`)).join(''))}
+        ${table('Multiplier', furnaces.map((it) => row(it, `${it.multi}x`)).join('') + (window.COLOSSAL_GUIDE.effectFurnaces || []).filter((f) => guideItem(f.item)).map((f) => row(guideItem(f.item), f.boost)).join(''))}
         <p class="muted">Watch for effects: Fire, Corroded and Nuclear destroy ore after a few seconds. Sell it quickly or send it through an ${guideIcon('Ore Wash')}.</p>`;
     }
 

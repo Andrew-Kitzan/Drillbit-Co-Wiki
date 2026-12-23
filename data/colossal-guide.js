@@ -16,9 +16,15 @@
 //   text:     what to do, one string per paragraph
 //   oreValue: the value one looped Stone Dropper ore can reach by the end of the stage
 //   furnace:  the best furnace you have by then (its multiplier comes from data/items.json)
+//
+// effectFurnaces: furnaces with no fixed multiplier, for the "Use what you own" list.
 window.COLOSSAL_GUIDE = {
   maxOres: 50,
   maxOresCap: 150,
+  effectFurnaces: [
+    { item: 'Periastron\'s Throne', boost: 'Up to 65x, depending on the ore\'s effect' },
+    { item: 'Toxic Wasteland', boost: '7x per effect, up to 35x' },
+  ],
   stages: [
     {
       title: 'Your first loop',
@@ -86,7 +92,7 @@ window.COLOSSAL_GUIDE = {
       text: [
         'Capgraders can\'t take you past $5B, so now normal upgraders take over. These only work a set number of times on each ore, so they don\'t go in a loop. Build them as one straight line that ore goes through once it is capped out at $5B, on its way to the furnace.',
         'Use: [[Incremental Upgrader]] (1.1x, then 1.25x, then 1.75x), [[Portable Upgrader]] (1.1x, up to 20 times), [[Ore Shrinker]] (2x for big ore), [[Rock Bottom]] (2x, needs a [[Conveyor Ramp]]) and two [[Acid Plant]]s (1.5x each).',
-        'Acid Plant makes ore Corroded, which destroys it 4 seconds later. Put an [[Ore Wash]] right after the Acid Plants, or put them right before the furnace.',
+        'Acid Plant makes ore Corroded, which destroys it 4 seconds later, and it can\'t upgrade ore that is already Corroded. So put an [[Ore Wash]] right after the first one, then the second [[Acid Plant]], then another [[Ore Wash]] (or the furnace).',
       ],
       oreValue: 5e9 * 1.1 * 1.25 * 1.75 * Math.pow(1.1, 20) * 2 * 1.5 * 1.5 * 2,
       furnace: 'Raised Furnace',
