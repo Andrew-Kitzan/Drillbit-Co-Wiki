@@ -148,8 +148,9 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-23',
-    title: 'Colossal Stone Dropper tutorial fixes',
+    title: 'Winter Event Day 6 and Colossal tutorial fixes',
     highlights: [
+      'Winter Event page: added the Day 6 quest (rebirth with over $1DD and the 10 most expensive shop items placed on your plot, or 799 Robux to skip) and its present, Gift of Money Bags. It is on the Index too',
       'Colossal Stone Dropper tutorial: Acid Plants need an Ore Wash between them, and the "Use what you own" lists now include Hot Rod, Mystical Falls, Periastron\'s Throne and other items that were missing',
     ],
   },

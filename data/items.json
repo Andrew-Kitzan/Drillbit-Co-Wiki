@@ -4290,6 +4290,19 @@
       "legacy": false,
       "seasonal": true,
       "obtain": "Advent calendar, Day 5 quest: use a Toxic Wasteland furnace to process an ore with 6+ different effects. Or skip it / buy it later for 399 Robux."
+    },
+    {
+      "name": "Gift of Money Bags",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": "This item will open into a brand new item on January 1st, 2027!",
+      "icon": "icons/items/gift-of-money-bags.png",
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Advent calendar, Day 6 quest: rebirth with over $1DD and the 10 most expensive shop items placed on your plot. Or skip it / buy it later for 799 Robux."
     }
   ]
 }

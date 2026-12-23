@@ -30,7 +30,7 @@ window.PRESENTS = [
         'No [[Meltdown Dropper]]? An [[Acid Plant]] gives Corroded and a [[Nuclear Upgrader]] gives Nuclear (only on ore under $1T). Those destroy the ore after 3 to 4 seconds, so put them at the end, next to the Flamethrower.',
       ],
     } },
-  { name: 'Day 6', day: 6, quest: null, from: 'Dec 23', until: 'Dec 25' },
+  { name: 'Day 6', day: 6, quest: 'Rebirth with over $1DD and the 10 most expensive shop items placed on your plot.', skip: 799, from: 'Dec 23', until: 'Dec 25', item: 'Gift of Money Bags' },
   { name: 'Day 7', day: 7, quest: null, from: 'Dec 24', until: 'Dec 26' },
   { name: 'Limited Present', how: 'A rare drop from crates. It also comes with the Gift of Limited Items pack.', page: 'p2w', item: 'Gift of Limited Items' },
 ];
