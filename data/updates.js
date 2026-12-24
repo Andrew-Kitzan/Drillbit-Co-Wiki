@@ -147,6 +147,13 @@ window.GAME_UPDATES = [
 
 window.WIKI_UPDATES = [
   {
+    date: '2026-12-24',
+    title: 'Winter Event button picture',
+    highlights: [
+      'The Winter Event button now has a picture of all the presents',
+    ],
+  },
+  {
     date: '2026-12-23',
     title: 'Winter Event Day 6 and Colossal tutorial fixes',
     highlights: [
