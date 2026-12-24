@@ -348,6 +348,13 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 
 /* ---- Crafting ---- */
 .craft-cost { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; white-space: nowrap; vertical-align: middle; }
+/* Cost box split by a diagonal line, for recipes that need other crafted items. */
+.item-table td.craft-split { min-width: 250px; background: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px)); }
+.craft-split > div { display: flex; flex-direction: column; justify-content: space-between; min-height: 116px; }
+.craft-half { display: grid; gap: 2px; justify-items: start; }
+.craft-half.is-total { justify-items: end; }
+.craft-half small { color: var(--muted); font-weight: 700; }
+.craft-half.is-total .craft-cost { color: var(--accent); }
 .item-recipe p { margin: 12px 0 0; }
 
 /* ---- MPA page ---- */

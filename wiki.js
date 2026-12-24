@@ -689,6 +689,22 @@
       : `<span class="p2w-give">${label}</span>`;
   }).join('')}</div>`;
 
+  // Crystals to craft an item from scratch: its own cost plus the cost of crafting every
+  // Craftable item it needs (and whatever those need).
+  const craftTotal = (r) => r.crystals + r.needs.reduce((sum, n) => {
+    const it = ITEMS.find((i) => i.name === n.item);
+    return sum + (it && it.recipe ? n.count * craftTotal(it.recipe) : 0);
+  }, 0);
+  // Crystal cost cell. Recipes that need other Craftable items get a cell split diagonally:
+  // this craft's cost in the top left, the from-scratch total in the bottom right.
+  const craftCostCell = (r) => {
+    const total = craftTotal(r);
+    return total === r.crystals ? `<td>${craftCost(r)}</td>` : `<td class="craft-split"><div>
+      <span class="craft-half"><small>This craft</small>${craftCost(r)}</span>
+      <span class="craft-half is-total"><small>From scratch</small>${craftCost({ crystals: total })}</span>
+    </div></td>`;
+  };
+
   function renderCraftingPage(body) {
     body.innerHTML = `
       <p>Craft stronger items at the <strong>Crafting</strong> station on your plot. Each recipe needs other items and costs crystals.</p>
@@ -698,6 +714,7 @@
       const list = ITEMS.filter((it) => it.recipe).sort((a, b) => a.recipe.crystals - b.recipe.crystals);
       wrap.innerHTML = `
         <p class="muted">${list.length} recipes, cheapest first. Hover an item for a quick look, or click it to open its page.</p>
+        <p class="muted">If a recipe needs other crafted items, its cost box is split. <strong>This craft</strong> is the cost once you have those items. <strong>From scratch</strong> also adds the crystals to craft all of them.</p>
         <table class="item-table">
           <thead><tr><th>Item</th><th>Items needed</th><th>Crystal cost</th></tr></thead>
           <tbody>${list.map((it) => `
@@ -706,7 +723,7 @@
                 <img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(it.rarity)}" />
                 <span>${escapeHtml(it.name)}</span></a></td>
               <td>${craftNeeds(it.recipe)}</td>
-              <td>${craftCost(it.recipe)}</td>
+              ${craftCostCell(it.recipe)}
             </tr>`).join('')}
           </tbody>
         </table>`;

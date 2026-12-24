@@ -151,6 +151,7 @@ window.WIKI_UPDATES = [
     title: 'Winter Event Day 7',
     highlights: [
       'Winter Event page: added the Day 7 quest (rebirth 50 times, or 1,699 Robux to skip) and its present, Gift of Epik Grind. It is on the Index too',
+      'Crafting page: recipes that need other crafted items, like Netrozite Dropper, now also show the total crystals to craft everything from scratch',
       'The Winter Event button now has a picture of all the presents',
     ],
   },
