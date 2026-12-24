@@ -971,8 +971,8 @@
       const byName = new Map(ITEMS.map((it) => [it.name, it]));
       const products = window.P2W_PRODUCTS || [];
       const productCell = (p) => {
-        const it = p.gives.length === 1 && byName.get(p.gives[0]);
-        return it && it.name === p.name
+        const it = p.gives.includes(p.name) && byName.get(p.name);   // bundles are named after their special item
+        return it
           ? `<a class="p2w-name" href="#/item/${it.slug}" data-slug="${it.slug}">${escapeHtml(p.name)}</a>`
           : escapeHtml(p.name);
       };

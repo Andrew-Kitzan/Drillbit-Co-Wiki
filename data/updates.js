@@ -154,6 +154,7 @@ window.WIKI_UPDATES = [
       'Gift of Money Bags page: new guide for the Day 6 quest, listing the 10 most expensive Shop items to place',
       'New Crystals page: how to get crystals, how the gamepasses boost them, and a calculator for how many rebirths you need',
       'New sharper icons for every item',
+      'P2W page: bundle names now link to the item they are named after',
       'New cash and crystal icons, now shown next to item prices, rebirth costs and crafting costs',
       'MPA page: new Furnaces section with the MPA of every furnace, separate from the upgraders',
       'New up arrow button in the bottom right of long pages. Click it to go back to the top',
