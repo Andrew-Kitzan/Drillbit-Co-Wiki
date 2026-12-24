@@ -1576,6 +1576,14 @@
   renderUpdates('#game-updates', window.GAME_UPDATES, 10);
   renderUpdates('#wiki-tools-updates', window.WIKI_UPDATES, 5);
 
+  // ---- Up arrow button: shows after scrolling down most of a screen ----
+  const toTop = $('#to-top');
+  const updateToTop = () => { toTop.hidden = window.scrollY < window.innerHeight * 0.75; };
+  window.addEventListener('scroll', updateToTop, { passive: true });
+  window.addEventListener('resize', updateToTop);
+  toTop.addEventListener('click', () => { window.scrollTo(0, 0); updateToTop(); });
+  updateToTop();
+
   // ---- Tool menu ----
   const menu = $('#tool-nav-menu');
   $('#tool-nav-toggle').addEventListener('click', () => menu.showModal());
