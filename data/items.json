@@ -340,7 +340,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 200,
@@ -360,7 +360,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 600,
@@ -1756,7 +1756,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 75,
@@ -1779,7 +1779,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 100,
@@ -1804,7 +1804,7 @@
       },
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 125,
@@ -1827,7 +1827,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 200,
@@ -3723,7 +3723,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 10,
@@ -3741,7 +3741,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 50,
@@ -3759,7 +3759,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 75,
@@ -3777,7 +3777,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 250,
@@ -3795,7 +3795,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 275,
@@ -4106,7 +4106,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 100,
@@ -4123,7 +4123,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 200,
@@ -4140,7 +4140,7 @@
       "extraInfo": {},
       "buyable": true,
       "legacy": false,
-      "obtain": "Bought with gems.",
+      "obtain": "Bought with crystals.",
       "cost": {
         "currency": "gems",
         "amount": 999,
