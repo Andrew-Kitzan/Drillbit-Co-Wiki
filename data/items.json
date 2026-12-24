@@ -4383,6 +4383,19 @@
       "legacy": false,
       "seasonal": true,
       "obtain": "Advent calendar, Day 6 quest: rebirth with over $1DD and the 10 most expensive shop items placed on your plot. Or skip it / buy it later for 799 Robux."
+    },
+    {
+      "name": "Gift of Epik Grind",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": null,
+      "description": null,
+      "icon": "icons/items/gift-of-epik-grind.png",
+      "extraInfo": {},
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Advent calendar, Day 7 quest: rebirth 50 times. Or skip it / buy it later for 1699 Robux."
     }
   ]
 }

@@ -51,7 +51,7 @@ window.PRESENTS = [
         'One of each of these 10 items costs about $1.5N in total, which is tiny next to $1DD. Once they are all placed, check that you have over $1DD, then rebirth. Do not pick the items up first.',
       ],
     } },
-  { name: 'Day 7', day: 7, quest: 'Rebirth 50 times.', skip: 1699, image: 'icons/items/gift-day-7.png', from: 'Dec 24', until: 'Dec 26' },
+  { name: 'Day 7', day: 7, quest: 'Rebirth 50 times.', skip: 1699, from: 'Dec 24', until: 'Dec 26', item: 'Gift of Epik Grind' },
   { name: 'Limited Present', how: 'A rare drop from crates. It also comes with the Gift of Limited Items pack.', page: 'p2w', item: 'Gift of Limited Items' },
 ];
 
