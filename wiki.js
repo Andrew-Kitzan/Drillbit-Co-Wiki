@@ -118,6 +118,10 @@
   }
   const money = (n) => '$' + shortNumber(n);
 
+  // The game's cash and crystal icons, shown next to prices.
+  const CURRENCY_ICON = { cash: 'icons/wiki/cash-icon.png', crystals: 'icons/wiki/crystal-icon.png' };
+  const currencyIcon = (kind) => `<img class="currency-icon" src="${CURRENCY_ICON[kind]}" alt="" width="22" height="22" />`;
+
   // The stats shown for an item, as [label, value] pairs.
   function itemStats(it) {
     const extra = it.extraInfo || {};
@@ -214,6 +218,14 @@
     grid.addEventListener('mouseleave', hidePopover);
   }
 
+  // An item's price with its currency icon in front (free items have no icon).
+  function priceHtml(it) {
+    const price = itemPrice(it);
+    if (!price) return '';
+    const icon = it.cost ? currencyIcon(it.cost.currency === 'cash' ? 'cash' : 'crystals') : '';
+    return `<span class="currency">${icon}${escapeHtml(price)}</span>`;
+  }
+
   // ---- Item tables (Conveyor and Decorations pages) ----
   // columns: list of [heading, (item) => cell HTML]
   function renderItemTable(body, type, intro, columns) {
@@ -248,7 +260,7 @@
     if (from) return `From ${escapeHtml(from.toLowerCase())}`;
     if (it.legacy || it.unobtainable) return '<span class="muted">No longer obtainable</span>';
     if (!it.buyable && (it.rarity === 'Shop' || it.rarity === 'Premium')) return '<span class="muted">Not sold</span>';
-    return cellText(itemPrice(it));
+    return priceHtml(it) || DASH;
   };
   const notesCell = (it) => {
     const notes = [];
@@ -420,13 +432,13 @@
     function drawCost(life) {
       const price = rebirthPrice(life);
       result.innerHTML = `Rebirthing from Life <strong>${life}</strong> to Life <strong>${life + 1}</strong> costs
-        <span class="rb-price">$${shortNumber(price)}</span> <span class="muted">(${sciNumber(price)})</span>`;
+        <span class="rb-price currency">${currencyIcon('cash')}$${shortNumber(price)}</span> <span class="muted">(${sciNumber(price)})</span>`;
       const rows = [];
       for (let l = life; l < life + 10; l++) rows.push(l);
       next.innerHTML = `
         <table class="item-table rb-table">
           <thead><tr><th>From Life</th><th>To Life</th><th>Cost</th></tr></thead>
-          <tbody>${rows.map((l) => `<tr><td>${l}</td><td>${l + 1}</td><td>$${shortNumber(rebirthPrice(l))} <span class="muted">(${sciNumber(rebirthPrice(l))})</span></td></tr>`).join('')}</tbody>
+          <tbody>${rows.map((l) => `<tr><td>${l}</td><td>${l + 1}</td><td><span class="currency">${currencyIcon('cash')}$${shortNumber(rebirthPrice(l))}</span> <span class="muted">(${sciNumber(rebirthPrice(l))})</span></td></tr>`).join('')}</tbody>
         </table>`;
     }
     input.addEventListener('input', () => { saveValue('rebirth-life', input.value); update(); });
@@ -484,7 +496,7 @@
   const CRATE_TIERS = ['Shop', 'Premium', 'Collectible', 'Secret', 'Limited'];
 
   function renderCratesPage(body) {
-    const crystal = '<img class="crate-crystal" src="icons/wiki/crystal-icon.png" alt="" width="22" height="22" />';
+    const crystal = currencyIcon('crystals');
     const costCell = (c) => c.crystals == null
       ? `<span class="muted">${c.rebirthOnly ? 'Rebirth only' : 'Can&#39;t be bought'}</span>`
       : `<span class="crate-cost">${crystal}${c.crystals} Crystals</span>`;
@@ -532,7 +544,7 @@
 
   function renderCrystalsPage(body) {
     const data = window.CRYSTALS;
-    const icon = '<img class="crate-crystal" src="icons/wiki/crystal-icon.png" alt="" width="22" height="22" />';
+    const icon = currencyIcon('crystals');
     const passes = [['No gamepasses', false, false], ['MVP', true, false], ['2x Crystals', false, true], ['MVP + 2x Crystals', true, true]];
     const cell = (inner) => `<td><span class="crate-cost">${icon}${inner}</span></td>`;
     const whole = (n) => n.toLocaleString('en-US');
@@ -667,7 +679,7 @@
 
   // ---- Crafting page ----
   // Recipes come from each Craftable item's "recipe" in data/items.json.
-  const craftCost = (r) => `<span class="craft-cost"><img src="icons/wiki/crystal-icon.png" alt="" width="22" height="22" />${r.crystals.toLocaleString('en-US')}</span>`;
+  const craftCost = (r) => `<span class="craft-cost">${currencyIcon('crystals')}${r.crystals.toLocaleString('en-US')}</span>`;
   const craftNeeds = (r) => `<div class="p2w-gives">${r.needs.map((n) => {
     const it = ITEMS.find((i) => i.name === n.item);
     const label = `<span><strong>${n.count}x</strong> ${escapeHtml(n.item)}</span>`;
@@ -1167,7 +1179,7 @@
     popover.innerHTML = `
       <div class="idx-pop-head"><strong>${escapeHtml(it.name)}</strong>${tierChip(it.rarity)}</div>
       <div class="idx-pop-type">${escapeHtml(it.type)} &middot; ${it.seasonal ? 'Seasonal &middot; ' : ''}${it.legacy ? 'Legacy, no longer obtainable' : it.unobtainable ? 'No longer obtainable' : it.buyable ? 'Can be bought' : 'Can&#39;t be bought'}</div>
-      ${stats.length ? `<dl class="idx-pop-stats">${stats.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>` : ''}
+      ${stats.length ? `<dl class="idx-pop-stats">${stats.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${k === 'Price' ? priceHtml(it) : escapeHtml(v)}</dd>`).join('')}</dl>` : ''}
       ${it.description ? `<p class="idx-pop-desc">${escapeHtml(it.description)}</p>` : ''}
       <p class="idx-pop-hint">Click for full details</p>`;
     popover.hidden = false;
@@ -1431,7 +1443,7 @@
             ${it.seasonal ? `<p class="item-legacy-note is-seasonal">${SEASONAL_NOTE}</p>` : ''}
             ${credit ? `<p class="item-credit">Created by <strong>${escapeHtml(credit)}</strong></p>` : ''}
             <div class="item-stats">
-              ${stats.map(([k, v]) => `<div class="item-stat"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('')}
+              ${stats.map(([k, v]) => `<div class="item-stat"><span>${escapeHtml(k)}</span><strong>${k === 'Price' ? priceHtml(it) : escapeHtml(v)}</strong></div>`).join('')}
             </div>
           </div>
         </div>

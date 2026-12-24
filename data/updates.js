@@ -153,6 +153,7 @@ window.WIKI_UPDATES = [
       'Winter Event page: added the Day 6 quest (rebirth with over $1DD and the 10 most expensive shop items placed on your plot, or 799 Robux to skip) and its present, Gift of Money Bags. It is on the Index too',
       'Gift of Money Bags page: new guide for the Day 6 quest, listing the 10 most expensive Shop items to place',
       'New Crystals page: how to get crystals, how the gamepasses boost them, and a calculator for how many rebirths you need',
+      'New cash and crystal icons, now shown next to item prices, rebirth costs and crafting costs',
       'MPA page: new Furnaces section with the MPA of every furnace, separate from the upgraders',
       'New up arrow button in the bottom right of long pages. Click it to go back to the top',
       'Colossal Stone Dropper tutorial: Acid Plants need an Ore Wash between them, and the "Use what you own" lists now include Hot Rod, Mystical Falls, Periastron\'s Throne and other items that were missing',
