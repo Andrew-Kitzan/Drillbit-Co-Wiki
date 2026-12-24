@@ -6,6 +6,7 @@
 //   how:   how to get it, for presents without a daily quest
 //   from, until: the day the quest starts and the day it ends (48 hours later)
 //   item:  the present's name in data/items.json, once it's in there (gives it its picture and link)
+//   image: picture to show while the present's name isn't known yet (not needed once item is set)
 //   guide: optional "how to do it" section on the present's own item page (not on the Winter Event page): steps (numbered) and notes.
 //          [[Item Name]] shows that item's icon and links to its page.
 window.PRESENTS = [
@@ -50,7 +51,7 @@ window.PRESENTS = [
         'One of each of these 10 items costs about $1.5N in total, which is tiny next to $1DD. Once they are all placed, check that you have over $1DD, then rebirth. Do not pick the items up first.',
       ],
     } },
-  { name: 'Day 7', day: 7, quest: null, from: 'Dec 24', until: 'Dec 26' },
+  { name: 'Day 7', day: 7, quest: 'Rebirth 50 times.', skip: 1699, image: 'icons/items/gift-day-7.png', from: 'Dec 24', until: 'Dec 26' },
   { name: 'Limited Present', how: 'A rare drop from crates. It also comes with the Gift of Limited Items pack.', page: 'p2w', item: 'Gift of Limited Items' },
 ];
 

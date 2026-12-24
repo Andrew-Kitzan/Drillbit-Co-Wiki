@@ -894,7 +894,7 @@
       const it = p.item && (ITEMS || []).find((i) => i.name === p.item);
       return it
         ? `<a class="present-name" href="#/item/${it.slug}" data-slug="${it.slug}"><img class="present-icon" style="${tierStyle(it.rarity)}" src="${escapeHtml(it.icon)}" alt="" width="64" height="64" /><span><strong>${escapeHtml(p.name)}</strong><br>${escapeHtml(it.name)}</span></a>`
-        : `<div class="present-name"><span class="present-icon is-unknown" aria-hidden="true">?</span><span><strong>${escapeHtml(p.name)}</strong>${p.item ? `<br>${escapeHtml(p.item)}` : ''}</span></div>`;
+        : `<div class="present-name">${p.image ? `<img class="present-icon" style="${tierStyle('Collectible')}" src="${escapeHtml(p.image)}" alt="" width="64" height="64" />` : '<span class="present-icon is-unknown" aria-hidden="true">?</span>'}<span><strong>${escapeHtml(p.name)}</strong>${p.item ? `<br>${escapeHtml(p.item)}` : ''}</span></div>`;
     };
     const quest = (p) => p.how
       ? `${escapeHtml(p.how)}${p.page ? ` See the <a class="term-page-link" href="#/${p.page}">${escapeHtml(pageByKey.get(p.page).title)} page</a>.` : ''}`
