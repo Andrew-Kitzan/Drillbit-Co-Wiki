@@ -26,13 +26,14 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 - `data/search-terms.js`: key terms for the search box (game words, and effects once they're in the game). Each gets a page at `#/term/<name>` listing the items that mention it. The comment at the top explains the format.
 - `data/p2w.js`: the P2W page's list of Robux purchases (price, obtainable, what each gives). The comment at the top explains the format.
 - `data/presents.js`: the Winter Event page's (`#/presents`) advent calendar (quest, dates and item for each day) and the list of winter item hunt items. The comment at the top explains the format.
+- `data/crystals.js`: the Crystals page's (`#/crystals`) numbers: crystals per rebirth, Index tiers (empty until known) and crystals per crate without gamepasses. The comment at the top explains the format.
 - `data/colossal-guide.js`: the Colossal Stone Dropper tutorial on that item's page (stages, items to buy, ore value reached, best furnace). The page picks how many stages to show from the visitor's Life and rebirth cost. The comment at the top explains the format.
 - `icons/wiki/`: the site background (`background.webp`) and Navigate tile pictures.
 - `icons/items/`: 100x100 item icons, named `<slug>.png` to match `data/items.json`.
 
 ## Conventions
 
-- Navigate buttons: Index, P2W, Rebirth, Crates, Abbreviations, Father Time, Crafting (it replaced the ??? button), MPA, Winter Event (it was called Presents; its key is still `presents`).
+- Navigate buttons: Index, P2W, Rebirth, Crates, Crystals, Abbreviations, Father Time, Crafting (it replaced the ??? button), MPA, Winter Event (it was called Presents; its key is still `presents`).
 - Decorations and Conveyor have no button (`searchOnly: true` in `WIKI_PAGES`); their pages are reached through the search bar.
 - To give a button a picture, put it in `icons/wiki/` and set `image` on its `WIKI_PAGES` entry.
 - Item tiers: Shop, Rebirth, Secret, Limited, Premium, **Collectible** (spelled this way, as in the game), Craftable.

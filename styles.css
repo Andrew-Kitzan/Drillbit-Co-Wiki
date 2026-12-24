@@ -294,6 +294,10 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 .rb-label { font-weight: 800; }
 .rb-input { width: 130px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: rgba(8,14,18,.85); color: var(--text); font: inherit; font-weight: 800; }
 .rb-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rb-input[hidden] { display: none; }
+.cr-select { width: auto; max-width: 100%; }
+.cr-check { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; cursor: pointer; }
+.cr-check input { width: 18px; height: 18px; accent-color: var(--accent); }
 .rb-result { flex-basis: 100%; line-height: 1.6; }
 .rb-price { color: #8ff096; font-size: 1.15rem; font-weight: 900; }
 .rb-table td { white-space: nowrap; }

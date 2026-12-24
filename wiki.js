@@ -39,6 +39,7 @@
       image: 'icons/wiki/rebirth-bg.webp' },
     { key: 'crates',       title: 'Crates',       accent: '#a03fd6', accentHover: '#e0a6ff', keywords: 'boxes unbox loot luck crate storm',
       image: 'icons/wiki/crates-bg.webp' },
+    { key: 'crystals',     title: 'Crystals',     accent: '#e0409a', accentHover: '#ffa3dc', keywords: 'crystal gems gem currency earn get farm how many rebirths calculator golden diamond mvp 2x' },
     { key: 'decorations',  title: 'Decorations',  accent: '#c9a227', accentHover: '#ffe066', keywords: 'decoration decor cosmetics furniture',
       image: 'icons/wiki/decorations-bg.png', searchOnly: true },
     { key: 'conveyor',     title: 'Conveyor',     accent: '#b83fa0', accentHover: '#ff8fe0', keywords: 'conveyors belts skins',
@@ -511,6 +512,108 @@
       </div>`;
   }
 
+  // ---- Crystals page (data/crystals.js) ----
+  // "25K", "1.5 M", "81,400" or "200c" -> a number, using the game's suffixes. null if it can't be read.
+  // Capitals can be wrong as long as only one suffix fits.
+  function parseShortNumber(text) {
+    const m = String(text).replace(/[\s,$]/g, '').match(/^(\d+\.?\d*|\.\d+)([a-z]*)$/i);
+    if (!m) return null;
+    const find = (s) => {
+      const exact = SUFFIXES.indexOf(s);
+      if (exact >= 0) return exact;
+      const loose = SUFFIXES.filter((x) => x.toLowerCase() === s.toLowerCase());
+      return loose.length === 1 ? SUFFIXES.indexOf(loose[0]) : -1;
+    };
+    let i = find(m[2]);
+    if (i < 0 && /c$/i.test(m[2])) i = find(m[2].slice(0, -1));   // the crystal "c", as in 200c
+    return i < 0 ? null : Number(m[1]) * Math.pow(1000, i);
+  }
+  const crystalMulti = (mvp, double) => 1 + (double ? 1 : 0) + (mvp ? 0.5 : 0);
+
+  function renderCrystalsPage(body) {
+    const data = window.CRYSTALS;
+    const icon = '<img class="crate-crystal" src="icons/wiki/crystal-icon.png" alt="" width="22" height="22" />';
+    const passes = [['No gamepasses', false, false], ['MVP', true, false], ['2x Crystals', false, true], ['MVP + 2x Crystals', true, true]];
+    const cell = (inner) => `<td><span class="crate-cost">${icon}${inner}</span></td>`;
+    const whole = (n) => n.toLocaleString('en-US');
+    const tiers = [{ name: 'No Index tier', base: data.rebirthBase }, ...data.indexTiers];
+    body.innerHTML = `
+      <p>Crystals are used to buy Premium items and crates, and to craft items.</p>
+      <h3 class="wiki-section-heading">How to get crystals</h3>
+      <ul class="crate-list">
+        <li><strong>Rebirthing:</strong> every rebirth gives <strong>${data.rebirthBase} crystals</strong> before gamepasses.${data.indexTiers.length ? ' A higher Index tier raises this.' : ' Once the Index is added to the game, your Index tier will raise this.'}</li>
+        <li><strong>Crates:</strong> some crates give crystals. See the table below.</li>
+        <li><strong>Robux:</strong> crystal packs are listed on the <a href="#/p2w">P2W page</a>.</li>
+      </ul>
+      <h3 class="wiki-section-heading">Gamepass boosts</h3>
+      <p>The gamepasses <strong>add together</strong>. You start at 1x, <strong>2x Crystals</strong> adds 1 and <strong>MVP</strong> adds 0.5, so having both gives <strong>2.5x</strong>.</p>
+      <div class="item-table-wrap">
+        <table class="item-table crate-table">
+          <thead><tr><th></th>${passes.map(([n]) => `<th>${n}</th>`).join('')}</tr></thead>
+          <tbody>
+            <tr><td><strong>Boost</strong></td>${passes.map(([, m, d]) => `<td><strong>${crystalMulti(m, d)}x</strong></td>`).join('')}</tr>
+            <tr><td><strong>Each rebirth</strong></td>${passes.map(([, m, d]) => cell(whole(data.rebirthBase * crystalMulti(m, d)))).join('')}</tr>
+            ${data.crates.map((c) => `<tr><td><strong>${escapeHtml(c.name)}</strong></td>${passes.map(([, m, d]) => cell(c.range.map((n) => Math.ceil(n * crystalMulti(m, d))).join(' to '))).join('')}</tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Crate amounts were counted in the game with both gamepasses. The other columns are worked out from those, so they could be off by a crystal.</p>
+      <h3 class="wiki-section-heading">How many rebirths do you need?</h3>
+      <div class="rb-calc">
+        <label class="rb-label" for="cr-need">Crystals you need</label>
+        <input id="cr-need" class="rb-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" />
+        <span class="muted">Type a number or use the game's <a class="term-page-link" href="#/abbreviations">abbreviations</a>, like 25K or 1.5M.</span>
+      </div>
+      <div class="rb-calc">
+        <label class="rb-label" for="cr-tier">Index tier</label>
+        <select id="cr-tier" class="rb-input cr-select">
+          ${tiers.map((t, i) => `<option value="${i}">${escapeHtml(t.name)} (${whole(t.base)} per rebirth)</option>`).join('')}
+          <option value="own">Type my own base</option>
+        </select>
+        <input id="cr-base" class="rb-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your base crystals per rebirth" hidden />
+        ${data.indexTiers.length ? '' : '<span class="muted">The Index tiers will be listed here once they are known.</span>'}
+      </div>
+      <div class="rb-calc">
+        <span class="rb-label">Gamepasses you own</span>
+        <label class="cr-check"><input id="cr-mvp" type="checkbox" /> MVP</label>
+        <label class="cr-check"><input id="cr-double" type="checkbox" /> 2x Crystals</label>
+        <div class="rb-result" aria-live="polite"></div>
+      </div>`;
+    const el = (id) => body.querySelector(`#cr-${id}`);
+    const need = el('need'), tier = el('tier'), base = el('base'), mvp = el('mvp'), double = el('double');
+    const result = body.querySelector('.rb-result');
+    const saved = loadSaved('crystals', {}) || {};
+    need.value = saved.need ?? '25K';
+    base.value = saved.base ?? String(data.rebirthBase);
+    // The tier is remembered by name, so adding tiers later doesn't change what a visitor picked.
+    const savedTier = tiers.findIndex((t) => t.name === saved.tier);
+    tier.value = saved.tier === 'own' ? 'own' : String(Math.max(savedTier, 0));
+    mvp.checked = !!saved.mvp;
+    double.checked = !!saved.double;
+    const count = (n) => (n < 1e9 ? whole(n) : shortNumber(n));
+    function update() {
+      const own = tier.value === 'own';
+      base.hidden = !own;
+      const wanted = parseShortNumber(need.value);
+      const perBase = own ? parseShortNumber(base.value) : tiers[tier.value].base;
+      if (!wanted) { result.innerHTML = '<span class="muted">Enter how many crystals you need, like 500, 25K or 1.5M.</span>'; return; }
+      if (!perBase) { result.innerHTML = '<span class="muted">Enter your base crystals per rebirth, like 100.</span>'; return; }
+      const crystals = Math.ceil(Number(wanted.toPrecision(12)));
+      const multi = crystalMulti(mvp.checked, double.checked);
+      const each = perBase * multi;
+      const rebirths = Math.ceil(Number((crystals / each).toPrecision(12)));
+      result.innerHTML = `You need <span class="rb-price">${count(rebirths)} rebirth${rebirths === 1 ? '' : 's'}</span> to get ${count(crystals)} crystals.
+        <br><span class="muted">${count(perBase)} base x ${multi} = ${count(each)} crystals per rebirth. This doesn't count crystals from crates.</span>`;
+    }
+    const changed = () => {
+      saveValue('crystals', { need: need.value, base: base.value, tier: tier.value === 'own' ? 'own' : tiers[tier.value].name, mvp: mvp.checked, double: double.checked });
+      update();
+    };
+    [need, base].forEach((i) => i.addEventListener('input', changed));
+    [tier, mvp, double].forEach((i) => i.addEventListener('change', changed));
+    update();
+  }
+
   // ---- Key terms (data/search-terms.js) ----
   const termSlug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const TERMS = (window.SEARCH_TERMS || []).filter((t) => t && t.term).map((t) => ({
@@ -910,6 +1013,7 @@
     p2w: renderP2WPage,
     crafting: renderCraftingPage,
     mpa: renderMpaPage,
+    crystals: renderCrystalsPage,
     presents: renderPresentsPage,
     crates: renderCratesPage,
     abbreviations: renderAbbreviationsPage,
