@@ -892,7 +892,7 @@
     const nameCell = (p) => {
       const it = p.item && (ITEMS || []).find((i) => i.name === p.item);
       return it
-        ? `<a class="present-name" href="#/item/${it.slug}" data-slug="${it.slug}"><img class="present-icon" src="${escapeHtml(it.icon)}" alt="" width="64" height="64" /><span><strong>${escapeHtml(p.name)}</strong><br>${escapeHtml(it.name)}</span></a>`
+        ? `<a class="present-name" href="#/item/${it.slug}" data-slug="${it.slug}"><img class="present-icon" style="${tierStyle(it.rarity)}" src="${escapeHtml(it.icon)}" alt="" width="64" height="64" /><span><strong>${escapeHtml(p.name)}</strong><br>${escapeHtml(it.name)}</span></a>`
         : `<div class="present-name"><span class="present-icon is-unknown" aria-hidden="true">?</span><span><strong>${escapeHtml(p.name)}</strong>${p.item ? `<br>${escapeHtml(p.item)}` : ''}</span></div>`;
     };
     const quest = (p) => p.how
@@ -1607,13 +1607,13 @@
       ...nameHits.map((it) => ({ it, sub: `${it.rarity} ${it.type}` })),
       ...textHits.map((it) => ({ it, sub: `Mentions “${input.value.trim()}”` })),
     ].slice(0, 10)
-      .map(({ it, sub }) => ({ key: `item/${it.slug}`, label: it.name, sub, kind: 'Item', icon: it.icon }));
+      .map(({ it, sub }) => ({ key: `item/${it.slug}`, label: it.name, sub, kind: 'Item', icon: it.icon, tier: it.rarity }));
     matches = [...termMatches, ...pageMatches, ...itemMatches];
     active = matches.length ? 0 : -1;
     results.innerHTML = matches.length
       ? matches.map((m, i) => `
           <button type="button" role="option" class="wiki-search-result${i === active ? ' is-active' : ''}" data-key="${m.key}">
-            ${m.icon ? `<img class="wiki-search-icon" src="${escapeHtml(m.icon)}" alt="" width="32" height="32" />` : ''}
+            ${m.icon ? `<img class="wiki-search-icon" style="${tierStyle(m.tier)}" src="${escapeHtml(m.icon)}" alt="" width="32" height="32" />` : ''}
             <span class="wiki-search-text">
               <span class="wiki-search-label">${escapeHtml(m.label)}</span>
               ${m.sub ? `<span class="wiki-search-sub">${escapeHtml(m.sub)}</span>` : ''}

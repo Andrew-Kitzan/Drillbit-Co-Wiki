@@ -29,7 +29,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 - `data/crystals.js`: the Crystals page's (`#/crystals`) numbers: crystals per rebirth, Index tiers (empty until known) and crystals per crate without gamepasses. The comment at the top explains the format.
 - `data/colossal-guide.js`: the Colossal Stone Dropper tutorial on that item's page (stages, items to buy, ore value reached, best furnace). The page picks how many stages to show from the visitor's Life and rebirth cost. The comment at the top explains the format.
 - `icons/wiki/`: the site background (`background.webp`) and Navigate tile pictures.
-- `icons/items/`: 100x100 item icons, named `<slug>.png` to match `data/items.json`.
+- `icons/items/`: 320x320 item icons with a see-through background (styles.css puts the tier colour behind them), cut from the full-size ones in the owner's Documents Icons folder, named `<slug>.png` to match `data/items.json`.
 
 ## Conventions
 

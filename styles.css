@@ -200,6 +200,8 @@ input[type="search"] { -webkit-text-fill-color: var(--text); }
   background: linear-gradient(180deg, color-mix(in srgb, var(--tier) 26%, rgba(8,14,18,.85)), rgba(8,14,18,.85));
   color: var(--text); text-decoration: none; text-align: center;
 }
+/* Item icons are see-through, so their tier's colour goes behind them, like the tiles in the game. */
+img[src*="icons/items/"] { background-color: var(--tier); }
 .idx-card img { width: 100%; max-width: 100px; height: auto; aspect-ratio: 1; border-radius: 6px; }
 .idx-card-name { font-size: .78rem; font-weight: 800; line-height: 1.25; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
 .idx-card:hover, .idx-card:focus-visible { border-color: var(--tier); outline: 3px solid color-mix(in srgb, var(--tier) 60%, transparent); outline-offset: 1px; }
