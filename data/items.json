@@ -33,7 +33,7 @@
         "minOreValue": "number",
         "maxOreValue": "number",
         "conveyorSpeed": "number",
-        "multiCases": "Optional. For upgraders whose multiplier depends on something: every multiplier from the description, as [{ \"multi\": number, \"when\": \"condition\" }] (no \"when\" = the normal multiplier). Used by the MPA page; without it the page uses \"multi\". \"needsSize\": optional size of another item it needs to work, e.g. \"2x2\"; its tiles are added to the area. \"use\": 1, 2, 3... instead of \"when\" if the multiplier changes each time an ore uses one; give the multiplier of that use alone, and the page counts that many placed and totals them."
+        "multiCases": "Optional. For upgraders and furnaces whose multiplier depends on something: every multiplier from the description, as [{ \"multi\": number, \"when\": \"condition\" }] (no \"when\" = the normal multiplier). Used by the MPA page; without it the page uses \"multi\". \"needsSize\": optional size of another item it needs to work, e.g. \"2x2\"; its tiles are added to the area. \"use\": 1, 2, 3... instead of \"when\" if the multiplier changes each time an ore uses one; give the multiplier of that use alone, and the page counts that many placed and totals them."
       },
       "Furnace": {
         "multi": "number from \"Process Multiplier\", e.g. 1 for x1"
@@ -3260,7 +3260,16 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "From the old Summer event."
+      "obtain": "From the old Summer event.",
+      "multiCases": [
+        {
+          "multi": 25
+        },
+        {
+          "multi": 50,
+          "when": "With Fire"
+        }
+      ]
     },
     {
       "name": "Sakura's Promise",
@@ -3322,7 +3331,20 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "Winter item hunt: find it on the map (0.05% chance to spawn)."
+      "obtain": "Winter item hunt: find it on the map (0.05% chance to spawn).",
+      "multiCases": [
+        {
+          "multi": 20
+        },
+        {
+          "multi": 150,
+          "when": "With Frost"
+        },
+        {
+          "multi": 100,
+          "when": "With Fire"
+        }
+      ]
     },
     {
       "name": "Nature's Touch",
@@ -3337,7 +3359,16 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 1 onward."
+      "obtain": "Rebirthing, from Life 1 onward.",
+      "multiCases": [
+        {
+          "multi": 7
+        },
+        {
+          "multi": 14,
+          "when": "With Sparkles"
+        }
+      ]
     },
     {
       "name": "Toxic Wasteland",
@@ -3352,7 +3383,17 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 7 onward."
+      "obtain": "Rebirthing, from Life 7 onward.",
+      "multiCases": [
+        {
+          "multi": 7,
+          "when": "With 1 effect"
+        },
+        {
+          "multi": 35,
+          "when": "With 5 or more effects (its maximum)"
+        }
+      ]
     },
     {
       "name": "Periastron's Throne",
@@ -3368,7 +3409,37 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 20 onward."
+      "obtain": "Rebirthing, from Life 20 onward.",
+      "multiCases": [
+        {
+          "multi": 65,
+          "when": "With Sparkles"
+        },
+        {
+          "multi": 50,
+          "when": "With Golden"
+        },
+        {
+          "multi": 45,
+          "when": "With Rainbow"
+        },
+        {
+          "multi": 40,
+          "when": "With Nuclear"
+        },
+        {
+          "multi": 35,
+          "when": "With Fire"
+        },
+        {
+          "multi": 10,
+          "when": "With any other effect"
+        },
+        {
+          "multi": 5,
+          "when": "With Corroded"
+        }
+      ]
     },
     {
       "name": "Winterheart",
@@ -3383,7 +3454,16 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 50 onward."
+      "obtain": "Rebirthing, from Life 50 onward.",
+      "multiCases": [
+        {
+          "multi": 65
+        },
+        {
+          "multi": 100,
+          "when": "With Frost"
+        }
+      ]
     },
     {
       "name": "Conveyor",

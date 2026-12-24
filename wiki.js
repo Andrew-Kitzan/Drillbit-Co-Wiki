@@ -60,7 +60,7 @@
         </div>` },
     { key: 'crafting',     title: 'Crafting',     accent: '#2fa8a5', accentHover: '#8ffaf7', keywords: 'craft craftable recipe recipes ingredients requirements crystals gems',
       image: 'icons/wiki/mystery-bg.png' },
-    { key: 'mpa',          title: 'MPA',          accent: '#8a5cd6', accentHover: '#d3b5ff', keywords: 'mpu mps multi per unit area second compounding upgrader upgraders base building efficiency best' },
+    { key: 'mpa',          title: 'MPA',          accent: '#8a5cd6', accentHover: '#d3b5ff', keywords: 'mpu mps multi per unit area second compounding upgrader upgraders furnace furnaces base building efficiency best' },
     { key: 'presents',     title: 'Winter Event', accent: '#c93a3a', accentHover: '#8ff0a4', keywords: 'presents present gift gifts advent calendar daily quest quests christmas winter event item hunt map spawn' },
   ];
 
@@ -632,69 +632,109 @@
     });
   }
 
-  let mpaSort = { key: 'mpa', dir: -1 };
+  // Furnaces: ore doesn't travel through them, so they only get an MPA.
+  function furnaceMpaRows() {
+    return ITEMS.filter((it) => it.type === 'Furnace' && it.size).flatMap((it) => {
+      const area = it.size.split('x').reduce((a, b) => a * b, 1);
+      const cases = it.multiCases || (it.multi ? [{ multi: it.multi }] : []);
+      return cases.map((c) => ({ it, name: it.name, when: c.when || '', multi: c.multi, steps: [c.multi], placed: 1, area, mpa: c.multi ** (1 / area) }));
+    });
+  }
+
+  // The two tables on the MPA page. Each one keeps its own sorting.
+  const MPA_TABLES = {
+    upgraders: {
+      type: 'Upgrader', noun: 'upgrader', rows: mpaRows, sort: { key: 'mpa', dir: -1 },
+      cols: [
+        ['name', 'Upgrader'], ['multi', 'Multi'], ['length', 'Size (W x L)'], ['speed', 'Conveyor Speed'], ['seconds', 'Seconds'],
+        ['mpu', 'MPU'], ['mpa', 'MPA'], ['mps', 'MPS'],
+      ],
+    },
+    furnaces: {
+      type: 'Furnace', noun: 'furnace', rows: furnaceMpaRows, sort: { key: 'mpa', dir: -1 },
+      cols: [['name', 'Furnace'], ['multi', 'Multi'], ['size', 'Size (W x L)'], ['area', 'Area (tiles)'], ['mpa', 'MPA']],
+    },
+  };
+  function renderMpaTable(wrap, table) {
+    const { noun, cols } = table;
+    const rows = table.rows();
+    const included = new Set(rows.map((r) => r.it));
+    const left = ITEMS.filter((it) => it.type === table.type && !included.has(it));
+    const num = (n) => String(Math.round(n * 100) / 100);
+    const cell = {
+      name: (r) => `<td><a class="item-link" href="#/item/${r.it.slug}" data-slug="${r.it.slug}">
+                  <img src="${escapeHtml(r.it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(r.it.rarity)}" />
+                  <span>${escapeHtml(r.name)}</span></a>${r.when ? `<div class="mpa-when">${escapeHtml(r.when)}</div>` : ''}</td>`,
+      multi: (r) => `<td>x${Number(r.multi.toFixed(3))}${r.steps.length > 1 ? `<div class="mpa-extra">${r.steps.join(' x ')}</div>` : ''}</td>`,
+      length: (r) => `<td>${r.it.size.replace('x', ' x ')}${r.placed > 1 ? `<div class="mpa-extra">${r.placed} of them</div>` : ''}${r.needsSize ? `<div class="mpa-extra">+ ${r.needsSize.replace('x', ' x ')}</div>` : ''}</td>`,
+      size: (r) => `<td>${r.it.size.replace('x', ' x ')}</td>`,
+      area: (r) => `<td>${r.area}</td>`,
+      speed: (r) => `<td>${r.speed === null ? DASH : r.speed}</td>`,
+      seconds: (r) => `<td>${r.seconds === null ? DASH : num(r.seconds)}</td>`,
+    };
+    const score = (r, key) => `<td class="mpa-score${table.sort.key === key ? ' is-sorted' : ''}">${r[key] === null ? '<span class="muted">NULL</span>' : r[key].toFixed(3)}</td>`;
+    function draw() {
+      const { key, dir } = table.sort;
+      const by = key === 'size' ? 'area' : key;
+      const sorted = [...rows].sort((a, b) => {
+        if (by === 'name') return dir * a.name.localeCompare(b.name);
+        if (a[by] === null || b[by] === null) return (a[by] === null) - (b[by] === null);   // NULL always last
+        return dir * (a[by] - b[by]) || a.name.localeCompare(b.name);
+      });
+      wrap.innerHTML = `
+          <p class="muted">Click a column heading to sort by it. Click ${/^[aeiou]/.test(noun) ? 'an' : 'a'} ${noun} to open its page.</p>
+          <div class="item-table-wrap"><table class="item-table mpa-table">
+            <thead><tr>${cols.map(([k, label]) => `<th aria-sort="${k === key ? (dir < 0 ? 'descending' : 'ascending') : 'none'}"><button type="button" data-sort="${k}">${label}${k === key ? (dir < 0 ? ' &#9660;' : ' &#9650;') : ''}</button></th>`).join('')}</tr></thead>
+            <tbody>${sorted.map((r) => `<tr>${cols.map(([k]) => (cell[k] ? cell[k](r) : score(r, k))).join('')}</tr>`).join('')}</tbody>
+          </table></div>
+          ${left.length ? `<p class="muted mpa-left">Not listed, because they have no set multiplier: ${left.map((it) => escapeHtml(it.name)).join(', ')}.</p>` : ''}`;
+    }
+    draw();
+    wrap.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-sort]');
+      if (!btn) return;
+      const key = btn.dataset.sort;
+      table.sort = { key, dir: table.sort.key === key ? -table.sort.dir : (key === 'name' ? 1 : -1) };
+      draw();
+      wrap.querySelector(`[data-sort="${key}"]`).focus();
+    });
+    wireCardGrid(wrap, currentKey());
+  }
+
   function renderMpaPage(body) {
     body.innerHTML = `
-      <p>For late-game base building, when you are trying to fit in as much as you can. These numbers show how much multiplier each upgrader gives for the space or time it takes up. <strong>Higher is better.</strong></p>
+      <p>For late-game base building, when you are trying to fit in as much as you can. These numbers show how much multiplier each upgrader or furnace gives for the space or time it takes up. <strong>Higher is better.</strong></p>
       <div class="item-table-wrap">
         <table class="item-table mpa-formulas">
           <thead><tr><th></th><th>What it is</th><th>Formula</th></tr></thead>
           <tbody>
             <tr><td><strong>MPU</strong></td><td>The compounding multi for one tile along the <strong>length</strong> of an upgrader.</td><td>Multi ^ (1 / Length)</td></tr>
-            <tr><td><strong>MPA</strong></td><td>The compounding multi for one tile of the <strong>entire area</strong> of an upgrader.</td><td>Multi ^ (1 / Area)</td></tr>
+            <tr><td><strong>MPA</strong></td><td>The compounding multi for one tile of the <strong>entire area</strong> of an upgrader or furnace.</td><td>Multi ^ (1 / Area)</td></tr>
             <tr><td><strong>MPS</strong></td><td>The compounding multi based on <strong>how long it takes</strong> an ore to get through the upgrader.</td><td>Multi ^ (1 / Seconds)</td></tr>
           </tbody>
         </table>
       </div>
+      <div class="mpa-jump">
+        <button type="button" data-jump="upgraders">Upgraders</button>
+        <button type="button" data-jump="furnaces">Furnaces</button>
+      </div>
+      <h3 class="wiki-section-heading" data-section="upgraders">Upgraders</h3>
       <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. If the multi changes with each use (Incremental Upgrader and Mystical Falls), the "placed" rows count that many in a row, with their total multi, length, area and time. The "looped" rows send the ore through the same one again, so they only use the space of one. The conveyors you need to loop the ore back are not counted. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA.</p>
-      <div class="mpa-list"><p class="muted">Loading upgraders...</p></div>`;
-    const wrap = body.querySelector('.mpa-list');
+      <div class="mpa-list" data-table="upgraders"><p class="muted">Loading upgraders...</p></div>
+      <h3 class="wiki-section-heading" data-section="furnaces">Furnaces</h3>
+      <p class="muted">Furnaces only have an MPA, because ore doesn't travel through them. Furnaces with more than one multi get a row for each. An ore only goes into one furnace, so if you have the space, the biggest multi still earns the most. MPA helps when space is tight.</p>
+      <div class="mpa-list" data-table="furnaces"><p class="muted">Loading furnaces...</p></div>`;
+    body.querySelector('.mpa-jump').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-jump]');
+      if (btn) body.querySelector(`[data-section="${btn.dataset.jump}"]`).scrollIntoView();
+    });
+    const wraps = [...body.querySelectorAll('.mpa-list')];
     loadItems().then(() => {
-      const rows = mpaRows();
-      const included = new Set(rows.map((r) => r.it));
-      const left = ITEMS.filter((it) => it.type === 'Upgrader' && !included.has(it));
-      const num = (n) => String(Math.round(n * 100) / 100);
-      const cols = [
-        ['name', 'Upgrader'], ['multi', 'Multi'], ['length', 'Size (W x L)'], ['speed', 'Conveyor Speed'], ['seconds', 'Seconds'],
-        ['mpu', 'MPU'], ['mpa', 'MPA'], ['mps', 'MPS'],
-      ];
-      const score = (r, key) => `<td class="mpa-score${mpaSort.key === key ? ' is-sorted' : ''}">${r[key] === null ? '<span class="muted">NULL</span>' : r[key].toFixed(3)}</td>`;
-      function draw() {
-        const { key, dir } = mpaSort;
-        const sorted = [...rows].sort((a, b) => {
-          if (key === 'name') return dir * a.name.localeCompare(b.name);
-          if (a[key] === null || b[key] === null) return (a[key] === null) - (b[key] === null);   // NULL always last
-          return dir * (a[key] - b[key]) || a.name.localeCompare(b.name);
-        });
-        wrap.innerHTML = `
-          <p class="muted">Click a column heading to sort by it. Click an upgrader to open its page.</p>
-          <div class="item-table-wrap"><table class="item-table mpa-table">
-            <thead><tr>${cols.map(([k, label]) => `<th aria-sort="${k === key ? (dir < 0 ? 'descending' : 'ascending') : 'none'}"><button type="button" data-sort="${k}">${label}${k === key ? (dir < 0 ? ' &#9660;' : ' &#9650;') : ''}</button></th>`).join('')}</tr></thead>
-            <tbody>${sorted.map((r) => `
-              <tr>
-                <td><a class="item-link" href="#/item/${r.it.slug}" data-slug="${r.it.slug}">
-                  <img src="${escapeHtml(r.it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(r.it.rarity)}" />
-                  <span>${escapeHtml(r.name)}</span></a>${r.when ? `<div class="mpa-when">${escapeHtml(r.when)}</div>` : ''}</td>
-                <td>x${Number(r.multi.toFixed(3))}${r.steps.length > 1 ? `<div class="mpa-extra">${r.steps.join(' x ')}</div>` : ''}</td><td>${r.it.size.replace('x', ' x ')}${r.placed > 1 ? `<div class="mpa-extra">${r.placed} of them</div>` : ''}${r.needsSize ? `<div class="mpa-extra">+ ${r.needsSize.replace('x', ' x ')}</div>` : ''}</td>
-                <td>${r.speed === null ? DASH : r.speed}</td><td>${r.seconds === null ? DASH : num(r.seconds)}</td>
-                ${score(r, 'mpu')}${score(r, 'mpa')}${score(r, 'mps')}
-              </tr>`).join('')}
-            </tbody>
-          </table></div>
-          ${left.length ? `<p class="muted mpa-left">Not listed, because they have no set multiplier: ${left.map((it) => escapeHtml(it.name)).join(', ')}.</p>` : ''}`;
-      }
-      draw();
-      wrap.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-sort]');
-        if (!btn) return;
-        const key = btn.dataset.sort;
-        mpaSort = { key, dir: mpaSort.key === key ? -mpaSort.dir : (key === 'name' ? 1 : -1) };
-        draw();
-        wrap.querySelector(`[data-sort="${key}"]`).focus();
-      });
-      wireCardGrid(wrap, currentKey());
+      wraps.forEach((wrap) => renderMpaTable(wrap, MPA_TABLES[wrap.dataset.table]));
     }).catch(() => {
-      wrap.innerHTML = '<p class="muted">The upgraders could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+      wraps.forEach((wrap) => {
+        wrap.innerHTML = '<p class="muted">The items could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+      });
     });
   }
 
