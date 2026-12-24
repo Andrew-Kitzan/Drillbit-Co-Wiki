@@ -46,8 +46,8 @@ window.PRESENTS = [
         '[[Enforced Upgrader]]: $10Qn',
       ],
       notes: [
-        'We have not confirmed whether the game counts decorations. To be safe, also place a [[Uranium Dropper]] ($5Qn) and an [[X-Ray Refiner]] ($800qd). They are the next two if the Dance Floor and Tree do not count.',
-        'One of each of these 12 items costs about $1.5N in total, which is tiny next to $1DD. Once they are all placed, check that you have over $1DD, then rebirth. Do not pick the items up first.',
+        'Decorations count for this quest, so do not skip the [[Dance Floor]] and the [[Tree]].',
+        'One of each of these 10 items costs about $1.5N in total, which is tiny next to $1DD. Once they are all placed, check that you have over $1DD, then rebirth. Do not pick the items up first.',
       ],
     } },
   { name: 'Day 7', day: 7, quest: null, from: 'Dec 24', until: 'Dec 26' },
