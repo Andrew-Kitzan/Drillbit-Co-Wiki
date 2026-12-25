@@ -2557,7 +2557,7 @@
       "legacy": false,
       "obtain": "Made at the Crafting station on your plot.",
       "recipe": {
-        "crystals": null,
+        "crystals": 500,
         "needs": [
           {
             "item": "Prismatic Enhancer",
