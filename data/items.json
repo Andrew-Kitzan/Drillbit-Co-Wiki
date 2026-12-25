@@ -17,7 +17,7 @@
       "allEffects": "Optional. true if the item can give an ore any effect (its page then lists every effect).",
       "effects": "Optional. Effects the item gives that its description doesn't name, e.g. [\"Derpy\"]. Shown on its page.",
       "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200c\" }. Left out when the item cannot be bought or is free.",
-      "recipe": "Only Craftable items. { \"crystals\": crafting cost in crystals, \"needs\": [{ \"item\": exact item name, \"count\": number }] }. Shown on the Crafting page and the item's page.",
+      "recipe": "Only Craftable items. { \"crystals\": crafting cost in crystals (null = not known yet), \"needs\": [{ \"item\": exact item name, \"count\": number }] }. Shown on the Crafting page and the item's page.",
       "tips": "Optional. An advice section on the item's page: { \"title\": heading, \"lead\": short answer in bold, \"text\": [paragraphs], \"table\": { \"head\": [column names], \"rows\": [[cells]], \"best\": number of the row to highlight, counting from 0 } }. \"note\" is small grey text under it. \"table\" and \"note\" are optional."
     },
     "typeFields": {
@@ -2538,6 +2538,35 @@
       }
     },
     {
+      "name": "Tri-Prism Enhancer",
+      "type": "Upgrader",
+      "rarity": "Craftable",
+      "size": "6x4",
+      "description": "Applies the Rainbow effect.",
+      "icon": "icons/items/tri-prism-enhancer.png",
+      "multi": 5,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": null,
+        "needs": [
+          {
+            "item": "Prismatic Enhancer",
+            "count": 3
+          }
+        ]
+      }
+    },
+    {
       "name": "Hacksaw",
       "type": "Upgrader",
       "rarity": "Rebirth",
@@ -2968,7 +2997,8 @@
       "maxOreValue": null,
       "conveyorSpeed": null,
       "extraInfo": {
-        "Rebirth Life": "500+"
+        "Rebirth Life": "500+",
+        "Ore Timer": "Destroys ore after 4 seconds"
       },
       "buyable": false,
       "legacy": false,
@@ -2999,6 +3029,28 @@
       "buyable": false,
       "legacy": false,
       "obtain": "Rebirthing, from Life 75 onward."
+    },
+    {
+      "name": "Space Monolith",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x5",
+      "description": "Multiplies ore value by 8x and applies a random effect, including negative effects.",
+      "icon": "icons/items/space-monolith.png",
+      "multi": 8,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 36,
+      "extraInfo": {
+        "Created by": "@C0nitex",
+        "Rebirth Life": "400+"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Rebirthing, from Life 400 onward.",
+      "allEffects": true
     },
     {
       "name": "Sunset Paradise",
@@ -3343,6 +3395,48 @@
         {
           "multi": 100,
           "when": "With Fire"
+        }
+      ]
+    },
+    {
+      "name": "Toxic Throne",
+      "type": "Furnace",
+      "rarity": "Craftable",
+      "size": "6x5",
+      "description": "Processes ore at 35x per effect, up to 200x.",
+      "icon": "icons/items/toxic-throne.png",
+      "multi": null,
+      "extraInfo": {
+        "Created by": "@Complexifies"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Made at the Crafting station on your plot.",
+      "recipe": {
+        "crystals": 30000,
+        "needs": [
+          {
+            "item": "Fallout Enhancer",
+            "count": 8
+          },
+          {
+            "item": "Viper's Pit",
+            "count": 6
+          },
+          {
+            "item": "Periastron's Throne",
+            "count": 12
+          }
+        ]
+      },
+      "multiCases": [
+        {
+          "multi": 35,
+          "when": "With 1 effect"
+        },
+        {
+          "multi": 200,
+          "when": "With 6 or more effects (its maximum)"
         }
       ]
     },
@@ -4382,7 +4476,7 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "Advent calendar, Day 6 quest: rebirth with over $1DD and the 10 most expensive shop items placed on your plot. Or skip it / buy it later for 799 Robux."
+      "obtain": "Advent calendar, Day 6 quest: rebirth with over $1de. Or skip it / buy it later for 799 Robux."
     },
     {
       "name": "Gift of Epic Grind",

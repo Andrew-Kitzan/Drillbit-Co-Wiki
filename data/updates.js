@@ -5,6 +5,25 @@
 
 window.GAME_UPDATES = [
   {
+    version: 'v2.1.4',
+    date: '2026-12-24',
+    title: 'Index and rerolls',
+    highlights: [
+      'The Index is here: unlock tiers that give you passive boosts',
+      'Rebirth Rerolls: reroll one slot, or every slot, for crystals',
+      'New craftable items: Tri-Prism Enhancer and Toxic Throne',
+      'New Rebirth item for Life 400+: Space Monolith',
+      'Advent calendar: Day 6 is much easier. You no longer need the 10 most expensive items, and you only need a decillion ($1de) to rebirth instead of $1DD',
+      'New settings: pick your chat tag (it shows your Index tier by default), and an "advanced stats" toggle that shows more about your stats',
+      'New keybind to turn your droppers on or off. It has no key until you set one',
+      'Upgraders with an upgrade cap and no upgrade range limit now have a helpful tip under them',
+      'Dragon\'s Breath now destroys ore after 4 seconds, and Tiki Evaluator works in a clearer way',
+      'King ore is no longer upset, and the rebirth counter is gone',
+      'Crates on the ground now despawn at 0 instead of 1',
+      'Fixed: the anti-idle teleport putting you in a server alone, the reversible conveyor prompt showing while you move it, and which way Wrapped Present, Globe Dropper, Arctic Odyssey and Diamond Gate face',
+    ],
+  },
+  {
     version: 'v2.1.3',
     date: '2026-12-22',
     title: 'Small update',
@@ -148,8 +167,11 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-24',
-    title: 'Winter Event Day 7',
+    title: 'Updated for v2.1.4 and Winter Event Day 7',
     highlights: [
+      'New item pages: Tri-Prism Enhancer, Toxic Throne and Space Monolith. The recipes are on the Crafting page, and Space Monolith is in the rebirth item chances',
+      'Game Updates: added v2.1.4',
+      'Winter Event page: the Day 6 quest is now the easier one, so its old guide was removed',
       'Winter Event page: added the Day 7 quest (rebirth 50 times, or 1,699 Robux to skip) and its present, Gift of Epic Grind. It is on the Index too',
       'Crafting page: recipes that need other crafted items, like Netrozite Dropper, now also show the total crystals to craft everything from scratch',
       'MPA page: added a Droppers table with the cash per second each dropper makes, and the cash per second for each tile it takes up',

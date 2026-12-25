@@ -31,26 +31,7 @@ window.PRESENTS = [
         'No [[Meltdown Dropper]]? An [[Acid Plant]] gives Corroded and a [[Nuclear Upgrader]] gives Nuclear (only on ore under $1T). Those destroy the ore after 3 to 4 seconds, so put them at the end, next to the Flamethrower.',
       ],
     } },
-  { name: 'Day 6', day: 6, quest: 'Rebirth with over $1DD and the 10 most expensive shop items placed on your plot.', skip: 799, from: 'Dec 23', until: 'Dec 25', item: 'Gift of Money Bags',
-    guide: {
-      intro: 'Have all 10 of these on your plot at the same time. They are the most expensive Shop items by the prices on this wiki:',
-      steps: [
-        '[[Satellite Enhancer]]: $1N',
-        '[[Helio-Device]]: $500Oc',
-        '[[Plasma Junction]]: $1Oc',
-        '[[Raised Powered Upgrader]]: $500Sp',
-        '[[Dance Floor]]: $150Sp (decoration)',
-        '[[Powered Upgrader]]: $50Sp',
-        '[[Pinpoint Upgrader]]: $40sx',
-        '[[Tree]]: $20sx (decoration)',
-        '[[Galactic Furnace]]: $100Qn',
-        '[[Enforced Upgrader]]: $10Qn',
-      ],
-      notes: [
-        'Decorations count for this quest, so do not skip the [[Dance Floor]] and the [[Tree]].',
-        'One of each of these 10 items costs about $1.5N in total, which is tiny next to $1DD. Once they are all placed, check that you have over $1DD, then rebirth. Do not pick the items up first.',
-      ],
-    } },
+  { name: 'Day 6', day: 6, quest: 'Rebirth with over $1de.', skip: 799, from: 'Dec 23', until: 'Dec 25', item: 'Gift of Money Bags' },
   { name: 'Day 7', day: 7, quest: 'Rebirth 50 times.', skip: 1699, from: 'Dec 24', until: 'Dec 26', item: 'Gift of Epic Grind' },
   { name: 'Limited Present', how: 'A rare drop from crates. It also comes with the Gift of Limited Items pack.', page: 'p2w', item: 'Gift of Limited Items' },
 ];

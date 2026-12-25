@@ -22,6 +22,7 @@ window.COLOSSAL_GUIDE = {
   maxOres: 50,
   maxOresCap: 150,
   effectFurnaces: [
+    { item: 'Toxic Throne', boost: '35x per effect, up to 200x' },
     { item: 'Periastron\'s Throne', boost: 'Up to 65x, depending on the ore\'s effect' },
     { item: 'Toxic Wasteland', boost: '7x per effect, up to 35x' },
   ],

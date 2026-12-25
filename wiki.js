@@ -326,6 +326,7 @@
     ['Winterheart', 50, 2], ['Golden Blessing', 50, 5], ['Painite Dropper', 50, 3],
     ['Aerosol Dropper', 75, 3], ['Electric Overdrive', 75, 3],
     ['Alien Invasion', 100, 4],
+    ['Space Monolith', 400, 4],
     ["Dragon's Breath", 500, 5],
   ].map(([name, life, tier]) => ({ name, life, tier }));
   // Remember what visitors type into the tools (kept in their browser, so it's there when they come back).
@@ -345,6 +346,7 @@
   function renderRebirthPage(body) {
     body.innerHTML = `
       <p>Rebirthing resets your progress and moves you to the next Life. Rebirthing costs more cash as you go (the price stops going up at Life 1001), and reaching higher Lives unlocks more Rebirth items. There is a 30-second cooldown between rebirths.</p>
+      <p><strong>Rerolls:</strong> don't like what you rolled? You can spend crystals to reroll one slot, or every slot.</p>
       <h3 class="wiki-section-heading">Rebirth Cost Calculator</h3>
       <div class="rb-calc">
         <label class="rb-label" for="rb-life">Your current Life</label>
@@ -553,10 +555,10 @@
     const whole = (n) => n.toLocaleString('en-US');
     const tiers = [{ name: 'No Index tier', base: data.rebirthBase }, ...data.indexTiers];
     body.innerHTML = `
-      <p>Crystals are used to buy Premium items and crates, and to craft items.</p>
+      <p>Crystals are used to buy Premium items and crates, to craft items, and to reroll your rebirth items.</p>
       <h3 class="wiki-section-heading">How to get crystals</h3>
       <ul class="crate-list">
-        <li><strong>Rebirthing:</strong> every rebirth gives <strong>${data.rebirthBase} crystals</strong> before gamepasses.${data.indexTiers.length ? ' A higher Index tier raises this.' : ' Once the Index is added to the game, your Index tier will raise this.'}</li>
+        <li><strong>Rebirthing:</strong> every rebirth gives <strong>${data.rebirthBase} crystals</strong> before gamepasses.${data.indexTiers.length ? ' A higher Index tier raises this.' : ' Your Index tier raises this. The amounts for each tier are not on the wiki yet.'}</li>
         <li><strong>Crates:</strong> some crates give crystals. See the table below.</li>
         <li><strong>Robux:</strong> crystal packs are listed on the <a href="#/p2w">P2W page</a>.</li>
       </ul>
@@ -682,7 +684,8 @@
 
   // ---- Crafting page ----
   // Recipes come from each Craftable item's "recipe" in data/items.json.
-  const craftCost = (r) => `<span class="craft-cost">${currencyIcon('crystals')}${r.crystals.toLocaleString('en-US')}</span>`;
+  // crystals: null = the cost isn't known yet.
+  const craftCost = (r) => r.crystals == null ? '<span class="muted">Not known yet</span>' : `<span class="craft-cost">${currencyIcon('crystals')}${r.crystals.toLocaleString('en-US')}</span>`;
   const craftNeeds = (r) => `<div class="p2w-gives">${r.needs.map((n) => {
     const it = ITEMS.find((i) => i.name === n.item);
     const label = `<span><strong>${n.count}x</strong> ${escapeHtml(n.item)}</span>`;
@@ -700,6 +703,7 @@
   // Crystal cost cell. Recipes that need other Craftable items get a cell split diagonally:
   // this craft's cost in the top left, the from-scratch total in the bottom right.
   const craftCostCell = (r) => {
+    if (r.crystals == null) return `<td>${craftCost(r)}</td>`;
     const total = craftTotal(r);
     return total === r.crystals ? `<td>${craftCost(r)}</td>` : `<td class="craft-split"><div>
       <span class="craft-half"><small>This craft</small>${craftCost(r)}</span>
@@ -713,7 +717,7 @@
       <div class="item-table-wrap"><p class="muted">Loading recipes...</p></div>`;
     const wrap = body.querySelector('.item-table-wrap');
     loadItems().then(() => {
-      const list = ITEMS.filter((it) => it.recipe).sort((a, b) => a.recipe.crystals - b.recipe.crystals);
+      const list = ITEMS.filter((it) => it.recipe).sort((a, b) => (a.recipe.crystals ?? Infinity) - (b.recipe.crystals ?? Infinity) || 0);
       wrap.innerHTML = `
         <p class="muted">${list.length} recipes, cheapest first. Hover an item for a quick look, or click it to open its page.</p>
         <p class="muted">If a recipe needs other crafted items, its cost box is split. <strong>This craft</strong> is the cost once you have those items. <strong>From scratch</strong> also adds the crystals to craft all of them.</p>
