@@ -19,7 +19,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
   - The Index page (`#/index`) and item pages (`#/item/<slug>`) are built from `data/items.json`. `HIDDEN_TIERS` lists tiers to leave out (none right now); `TIER_COLORS` sets each tier's colour.
   - Routing is `#/<key>`. Moving between pages replaces the history entry, so Back always returns home. The "← Back" button: anything opened from the search bar goes back to Navigate; an item opened from a page (Index, Father Time, ...) goes back to that page.
   - The Crafting page (`#/crafting`) is built from each Craftable item's `recipe` in `data/items.json`.
-  - The MPA page (`#/mpa`) works out MPU, MPA and MPS from each upgrader's `size` (width x length), `multi` or `multiCases`, and `conveyorSpeed`. One tile is 3 studs. Furnaces have their own table there, with MPA only.
+  - The MPA page (`#/mpa`) works out MPU, MPA and MPS from each upgrader's `size` (width x length), `multi` or `multiCases`, and `conveyorSpeed`. One tile is 3 studs. Furnaces have their own table there, with MPA only. Droppers have one too: Cash / Sec (`oreValue` x ore per drop / `dropSpeed`, ore per drop read from extraInfo "Drop Rate") and the same per tile.
 - `styles.css`: all styling. The gold `--accent` colour is set at the top.
 - `data/updates.js`: the Game Updates and Wiki & Tools Updates lists on the home page, newest first. Only one entry per day: add to that day's entry rather than adding a second.
 - `data/items.json`: item data. Its `_readme` block explains the format.

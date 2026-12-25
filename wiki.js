@@ -61,7 +61,7 @@
         </div>` },
     { key: 'crafting',     title: 'Crafting',     accent: '#2fa8a5', accentHover: '#8ffaf7', keywords: 'craft craftable recipe recipes ingredients requirements crystals gems',
       image: 'icons/wiki/mystery-bg.png' },
-    { key: 'mpa',          title: 'MPA',          accent: '#8a5cd6', accentHover: '#d3b5ff', keywords: 'mpu mps multi per unit area second compounding upgrader upgraders furnace furnaces base building efficiency best' },
+    { key: 'mpa',          title: 'MPA',          accent: '#8a5cd6', accentHover: '#d3b5ff', keywords: 'dropper droppers cash per second cps mpu mps multi per unit area second compounding upgrader upgraders furnace furnaces base building efficiency best' },
     { key: 'presents',     title: 'Winter Event', accent: '#c93a3a', accentHover: '#8ff0a4', keywords: 'presents present gift gifts advent calendar daily quest quests christmas winter event item hunt map spawn',
       image: 'icons/wiki/winter-event-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%' },
   ];
@@ -774,7 +774,19 @@
     });
   }
 
-  // The two tables on the MPA page. Each one keeps its own sorting.
+  // Droppers: base cash per second, before any upgrader or furnace.
+  //   Cash / Sec = ore value x ore per drop / seconds between drops
+  function dropperRows() {
+    return ITEMS.filter((it) => it.type === 'Dropper' && it.size && it.oreValue && it.dropSpeed).map((it) => {
+      const area = it.size.split('x').reduce((a, b) => a * b, 1);
+      // "2ore/3sec" = 2 ore in every drop. Droppers without a Drop Rate line drop 1.
+      const perDrop = Number(((it.extraInfo || {})['Drop Rate'] || '').match(/^\s*(\d+)\s*ore/i)?.[1] || 1);
+      const cps = (it.oreValue * perDrop) / it.dropSpeed;
+      return { it, name: it.name, when: '', oreValue: it.oreValue, perDrop, rate: perDrop / it.dropSpeed, area, cps, cpsTile: cps / area };
+    });
+  }
+
+  // The three tables on the MPA page. Each one keeps its own sorting.
   const MPA_TABLES = {
     upgraders: {
       type: 'Upgrader', noun: 'upgrader', rows: mpaRows, sort: { key: 'mpa', dir: -1 },
@@ -787,6 +799,13 @@
       type: 'Furnace', noun: 'furnace', rows: furnaceMpaRows, sort: { key: 'mpa', dir: -1 },
       cols: [['name', 'Furnace'], ['multi', 'Multi'], ['size', 'Size (W x L)'], ['area', 'Area (tiles)'], ['mpa', 'MPA']],
     },
+    droppers: {
+      type: 'Dropper', noun: 'dropper', rows: dropperRows, sort: { key: 'cps', dir: -1 }, missing: 'their stats are not known yet',
+      cols: [
+        ['name', 'Dropper'], ['oreValue', 'Ore Value'], ['rate', 'Drop Rate'], ['size', 'Size (W x L)'], ['area', 'Area (tiles)'],
+        ['cps', 'Cash / Sec'], ['cpsTile', 'Cash / Sec per Tile'],
+      ],
+    },
   };
   function renderMpaTable(wrap, table) {
     const { noun, cols } = table;
@@ -794,6 +813,7 @@
     const included = new Set(rows.map((r) => r.it));
     const left = ITEMS.filter((it) => it.type === table.type && !included.has(it));
     const num = (n) => String(Math.round(n * 100) / 100);
+    const cash = (r, key) => `<td class="mpa-score${table.sort.key === key ? ' is-sorted' : ''}">${money(r[key])}</td>`;
     const cell = {
       name: (r) => `<td><a class="item-link" href="#/item/${r.it.slug}" data-slug="${r.it.slug}">
                   <img src="${escapeHtml(r.it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(r.it.rarity)}" />
@@ -802,6 +822,10 @@
       length: (r) => `<td>${r.it.size.replace('x', ' x ')}${r.placed > 1 ? `<div class="mpa-extra">${r.placed} of them</div>` : ''}${r.needsSize ? `<div class="mpa-extra">+ ${r.needsSize.replace('x', ' x ')}</div>` : ''}</td>`,
       size: (r) => `<td>${r.it.size.replace('x', ' x ')}</td>`,
       area: (r) => `<td>${r.area}</td>`,
+      oreValue: (r) => `<td>${money(r.oreValue)}</td>`,
+      rate: (r) => `<td>${r.perDrop} ore / ${r.it.dropSpeed} sec</td>`,
+      cps: (r) => cash(r, 'cps'),
+      cpsTile: (r) => cash(r, 'cpsTile'),
       speed: (r) => `<td>${r.speed === null ? DASH : r.speed}</td>`,
       seconds: (r) => `<td>${r.seconds === null ? DASH : num(r.seconds)}</td>`,
     };
@@ -820,7 +844,7 @@
             <thead><tr>${cols.map(([k, label]) => `<th aria-sort="${k === key ? (dir < 0 ? 'descending' : 'ascending') : 'none'}"><button type="button" data-sort="${k}">${label}${k === key ? (dir < 0 ? ' &#9660;' : ' &#9650;') : ''}</button></th>`).join('')}</tr></thead>
             <tbody>${sorted.map((r) => `<tr>${cols.map(([k]) => (cell[k] ? cell[k](r) : score(r, k))).join('')}</tr>`).join('')}</tbody>
           </table></div>
-          ${left.length ? `<p class="muted mpa-left">Not listed, because they have no set multiplier: ${left.map((it) => escapeHtml(it.name)).join(', ')}.</p>` : ''}`;
+          ${left.length ? `<p class="muted mpa-left">Not listed, because ${table.missing || 'they have no set multiplier'}: ${left.map((it) => escapeHtml(it.name)).join(', ')}.</p>` : ''}`;
     }
     draw();
     wrap.addEventListener('click', (e) => {
@@ -836,7 +860,7 @@
 
   function renderMpaPage(body) {
     body.innerHTML = `
-      <p>For late-game base building, when you are trying to fit in as much as you can. These numbers show how much multiplier each upgrader or furnace gives for the space or time it takes up. <strong>Higher is better.</strong></p>
+      <p>For late-game base building, when you are trying to fit in as much as you can. These numbers show how much multiplier each upgrader or furnace gives for the space or time it takes up, and how much cash each dropper makes. <strong>Higher is better.</strong></p>
       <div class="item-table-wrap">
         <table class="item-table mpa-formulas">
           <thead><tr><th></th><th>What it is</th><th>Formula</th></tr></thead>
@@ -844,19 +868,25 @@
             <tr><td><strong>MPU</strong></td><td>The compounding multi for one tile along the <strong>length</strong> of an upgrader.</td><td>Multi ^ (1 / Length)</td></tr>
             <tr><td><strong>MPA</strong></td><td>The compounding multi for one tile of the <strong>entire area</strong> of an upgrader or furnace.</td><td>Multi ^ (1 / Area)</td></tr>
             <tr><td><strong>MPS</strong></td><td>The compounding multi based on <strong>how long it takes</strong> an ore to get through the upgrader.</td><td>Multi ^ (1 / Seconds)</td></tr>
+            <tr><td><strong>Cash / Sec</strong></td><td>The cash a dropper's ore is worth <strong>every second</strong>, before any upgraders or furnaces.</td><td>Ore Value x Ore per Drop / Drop Speed</td></tr>
+            <tr><td><strong>Cash / Sec per Tile</strong></td><td>The same, for one tile of the <strong>entire area</strong> of the dropper.</td><td>(Cash / Sec) / Area</td></tr>
           </tbody>
         </table>
       </div>
       <div class="mpa-jump">
         <button type="button" data-jump="upgraders">Upgraders</button>
         <button type="button" data-jump="furnaces">Furnaces</button>
+        <button type="button" data-jump="droppers">Droppers</button>
       </div>
       <h3 class="wiki-section-heading" data-section="upgraders">Upgraders</h3>
       <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. If the multi changes with each use (Incremental Upgrader and Mystical Falls), the "placed" rows count that many in a row, with their total multi, length, area and time. The "looped" rows send the ore through the same one again, so they only use the space of one. The conveyors you need to loop the ore back are not counted. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA.</p>
       <div class="mpa-list" data-table="upgraders"><p class="muted">Loading upgraders...</p></div>
       <h3 class="wiki-section-heading" data-section="furnaces">Furnaces</h3>
       <p class="muted">Furnaces only have an MPA, because ore doesn't travel through them. Furnaces with more than one multi get a row for each. An ore only goes into one furnace, so if you have the space, the biggest multi still earns the most. MPA helps when space is tight.</p>
-      <div class="mpa-list" data-table="furnaces"><p class="muted">Loading furnaces...</p></div>`;
+      <div class="mpa-list" data-table="furnaces"><p class="muted">Loading furnaces...</p></div>
+      <h3 class="wiki-section-heading" data-section="droppers">Droppers</h3>
+      <p class="muted">Cash / Sec counts the ore value, the drop speed and how many ore come out in each drop. Drop speed is the seconds between drops, so lower is faster. If you have plenty of space, go by Cash / Sec. If space is tight, go by Cash / Sec per Tile. Boosts from effects an ore starts with (like Golden) are not counted.</p>
+      <div class="mpa-list" data-table="droppers"><p class="muted">Loading droppers...</p></div>`;
     body.querySelector('.mpa-jump').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-jump]');
       if (btn) body.querySelector(`[data-section="${btn.dataset.jump}"]`).scrollIntoView();
