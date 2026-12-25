@@ -5,6 +5,19 @@
 
 window.GAME_UPDATES = [
   {
+    version: 'v2.1.5',
+    date: '2026-12-24',
+    title: 'Hot fixes',
+    highlights: [
+      'Toxic Throne\'s recipe was updated',
+      'Fixed Tri-Prism Enhancer\'s description',
+      'The Index now has an exit button on mobile',
+      'Tier perks are hidden from the tier menu for now. You still get them, and you can see them in Settings, under Advanced Stats',
+      'The rebirth rates menu now scales to fit your screen',
+      'Chat tags no longer show in the player list, only in the chat',
+    ],
+  },
+  {
     version: 'v2.1.4',
     date: '2026-12-24',
     title: 'Index and rerolls',
@@ -167,10 +180,10 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-24',
-    title: 'Updated for v2.1.4 and Winter Event Day 7',
+    title: 'Updated for v2.1.5 and Winter Event Day 7',
     highlights: [
       'New item pages: Tri-Prism Enhancer, Toxic Throne and Space Monolith. The recipes are on the Crafting page, and Space Monolith is in the rebirth item chances',
-      'Game Updates: added v2.1.4',
+      'Game Updates: added v2.1.4 and v2.1.5',
       'Winter Event page: the Day 6 quest is now the easier one, so its old guide was removed',
       'Winter Event page: added the Day 7 quest (rebirth 50 times, or 1,699 Robux to skip) and its present, Gift of Epic Grind. It is on the Index too',
       'Crafting page: recipes that need other crafted items, like Netrozite Dropper, now also show the total crystals to craft everything from scratch',
