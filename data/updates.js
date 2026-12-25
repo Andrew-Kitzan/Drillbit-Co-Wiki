@@ -5,6 +5,14 @@
 
 window.GAME_UPDATES = [
   {
+    version: 'v2.1.6',
+    date: '2026-12-24',
+    title: 'Layout fix',
+    highlights: [
+      'Fixed: layouts are no longer blocked when an invalid item is in the layout',
+    ],
+  },
+  {
     version: 'v2.1.5',
     date: '2026-12-24',
     title: 'Hot fixes',
@@ -180,10 +188,10 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2026-12-24',
-    title: 'Updated for v2.1.5 and Winter Event Day 7',
+    title: 'Updated for v2.1.6 and Winter Event Day 7',
     highlights: [
       'New item pages: Tri-Prism Enhancer, Toxic Throne and Space Monolith. The recipes are on the Crafting page, and Space Monolith is in the rebirth item chances',
-      'Game Updates: added v2.1.4 and v2.1.5',
+      'Game Updates: added v2.1.4, v2.1.5 and v2.1.6',
       'Rebirth page: added the reroll cost (750 crystals or 29 Robux)',
       'Winter Event page: the Day 6 quest is now the easier one, so its old guide was removed',
       'Winter Event page: added the Day 7 quest (rebirth 50 times, or 1,699 Robux to skip) and its present, Gift of Epic Grind. It is on the Index too',
