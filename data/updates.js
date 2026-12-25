@@ -31,7 +31,7 @@ window.GAME_UPDATES = [
     title: 'Index and rerolls',
     highlights: [
       'The Index is here: unlock tiers that give you passive boosts',
-      'Rebirth Rerolls: reroll one slot, or every slot, for crystals',
+      'Rebirth Rerolls: reroll a slot for crystals',
       'New craftable items: Tri-Prism Enhancer and Toxic Throne',
       'New Rebirth item for Life 400+: Space Monolith',
       'Advent calendar: Day 6 is much easier. You no longer need the 10 most expensive items, and you only need a decillion ($1de) to rebirth instead of $1DD',
@@ -192,7 +192,7 @@ window.WIKI_UPDATES = [
     highlights: [
       'New item pages: Tri-Prism Enhancer, Toxic Throne and Space Monolith. The recipes are on the Crafting page, and Space Monolith is in the rebirth item chances',
       'Game Updates: added v2.1.4, v2.1.5 and v2.1.6',
-      'Rebirth page: added the reroll cost (750 crystals or 29 Robux)',
+      'Rebirth page: added the cost to reroll one slot (750 crystals or 29 Robux)',
       'Winter Event page: the Day 6 quest is now the easier one, so its old guide was removed',
       'Winter Event page: added the Day 7 quest (rebirth 50 times, or 1,699 Robux to skip) and its present, Gift of Epic Grind. It is on the Index too',
       'Crafting page: recipes that need other crafted items, like Netrozite Dropper, now also show the total crystals to craft everything from scratch',
