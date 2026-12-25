@@ -155,6 +155,7 @@ window.WIKI_UPDATES = [
       'MPA page: added a Droppers table with the cash per second each dropper makes, and the cash per second for each tile it takes up',
       'The Winter Event button now has a picture of all the presents',
       'The Crystals and MPA buttons now have pictures too',
+      'The update lists on the home page now show the 3 newest updates, with a Show all button for the rest',
     ],
   },
   {

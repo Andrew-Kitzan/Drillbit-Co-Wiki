@@ -153,6 +153,8 @@ input[type="search"] { -webkit-text-fill-color: var(--text); }
 .wiki-update-date { font-size: .76rem; font-weight: 600; color: var(--muted); }
 .wiki-update-title { margin: 1px 0 4px; font-size: .84rem; font-weight: 800; }
 .wiki-update-highlights { margin: 0; padding-left: 18px; font-size: .84rem; line-height: 1.5; }
+.wiki-update-toggle { display: block; width: 100%; margin-top: 14px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 8px; background: #13212d; color: var(--text); font: inherit; font-weight: 800; cursor: pointer; }
+.wiki-update-toggle:hover, .wiki-update-toggle:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
 
 /* ---- Page view ---- */
 .wiki-page-back { align-self: flex-start; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: rgba(8,14,18,.7); color: var(--text); font-weight: 700; font-size: .84rem; cursor: pointer; }

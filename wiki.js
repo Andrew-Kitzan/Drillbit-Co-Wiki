@@ -1723,11 +1723,13 @@
     choose(keys[Math.floor(Math.random() * keys.length)]);   // like search: Back goes to Navigate
   });
 
-  // ---- Update panels ----
-  function renderUpdates(containerSel, entries, limit) {
+  // ---- Update panels: the newest few, with a button for the rest ----
+  const UPDATES_SHOWN = 3;
+  function renderUpdates(containerSel, entries) {
     const box = $(containerSel);
     if (!Array.isArray(entries) || !entries.length) return;
-    box.innerHTML = entries.slice(0, limit).map((u) => `
+    const draw = (all) => {
+      box.innerHTML = entries.slice(0, all ? entries.length : UPDATES_SHOWN).map((u) => `
       <div class="wiki-update-entry">
         <div class="wiki-update-meta">
           ${u.version ? `<span class="wiki-update-version">${escapeHtml(u.version)}</span>` : ''}
@@ -1737,10 +1739,21 @@
         ${u.highlights && u.highlights.length
           ? `<ul class="wiki-update-highlights">${u.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}</ul>`
           : ''}
-      </div>`).join('');
+      </div>`).join('') + (entries.length > UPDATES_SHOWN
+        ? `<button type="button" class="wiki-update-toggle" aria-expanded="${all}">${all ? 'Show less' : `Show all (${entries.length})`}</button>` : '');
+    };
+    draw(false);
+    box.addEventListener('click', (e) => {
+      const btn = e.target.closest('.wiki-update-toggle');
+      if (!btn) return;
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      draw(open);
+      box.querySelector('.wiki-update-toggle').focus({ preventScroll: true });
+      if (!open) box.parentElement.scrollIntoView();   // back to the top of the list, which just got much shorter
+    });
   }
-  renderUpdates('#game-updates', window.GAME_UPDATES, 10);
-  renderUpdates('#wiki-tools-updates', window.WIKI_UPDATES, 5);
+  renderUpdates('#game-updates', window.GAME_UPDATES);
+  renderUpdates('#wiki-tools-updates', window.WIKI_UPDATES);
 
   // ---- Up arrow button: shows after scrolling down most of a screen ----
   const toTop = $('#to-top');
