@@ -154,6 +154,7 @@ window.WIKI_UPDATES = [
       'Crafting page: recipes that need other crafted items, like Netrozite Dropper, now also show the total crystals to craft everything from scratch',
       'MPA page: added a Droppers table with the cash per second each dropper makes, and the cash per second for each tile it takes up',
       'The Winter Event button now has a picture of all the presents',
+      'The Crystals button now has a picture too',
     ],
   },
   {
