@@ -8,7 +8,7 @@
       "size": "Item Size from the tooltip, written \"W x H\" without spaces, e.g. \"2x2\" for (2, 2).",
       "description": "Tooltip description text. Some items have none: use null, never make one up.",
       "icon": "Path to the 100x100 PNG icon in this repo: icons/items/<slug>.png (lowercase, words joined by \"-\").",
-      "extraInfo": "Any other tooltip info lines not covered by the fields for this type, as \"Label\": \"value as shown\".",
+      "extraInfo": "Any other tooltip info lines not covered by the fields for this type, as \"Label\": \"value as shown\". Every item has \"Created by\": the credit in the tooltip, or \"@auxiliary_cord\" if it shows none.",
       "buyable": "true if the item can be bought in the game (Shop and Premium items, apart from a few that are no longer sold), false if not.",
       "legacy": "true only for old items from before the big revamp (old P2W items and rewards) that can no longer be obtained, false otherwise. For newer items that stopped being obtainable, use unobtainable.",
       "seasonal": "Optional. true for items from a seasonal event (Summer, 4th of July, Halloween, ...).",
@@ -60,7 +60,9 @@
       "oreValue": 5,
       "dropSpeed": 1,
       "oreSize": 1,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -80,7 +82,9 @@
       "oreValue": 50,
       "dropSpeed": 1.5,
       "oreSize": 1,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -100,7 +104,9 @@
       "oreValue": 75,
       "dropSpeed": 1,
       "oreSize": 1,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -120,7 +126,9 @@
       "oreValue": 100,
       "dropSpeed": 0.5,
       "oreSize": 1,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -140,7 +148,9 @@
       "oreValue": 1000,
       "dropSpeed": 1.5,
       "oreSize": 1,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -160,7 +170,9 @@
       "oreValue": 10000,
       "dropSpeed": 1.5,
       "oreSize": 1.5,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -180,7 +192,9 @@
       "oreValue": 50000,
       "dropSpeed": 1.5,
       "oreSize": 1.4,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -200,7 +214,9 @@
       "oreValue": 150000,
       "dropSpeed": 1.5,
       "oreSize": 1.5,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -220,7 +236,9 @@
       "oreValue": 500000,
       "dropSpeed": 1.5,
       "oreSize": 1,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -240,7 +258,9 @@
       "oreValue": 1000000,
       "dropSpeed": 1.5,
       "oreSize": 0.6,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -261,7 +281,8 @@
       "dropSpeed": 3,
       "oreSize": 2,
       "extraInfo": {
-        "Drop Rate": "2ore/3sec"
+        "Drop Rate": "2ore/3sec",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": true,
       "legacy": false,
@@ -282,7 +303,9 @@
       "oreValue": 100000000,
       "dropSpeed": 2,
       "oreSize": 2,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -302,7 +325,9 @@
       "oreValue": 250000000,
       "dropSpeed": 1.5,
       "oreSize": 1.2,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -322,7 +347,9 @@
       "oreValue": 10000,
       "dropSpeed": 1,
       "oreSize": 1.4,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Given to players who have Roblox Premium."
@@ -337,7 +364,9 @@
       "oreValue": 1000,
       "dropSpeed": 0.2,
       "oreSize": 1,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -357,7 +386,9 @@
       "oreValue": 50000,
       "dropSpeed": 1,
       "oreSize": 1,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -377,7 +408,9 @@
       "oreValue": 777000000,
       "dropSpeed": 1,
       "oreSize": 1.4,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "From crates, only while the dev is streaming."
@@ -392,7 +425,9 @@
       "oreValue": 7040000000,
       "dropSpeed": 7,
       "oreSize": 1.4,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -408,7 +443,9 @@
       "oreValue": 1000000000,
       "dropSpeed": 0.5,
       "oreSize": 2,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Was sold in the P2W shop. No longer obtainable."
@@ -423,7 +460,9 @@
       "oreValue": 200000000000,
       "dropSpeed": 0.2,
       "oreSize": 1.2,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Bought for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux). Also a rare drop from crates."
@@ -438,7 +477,9 @@
       "oreValue": 199000000,
       "dropSpeed": 0.5,
       "oreSize": 1,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Comes with the 8000 Crystal Pack (4,499 Robux, P2W)."
@@ -504,7 +545,9 @@
       "oreValue": 15000000000,
       "dropSpeed": 1,
       "oreSize": 1,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Made at the Crafting station on your plot.",
@@ -558,7 +601,9 @@
       "oreValue": 1000000000000000000,
       "dropSpeed": 0.2,
       "oreSize": 1.5,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Made at the Crafting station on your plot.",
@@ -590,7 +635,9 @@
       "oreValue": 500000000000,
       "dropSpeed": 0.5,
       "oreSize": 1.6,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Made at the Crafting station on your plot.",
@@ -652,7 +699,8 @@
       "dropSpeed": 1,
       "oreSize": 0.8,
       "extraInfo": {
-        "Rebirth Life": "1+"
+        "Rebirth Life": "1+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -669,7 +717,8 @@
       "dropSpeed": 2,
       "oreSize": 1.8,
       "extraInfo": {
-        "Rebirth Life": "7+"
+        "Rebirth Life": "7+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -740,7 +789,8 @@
       "dropSpeed": 1,
       "oreSize": 1.2,
       "extraInfo": {
-        "Rebirth Life": "10+"
+        "Rebirth Life": "10+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -757,7 +807,8 @@
       "dropSpeed": 1.5,
       "oreSize": 1.4,
       "extraInfo": {
-        "Rebirth Life": "20+"
+        "Rebirth Life": "20+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -792,7 +843,9 @@
       "oreValue": 250000000,
       "dropSpeed": 1,
       "oreSize": 2.2,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Secret challenge: rebirth while the only droppers you use are Stone Droppers. Other items like upgraders and furnaces are fine."
@@ -807,7 +860,9 @@
       "oreValue": 3500000000,
       "dropSpeed": 1,
       "oreSize": 2,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Given to players who rebirthed before the revamp."
@@ -871,7 +926,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -894,7 +951,9 @@
       "minOreValue": 0,
       "maxOreValue": 1000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -917,7 +976,9 @@
       "minOreValue": 0,
       "maxOreValue": 25000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -940,7 +1001,9 @@
       "minOreValue": 0,
       "maxOreValue": 35000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -963,7 +1026,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1000,7 +1065,9 @@
       "minOreValue": 10000,
       "maxOreValue": 100000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1023,7 +1090,9 @@
       "minOreValue": 90000,
       "maxOreValue": 500000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1046,7 +1115,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1069,7 +1140,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1098,7 +1171,9 @@
       "minOreValue": 1000000,
       "maxOreValue": 100000000,
       "conveyorSpeed": 6,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1121,7 +1196,9 @@
       "minOreValue": 10000,
       "maxOreValue": 1000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1150,7 +1227,9 @@
       "minOreValue": 0,
       "maxOreValue": 5000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1173,7 +1252,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1196,7 +1277,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1219,7 +1302,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1248,7 +1333,9 @@
       "minOreValue": 1500000,
       "maxOreValue": 45000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1271,7 +1358,9 @@
       "minOreValue": 40000000,
       "maxOreValue": 5000000000,
       "conveyorSpeed": 36,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1294,7 +1383,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1317,7 +1408,9 @@
       "minOreValue": 0,
       "maxOreValue": 1000000000000,
       "conveyorSpeed": 48,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1376,7 +1469,8 @@
       "maxOreValue": null,
       "conveyorSpeed": 4.2,
       "extraInfo": {
-        "Placement Limit": "6"
+        "Placement Limit": "6",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": true,
       "legacy": false,
@@ -1403,7 +1497,8 @@
       "extraInfo": {
         "Destruction": "Every time a Lambda upgrades an ore, it first rolls to destroy it. The chance goes up with each Lambda the ore has been through: the 1st Lambda upgrade is always safe, the 2nd has a 25% chance to destroy it, the 3rd 50%, the 4th 62.5%, and so on. Chance to destroy on the k-th Lambda upgrade = 1 - 1.5 / k.",
         "Outcomes": "An ore that survives gets one random outcome from 19 equally likely slots. Every Lambda rolls on its own. Good: 2.2x (13/19), 3.2x (1/19), 6x & Sparkle (1/19), +1K (1/19). Bad: Fling (ore flung off) & 2.2x (1/19), Set value to 1 (1/19), Explosion (ore destroyed) (1/19).",
-        "Scaling with n Lambdas": "Survives the destruction rolls = 1.5^(n - 1) / n!; at least one bad outcome = 1 - (16/19)^n; all good outcomes = (16/19)^n; survives with all good = 1.5^(n - 1) / n! x (16/19)^n"
+        "Scaling with n Lambdas": "Survives the destruction rolls = 1.5^(n - 1) / n!; at least one bad outcome = 1 - (16/19)^n; all good outcomes = (16/19)^n; survives with all good = 1.5^(n - 1) / n! x (16/19)^n",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": true,
       "legacy": false,
@@ -1479,7 +1574,9 @@
       "minOreValue": 1000000000000,
       "maxOreValue": 5000000000000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1527,7 +1624,9 @@
       "minOreValue": 5000000000000000000,
       "maxOreValue": 25000000000000000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1575,7 +1674,9 @@
       "minOreValue": 20000000000000000000,
       "maxOreValue": 250000000000000000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1610,7 +1711,9 @@
       "minOreValue": 300000000000000000000,
       "maxOreValue": 25000000000000000000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1645,7 +1748,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 18,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1668,7 +1773,9 @@
       "minOreValue": 20000000000000000,
       "maxOreValue": 1000000000000000000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1691,7 +1798,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -1714,7 +1823,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Given to players who have Roblox Premium."
@@ -1732,7 +1843,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Given to players who own a private server. Join your private server to claim it.",
@@ -1753,7 +1866,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -1776,7 +1891,9 @@
       "minOreValue": 500000,
       "maxOreValue": 1000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -1824,7 +1941,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -1847,7 +1966,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 21.6,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -1875,7 +1996,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Was sold in the P2W shop. No longer obtainable."
@@ -1893,7 +2016,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Was sold in the P2W shop. No longer obtainable."
@@ -1911,7 +2036,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Was sold in the P2W shop. No longer obtainable."
@@ -1929,7 +2056,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "unobtainable": true,
@@ -1948,7 +2077,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "unobtainable": true,
@@ -1967,7 +2098,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Was sold in the P2W shop. No longer obtainable."
@@ -1985,7 +2118,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -2029,7 +2164,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Bought for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux). Also a rare drop from crates."
@@ -2047,7 +2184,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Given to alpha players and select game testers.",
@@ -2068,7 +2207,9 @@
       "minOreValue": 0,
       "maxOreValue": 100000000000000000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Crate exclusive: only obtainable from crates."
@@ -2086,7 +2227,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Comes with the MVP Game Pass (999 Robux)."
@@ -2199,7 +2342,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Made at the Crafting station on your plot.",
@@ -2482,7 +2627,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Made at the Crafting station on your plot.",
@@ -2581,7 +2728,8 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Placement Limit": "1",
-        "Rebirth Life": "10+"
+        "Rebirth Life": "10+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -2611,7 +2759,8 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Rebirth Life": "4+"
+        "Rebirth Life": "4+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -2631,7 +2780,8 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Rebirth Life": "1+"
+        "Rebirth Life": "1+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -2977,7 +3127,8 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Rebirth Life": "100+"
+        "Rebirth Life": "100+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -2998,7 +3149,8 @@
       "conveyorSpeed": null,
       "extraInfo": {
         "Rebirth Life": "500+",
-        "Ore Timer": "Destroys ore after 4 seconds"
+        "Ore Timer": "Destroys ore after 4 seconds",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -3024,7 +3176,8 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Rebirth Life": "75+"
+        "Rebirth Life": "75+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -3065,7 +3218,9 @@
       "minOreValue": 0,
       "maxOreValue": 5000000000000,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -3090,7 +3245,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Given to players who played for 12 hours before the revamp."
@@ -3108,7 +3265,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "unobtainable": true,
@@ -3127,7 +3286,9 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Given to players who were on the leaderboards before the revamp."
@@ -3187,7 +3348,9 @@
       "description": null,
       "icon": "icons/items/basic-furnace.png",
       "multi": 1,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3200,7 +3363,9 @@
       "description": null,
       "icon": "icons/items/efficient-furnace.png",
       "multi": 1.5,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -3218,7 +3383,9 @@
       "description": null,
       "icon": "icons/items/fantastic-furnace.png",
       "multi": 3,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -3236,7 +3403,9 @@
       "description": null,
       "icon": "icons/items/proficient-furnace.png",
       "multi": 4.5,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -3254,7 +3423,9 @@
       "description": "This furnace can be reached with a Conveyor Ramp!",
       "icon": "icons/items/raised-furnace.png",
       "multi": 6,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -3272,7 +3443,9 @@
       "description": null,
       "icon": "icons/items/futuristic-furnace.png",
       "multi": 10,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -3290,7 +3463,9 @@
       "description": null,
       "icon": "icons/items/galactic-furnace.png",
       "multi": 14,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -3308,7 +3483,9 @@
       "description": "A very powerful furnace that LOVES ore that are on fire. Will process ore on fire at 50x!",
       "icon": "icons/items/krakatoa.png",
       "multi": 25,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -3331,7 +3508,9 @@
       "description": "Be the Jason to your own Sakura.",
       "icon": "icons/items/sakuras-promise.png",
       "multi": 55,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Was sold in the P2W shop. No longer obtainable."
@@ -3344,7 +3523,9 @@
       "description": null,
       "icon": "icons/items/final-harvest.png",
       "multi": 55,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "unobtainable": true,
@@ -3449,7 +3630,8 @@
       "icon": "icons/items/natures-touch.png",
       "multi": 7,
       "extraInfo": {
-        "Rebirth Life": "1+"
+        "Rebirth Life": "1+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -3473,7 +3655,8 @@
       "icon": "icons/items/toxic-wasteland.png",
       "multi": null,
       "extraInfo": {
-        "Rebirth Life": "7+"
+        "Rebirth Life": "7+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -3499,7 +3682,8 @@
       "multi": null,
       "extraInfo": {
         "Effect priority": "Processes ores based on effect priority: 1. Sparkles = 65x, 2. Rainbow = 45x, 3. Fire = 35x, 4. Corroded = 5x, 5. Nuclear = 40x, 6. Golden = 50x, 7. Other = 10x",
-        "Rebirth Life": "20+"
+        "Rebirth Life": "20+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -3544,7 +3728,8 @@
       "icon": "icons/items/winterheart.png",
       "multi": 65,
       "extraInfo": {
-        "Rebirth Life": "50+"
+        "Rebirth Life": "50+",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -3567,7 +3752,9 @@
       "description": null,
       "icon": "icons/items/conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3580,7 +3767,9 @@
       "description": null,
       "icon": "icons/items/large-conveyor-wall.png",
       "conveyorSpeed": 0,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3593,7 +3782,9 @@
       "description": null,
       "icon": "icons/items/centering-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3606,7 +3797,9 @@
       "description": null,
       "icon": "icons/items/reversible-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3619,7 +3812,9 @@
       "description": null,
       "icon": "icons/items/ultracharged-conveyor.png",
       "conveyorSpeed": 24,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3632,7 +3827,9 @@
       "description": null,
       "icon": "icons/items/quarter-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3645,7 +3842,9 @@
       "description": null,
       "icon": "icons/items/raised-quarter-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3658,7 +3857,9 @@
       "description": null,
       "icon": "icons/items/raised-left-conveyor-converter.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3671,7 +3872,9 @@
       "description": null,
       "icon": "icons/items/raised-right-conveyor-converter.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3684,7 +3887,9 @@
       "description": null,
       "icon": "icons/items/conveyor-ramp.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3697,7 +3902,9 @@
       "description": null,
       "icon": "icons/items/half-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3710,7 +3917,9 @@
       "description": null,
       "icon": "icons/items/conveyor-wall.png",
       "conveyorSpeed": 0,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3723,7 +3932,9 @@
       "description": null,
       "icon": "icons/items/raised-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3736,7 +3947,9 @@
       "description": null,
       "icon": "icons/items/raised-half-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3749,7 +3962,9 @@
       "description": null,
       "icon": "icons/items/blue-teleport-sender.png",
       "conveyorSpeed": 0,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3762,7 +3977,9 @@
       "description": null,
       "icon": "icons/items/blue-teleport-receiver.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3775,7 +3992,9 @@
       "description": null,
       "icon": "icons/items/supercharged-conveyor.png",
       "conveyorSpeed": 18,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash."
@@ -3788,7 +4007,9 @@
       "description": null,
       "icon": "icons/items/vip-conveyor.png",
       "conveyorSpeed": 13.2,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Was sold in the P2W shop. No longer obtainable."
@@ -3801,7 +4022,9 @@
       "description": null,
       "icon": "icons/items/crystalline-conveyor.png",
       "conveyorSpeed": 16.8,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Comes with the 500, 1250, 3000 and 8000 Crystal Packs (P2W)."
@@ -3814,7 +4037,9 @@
       "description": null,
       "icon": "icons/items/bling-conveyor.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -3832,7 +4057,9 @@
       "description": null,
       "icon": "icons/items/red-teleport-sender.png",
       "conveyorSpeed": 0,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -3850,7 +4077,9 @@
       "description": null,
       "icon": "icons/items/red-teleport-receiver.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -3868,7 +4097,9 @@
       "description": null,
       "icon": "icons/items/green-teleport-sender.png",
       "conveyorSpeed": 0,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -3886,7 +4117,9 @@
       "description": null,
       "icon": "icons/items/green-teleport-receiver.png",
       "conveyorSpeed": 12,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -3904,7 +4137,9 @@
       "description": null,
       "icon": "icons/items/noob-conveyor.png",
       "conveyorSpeed": 24,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Was sold in the P2W shop. No longer obtainable."
@@ -3917,7 +4152,9 @@
       "description": null,
       "icon": "icons/items/zombie-conveyor.png",
       "conveyorSpeed": 24,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Was sold in the P2W shop. No longer obtainable."
@@ -3930,7 +4167,9 @@
       "description": null,
       "icon": "icons/items/patriotic-conveyor.png",
       "conveyorSpeed": 21.3,
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -3943,7 +4182,9 @@
       "size": "1x1",
       "description": null,
       "icon": "icons/items/torch.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -3960,7 +4201,9 @@
       "size": "2x2",
       "description": null,
       "icon": "icons/items/nostalgic-tree.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -3977,7 +4220,9 @@
       "size": "1x1",
       "description": null,
       "icon": "icons/items/wooden-fence-corner.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -3994,7 +4239,9 @@
       "size": "2x1",
       "description": null,
       "icon": "icons/items/wooden-fence.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -4011,7 +4258,9 @@
       "size": "3x2",
       "description": null,
       "icon": "icons/items/pile-of-rocks.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -4028,7 +4277,9 @@
       "size": "1x1",
       "description": null,
       "icon": "icons/items/big-flooring.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -4045,7 +4296,9 @@
       "size": "1x1",
       "description": null,
       "icon": "icons/items/small-flooring.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -4062,7 +4315,9 @@
       "size": "2x3",
       "description": "Increases jump height by 10.",
       "icon": "icons/items/jump-infuser.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -4080,7 +4335,8 @@
       "description": null,
       "icon": "icons/items/lamp-post.png",
       "extraInfo": {
-        "Placement Limit": "20"
+        "Placement Limit": "20",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": true,
       "legacy": false,
@@ -4098,7 +4354,9 @@
       "size": "2x3",
       "description": "Increases walkspeed by 10.",
       "icon": "icons/items/speed-infuser.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -4115,7 +4373,9 @@
       "size": "3x1",
       "description": null,
       "icon": "icons/items/wooden-bench.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -4133,7 +4393,8 @@
       "description": null,
       "icon": "icons/items/fire-pit.png",
       "extraInfo": {
-        "Placement Limit": "6"
+        "Placement Limit": "6",
+        "Created by": "@auxiliary_cord"
       },
       "buyable": true,
       "legacy": false,
@@ -4151,7 +4412,9 @@
       "size": "2x2",
       "description": null,
       "icon": "icons/items/tree.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -4168,7 +4431,9 @@
       "size": "2x2",
       "description": null,
       "icon": "icons/items/dance-floor.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought in the Shop with cash.",
@@ -4185,7 +4450,9 @@
       "size": "3x3",
       "description": "Increases walkspeed by 30, increases jump height by 10.",
       "icon": "icons/items/crystalline-infuser.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Comes with the 3000 and 8000 Crystal Packs (P2W)."
@@ -4197,7 +4464,9 @@
       "size": "2x3",
       "description": "Increases walkspeed by 10, increases jump height by 6.",
       "icon": "icons/items/super-infuser.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -4214,7 +4483,9 @@
       "size": "2x3",
       "description": "Increases both walkspeed and jump height randomly, within a range of 10-20.",
       "icon": "icons/items/random-infuser.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -4231,7 +4502,9 @@
       "size": "3x3",
       "description": "A special badge for big spenders!",
       "icon": "icons/items/money-moves.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": true,
       "legacy": false,
       "obtain": "Bought with crystals.",
@@ -4248,7 +4521,9 @@
       "size": "2x3",
       "description": "Increases walkspeed by 14, increases jump height by 18.",
       "icon": "icons/items/shadow-ninja-infuser.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Was sold in the P2W shop. No longer obtainable."
@@ -4260,7 +4535,9 @@
       "size": "2x3",
       "description": "Increases walkspeed by 14, increases jump height by 18.",
       "icon": "icons/items/light-ninja-infuser.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Was sold in the P2W shop. No longer obtainable."
@@ -4272,7 +4549,9 @@
       "size": "2x2",
       "description": "This item will open into a brand new item on January 1st, 2027!",
       "icon": "icons/items/gift-of-limited-items.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "A rare drop from crates, or comes with the Gift of Limited Items pack (999 Robux, P2W)."
@@ -4284,7 +4563,9 @@
       "size": "1x1",
       "description": null,
       "icon": "icons/items/fireworks.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -4297,7 +4578,9 @@
       "size": "2x2",
       "description": "You showed up on release! Thank you! :)",
       "icon": "icons/items/release-trophy.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Given to players who played when the game first launched."
@@ -4309,7 +4592,9 @@
       "size": "2x2",
       "description": "You stand out among players. Thank you for your contribution.",
       "icon": "icons/items/submitter-trophy.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Given to players who got one of their submitted items added to the game."
@@ -4321,7 +4606,9 @@
       "size": "1x1",
       "description": "Sit back and relax for the Summer!",
       "icon": "icons/items/beach-chair.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -4334,7 +4621,9 @@
       "size": "3x3",
       "description": "Increases walkspeed by 16.",
       "icon": "icons/items/tiki-infuser.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -4347,7 +4636,9 @@
       "size": "2x2",
       "description": "You played Drillbit & Co. with a touch screen!",
       "icon": "icons/items/mobile-trophy.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Given to players who play on mobile."
@@ -4359,7 +4650,9 @@
       "size": "2x2",
       "description": "You played Drillbit & Co. with a keyboard and mouse!",
       "icon": "icons/items/pc-trophy.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Given to players who play on PC."
@@ -4371,7 +4664,9 @@
       "size": "2x2",
       "description": "You played Drillbit & Co. with a controller!",
       "icon": "icons/items/console-trophy.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "Given to players who play with a controller."
@@ -4383,7 +4678,9 @@
       "size": "2x2",
       "description": null,
       "icon": "icons/items/teh-epik-duck.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "obtain": "From crates."
@@ -4395,7 +4692,9 @@
       "size": "2x2",
       "description": "You unlocked this for playing OG Drillbit!",
       "icon": "icons/items/legacy-trophy.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": true,
       "obtain": "Given to players who played before the revamp."
@@ -4407,7 +4706,9 @@
       "size": "2x2",
       "description": "This item will open into a brand new item on January 1st, 2027!",
       "icon": "icons/items/gift-of-daily-placement.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -4420,7 +4721,9 @@
       "size": "2x2",
       "description": "This item will open into a brand new item on January 1st, 2027!",
       "icon": "icons/items/gift-of-mechanical-ascension.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -4433,7 +4736,9 @@
       "size": "2x2",
       "description": "This item will open into a brand new item on January 1st, 2027!",
       "icon": "icons/items/gift-of-slight-annoyance.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -4446,7 +4751,9 @@
       "size": "2x2",
       "description": "This item will open into a brand new item on January 1st, 2027!",
       "icon": "icons/items/gift-of-looping.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -4459,7 +4766,9 @@
       "size": "2x2",
       "description": "This item will open into a brand new item on January 1st, 2027!",
       "icon": "icons/items/gift-of-abysmal-creation.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -4472,7 +4781,9 @@
       "size": "2x2",
       "description": "This item will open into a brand new item on January 1st, 2027!",
       "icon": "icons/items/gift-of-money-bags.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
@@ -4485,7 +4796,9 @@
       "size": "3x3",
       "description": "This item will open into a brand new item on January 1st, 2027!",
       "icon": "icons/items/gift-of-epic-grind.png",
-      "extraInfo": {},
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
       "buyable": false,
       "legacy": false,
       "seasonal": true,

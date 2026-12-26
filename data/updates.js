@@ -187,6 +187,14 @@ window.GAME_UPDATES = [
 
 window.WIKI_UPDATES = [
   {
+    date: '2026-12-26',
+    title: 'Item credits and crafting costs',
+    highlights: [
+      'Every item page now says who made the item',
+      'Item pages: crafted items that need other crafted items now also show the total crystals to craft everything from scratch',
+    ],
+  },
+  {
     date: '2026-12-24',
     title: 'Updated for v2.1.6 and Winter Event Day 7',
     highlights: [

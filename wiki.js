@@ -700,6 +700,12 @@
     const it = ITEMS.find((i) => i.name === n.item);
     return sum + (it && it.recipe ? n.count * craftTotal(it.recipe) : 0);
   }, 0);
+  // Extra line on the item's page when the from-scratch total is more than the crafting cost.
+  const craftScratch = (r) => {
+    if (r.crystals == null) return '';
+    const total = craftTotal(r);
+    return total === r.crystals ? '' : `<p>Cost from scratch: ${craftCost({ crystals: total })} <span class="muted">(also crafting every crafted item it needs)</span></p>`;
+  };
   // Crystal cost cell. Recipes that need other Craftable items get a cell split diagonally:
   // this craft's cost in the top left, the from-scratch total in the bottom right.
   const craftCostCell = (r) => {
@@ -1502,7 +1508,7 @@
           </div>
         </div>
         ${it.obtain ? `<h3 class="wiki-section-heading">How to get</h3><p class="item-desc">${escapeHtml(it.obtain)}</p>` : ''}
-        ${it.recipe ? `<h3 class="wiki-section-heading">Recipe</h3><div class="item-recipe">${craftNeeds(it.recipe)}<p>Crafting cost: ${craftCost(it.recipe)}</p></div>` : ''}
+        ${it.recipe ? `<h3 class="wiki-section-heading">Recipe</h3><div class="item-recipe">${craftNeeds(it.recipe)}<p>Crafting cost: ${craftCost(it.recipe)}</p>${craftScratch(it.recipe)}</div>` : ''}
         ${it.description ? `<h3 class="wiki-section-heading">Description</h3><p class="item-desc">${escapeHtml(it.description)}</p>` : ''}
         ${(() => {
           const effects = itemEffects(it);
