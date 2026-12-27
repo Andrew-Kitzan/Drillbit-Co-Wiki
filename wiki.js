@@ -64,7 +64,7 @@
       image: 'icons/wiki/mystery-bg.png' },
     { key: 'mpa',          title: 'MPA',          accent: '#8a5cd6', accentHover: '#d3b5ff', keywords: 'dropper droppers cash per second cps mpu mps multi per unit area second compounding upgrader upgraders furnace furnaces base building efficiency best',
       image: 'icons/wiki/mpa-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%' },
-    { key: 'plot-sizes',   title: 'Plot Sizes',   accent: '#5a9e3f', accentHover: '#b6f08f', keywords: 'plot size upgrade upgrades level levels base land space tiles bigger expand cost' },
+    { key: 'plot-sizes',   title: 'Plot Sizes',   accent: '#5a9e3f', accentHover: '#b6f08f', keywords: 'plot size upgrade upgrades level levels base land space tiles bigger expand cost', image: 'icons/wiki/plot-sizes-bg.jpg', imageFit: 'label-bottom', imagePosition: 'center 88%' },
     { key: 'presents',     title: 'Winter Event', accent: '#c93a3a', accentHover: '#8ff0a4', keywords: 'presents present gift gifts advent calendar daily quest quests christmas winter event item hunt map spawn',
       image: 'icons/wiki/winter-event-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%' },
   ];
