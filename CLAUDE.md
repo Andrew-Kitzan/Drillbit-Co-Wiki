@@ -33,7 +33,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 
 ## Conventions
 
-- Navigate buttons: Index, P2W, Rebirth, Crates, Crystals, Abbreviations, Father Time, Crafting (it replaced the ??? button), MPA, Winter Event (it was called Presents; its key is still `presents`).
+- Navigate buttons: Index, P2W, Rebirth, Crates, Crystals, Abbreviations, Father Time, Crafting (it replaced the ??? button), MPA, Plot Sizes (levels are in `PLOT_LEVELS` in wiki.js), Winter Event (it was called Presents; its key is still `presents`).
 - Decorations and Conveyor have no button (`searchOnly: true` in `WIKI_PAGES`); their pages are reached through the search bar.
 - To give a button a picture, put it in `icons/wiki/` and set `image` on its `WIKI_PAGES` entry.
 - Item tiers: Shop, Rebirth, Secret, Limited, Premium, **Collectible** (spelled this way, as in the game), Craftable.

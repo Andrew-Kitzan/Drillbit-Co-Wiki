@@ -64,6 +64,7 @@
       image: 'icons/wiki/mystery-bg.png' },
     { key: 'mpa',          title: 'MPA',          accent: '#8a5cd6', accentHover: '#d3b5ff', keywords: 'dropper droppers cash per second cps mpu mps multi per unit area second compounding upgrader upgraders furnace furnaces base building efficiency best',
       image: 'icons/wiki/mpa-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%' },
+    { key: 'plot-sizes',   title: 'Plot Sizes',   accent: '#5a9e3f', accentHover: '#b6f08f', keywords: 'plot size upgrade upgrades level levels base land space tiles bigger expand cost' },
     { key: 'presents',     title: 'Winter Event', accent: '#c93a3a', accentHover: '#8ff0a4', keywords: 'presents present gift gifts advent calendar daily quest quests christmas winter event item hunt map spawn',
       image: 'icons/wiki/winter-event-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%' },
   ];
@@ -486,6 +487,30 @@
         <table class="item-table abbr-table">
           <thead><tr><th>Abbreviation</th><th>Number</th><th>Short form</th><th>Written out</th></tr></thead>
           <tbody>${rows}</tbody>
+        </table>
+      </div>`;
+  }
+
+  // ---- Plot Sizes page ----
+  // One entry per level: [tiles along each side, cash to upgrade to the next level (null = last level)].
+  const PLOT_LEVELS = [
+    [10, 5e3], [12, 10e3], [14, 500e3], [16, 5e6], [18, 50e6], [20, 500e6],
+    [22, 5e9], [24, 50e9], [26, 500e9], [28, 10e27], [30, null],
+  ];
+  function renderPlotSizesPage(body) {
+    const last = PLOT_LEVELS.length;
+    const [firstSide] = PLOT_LEVELS[0];
+    const [lastSide] = PLOT_LEVELS[last - 1];
+    body.innerHTML = `
+      <p>Upgrade your plot with cash to get more space for your base. It starts at <strong>${firstSide} x ${firstSide}</strong> and goes up to <strong>${lastSide} x ${lastSide}</strong> at Level ${last}.</p>
+      <p>Plot size upgrades are <strong>permanent</strong>.</p>
+      <div class="item-table-wrap">
+        <table class="item-table">
+          <thead><tr><th>Level</th><th>Plot size</th><th>Total tiles</th><th>Cost to next level</th></tr></thead>
+          <tbody>${PLOT_LEVELS.map(([side, cost], i) => `
+            <tr><td><strong>${i + 1}</strong></td><td>${side} x ${side}</td><td>${side * side}</td>
+              <td>${cost == null ? '<span class="muted">Max level</span>' : `<span class="craft-cost">${currencyIcon('cash')}${money(cost)}</span>`}</td></tr>`).join('')}
+          </tbody>
         </table>
       </div>`;
   }
@@ -1089,6 +1114,7 @@
     presents: renderPresentsPage,
     crates: renderCratesPage,
     abbreviations: renderAbbreviationsPage,
+    'plot-sizes': renderPlotSizesPage,
     rebirth: renderRebirthPage,
     conveyor: (body) => renderItemTable(body, 'Conveyor',
       'Every conveyor in the game, with its size, tier, conveyor speed and price.',

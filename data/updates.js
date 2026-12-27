@@ -187,6 +187,13 @@ window.GAME_UPDATES = [
 
 window.WIKI_UPDATES = [
   {
+    date: '2026-12-27',
+    title: 'Plot Sizes page',
+    highlights: [
+      'New Plot Sizes button: the size of each plot level and what it costs to upgrade to the next one',
+    ],
+  },
+  {
     date: '2026-12-26',
     title: 'Item credits and crafting costs',
     highlights: [
