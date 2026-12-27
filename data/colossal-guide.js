@@ -224,5 +224,28 @@ window.COLOSSAL_GUIDE = {
       oreTimes: 1.1 * 1.25 * 1.75 * Math.pow(1.1, 20) * 2 * 2 * 4 * 1.5 * 1.5 * 1.5,
       furnace: 'Galactic Furnace',
     },
+    {
+      title: 'Add a Plasma Junction',
+      // $1Oc: only plans whose ore already sells for enough can afford it.
+      when: (own) => (own.refiner && own.plas) || (own.gate && (own.plas || own.refiner)),
+      buy: ['Plasma Junction'],
+      text: [
+        'Add a [[Plasma Junction]] (3x, up to 4 times on each ore, so 81x in total) after everything else. It has no value range, so it works on ore of any value. Loop the ore through it 4 times, then sell.',
+      ],
+      oreTimes: 81,
+      furnace: 'Galactic Furnace',
+    },
+    {
+      title: 'Speed up your next batches',
+      when: (own) => own.gate && (own.plas || own.refiner),
+      buy: ['Satellite Enhancer', 'Helio-Device'],
+      text: [
+        'These two don\'t make your ore worth more. They make each new batch much faster, which matters when you have to sell a lot of ore.',
+        'Put a [[Satellite Enhancer]] (+$1qd, once per ore) right after your [[Stone Dropper]]s. New ore jumps straight to $1qd, so you can skip every loop before that. Still send it through an [[Ore Expander]] once, so your [[Ore Shrinker]] works later.',
+        'Loop it with the upgraders you already use at that value until it passes $20qd, then use a [[Helio-Device]] (3x, $20qd to $1sx). That takes about 10 passes. After that, carry on with your usual loops.',
+      ],
+      oreTimes: 1,
+      furnace: 'Galactic Furnace',
+    },
   ],
 };
