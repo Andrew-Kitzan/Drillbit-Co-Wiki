@@ -1333,6 +1333,16 @@
             <span class="muted cg-hint">${guide.maxOres} by default, up to ${guide.maxOresCap || 150}</span>
           </div>
         </div>
+        <fieldset class="cg-toggles">
+          <legend class="rb-label">Tick the ones you own</legend>
+          <p class="muted cg-hint">They get added to your plan below, in the order you use them.</p>
+          <div class="cg-toggle-list">${guide.toggles.map((t) => { const it = guideItem(t.item); return it ? `
+            <label class="cg-toggle" style="${tierStyle(it.rarity)}">
+              <input type="checkbox" data-own="${t.key}" />
+              <img src="${escapeHtml(it.icon)}" alt="" width="36" height="36" />
+              <span><strong>${escapeHtml(it.name)}</strong><span class="muted">${it.multi}x, $${shortNumber(it.minOreValue)} to $${shortNumber(it.maxOreValue)}</span></span>
+            </label>` : ''; }).join('')}</div>
+        </fieldset>
         <div class="rb-result cg-summary" aria-live="polite"></div>
       </div>
       <h3 class="wiki-section-heading">How to build a loop</h3>
@@ -1346,7 +1356,7 @@
       </div>
       <h3 class="wiki-section-heading">Your plan</h3>
       <div class="cg-stages"></div>
-      <h3 class="wiki-section-heading">Use what you own</h3>
+      <h3 class="wiki-section-heading">More items that help</h3>
       <div class="cg-owned"></div>`;
     const input = host.querySelector('#cg-life');
     const oresInput = host.querySelector('#cg-ores');
@@ -1354,7 +1364,21 @@
     const summary = host.querySelector('.cg-summary');
     const stagesBox = host.querySelector('.cg-stages');
     const ownedBox = host.querySelector('.cg-owned');
-    const stages = guide.stages.map((st) => ({ ...st, sell: st.oreValue * furnaceMulti(st.furnace) }));
+    const ownBoxes = [...host.querySelectorAll('[data-own]')];
+    // The plan for the ticked toggles: which stages, what is still left to buy in each, and
+    // what one ore is worth at the end of it.
+    function buildStages(own) {
+      const bought = new Set();
+      let value = 0;
+      return guide.stages.filter((st) => !st.when || st.when(own)).map((st) => {
+        const extra = st.extra && own[st.extra.own] ? st.extra : null;
+        const buy = [...st.buy, ...(extra ? [extra.item] : [])].filter((n) => !bought.has(n));
+        buy.forEach((n) => bought.add(n));
+        value = st.oreTimes ? value * st.oreTimes : st.oreValue;
+        return { ...st, buy, text: [...st.text, ...(extra ? [extra.text] : [])], oreValue: value, sell: value * furnaceMulti(st.furnace) };
+      });
+    }
+    const ownedItems = new Set(guide.toggles.map((t) => t.item));
     const costOf = (st) => st.buy.reduce((sum, n) => { const it = guideItem(n); return sum + ((it && it.cost && it.cost.currency === 'cash' && it.cost.amount) || 0); }, 0);
     const ores = (cash, sell) => Math.max(1, Math.ceil(cash / sell));
     const oresText = (n) => `about <strong>${n.toLocaleString('en-US')}</strong> ore${n === 1 ? '' : 's'}`;
@@ -1367,40 +1391,60 @@
         drawOwned(0);
         return;
       }
+      const own = {};
+      ownBoxes.forEach((b) => { own[b.dataset.own] = b.checked; });
+      const ticked = guide.toggles.filter((t) => own[t.key]);
+      const stages = buildStages(own);
       const target = rebirthPrice(life);
       let limit = Math.floor(Number(oresInput.value));
       if (!Number.isFinite(limit) || limit < 1) limit = guide.maxOres;
       limit = Math.min(limit, cap);
       let last = stages.findIndex((st) => st.sell * limit >= target);
-      const shopEnough = last !== -1;
-      if (!shopEnough) last = stages.length - 1;
-      const hard = !shopEnough ? 'Very hard: Shop items alone are not enough, so you will lean on the items you own.'
+      const enough = last !== -1;
+      if (!enough) last = stages.length - 1;
+      // Ticked items the shown plan uses, and the ones it doesn't get to.
+      const shown = new Set(stages.slice(0, last + 1).flatMap((st) => st.buy));
+      const used = ticked.filter((t) => shown.has(t.item));
+      const unused = ticked.filter((t) => !shown.has(t.item));
+      const bigHelp = used.some((t) => t.key !== 'oil');
+      const planWith = used.length ? 'Even with the items you ticked' : 'With Shop items only';
+      let unusedNote = '';
+      if (unused.length) {
+        const names = unused.map((t) => escapeHtml(t.item)).join(', ').replace(/, ([^,]*)$/, ' or $1');
+        unusedNote = enough ? `You don't need your ${names} at this Life.`
+          : `Your ${escapeHtml(unused[0].item)} can't be used yet: this plan doesn't get ore up to $${shortNumber(guideItem(unused[0].item).minOreValue)}. A Diamond Refiner or Plas-Diamond Refiner would get you there.`;
+      }
+      const hard = !enough ? (used.length ? 'Very hard: you will need more than this plan. See "More items that help" below.' : 'Very hard: Shop items alone are not enough, so you will lean on the items you own.')
+        : bigHelp ? 'Your own items do a lot of the work here.'
         : life >= 26 ? 'Very hard: you will need every Shop upgrader and a full Ore Limit.'
         : life >= 8 ? 'Hard: you will need almost every Shop upgrader.'
         : life >= 4 ? 'Medium: you will need to get past the $5B wall.'
         : 'Easy: this is the best time to do it.';
       summary.innerHTML = `On Life <strong>${life}</strong> you need <span class="rb-price">$${shortNumber(target)}</span> to rebirth.
         With an Ore Limit of <strong>${limit}</strong>, that's <strong>${last + 1}</strong> stage${last ? 's' : ''} below. <br><span class="cg-difficulty">${hard}</span>
+        ${unusedNote ? `<br><span class="muted">${unusedNote}</span>` : ''}
         ${life > 1 ? '<br><span class="muted">The reward is the same at every Life, and Life 1 is the cheapest ($25K), so if you haven\'t rebirthed much yet, do it early.</span>' : ''}`;
       stagesBox.innerHTML = stages.slice(0, last + 1).map((st, i) => {
         const isLast = i === last;
         const next = stages[i + 1];
         const nextCost = next ? costOf(next) : 0;
         let end;
-        if (isLast && shopEnough) {
+        if (isLast && enough) {
           end = `<p class="cg-goal">🏁 <strong>Rebirth here.</strong> Sell ${oresText(ores(target, st.sell))} to reach $${shortNumber(target)}, then rebirth. Still only Stone Droppers!</p>`;
         } else if (isLast && ores(target, st.sell) > limit * 10) {
-          end = `<p class="cg-goal is-warn">⚠️ Shop items only can't realistically reach $${shortNumber(target)}. Use the items you own (below) to push your ore higher. To rebirth from one full Ore Limit of ${limit}, each ore has to sell for about <strong>$${shortNumber(target / limit)}</strong>.</p>`;
+          end = `<p class="cg-goal is-warn">⚠️ ${planWith}, you can't realistically reach $${shortNumber(target)}. Use more items you own (tick them at the top, or see below) to push your ore higher. To rebirth from one full Ore Limit of ${limit}, each ore has to sell for about <strong>$${shortNumber(target / limit)}</strong>.</p>`;
         } else if (isLast) {
-          end = `<p class="cg-goal is-warn">⚠️ With Shop items only, you'd need to sell ${oresText(ores(target, st.sell))} to reach $${shortNumber(target)}. That's more than your Ore Limit of ${limit}, so sell in several batches, or use the items you own (below) to push your ore higher.</p>`;
+          end = `<p class="cg-goal is-warn">⚠️ ${planWith}, you'd need to sell ${oresText(ores(target, st.sell))} to reach $${shortNumber(target)}. That's more than your Ore Limit of ${limit}, so sell in several batches, or use more items you own (tick them at the top, or see below) to push your ore higher.</p>`;
+        } else if (!nextCost) {
+          end = '<p class="cg-goal">You have everything for the next stage, so <strong>don\'t sell this ore</strong>: move it on.</p>';
         } else {
           end = `<p class="cg-goal">Next stage costs about <strong>$${shortNumber(nextCost)}</strong>: sell ${oresText(ores(nextCost, st.sell))}, then move on.</p>`;
         }
         return `
           <div class="cg-stage${isLast ? ' is-last' : ''}">
             <div class="cg-stage-head"><span class="cg-stage-num">${i + 1}</span><strong>${escapeHtml(st.title)}</strong></div>
-            <div class="cg-buy">${st.buy.map(guideIcon).join('')}</div>
-            ${st.text.map((t) => `<p>${guideText(t)}</p>`).join('')}
+            <div class="cg-buy">${st.buy.map((n) => (ownedItems.has(n) ? `<span class="cg-yours">${guideIcon(n)}<span class="cg-yours-tag">you own it</span></span>` : guideIcon(n))).join('')}</div>
+            ${[...st.text, ...(isLast && st.lastText ? [st.lastText] : [])].map((t) => `<p>${guideText(t)}</p>`).join('')}
             <p class="cg-value">Ore reaches about <strong>$${shortNumber(st.oreValue)}</strong>. With your ${guideIcon(st.furnace)}, one ore sells for about <strong>$${shortNumber(st.sell)}</strong>.</p>
             ${end}
           </div>`;
@@ -1408,11 +1452,10 @@
       drawOwned(life);
     }
 
-    // Non-Shop items that help: capgraders, big one-time boosts and furnaces.
+    // Other non-Shop items that help: big one-time boosts and furnaces (the capgraders are the toggles).
     function drawOwned(life) {
       const lifeOf = (it) => parseInt((it.extraInfo || {})['Rebirth Life'], 10);
       const own = ITEMS.filter((it) => it.rarity !== 'Shop');
-      const capgraders = own.filter((it) => it.type === 'Upgrader' && it.multi && !it.maxUpgrades && it.maxOreValue);
       // Total boost from every use. Items without one fixed multiplier use their multiCases:
       // either one multiplier per use, or the normal case (the one with no condition).
       const usesOf = (it) => (it.multiCases || []).filter((c) => c.use);
@@ -1433,9 +1476,7 @@
       };
       const table = (head, rows) => `<div class="item-table-wrap"><table class="item-table cg-table"><thead><tr><th>Item</th><th>${head}</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
       ownedBox.innerHTML = `
-        <p>Every upgrader and furnace you own still counts, as long as your only dropper is the Stone Dropper. The higher your Life, the more you'll need them. Use them the same way as the Shop items:</p>
-        <p><strong>Capgraders</strong> go in your loops. ${guideIcon('Diamond Refiner')} is the big one early on: it fills the $1B to $15qd gap that the Shop can't, so you can skip most of the finishing line.</p>
-        ${table('Boost and range', capgraders.map((it) => row(it, `${it.multi}x, $${shortNumber(it.minOreValue || 0)} to $${shortNumber(it.maxOreValue)}`)).join(''))}
+        <p>Every upgrader and furnace you own still counts, as long as your only dropper is the Stone Dropper. The higher your Life, the more you'll need them. The ones that go in your loops are the tick boxes at the top. These help too:</p>
         <p><strong>One-time boosts</strong> go in the finishing line, once the ore is as high as your loops can take it. Put ${guideIcon('Electric Overdrive')} or ${guideIcon('Plasma Overdrive')} right after your biggest one to repeat it. ${guideIcon('Hacksaw')} copies ore, which doubles what you sell.</p>
         ${table('Boost', boosts.map((it) => row(it, boostText(it))).join(''))}
         <p><strong>Furnaces:</strong> sell through the best one you own.</p>
@@ -1445,6 +1486,11 @@
 
     input.value = loadSaved('rebirth-life', '1');
     input.addEventListener('input', () => { saveValue('rebirth-life', input.value); update(); });
+    const savedOwn = loadSaved('colossal-owned', []);
+    ownBoxes.forEach((b) => {
+      b.checked = Array.isArray(savedOwn) && savedOwn.includes(b.dataset.own);
+      b.addEventListener('change', () => { saveValue('colossal-owned', ownBoxes.filter((x) => x.checked).map((x) => x.dataset.own)); update(); });
+    });
     oresInput.value = loadSaved('colossal-ore-limit', String(guide.maxOres));
     oresInput.addEventListener('input', () => { saveValue('colossal-ore-limit', oresInput.value); update(); });
     update();

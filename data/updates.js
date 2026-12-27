@@ -190,6 +190,7 @@ window.WIKI_UPDATES = [
     date: '2026-12-26',
     title: 'Item credits and crafting costs',
     highlights: [
+      'Colossal Stone Dropper tutorial: tick the capgraders you own (Oil Well, Diamond Refiner, Plas-Diamond Refiner, Diamondgate Archway) and they are added to your plan in the right place',
       'Every item page now says who made the item',
       'Fixed: Plasmacrystal Dropper and Plasma Overdrive were made by @crusanfrye, and Plasma Junction by @TheMountainOfDew',
       'Item pages: crafted items that need other crafted items now also show the total crystals to craft everything from scratch',

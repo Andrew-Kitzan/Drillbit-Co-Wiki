@@ -451,3 +451,20 @@ a.present-name:hover strong { color: var(--accent); }
 .present-guide ol { margin: 0 0 12px; }
 .present-guide li { margin-bottom: 8px; }
 .present-guide p { margin-bottom: 10px; }
+
+/* ---- Colossal tutorial: "Tick the ones you own" ---- */
+.cg-toggles { flex-basis: 100%; min-width: 0; margin: 4px 0 0; padding: 0; border: 0; }
+.cg-toggles legend { padding: 0; }
+.cg-toggles .cg-hint { margin: 2px 0 8px; }
+.cg-toggle-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; }
+.cg-toggle { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(8,14,18,.6); cursor: pointer; }
+.cg-toggle:hover { border-color: var(--accent); }
+.cg-toggle:has(input:checked) { border-color: #5fe86a; background: rgba(95,232,106,.12); }
+.cg-toggle input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: #5fe86a; }
+.cg-toggle img { flex: none; width: 36px; height: 36px; border-radius: 7px; background: var(--tier); }
+.cg-toggle > span { display: flex; flex-direction: column; line-height: 1.35; }
+.cg-toggle .muted { font-size: .82rem; }
+.cg-yours { display: inline-flex; align-items: center; gap: 6px; }
+.cg-yours-tag { padding: 1px 7px; border-radius: 999px; background: rgba(95,232,106,.16); color: #8ff096; font-size: .72rem; font-weight: 800; }
+/* Keep the notes column wide enough that rows don't get very tall on phones. */
+.cg-table td:nth-child(3) { min-width: 260px; }
