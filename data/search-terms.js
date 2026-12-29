@@ -24,7 +24,7 @@ window.SEARCH_TERMS = [
     itemNotes: { 'Necrotite Breath': 'Black Fire: it counts as the Fire effect, but it can\'t be put out. It destroys the ore after 2 seconds, even if the ore is immune to Fire. If the ore already has a Fire timer, that timer is replaced with the 2-second one.',
       'Brimstone Dropper': 'Ore from this dropper can\'t be destroyed by normal Fire, but black Fire from Necrotite Breath still destroys it after 2 seconds. If an ore has both Fire and Frost, it explodes.',
       'Necrocrystal Dropper': 'Ore from this dropper can\'t be destroyed by normal Fire, but black Fire from Necrotite Breath still destroys it after 2 seconds. If an ore has both Fire and Frost, it explodes.',
-      'Firecrystal Dropper': 'Ore from this dropper can\'t be destroyed by normal Fire, but black Fire from Necrotite Breath still destroys it after 2 seconds. If an ore has both Fire and Frost, it explodes.',
+      'Firecrystal Dropper': 'Ore from this dropper starts with Fire. Normal Fire can\'t destroy it, but black Fire from Necrotite Breath still destroys it after 2 seconds. If an ore has both Fire and Frost, it explodes.',
       'Plasmacrystal Dropper': 'Ore from this dropper can\'t be destroyed by normal Fire, but black Fire from Necrotite Breath still destroys it after 2 seconds. If an ore has both Fire and Frost, it explodes.' } },
   { term: 'Frost',    type: 'Effect', aliases: [],          page: null, description: 'If an ore has both Frost and Fire, it explodes.' },
   { term: 'Corroded', type: 'Effect', aliases: [],          page: null, description: 'Has a 4-second timer.',

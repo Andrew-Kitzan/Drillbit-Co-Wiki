@@ -16,6 +16,7 @@ window.EFFECTS_PAGE = {
     { effect: 'Fire',
       gives: [
         ['Brimstone Dropper', 'Ore starts with Fire and can\'t be destroyed by it, except by black Fire'],
+        ['Firecrystal Dropper', 'Ore starts with Fire and can\'t be destroyed by it, except by black Fire'],
         ['Necrocrystal Dropper', 'Ore starts with Fire and can\'t be destroyed by it, except by black Fire. It is destroyed after 45 seconds anyway'],
         ['Ore Flamethrower', 'Always'],
         ['Ore Slump', 'Only if it isn\'t the ore\'s first upgrade'],
@@ -65,6 +66,7 @@ window.EFFECTS_PAGE = {
       ],
       avoid: [
         ['Brimstone Dropper', 'Its ore starts with Fire, so adding Frost makes it explode'],
+        ['Firecrystal Dropper', 'Its ore starts with Fire, so adding Frost makes it explode'],
         ['Necrocrystal Dropper', 'Its ore starts with Fire, so adding Frost makes it explode'],
         ['Ore Flamethrower', 'Gives Fire: Fire and Frost together make the ore explode'],
         ['Ore Slump', 'Gives Fire if it isn\'t the ore\'s first upgrade, which makes the ore explode'],
