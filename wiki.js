@@ -31,7 +31,7 @@
   const FATHER_TIME_NAMES = FATHER_TIME_ITEMS.flatMap(([, names]) => names);
 
   const WIKI_PAGES = [
-    { key: 'index',        title: 'Index',        accent: '#c9541f', accentHover: '#ffb066', keywords: 'all items list database',
+    { key: 'index',        title: 'Index',        accent: '#c9541f', accentHover: '#ffb066', keywords: 'all items list database index tiers noob rookie novice advanced expert walk speed box luck double rebirth item in-game completion',
       image: 'icons/wiki/index-bg.webp' },
     { key: 'p2w',          title: 'P2W',          accent: '#2f8fd6', accentHover: '#8fd6ff', keywords: 'pay to win robux gamepasses packs',
       image: 'icons/wiki/p2w-bg.webp' },
@@ -578,12 +578,13 @@
     const passes = [['No gamepasses', false, false], ['MVP', true, false], ['2x Crystals', false, true], ['MVP + 2x Crystals', true, true]];
     const cell = (inner) => `<td><span class="crate-cost">${icon}${inner}</span></td>`;
     const whole = (n) => n.toLocaleString('en-US');
-    const tiers = [{ name: 'No Index tier', base: data.rebirthBase }, ...data.indexTiers];
+    const tiers = data.indexTiers;
+    const topTier = tiers[tiers.length - 1];
     body.innerHTML = `
       <p>Crystals are used to buy Premium items and crates, to craft items, and to reroll your rebirth items.</p>
       <h3 class="wiki-section-heading">How to get crystals</h3>
       <ul class="crate-list">
-        <li><strong>Rebirthing:</strong> every rebirth gives <strong>${data.rebirthBase} crystals</strong> before gamepasses.${data.indexTiers.length ? ' A higher Index tier raises this.' : ' Your Index tier raises this. The amounts for each tier are not on the wiki yet.'}</li>
+        <li><strong>Rebirthing:</strong> every rebirth gives <strong>${tiers[0].base} to ${topTier.base} crystals</strong> before gamepasses, depending on your <a href="#/index">Index tier</a>.</li>
         <li><strong>Crates:</strong> some crates give crystals. See the table below.</li>
         <li><strong>Robux:</strong> crystal packs are listed on the <a href="#/p2w">P2W page</a>.</li>
       </ul>
@@ -594,7 +595,7 @@
           <thead><tr><th></th>${passes.map(([n]) => `<th>${n}</th>`).join('')}</tr></thead>
           <tbody>
             <tr><td><strong>Boost</strong></td>${passes.map(([, m, d]) => `<td><strong>${crystalMulti(m, d)}x</strong></td>`).join('')}</tr>
-            <tr><td><strong>Each rebirth</strong></td>${passes.map(([, m, d]) => cell(whole(data.rebirthBase * crystalMulti(m, d)))).join('')}</tr>
+            ${tiers.map((t) => `<tr><td><strong>Each rebirth</strong> (${escapeHtml(t.name)})</td>${passes.map(([, m, d]) => cell(whole(t.base * crystalMulti(m, d)))).join('')}</tr>`).join('')}
             ${data.crates.map((c) => `<tr><td><strong>${escapeHtml(c.name)}</strong></td>${passes.map(([, m, d]) => cell(c.range.map((n) => Math.ceil(n * crystalMulti(m, d))).join(' to '))).join('')}</tr>`).join('')}
           </tbody>
         </table>
@@ -613,7 +614,6 @@
           <option value="own">Type my own base</option>
         </select>
         <input id="cr-base" class="rb-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your base crystals per rebirth" hidden />
-        ${data.indexTiers.length ? '' : '<span class="muted">The Index tiers will be listed here once they are known.</span>'}
       </div>
       <div class="rb-calc">
         <span class="rb-label">Gamepasses you own</span>
@@ -1141,7 +1141,15 @@
   }
 
   // ---- Index page ----
-  const INDEX_DEFAULTS = { q: '', type: '', tier: '', buy: '', legacy: '', sort: 'game' };
+  // ingame: true = only the items the game's own Index counts, laid out like it (off by default).
+  const INDEX_DEFAULTS = { q: '', type: '', tier: '', buy: '', legacy: '', sort: 'game', ingame: false };
+  // The game's Index counts every Shop, Rebirth and Craftable dropper, upgrader and furnace, plus
+  // these Secret and Premium items (from the owner, v2.1.7: 113 items in total).
+  const INGAME_INDEX_TIERS = ['Shop', 'Rebirth', 'Craftable'];
+  const INGAME_INDEX_EXTRA = new Set(['Tolenium Dropper', 'X-Bow', 'Brimstone Dropper', 'Castle Fortress', 'Blaze Bringer',
+    'Gunium Dropper', 'Bling Dropper', 'Bling Upgrader', 'Ore Flamethrower', 'Oil Well', 'Paint Spill']);
+  const inGameIndex = (it) => INGAME_INDEX_EXTRA.has(it.name) ||
+    (INGAME_INDEX_TIERS.includes(it.rarity) && ['Dropper', 'Upgrader', 'Furnace'].includes(it.type));
   const indexState = Object.assign({}, INDEX_DEFAULTS, loadSaved('index-filters', {}));
   let indexScrollY = 0;   // where the Index was scrolled to before opening an item
 
@@ -1149,6 +1157,20 @@
     body.innerHTML = `
       <p>Every Dropper, Upgrader, Furnace, Conveyor and Decoration in the game, one card per item, in the order the game lists them.
          Hover a card for a quick look, or click it to open its page.</p>
+      <details class="idx-tiers" open>
+        <summary>Index tiers and rewards</summary>
+        <p>The game has its own Index. Collect more of its items to reach a higher tier with better boosts.<span class="idx-total"></span></p>
+        <div class="item-table-wrap">
+          <table class="item-table">
+            <thead><tr><th>Tier</th><th>Items needed</th><th>Walk speed</th><th>Box luck</th><th>Crystals per rebirth</th><th>Double rebirth item chance</th></tr></thead>
+            <tbody>${window.CRYSTALS.indexTiers.map((t) => `
+              <tr><td><strong>${escapeHtml(t.name)}</strong></td><td>${t.items}</td><td>${t.speed}</td><td>${t.luck}%</td>
+                <td><span class="crate-cost">${currencyIcon('crystals')}${t.base}</span></td><td>${t.double}%</td></tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+        <p class="muted">What counts: every Shop, Rebirth and Craftable dropper, upgrader and furnace, plus 5 Secret and 6 Premium items. Turn on <strong>In-game Index</strong> below to see them all.</p>
+      </details>
       <div class="idx-toolbar">
         <input type="search" class="idx-search" placeholder="Search items..." aria-label="Search items" value="${escapeHtml(indexState.q)}" />
         <select class="idx-type" aria-label="Type">
@@ -1176,6 +1198,7 @@
           <option value="az"${indexState.sort === 'az' ? ' selected' : ''}>A-Z</option>
           <option value="za"${indexState.sort === 'za' ? ' selected' : ''}>Z-A</option>
         </select>
+        <label class="cr-check idx-ingame"><input type="checkbox"${indexState.ingame ? ' checked' : ''} /> In-game Index</label>
         <button type="button" class="idx-reset">Reset</button>
         <span class="idx-count"></span>
       </div>
@@ -1183,6 +1206,7 @@
 
     const grid = body.querySelector('.idx-grid');
     const count = body.querySelector('.idx-count');
+    const ingame = body.querySelector('.idx-ingame input');
     const controls = {
       q: body.querySelector('.idx-search'), type: body.querySelector('.idx-type'),
       tier: body.querySelector('.idx-tier'), buy: body.querySelector('.idx-buy'), legacy: body.querySelector('.idx-legacy'), sort: body.querySelector('.idx-sort'),
@@ -1210,7 +1234,8 @@
 
     function drawGrid() {
       const q = indexState.q.trim().toLowerCase();
-      let list = ITEMS.filter((it) =>
+      const all = indexState.ingame ? ITEMS.filter(inGameIndex) : ITEMS;
+      let list = all.filter((it) =>
         (!indexState.type || it.type === indexState.type) &&
         (!indexState.tier || it.rarity === indexState.tier) &&
         (!indexState.buy || (indexState.buy === 'yes') === !!it.buyable) &&
@@ -1218,7 +1243,22 @@
         (!q || `${it.name} ${it.type} ${it.rarity}`.toLowerCase().includes(q)));
       if (indexState.sort === 'az') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
       if (indexState.sort === 'za') list = [...list].sort((a, b) => b.name.localeCompare(a.name));
-      count.textContent = `${list.length} of ${ITEMS.length} items`;
+      count.textContent = `${list.length} of ${all.length} items`;
+      grid.classList.toggle('is-ingame', indexState.ingame);
+      if (indexState.ingame && list.length) {
+        // Like the game: a dark panel per tier, with picture-only tiles. Secret and Premium items
+        // follow the order of INGAME_INDEX_EXTRA.
+        const extra = [...INGAME_INDEX_EXTRA];
+        if (indexState.sort === 'game') list.sort((a, b) => extra.indexOf(a.name) - extra.indexOf(b.name));
+        grid.innerHTML = TIERS.map((t) => [t, list.filter((it) => it.rarity === t)]).filter(([, items]) => items.length).map(([t, items]) => `
+          <section class="idx-panel" style="${tierStyle(t)}">
+            <h3>${escapeHtml(t)}<span>${items.length} item${items.length === 1 ? '' : 's'}</span></h3>
+            <div class="idx-tiles">${items.map((it) => `
+              <a class="idx-tile" href="#/item/${it.slug}" data-slug="${it.slug}" aria-label="${escapeHtml(it.name)}"><img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="84" height="84" /></a>`).join('')}
+            </div>
+          </section>`).join('');
+        return;
+      }
       grid.innerHTML = list.length
         ? list.map(itemCard).join('')
         : '<p class="muted">No items match these filters.</p>';
@@ -1232,10 +1272,15 @@
         drawGrid();
       });
     }
+    ingame.addEventListener('change', () => {
+      indexState.ingame = ingame.checked;
+      saveValue('index-filters', indexState);
+      drawGrid();
+    });
     body.querySelector('.idx-reset').addEventListener('click', () => {
       Object.assign(indexState, INDEX_DEFAULTS);
       saveValue('index-filters', indexState);
-      controls.q.value = ''; controls.type.value = ''; controls.buy.value = ''; controls.legacy.value = ''; controls.sort.value = 'game';
+      controls.q.value = ''; controls.type.value = ''; controls.buy.value = ''; controls.legacy.value = ''; controls.sort.value = 'game'; ingame.checked = false;
       fillTiers();
       drawGrid();
     });
@@ -1244,6 +1289,7 @@
     loadItems().then(() => {
       fillTiers();
       drawGrid();
+      body.querySelector('.idx-total').innerHTML = ` There are <strong>${ITEMS.filter(inGameIndex).length} items</strong> in it right now.`;
       if (indexScrollY) { window.scrollTo(0, indexScrollY); indexScrollY = 0; }
     }).catch(() => {
       grid.innerHTML = '<p class="muted">The item list could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';

@@ -16,7 +16,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 - `wiki.js`:
   - `WIKI_PAGES` at the top defines every Navigate button and its page: `key`, `title`, `accent`/`accentHover` colours, an optional `image` (tile background), `keywords` (for search) and an optional `body` (page HTML; empty means "coming soon").
   - `FATHER_TIME_ITEMS` is the list shown on the Father Time page.
-  - The Index page (`#/index`) and item pages (`#/item/<slug>`) are built from `data/items.json`. `HIDDEN_TIERS` lists tiers to leave out (none right now); `TIER_COLORS` sets each tier's colour.
+  - The Index page (`#/index`) and item pages (`#/item/<slug>`) are built from `data/items.json`. `HIDDEN_TIERS` lists tiers to leave out (none right now); `TIER_COLORS` sets each tier's colour. The "In-game Index" switch shows only what the game's Index counts (`inGameIndex`, `INGAME_INDEX_EXTRA`).
   - Routing is `#/<key>`. Moving between pages replaces the history entry, so Back always returns home. The "← Back" button: anything opened from the search bar goes back to Navigate; an item opened from a page (Index, Father Time, ...) goes back to that page.
   - The Crafting page (`#/crafting`) is built from each Craftable item's `recipe` in `data/items.json`.
   - The MPA page (`#/mpa`) works out MPU, MPA and MPS from each upgrader's `size` (width x length), `multi` or `multiCases`, and `conveyorSpeed`. One tile is 3 studs. Furnaces have their own table there, with MPA only. Droppers have one too: Cash / Sec (`oreValue` x ore per drop / `dropSpeed`, ore per drop read from extraInfo "Drop Rate") and the same per tile.
@@ -26,7 +26,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 - `data/search-terms.js`: key terms for the search box (game words, and effects once they're in the game). Each gets a page at `#/term/<name>` listing the items that mention it. The comment at the top explains the format.
 - `data/p2w.js`: the P2W page's list of Robux purchases (price, obtainable, what each gives). The comment at the top explains the format.
 - `data/presents.js`: the Winter Event page's (`#/presents`) advent calendar (quest, dates and item for each day) and the list of winter item hunt items. The comment at the top explains the format.
-- `data/crystals.js`: the Crystals page's (`#/crystals`) numbers: crystals per rebirth, Index tiers (empty until known) and crystals per crate without gamepasses. The comment at the top explains the format.
+- `data/crystals.js`: the Crystals page's (`#/crystals`) numbers: crystals per rebirth, Index tiers (also shown on the Index page) and crystals per crate without gamepasses. The comment at the top explains the format.
 - `data/colossal-guide.js`: the Colossal Stone Dropper tutorial on that item's page (stages, items to buy, ore value reached, best furnace). The page picks how many stages to show from the visitor's Life and rebirth cost. The "Tick the ones you own" boxes (`toggles`) change which stages are shown (`when`). The comment at the top explains the format.
 - `icons/wiki/`: the site background (`background.webp`) and Navigate tile pictures.
 - `icons/items/`: 320x320 item icons with a see-through background (styles.css puts the tier colour behind them), cut from the full-size ones in the owner's Documents Icons folder, named `<slug>.png` to match `data/items.json`.

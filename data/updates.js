@@ -213,6 +213,9 @@ window.WIKI_UPDATES = [
       'Rebirth page: rerolling a slot is now 9 Robux, and the cooldown is 15 seconds',
       'Winter Event page: Day 6 and Day 7 now show their longer dates',
       'Colossal Stone Dropper tutorial: took out Space Monolith, because it no longer works on teleported ore',
+      'Index page: added the Index tiers, how many items each one needs and what it gives',
+      'Index page: new "In-game Index" switch that shows only the 113 items the game\'s Index counts, laid out like it. It is off until you turn it on',
+      'Crystals page: the calculator now has every Index tier',
     ],
   },
   {
