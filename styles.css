@@ -368,8 +368,11 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 .fx-col { --fx: var(--line); padding: 12px 14px; border: 1px solid var(--line); border-top: 3px solid var(--fx); border-radius: 10px; background: rgba(8,14,18,.5); }
 .fx-col.is-gives { --fx: #4cc27a; }
 .fx-col.is-wants { --fx: var(--accent); }
-.fx-col.is-careful { --fx: #e0574f; grid-column: 1 / -1; }
-.fx-col.is-any { --fx: #6fb7ff; grid-column: 1 / -1; }
+.fx-col.is-avoid { --fx: #e0574f; }
+.fx-col.is-removes { --fx: #6fb7ff; }
+.fx-col.is-immune { --fx: #b08cff; }
+.fx-col:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.fx-col.is-any { --fx: #6fb7ff; }
 .fx-col h4 { margin: 0 0 10px; font-size: .95rem; }
 .fx-col ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
 .fx-col li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.35; }

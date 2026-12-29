@@ -4,7 +4,10 @@
 // effects: one block per effect, in page order. Each list holds ['Exact item name', 'short note'].
 //   gives:   items that put the effect on an ore
 //   wants:   items that do something better (or different) when the ore has the effect
-//   careful: items that go wrong with the effect, take it off, or make ore immune to it
+//   avoid:   items that go wrong with the effect ("Don't use with"). Fire and Frost make ore explode,
+//            so items that give one are listed here under the other
+//   removes: items that take the effect off
+//   immune:  droppers whose ore can't be destroyed by the effect
 // any: items that work with every effect, shown in their own block at the end.
 //
 // When a new item gives or uses an effect, add it here too.
@@ -29,11 +32,23 @@ window.EFFECTS_PAGE = {
         ['Krakatoa', '50x with Fire (25x without)'],
         ['Periastron\'s Throne', '35x with Fire'],
       ],
-      careful: [
+      avoid: [
         ['Oil Well', 'Ore with Fire explodes'],
-        ['Ore Wash', 'Washes Fire off'],
+        ['Globe Dropper', 'Its ore starts with Frost, so adding Fire makes it explode'],
+        ['Aerosol Dropper', 'Its ore starts with Frost, so adding Fire makes it explode'],
+        ['Snow Cap', 'Gives Frost: Fire and Frost together make the ore explode'],
+        ['Plasma Turbine', 'Gives Frost: Fire and Frost together make the ore explode'],
+        ['Enchanted Glade', 'Its random effect can be Frost, which makes the ore explode'],
+      ],
+      removes: [
+        ['Ore Wash', 'Washes Fire off, but not black Fire'],
+        ['Ore Sapper', 'Takes every effect off, and upgrades the ore for each one'],
+      ],
+      immune: [
         ['Firecrystal Dropper', 'Its ore is immune to Fire, but not to black Fire'],
         ['Plasmacrystal Dropper', 'Its ore is immune to Fire, but not to black Fire'],
+        ['Brimstone Dropper', 'Its ore is immune to Fire, but not to black Fire'],
+        ['Necrocrystal Dropper', 'Its ore is immune to Fire, but not to black Fire'],
       ] },
     { effect: 'Frost',
       gives: [
@@ -47,6 +62,18 @@ window.EFFECTS_PAGE = {
         ['Ice Fishing Lake', '150x with Frost (20x without)'],
         ['Winterheart', '100x with Frost (65x without)'],
         ['Periastron\'s Throne', '10x with Frost'],
+      ],
+      avoid: [
+        ['Brimstone Dropper', 'Its ore starts with Fire, so adding Frost makes it explode'],
+        ['Necrocrystal Dropper', 'Its ore starts with Fire, so adding Frost makes it explode'],
+        ['Ore Flamethrower', 'Gives Fire: Fire and Frost together make the ore explode'],
+        ['Ore Slump', 'Gives Fire if it isn\'t the ore\'s first upgrade, which makes the ore explode'],
+        ['Dragon\'s Breath', 'Gives Fire: Fire and Frost together make the ore explode'],
+        ['Necrotite Breath', 'Gives black Fire, which counts as Fire, so the ore explodes'],
+        ['Enchanted Glade', 'Its random effect can be Fire, which makes the ore explode'],
+      ],
+      removes: [
+        ['Ore Sapper', 'Takes every effect off, and upgrades the ore for each one'],
       ] },
     { effect: 'Corroded',
       gives: [
@@ -61,10 +88,17 @@ window.EFFECTS_PAGE = {
         ['Venomous Fang', '2.5x with Corroded (1.5x without)'],
         ['Viper\'s Pit', '6x when Corroded has less than 1 second left (3x otherwise). The bonus takes Corroded off'],
       ],
-      careful: [
+      avoid: [
         ['Acid Plant', 'Can\'t upgrade ore that already has Corroded'],
         ['Periastron\'s Throne', 'Only 5x with Corroded, its lowest'],
+      ],
+      removes: [
         ['Ore Wash', 'Washes Corroded off'],
+        ['Viper\'s Pit', 'Takes Corroded off when it gives its 6x bonus'],
+        ['Ore Sapper', 'Takes every effect off, and upgrades the ore for each one'],
+      ],
+      immune: [
+        ['Meltdown Dropper', 'Its ore can\'t be destroyed by Corroded'],
       ] },
     { effect: 'Nuclear',
       gives: [
@@ -76,8 +110,12 @@ window.EFFECTS_PAGE = {
       wants: [
         ['Periastron\'s Throne', '40x with Nuclear'],
       ],
-      careful: [
+      removes: [
         ['Ore Wash', 'Washes Nuclear off'],
+        ['Ore Sapper', 'Takes every effect off, and upgrades the ore for each one'],
+      ],
+      immune: [
+        ['Meltdown Dropper', 'Its ore can\'t be destroyed by Nuclear'],
       ] },
     { effect: 'Golden',
       gives: [
@@ -90,6 +128,9 @@ window.EFFECTS_PAGE = {
       wants: [
         ['Golden Blessing', '10x with Golden, or 25x with Golden and Sparkles (5x without)'],
         ['Periastron\'s Throne', '50x with Golden'],
+      ],
+      removes: [
+        ['Ore Sapper', 'Takes every effect off, and upgrades the ore for each one'],
       ] },
     { effect: 'Sparkles',
       gives: [
@@ -103,6 +144,9 @@ window.EFFECTS_PAGE = {
         ['Golden Blessing', '25x, but only with both Golden and Sparkles'],
         ['Nature\'s Touch', '14x with Sparkles (7x without)'],
         ['Periastron\'s Throne', '65x with Sparkles, its best'],
+      ],
+      removes: [
+        ['Ore Sapper', 'Takes every effect off, and upgrades the ore for each one'],
       ] },
     { effect: 'Rainbow',
       gives: [
@@ -113,6 +157,9 @@ window.EFFECTS_PAGE = {
       ],
       wants: [
         ['Periastron\'s Throne', '45x with Rainbow'],
+      ],
+      removes: [
+        ['Ore Sapper', 'Takes every effect off, and upgrades the ore for each one'],
       ] },
     { effect: 'Derpy',
       gives: [
@@ -121,6 +168,9 @@ window.EFFECTS_PAGE = {
       ],
       wants: [
         ['Periastron\'s Throne', '10x with Derpy'],
+      ],
+      removes: [
+        ['Ore Sapper', 'Takes every effect off, and upgrades the ore for each one'],
       ] },
   ],
   any: [

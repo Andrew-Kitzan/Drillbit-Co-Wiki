@@ -736,7 +736,9 @@
             <div class="fx-cols">
               ${list(`Gives ${escapeHtml(e.effect)}`, 'is-gives', e.gives)}
               ${list(`Wants ${escapeHtml(e.effect)}`, 'is-wants', e.wants)}
-              ${e.careful && e.careful.length ? list('Removes it, blocks it or goes wrong with it', 'is-careful', e.careful) : ''}
+              ${e.avoid ? list(`Don't use with ${escapeHtml(e.effect)}`, 'is-avoid', e.avoid) : ''}
+              ${e.removes ? list(`Removes ${escapeHtml(e.effect)}`, 'is-removes', e.removes) : ''}
+              ${e.immune ? list(`Immune to ${escapeHtml(e.effect)}`, 'is-immune', e.immune) : ''}
             </div>
           </section>`;
         }).join('')}
