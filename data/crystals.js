@@ -14,6 +14,7 @@ window.CRYSTALS = {
     { name: 'Novice', items: 40, base: 130, speed: 23, luck: 2, double: 1 },
     { name: 'Advanced', items: 60, base: 140, speed: 23, luck: 3, double: 2 },
     { name: 'Expert', items: 85, base: 150, speed: 23, luck: 4, double: 3 },
+    { name: 'Pro', items: 113, base: 160, speed: 25, luck: 5, double: 4 },
   ],
   crates: [
     { name: 'Normal Crate', range: [1, 2] },

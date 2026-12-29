@@ -31,7 +31,7 @@
   const FATHER_TIME_NAMES = FATHER_TIME_ITEMS.flatMap(([, names]) => names);
 
   const WIKI_PAGES = [
-    { key: 'index',        title: 'Index',        accent: '#c9541f', accentHover: '#ffb066', keywords: 'all items list database index tiers noob rookie novice advanced expert walk speed box luck double rebirth item in-game completion',
+    { key: 'index',        title: 'Index',        accent: '#c9541f', accentHover: '#ffb066', keywords: 'all items list database index tiers noob rookie novice advanced expert pro walk speed box luck double rebirth item in-game completion',
       image: 'icons/wiki/index-bg.webp' },
     { key: 'p2w',          title: 'P2W',          accent: '#2f8fd6', accentHover: '#8fd6ff', keywords: 'pay to win robux gamepasses packs',
       image: 'icons/wiki/p2w-bg.webp' },
