@@ -1,4 +1,4 @@
-// The Effects page (#/effects). It has no Navigate button: it is only reached through the search bar.
+// The Effects page (#/effects).
 // What each effect does comes from its description in data/search-terms.js.
 //
 // effects: one block per effect, in page order. Each list holds ['Exact item name', 'short note'].

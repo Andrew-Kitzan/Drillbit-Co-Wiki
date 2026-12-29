@@ -216,7 +216,7 @@ window.WIKI_UPDATES = [
       'Index page: added the Index tiers, how many items each one needs and what it gives',
       'Index page: new "In-game Index" switch that shows only the 113 items the game\'s Index counts, laid out like it. It is off until you turn it on',
       'Crystals page: the calculator now has every Index tier',
-      'New Effects page: which items give each effect and which ones want it. Search "effects" to open it',
+      'New Effects button and page: which items give each effect, want it, remove it or shouldn\'t be used with it',
     ],
   },
   {

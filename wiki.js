@@ -11,7 +11,6 @@
   //   imageSize, imagePosition - zoom in on part of the picture (CSS background-size / background-position)
   //   keywords  - extra words the search box should match
   //   searchOnly - true: no Navigate button, but the page still works and shows up in search
-  //   noRandom   - true: the Random Page button never picks it
   //   body      - page HTML (leave empty for a "coming soon" placeholder)
   // These categories are placeholders: rename, add or remove freely.
   // ---------------------------------------------------------------------
@@ -46,8 +45,6 @@
       image: 'icons/wiki/decorations-bg.png', searchOnly: true },
     { key: 'conveyor',     title: 'Conveyor',     accent: '#b83fa0', accentHover: '#ff8fe0', keywords: 'conveyors belts skins',
       image: 'icons/wiki/conveyor-bg.png', searchOnly: true },
-    { key: 'effects',      title: 'Effects',      accent: '#d65a2f', accentHover: '#ffb08f',
-      keywords: 'effect ore effects status fire frost corroded nuclear golden sparkles rainbow derpy', searchOnly: true, noRandom: true },
     { key: 'abbreviations', title: 'Abbreviations', accent: '#3f9e8a', accentHover: '#8ff0d6',
       keywords: 'abbreviation abbreviations numbers suffix suffixes notation k m b t qd qn sx sp oc de derp',
       image: 'icons/wiki/abbreviations-bg.svg', imageFit: 'label-bottom' },
@@ -68,6 +65,9 @@
     { key: 'mpa',          title: 'MPA',          accent: '#8a5cd6', accentHover: '#d3b5ff', keywords: 'dropper droppers cash per second cps mpu mps multi per unit area second compounding upgrader upgraders furnace furnaces base building efficiency best',
       image: 'icons/wiki/mpa-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%' },
     { key: 'plot-sizes',   title: 'Plot Sizes',   accent: '#5a9e3f', accentHover: '#b6f08f', keywords: 'plot size upgrade upgrades level levels base land space tiles bigger expand cost', image: 'icons/wiki/plot-sizes-bg.jpg', imageFit: 'label-bottom', imagePosition: 'center 88%' },
+    { key: 'effects',      title: 'Effects',      accent: '#d65a2f', accentHover: '#ffb08f',
+      keywords: 'effect ore effects status fire frost corroded nuclear golden sparkles rainbow derpy',
+      image: 'icons/wiki/effects-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 45%' },
     { key: 'presents',     title: 'Winter Event', accent: '#c93a3a', accentHover: '#8ff0a4', keywords: 'presents present gift gifts advent calendar daily quest quests christmas winter event item hunt map spawn',
       image: 'icons/wiki/winter-event-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%' },
   ];
@@ -710,7 +710,7 @@
     });
   }
 
-  // ---- Effects page (data/effects.js): search bar only ----
+  // ---- Effects page (data/effects.js) ----
   function renderEffectsPage(body) {
     const data = window.EFFECTS_PAGE || { effects: [], any: [] };
     body.innerHTML = '<p class="muted">Loading items...</p>';
@@ -1895,7 +1895,7 @@
   $('#wiki-random').addEventListener('click', async () => {
     try { await loadItems(); } catch (e) { /* items can't load: pick from the rest */ }
     const keys = [
-      ...WIKI_PAGES.filter((p) => !p.noRandom).map((p) => p.key),
+      ...WIKI_PAGES.map((p) => p.key),
       ...ITEMS.map((it) => `item/${it.slug}`),
       ...TERMS.map((t) => `term/${t.slug}`),
     ].filter((k) => k !== currentKey());
