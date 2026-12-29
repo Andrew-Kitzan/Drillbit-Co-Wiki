@@ -4,7 +4,7 @@
 //   quest: the daily quest word for word from the game, or null while it isn't known yet
 //   skip:  Robux price to skip that day's quest or buy its present later (leave out while it isn't known yet)
 //   how:   how to get it, for presents without a daily quest
-//   from, until: the day the quest starts and the day it ends (48 hours later)
+//   from, until: the day the quest starts and the day it ends (48 hours later; Days 6 and 7 were extended to the end of the year in v2.1.7)
 //   item:  the present's name in data/items.json, once it's in there (gives it its picture and link)
 //   image: picture to show while the present's name isn't known yet (not needed once item is set)
 //   guide: optional "how to do it" section on the present's own item page (not on the Winter Event page): steps (numbered) and notes.
@@ -31,8 +31,8 @@ window.PRESENTS = [
         'No [[Meltdown Dropper]]? An [[Acid Plant]] gives Corroded and a [[Nuclear Upgrader]] gives Nuclear (only on ore under $1T). Those destroy the ore after 3 to 4 seconds, so put them at the end, next to the Flamethrower.',
       ],
     } },
-  { name: 'Day 6', day: 6, quest: 'Rebirth with over $1de.', skip: 799, from: 'Dec 23', until: 'Dec 25', item: 'Gift of Money Bags' },
-  { name: 'Day 7', day: 7, quest: 'Rebirth 50 times.', skip: 1699, from: 'Dec 24', until: 'Dec 26', item: 'Gift of Epic Grind' },
+  { name: 'Day 6', day: 6, quest: 'Rebirth with over $1de.', skip: 799, from: 'Dec 23', until: 'Dec 31', item: 'Gift of Money Bags' },
+  { name: 'Day 7', day: 7, quest: 'Rebirth 50 times.', skip: 1699, from: 'Dec 24', until: 'Dec 31', item: 'Gift of Epic Grind' },
   { name: 'Limited Present', how: 'A rare drop from crates. It also comes with the Gift of Limited Items pack.', page: 'p2w', item: 'Gift of Limited Items' },
 ];
 

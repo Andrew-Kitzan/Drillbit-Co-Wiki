@@ -346,8 +346,8 @@
 
   function renderRebirthPage(body) {
     body.innerHTML = `
-      <p>Rebirthing resets your progress and moves you to the next Life. Rebirthing costs more cash as you go (the price stops going up at Life 1001), and reaching higher Lives unlocks more Rebirth items. There is a 30-second cooldown between rebirths.</p>
-      <p><strong>Rerolls:</strong> don't like what you rolled? You can reroll one slot for <strong>750 crystals</strong> or <strong>29 Robux</strong>.</p>
+      <p>Rebirthing resets your progress and moves you to the next Life. Rebirthing costs more cash as you go (the price stops going up at Life 1001), and reaching higher Lives unlocks more Rebirth items. There is a 15-second cooldown between rebirths.</p>
+      <p><strong>Rerolls:</strong> don't like what you rolled? You can reroll one slot for <strong>750 crystals</strong> or <strong>9 Robux</strong>.</p>
       <h3 class="wiki-section-heading">Rebirth Cost Calculator</h3>
       <div class="rb-calc">
         <label class="rb-label" for="rb-life">Your current Life</label>
@@ -916,7 +916,7 @@
         <button type="button" data-jump="droppers">Droppers</button>
       </div>
       <h3 class="wiki-section-heading" data-section="upgraders">Upgraders</h3>
-      <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. If the multi changes with each use (Incremental Upgrader and Mystical Falls), the "placed" rows count that many in a row, with their total multi, length, area and time. The "looped" rows send the ore through the same one again, so they only use the space of one. The conveyors you need to loop the ore back are not counted. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA.</p>
+      <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. If the multi changes with each use (Incremental Upgrader), the "placed" rows count that many in a row, with their total multi, length, area and time. The "looped" rows send the ore through the same one again, so they only use the space of one. The conveyors you need to loop the ore back are not counted. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA.</p>
       <div class="mpa-list" data-table="upgraders"><p class="muted">Loading upgraders...</p></div>
       <h3 class="wiki-section-heading" data-section="furnaces">Furnaces</h3>
       <p class="muted">Furnaces only have an MPA, because ore doesn't travel through them. Furnaces with more than one multi get a row for each. An ore only goes into one furnace, so if you have the space, the biggest multi still earns the most. MPA helps when space is tight.</p>
@@ -988,7 +988,7 @@
       <h3 class="wiki-section-heading">Presents</h3>
       <p>For one week, the winter update has an <strong>advent calendar</strong>. Finish each day's quest to get that day's present.</p>
       <ul class="crate-list">
-        <li>Each quest is available for <strong>48 hours</strong>.</li>
+        <li>Each quest is available for <strong>48 hours</strong>, except Day 6 and Day 7, which stay open until presents open on January 1st.</li>
         <li>You can also <strong>pay Robux to skip a quest</strong>, or to <strong>buy its present later</strong> if you missed it.</li>
         <li>Presents can't be opened yet. On <strong>January 1st, 2027</strong> they open into items you can use.</li>
       </ul>
@@ -1492,7 +1492,7 @@
         if (usesOf(it).length) return `${usesOf(it).map((c) => `${c.multi}x`).join(', then ')} (${total})`;
         return `${baseOf(it)}x${it.maxUpgrades > 1 ? `, up to ${it.maxUpgrades} times (${total})` : ''}`;
       };
-      const boosts = own.filter((it) => it.type === 'Upgrader' && it.maxUpgrades && totalOf(it) >= 4)
+      const boosts = own.filter((it) => it.type === 'Upgrader' && it.maxUpgrades && !it.noTeleported && totalOf(it) >= 4)
         .sort((a, b) => totalOf(b) - totalOf(a));
       const furnaces = own.filter((it) => it.type === 'Furnace' && it.multi >= 7).sort((a, b) => b.multi - a.multi);
       const row = (it, boost) => {

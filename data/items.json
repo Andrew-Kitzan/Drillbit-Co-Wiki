@@ -18,7 +18,8 @@
       "effects": "Optional. Effects the item gives that its description doesn't name, e.g. [\"Derpy\"]. Shown on its page.",
       "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200c\" }. Left out when the item cannot be bought or is free.",
       "recipe": "Only Craftable items. { \"crystals\": crafting cost in crystals (null = not known yet), \"needs\": [{ \"item\": exact item name, \"count\": number }] }. Shown on the Crafting page and the item's page.",
-      "tips": "Optional. An advice section on the item's page: { \"title\": heading, \"lead\": short answer in bold, \"text\": [paragraphs], \"table\": { \"head\": [column names], \"rows\": [[cells]], \"best\": number of the row to highlight, counting from 0 } }. \"note\" is small grey text under it. \"table\" and \"note\" are optional."
+      "tips": "Optional. An advice section on the item's page: { \"title\": heading, \"lead\": short answer in bold, \"text\": [paragraphs], \"table\": { \"head\": [column names], \"rows\": [[cells]], \"best\": number of the row to highlight, counting from 0 } }. \"note\" is small grey text under it. \"table\" and \"note\" are optional.",
+      "noTeleported": "Optional. true for an upgrader that does nothing to ore that has been teleported. Left out of the Colossal Stone Dropper tutorial's boosts, because that ore is looped with teleporters."
     },
     "typeFields": {
       "Dropper": {
@@ -2488,7 +2489,7 @@
       "maxUpgrades": 1,
       "minOreValue": null,
       "maxOreValue": null,
-      "conveyorSpeed": 12,
+      "conveyorSpeed": 36,
       "extraInfo": {
         "Created by": "@C0nitex"
       },
@@ -2510,21 +2511,21 @@
       "type": "Upgrader",
       "rarity": "Craftable",
       "size": "6x5",
-      "description": "Multiplies ore value by 3x up to 3 times and applies a random Effect. Will not apply Frost to burning ore or Fire to frozen ore.",
+      "description": null,
       "icon": "icons/items/enchanted-falls.png",
-      "multi": 3,
+      "multi": 4,
       "additive": null,
-      "maxUpgrades": 3,
+      "maxUpgrades": 1,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Created by": "@taptap71"
+        "Created by": "@taptap71",
+        "What it does": "Multiplies ore value by 4x, once per ore, and always gives the Sparkles effect."
       },
       "buyable": false,
       "legacy": false,
       "obtain": "Made at the Crafting station on your plot.",
-      "allEffects": true,
       "recipe": {
         "crystals": 6900,
         "needs": [
@@ -3002,35 +3003,22 @@
       "type": "Upgrader",
       "rarity": "Rebirth",
       "size": "6x4",
-      "description": "This upgrader multiplies an ore's value by 1.1x, then 1.25x, then 8x after each use. Has a 15% chance to apply the Sparkles effect after the third upgrade.",
+      "description": null,
       "icon": "icons/items/mystical-falls.png",
-      "multi": null,
+      "multi": 2.5,
       "additive": null,
-      "maxUpgrades": 3,
+      "maxUpgrades": 1,
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@taptap71",
-        "Rebirth Life": "40+"
+        "Rebirth Life": "40+",
+        "What it does": "Multiplies ore value by 2.5x, once per ore. Has a 15% chance to give the Sparkles effect."
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 40 onward.",
-      "multiCases": [
-        {
-          "multi": 1.1,
-          "use": 1
-        },
-        {
-          "multi": 1.25,
-          "use": 2
-        },
-        {
-          "multi": 8,
-          "use": 3
-        }
-      ]
+      "obtain": "Rebirthing, from Life 40 onward."
     },
     {
       "name": "Fossil Enhancer",
@@ -3118,7 +3106,7 @@
       "type": "Upgrader",
       "rarity": "Rebirth",
       "size": "6x4",
-      "description": "Multiplies ore value by 4x. Has a 20% chance each to apply Corroded, Nuclear, Fire, Sparkles, or no effect.",
+      "description": null,
       "icon": "icons/items/alien-invasion.png",
       "multi": 4,
       "additive": null,
@@ -3128,11 +3116,21 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Rebirth Life": "100+",
-        "Created by": "@auxiliary_cord"
+        "Created by": "@auxiliary_cord",
+        "What it does": "Multiplies ore value by 4x. Has a 20% chance to abduct an ore, which processes it at 40x its current value. The next ore after an abduction gets a 16x upgrade instead, and the Sparkles effect."
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Rebirthing, from Life 100 onward."
+      "obtain": "Rebirthing, from Life 100 onward.",
+      "multiCases": [
+        {
+          "multi": 4
+        },
+        {
+          "multi": 16,
+          "when": "Next ore after an abducted one"
+        }
+      ]
     },
     {
       "name": "Dragon's Breath",
@@ -3188,7 +3186,7 @@
       "type": "Upgrader",
       "rarity": "Rebirth",
       "size": "6x5",
-      "description": "Multiplies ore value by 8x and applies a random effect, including negative effects.",
+      "description": null,
       "icon": "icons/items/space-monolith.png",
       "multi": 8,
       "additive": null,
@@ -3198,12 +3196,13 @@
       "conveyorSpeed": 36,
       "extraInfo": {
         "Created by": "@C0nitex",
-        "Rebirth Life": "400+"
+        "Rebirth Life": "400+",
+        "What it does": "Multiplies ore value by 8x. Does not upgrade ore that has been teleported."
       },
       "buyable": false,
       "legacy": false,
       "obtain": "Rebirthing, from Life 400 onward.",
-      "allEffects": true
+      "noTeleported": true
     },
     {
       "name": "Sunset Paradise",

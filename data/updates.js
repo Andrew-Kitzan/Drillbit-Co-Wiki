@@ -5,6 +5,24 @@
 
 window.GAME_UPDATES = [
   {
+    version: 'v2.1.7',
+    date: '2026-12-29',
+    title: 'Balance changes and chat tag fix',
+    highlights: [
+      'Rerolling a rebirth slot now costs 9 Robux instead of 29',
+      'Rebirth cooldown cut from 30 to 15 seconds',
+      'Advent calendar: Day 6 and Day 7 stay available until presents open on January 1st. The calendar also shows your progress now, like how far you are on Day 7',
+      'Mystical Falls now upgrades an ore once instead of 3 times. It gives 2.5x, with a 15% chance of Sparkles',
+      'Enchanted Falls now upgrades an ore once instead of 3 times. It gives 4x and always gives Sparkles',
+      'Crimsonsteel Causeway\'s conveyor is faster: 36 studs per second, up from 12',
+      'Space Monolith no longer gives a random effect, and no longer upgrades ore that has been teleported',
+      'Alien Invasion no longer gives a random effect. It still does 4x, and now has a 20% chance to abduct an ore and process it at 40x its value. The next ore then gets 16x and Sparkles',
+      'The Right and Left Conveyor Converters were swapped, because their models were the wrong way round',
+      'Console: every menu button now has a keybind',
+      'Fixed: menus looking wrong with some Roblox text sizes, Plasmacrystal Dropper\'s credits, and chat tags and player list colors',
+    ],
+  },
+  {
     version: 'v2.1.6',
     date: '2026-12-24',
     title: 'Layout fix',
@@ -186,6 +204,16 @@ window.GAME_UPDATES = [
 ];
 
 window.WIKI_UPDATES = [
+  {
+    date: '2026-12-29',
+    title: 'Updated for v2.1.7',
+    highlights: [
+      'Item pages and the MPA page: new stats for Mystical Falls, Enchanted Falls, Crimsonsteel Causeway, Space Monolith and Alien Invasion',
+      'Rebirth page: rerolling a slot is now 9 Robux, and the cooldown is 15 seconds',
+      'Winter Event page: Day 6 and Day 7 now show their longer dates',
+      'Colossal Stone Dropper tutorial: took out Space Monolith, because it no longer works on teleported ore',
+    ],
+  },
   {
     date: '2026-12-27',
     title: 'Plot Sizes page',
