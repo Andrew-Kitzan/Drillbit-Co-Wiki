@@ -2628,6 +2628,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "What it repeats": "Everything the previous upgrader did, not only its multiplier. It gives the ore the same effect again too, but that changes nothing because the ore already has it. If the previous upgrader was a Hacksaw, it duplicates the ore as well, as long as your ore limit isn't full. It does all of this twice.",
         "Created by": "@crusanfrye"
       },
       "buyable": false,
@@ -3172,6 +3173,7 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Rebirth Life": "75+",
+        "What it repeats": "Everything the previous upgrader did, not only its multiplier. It gives the ore the same effect again too, but that changes nothing because the ore already has it. If the previous upgrader was a Hacksaw, it duplicates the ore as well, as long as your ore limit isn't full.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": false,

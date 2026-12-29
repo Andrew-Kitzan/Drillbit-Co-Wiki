@@ -127,6 +127,8 @@ window.EFFECTS_PAGE = {
     ['Toxic Throne', '35x for each effect on the ore, up to 200x'],
     ['Toxic Wasteland', '7x for each effect on the ore, up to 35x'],
     ['Ore Sapper', 'Takes every effect off the ore. Each one adds 0.8x to its upgrade'],
+    ['Electric Overdrive', 'Repeats everything the previous upgrader did, so it gives the same effect again. That changes nothing, because the ore already has it'],
+    ['Plasma Overdrive', 'The same as Electric Overdrive, but twice'],
     ['Hot Rod', 'Stops the ore\'s effects from being washed away'],
     ['Fossil Enhancer', 'The opposite: 4x if the ore has no effects (2x with any)'],
   ],
