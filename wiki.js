@@ -11,6 +11,7 @@
   //   imageSize, imagePosition - zoom in on part of the picture (CSS background-size / background-position)
   //   keywords  - extra words the search box should match
   //   searchOnly - true: no Navigate button, but the page still works and shows up in search
+  //   noRandom   - true: the Random Page button never picks it
   //   body      - page HTML (leave empty for a "coming soon" placeholder)
   // These categories are placeholders: rename, add or remove freely.
   // ---------------------------------------------------------------------
@@ -45,6 +46,8 @@
       image: 'icons/wiki/decorations-bg.png', searchOnly: true },
     { key: 'conveyor',     title: 'Conveyor',     accent: '#b83fa0', accentHover: '#ff8fe0', keywords: 'conveyors belts skins',
       image: 'icons/wiki/conveyor-bg.png', searchOnly: true },
+    { key: 'effects',      title: 'Effects',      accent: '#d65a2f', accentHover: '#ffb08f',
+      keywords: 'effect ore effects status fire frost corroded nuclear golden sparkles rainbow derpy', searchOnly: true, noRandom: true },
     { key: 'abbreviations', title: 'Abbreviations', accent: '#3f9e8a', accentHover: '#8ff0d6',
       keywords: 'abbreviation abbreviations numbers suffix suffixes notation k m b t qd qn sx sp oc de derp',
       image: 'icons/wiki/abbreviations-bg.svg', imageFit: 'label-bottom' },
@@ -707,6 +710,51 @@
     });
   }
 
+  // ---- Effects page (data/effects.js): search bar only ----
+  function renderEffectsPage(body) {
+    const data = window.EFFECTS_PAGE || { effects: [], any: [] };
+    body.innerHTML = '<p class="muted">Loading items...</p>';
+    loadItems().then(() => {
+      const row = ([name, note]) => {
+        const it = ITEMS.find((i) => i.name === name);
+        if (!it) return '';
+        return `<li><a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}">
+            <img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(it.rarity)}" /></a>
+          <div><a class="fx-name" href="#/item/${it.slug}" data-slug="${it.slug}">${escapeHtml(name)}</a> <span class="fx-type">${escapeHtml(it.type)}</span>
+            <span class="fx-note">${escapeHtml(note)}</span></div></li>`;
+      };
+      const list = (title, cls, rows) => `<div class="fx-col ${cls}"><h4>${title}</h4>${rows && rows.length
+        ? `<ul>${rows.map(row).join('')}</ul>` : '<p class="muted">None yet.</p>'}</div>`;
+      body.innerHTML = `
+        <p>Effects are put on ore by some items, and other items work better (or worse) when the ore has them. Click an item to open its page.</p>
+        <div class="fx-jump">${data.effects.map((e) => `<button type="button" data-fx="${termSlug(e.effect)}">${escapeHtml(e.effect)}</button>`).join('')}<button type="button" data-fx="any">Any effect</button></div>
+        ${data.effects.map((e) => {
+          const t = termBySlug.get(termSlug(e.effect));
+          return `<section class="fx-block" id="fx-${termSlug(e.effect)}">
+            <h3 class="wiki-section-heading">${escapeHtml(e.effect)}</h3>
+            ${t && t.description ? `<p>${escapeHtml(t.description)}</p>` : ''}
+            <div class="fx-cols">
+              ${list(`Gives ${escapeHtml(e.effect)}`, 'is-gives', e.gives)}
+              ${list(`Wants ${escapeHtml(e.effect)}`, 'is-wants', e.wants)}
+              ${e.careful && e.careful.length ? list('Removes it, blocks it or goes wrong with it', 'is-careful', e.careful) : ''}
+            </div>
+          </section>`;
+        }).join('')}
+        <section class="fx-block" id="fx-any">
+          <h3 class="wiki-section-heading">Any effect</h3>
+          <p>These items don't look for one effect: they react to all of them.</p>
+          <div class="fx-cols">${list('Works with every effect', 'is-any', data.any)}</div>
+        </section>`;
+      body.querySelector('.fx-jump').addEventListener('click', (ev) => {
+        const b = ev.target.closest('[data-fx]');
+        if (b) body.querySelector(`#fx-${b.dataset.fx}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      body.querySelectorAll('.fx-cols').forEach((c) => wireCardGrid(c, 'effects'));
+    }).catch(() => {
+      body.innerHTML = '<p class="muted">The item list could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+    });
+  }
+
   // ---- Crafting page ----
   // Recipes come from each Craftable item's "recipe" in data/items.json.
   // crystals: null = the cost isn't known yet.
@@ -1108,6 +1156,7 @@
 
   const PAGE_RENDERERS = {
     p2w: renderP2WPage,
+    effects: renderEffectsPage,
     crafting: renderCraftingPage,
     mpa: renderMpaPage,
     crystals: renderCrystalsPage,
@@ -1844,7 +1893,7 @@
   $('#wiki-random').addEventListener('click', async () => {
     try { await loadItems(); } catch (e) { /* items can't load: pick from the rest */ }
     const keys = [
-      ...WIKI_PAGES.map((p) => p.key),
+      ...WIKI_PAGES.filter((p) => !p.noRandom).map((p) => p.key),
       ...ITEMS.map((it) => `item/${it.slug}`),
       ...TERMS.map((t) => `term/${t.slug}`),
     ].filter((k) => k !== currentKey());

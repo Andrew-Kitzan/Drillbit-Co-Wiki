@@ -359,6 +359,26 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 .item-effect-name { flex-shrink: 0; min-width: 78px; color: var(--accent); font-weight: 900; text-decoration: none; }
 .item-effect-name:hover { text-decoration: underline; }
 
+/* ---- Effects page ---- */
+.fx-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.fx-jump button { padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: #13212d; color: var(--text); font: inherit; font-size: .82rem; font-weight: 800; cursor: pointer; }
+.fx-jump button:hover { border-color: var(--accent); color: var(--accent); }
+.fx-block { scroll-margin-top: 64px; }
+.fx-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 8px; }
+.fx-col { --fx: var(--line); padding: 12px 14px; border: 1px solid var(--line); border-top: 3px solid var(--fx); border-radius: 10px; background: rgba(8,14,18,.5); }
+.fx-col.is-gives { --fx: #4cc27a; }
+.fx-col.is-wants { --fx: var(--accent); }
+.fx-col.is-careful { --fx: #e0574f; grid-column: 1 / -1; }
+.fx-col.is-any { --fx: #6fb7ff; grid-column: 1 / -1; }
+.fx-col h4 { margin: 0 0 10px; font-size: .95rem; }
+.fx-col ul { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.fx-col li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.35; }
+.fx-name { color: var(--text); font-weight: 800; text-decoration: none; }
+.fx-name:hover { color: var(--accent); text-decoration: underline; }
+.fx-type { color: var(--muted); font-size: .74rem; font-weight: 700; }
+.fx-note { display: block; color: var(--muted); font-size: .85rem; }
+@media (max-width: 700px) { .fx-cols { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---- Rebirth item chances ---- */
 .rb-tier { display: inline-block; min-width: 30px; padding: 1px 8px; border: 1px solid; border-radius: 999px; font-weight: 900; text-align: center; background: rgba(8,14,18,.6); }
 .rb-odds-table tr.is-locked td { opacity: .5; }

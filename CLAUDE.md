@@ -24,6 +24,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 - `data/updates.js`: the Game Updates and Wiki & Tools Updates lists on the home page, newest first. The page shows the newest 3 (`UPDATES_SHOWN` in wiki.js) with a Show all button. Only one entry per day: add to that day's entry rather than adding a second.
 - `data/items.json`: item data. Its `_readme` block explains the format.
 - `data/search-terms.js`: key terms for the search box (game words, and effects once they're in the game). Each gets a page at `#/term/<name>` listing the items that mention it. The comment at the top explains the format.
+- `data/effects.js`: the Effects page's (`#/effects`) lists of which items give, want or clash with each effect. Add new items here when they give or use an effect. The comment at the top explains the format.
 - `data/p2w.js`: the P2W page's list of Robux purchases (price, obtainable, what each gives). The comment at the top explains the format.
 - `data/presents.js`: the Winter Event page's (`#/presents`) advent calendar (quest, dates and item for each day) and the list of winter item hunt items. The comment at the top explains the format.
 - `data/crystals.js`: the Crystals page's (`#/crystals`) numbers: crystals per rebirth, Index tiers (also shown on the Index page) and crystals per crate without gamepasses. The comment at the top explains the format.
@@ -34,7 +35,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 ## Conventions
 
 - Navigate buttons: Index, P2W, Rebirth, Crates, Crystals, Abbreviations, Father Time, Crafting (it replaced the ??? button), MPA, Plot Sizes (levels are in `PLOT_LEVELS` in wiki.js), Winter Event (it was called Presents; its key is still `presents`).
-- Decorations and Conveyor have no button (`searchOnly: true` in `WIKI_PAGES`); their pages are reached through the search bar.
+- Decorations and Conveyor have no button (`searchOnly: true` in `WIKI_PAGES`); their pages are reached through the search bar. The Effects page is also search bar only: no button, no links to it, and Random Page skips it (`noRandom`).
 - To give a button a picture, put it in `icons/wiki/` and set `image` on its `WIKI_PAGES` entry.
 - Item tiers: Shop, Rebirth, Secret, Limited, Premium, **Collectible** (spelled this way, as in the game), Craftable.
 - Currencies: cash (`$`) for Shop items, crystals (`c`, e.g. `200c`) for Premium items.
