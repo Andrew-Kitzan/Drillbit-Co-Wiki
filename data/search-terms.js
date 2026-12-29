@@ -21,7 +21,7 @@ window.SEARCH_TERMS = [
 
   // Ore effects. Item pages that mention an effect show what it does.
   { term: 'Fire',     type: 'Effect', aliases: [],          page: null, description: 'Has a 4-second timer. If an ore has both Fire and Frost, it explodes.',
-    itemNotes: { 'Necrotite Breath': 'Black Fire: it can\'t be put out, and it destroys the ore after 2 seconds.' } },
+    itemNotes: { 'Necrotite Breath': 'Black Fire: it counts as the Fire effect, but it can\'t be put out. It destroys the ore after 2 seconds, and if the ore already has a Fire timer, that timer is replaced with the 2-second one.' } },
   { term: 'Frost',    type: 'Effect', aliases: [],          page: null, description: 'If an ore has both Frost and Fire, it explodes.' },
   { term: 'Corroded', type: 'Effect', aliases: [],          page: null, description: 'Has a 4-second timer.',
     itemNotes: { 'Fallout Enhancer': 'Has a 5-second timer.', 'Venomous Fang': 'Has a 1-second timer.' } },
