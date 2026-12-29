@@ -12,12 +12,12 @@ window.EFFECTS_PAGE = {
   effects: [
     { effect: 'Fire',
       gives: [
-        ['Brimstone Dropper', 'Ore starts with Fire and can\'t be destroyed by it'],
-        ['Necrocrystal Dropper', 'Ore starts with Fire and can\'t be destroyed by it, but it is destroyed after 45 seconds'],
+        ['Brimstone Dropper', 'Ore starts with Fire and can\'t be destroyed by it, except by black Fire'],
+        ['Necrocrystal Dropper', 'Ore starts with Fire and can\'t be destroyed by it, except by black Fire. It is destroyed after 45 seconds anyway'],
         ['Ore Flamethrower', 'Always'],
         ['Ore Slump', 'Only if it isn\'t the ore\'s first upgrade'],
         ['Dragon\'s Breath', 'Always, if the ore survives'],
-        ['Necrotite Breath', 'Black Fire: it counts as Fire, but can\'t be put out. It destroys the ore after 2 seconds, and replaces any Fire timer already on the ore'],
+        ['Necrotite Breath', 'Black Fire: it counts as Fire, but can\'t be put out. It destroys the ore after 2 seconds, even if it is immune to Fire, and replaces any Fire timer already on the ore'],
         ['Enchanted Glade', 'Random: it can give any effect'],
       ],
       wants: [
@@ -32,8 +32,8 @@ window.EFFECTS_PAGE = {
       careful: [
         ['Oil Well', 'Ore with Fire explodes'],
         ['Ore Wash', 'Washes Fire off'],
-        ['Firecrystal Dropper', 'Its ore is immune to Fire'],
-        ['Plasmacrystal Dropper', 'Its ore is immune to Fire'],
+        ['Firecrystal Dropper', 'Its ore is immune to Fire, but not to black Fire'],
+        ['Plasmacrystal Dropper', 'Its ore is immune to Fire, but not to black Fire'],
       ] },
     { effect: 'Frost',
       gives: [
