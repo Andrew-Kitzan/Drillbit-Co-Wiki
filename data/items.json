@@ -2511,7 +2511,7 @@
       "type": "Upgrader",
       "rarity": "Craftable",
       "size": "6x5",
-      "description": null,
+      "description": "Multiplies ore value by 4x once. Always applies the Sparkles effect.",
       "icon": "icons/items/enchanted-falls.png",
       "multi": 4,
       "additive": null,
@@ -2520,8 +2520,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Created by": "@taptap71",
-        "What it does": "Multiplies ore value by 4x, once per ore, and always gives the Sparkles effect."
+        "Created by": "@taptap71"
       },
       "buyable": false,
       "legacy": false,
@@ -3003,7 +3002,7 @@
       "type": "Upgrader",
       "rarity": "Rebirth",
       "size": "6x4",
-      "description": null,
+      "description": "Multiplies ore value by 2.5x once. Has a 15% chance to give the Sparkles effect.",
       "icon": "icons/items/mystical-falls.png",
       "multi": 2.5,
       "additive": null,
@@ -3013,8 +3012,7 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Created by": "@taptap71",
-        "Rebirth Life": "40+",
-        "What it does": "Multiplies ore value by 2.5x, once per ore. Has a 15% chance to give the Sparkles effect."
+        "Rebirth Life": "40+"
       },
       "buyable": false,
       "legacy": false,
@@ -3106,7 +3104,7 @@
       "type": "Upgrader",
       "rarity": "Rebirth",
       "size": "6x4",
-      "description": null,
+      "description": "Multiplies ore value by 4x. Has a 20% chance to abduct ore and process its incoming value at 40x. After an abduction, the next ore receives 16x and Sparkles.",
       "icon": "icons/items/alien-invasion.png",
       "multi": 4,
       "additive": null,
@@ -3116,8 +3114,7 @@
       "conveyorSpeed": 12,
       "extraInfo": {
         "Rebirth Life": "100+",
-        "Created by": "@auxiliary_cord",
-        "What it does": "Multiplies ore value by 4x. Has a 20% chance to abduct an ore, which processes it at 40x its current value. The next ore after an abduction gets a 16x upgrade instead, and the Sparkles effect."
+        "Created by": "@auxiliary_cord"
       },
       "buyable": false,
       "legacy": false,
@@ -3186,7 +3183,7 @@
       "type": "Upgrader",
       "rarity": "Rebirth",
       "size": "6x5",
-      "description": null,
+      "description": "Only upgrades ore that hasn't been teleported.",
       "icon": "icons/items/space-monolith.png",
       "multi": 8,
       "additive": null,
@@ -3196,8 +3193,7 @@
       "conveyorSpeed": 36,
       "extraInfo": {
         "Created by": "@C0nitex",
-        "Rebirth Life": "400+",
-        "What it does": "Multiplies ore value by 8x. Does not upgrade ore that has been teleported."
+        "Rebirth Life": "400+"
       },
       "buyable": false,
       "legacy": false,

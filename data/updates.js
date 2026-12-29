@@ -209,6 +209,7 @@ window.WIKI_UPDATES = [
     title: 'Updated for v2.1.7',
     highlights: [
       'Item pages and the MPA page: new stats for Mystical Falls, Enchanted Falls, Crimsonsteel Causeway, Space Monolith and Alien Invasion',
+      'Fixed: the pictures of the Raised Left and Raised Right Conveyor Converter were the wrong way round after the update',
       'Rebirth page: rerolling a slot is now 9 Robux, and the cooldown is 15 seconds',
       'Winter Event page: Day 6 and Day 7 now show their longer dates',
       'Colossal Stone Dropper tutorial: took out Space Monolith, because it no longer works on teleported ore',
