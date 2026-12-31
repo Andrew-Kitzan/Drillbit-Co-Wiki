@@ -28,7 +28,7 @@ window.EFFECTS_PAGE = {
       wants: [
         ['Hot Rod', '15x with Fire, or 25x with Fire and Corroded (5x without)'],
         ['High Throttle', '4x with Fire (2x without)'],
-        ['Tiki Evaluator', '2.5x with Fire (1.6x without)'],
+        ['Tiki Evaluator', '2.5x with Fire (does nothing without it)'],
         ['Sunset Paradise', '1.5x, only on ore with Fire'],
         ['Ice Fishing Lake', '100x with Fire (20x without)'],
         ['Krakatoa', '50x with Fire (25x without)'],

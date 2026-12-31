@@ -1961,7 +1961,7 @@
       "size": "5x4",
       "description": "This item will apply a 2.5x to ore with the Fire effect.",
       "icon": "icons/items/tiki-evaluator.png",
-      "multi": 1.6,
+      "multi": null,
       "additive": null,
       "maxUpgrades": 3,
       "minOreValue": null,
@@ -1975,9 +1975,6 @@
       "seasonal": true,
       "obtain": "From the old Summer event.",
       "multiCases": [
-        {
-          "multi": 1.6
-        },
         {
           "multi": 2.5,
           "when": "With Fire"
