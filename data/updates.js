@@ -205,6 +205,14 @@ window.GAME_UPDATES = [
 
 window.WIKI_UPDATES = [
   {
+    date: '2026-12-31',
+    title: 'Alien Invasion\'s overall multiplier',
+    highlights: [
+      'Alien Invasion page: new section explaining its overall multiplier (5.12x on average)',
+      'MPA page: Alien Invasion now has one row with its overall MPA instead of separate 4x and 16x rows',
+    ],
+  },
+  {
     date: '2026-12-29',
     title: 'Updated for v2.1.7',
     highlights: [

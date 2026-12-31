@@ -34,7 +34,7 @@
         "minOreValue": "number",
         "maxOreValue": "number",
         "conveyorSpeed": "number",
-        "multiCases": "Optional. For upgraders and furnaces whose multiplier depends on something: every multiplier from the description, as [{ \"multi\": number, \"when\": \"condition\" }] (no \"when\" = the normal multiplier). Used by the MPA page; without it the page uses \"multi\". \"needsSize\": optional size of another item it needs to work, e.g. \"2x2\"; its tiles are added to the area. \"use\": 1, 2, 3... instead of \"when\" if the multiplier changes each time an ore uses one; give the multiplier of that use alone, and the page counts that many placed and totals them."
+        "multiCases": "Optional. For upgraders and furnaces whose multiplier depends on something: every multiplier from the description, as [{ \"multi\": number, \"when\": \"condition\" }] (no \"when\" = the normal multiplier). Used by the MPA page; without it the page uses \"multi\". \"needsSize\": optional size of another item it needs to work, e.g. \"2x2\"; its tiles are added to the area. \"use\": 1, 2, 3... instead of \"when\" if the multiplier changes each time an ore uses one; give the multiplier of that use alone, and the page counts that many placed and totals them. For an upgrader with random outcomes, use one case with the average multiplier and explain it in \"tips\" (see Alien Invasion)."
       },
       "Furnace": {
         "multi": "number from \"Process Multiplier\", e.g. 1 for x1"
@@ -3122,13 +3122,45 @@
       "obtain": "Rebirthing, from Life 100 onward.",
       "multiCases": [
         {
-          "multi": 4
-        },
-        {
-          "multi": 16,
-          "when": "Next ore after an abducted one"
+          "multi": 5.12,
+          "when": "Overall average (explained on its page)"
         }
-      ]
+      ],
+      "tips": {
+        "title": "What is its overall multiplier?",
+        "lead": "On average it works like a 5.12x upgrader.",
+        "text": [
+          "Each ore can end up one of three ways, so the overall multiplier is the average of all three.",
+          "An abducted ore counts as 0x here. It is sold on the spot for 40x, but it misses all the upgraders and the furnace after it, so that money usually isn't worth counting.",
+          "Average = (20% × 0) + (64% × 4) + (16% × 16) = 5.12x",
+          "It takes up 6 x 4 = 24 tiles, so its overall MPA is 5.12^(1/24) = 1.070. A plain 4x upgrader of the same size would be 1.059."
+        ],
+        "table": {
+          "head": [
+            "What happens",
+            "Chance",
+            "Multiplier"
+          ],
+          "rows": [
+            [
+              "Ore is abducted",
+              "20%",
+              "0x (counted as lost)"
+            ],
+            [
+              "Ore gets through, and the one before it did too",
+              "80% × 80% = 64%",
+              "4x"
+            ],
+            [
+              "Ore gets through, and the one before it was abducted",
+              "80% × 20% = 16%",
+              "16x"
+            ]
+          ]
+        },
+        "note": "This assumes an ore that is about to get the 16x can also be abducted. If it can't, the average is 5.33x and the MPA is 1.072."
+      }
     },
     {
       "name": "Dragon's Breath",
