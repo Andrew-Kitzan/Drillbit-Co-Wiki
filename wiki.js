@@ -1793,6 +1793,36 @@ hit chance    = 1 - miss / (2 x &pi;)</pre>
     update();
   }
 
+  // ---- "Portable Feedbacking", on portables that can upgrade an ore more than once (`feedback` in data/items.json) ----
+  // The loop is the owner's, built from Quarter Conveyors. Ore crosses the beam in both rows, 3 tiles (9 studs) apart.
+  const FEEDBACK_BELTS = [[3, 0, 90], [2, 0, 90], [1, 0, 90], [0, 0, 0], [0, 1, -90], [1, 1, -90], [2, 1, 0], [2, 2, 0], [2, 3, 0]];   // x, y, turn of the arrow
+  function renderFeedbackGuide(host, it) {
+    const { survive, note } = it.feedback;
+    const value = (hits) => `${Number((it.multi ** hits).toPrecision(3))}x`;
+    const measured = ((window.ITEM_POSITIONS || {})[it.icon.split('/').pop().replace('.png', '')] || {}).beams;
+    const loops = Math.floor(it.maxUpgrades / 2);
+    const rows = [['Straight past 1 portable', 1], ['This loop with 1 portable', 2]];
+    if (loops > 1) rows.push([`This loop with ${loops} portables`, loops * 2]);
+    host.innerHTML = `
+      <h3 class="wiki-section-heading">Portable Feedbacking</h3>
+      <div class="item-info-text feedback-text">
+        <div class="feedback-demo" role="img" aria-label="Ore moves past the beam, turns around and moves past it again">
+          <span class="fb-item"><img src="${escapeHtml(it.icon)}" alt="" /></span>
+          ${FEEDBACK_BELTS.map(([x, y, turn]) => `<i class="fb-belt" style="--x: ${x}; --y: ${y}; --turn: ${turn}deg"></i>`).join('')}
+          <i class="fb-beam"></i>
+          <i class="fb-ore"><b>1x</b><b>${value(1)}</b><b>${value(2)}</b></i>
+        </div>
+        <p>One portable can upgrade the same ore 2 times. The ore goes past the beam, turns around and goes past it again.</p>
+        <p>Build the turn with Quarter Conveyors. They are 1 tile wide, so both rows fit in front of the portable.</p>
+        ${note ? `<p>${escapeHtml(note)}</p>` : ''}
+        ${measured ? '' : '<p class="muted">The beam is drawn as long as the one on the Portable Upgrader. How far this one reaches has not been measured yet.</p>'}
+      </div>
+      <table class="item-table tips-table feedback-table">
+        <thead><tr><th>Setup</th><th>Hits</th><th>Ore Value</th>${survive ? '<th>Survives</th>' : ''}</tr></thead>
+        <tbody>${rows.map(([setup, hits], i) => `<tr class="${i === rows.length - 1 ? 'is-best' : ''}"><td>${setup}</td><td>${hits}${hits === it.maxUpgrades ? ' (max)' : ''}</td><td>${value(hits)}</td>${survive ? `<td>${Math.round(survive ** hits * 100)}%</td>` : ''}</tr>`).join('')}</tbody>
+      </table>`;
+  }
+
   // "How to do Day N" on a present's page: its quest guide from data/presents.js.
   function presentGuide(it) {
     const p = (window.PRESENTS || []).find((x) => x.item === it.name && x.guide);
@@ -1868,7 +1898,9 @@ hit chance    = 1 - miss / (2 x &pi;)</pre>
         ${longExtras.map(([k, v]) => `<h3 class="wiki-section-heading">${escapeHtml(k)}</h3><div class="item-info-text">${formatInfo(String(v))}</div>`).join('')}
         ${(it.tables || []).map(itemTips).join('')}
         ${slug === COLOSSAL_SLUG ? '<div class="cg-guide"></div>' : ''}
-        ${sweepOf(slug) ? '<div class="sweep-guide"></div>' : ''}`;
+        ${sweepOf(slug) ? '<div class="sweep-guide"></div>' : ''}
+        ${it.feedback ? '<div class="feedback-guide"></div>' : ''}`;
+      if (it.feedback) renderFeedbackGuide(body.querySelector('.feedback-guide'), it);
       if (sweepOf(slug)) renderSweepGuide(body.querySelector('.sweep-guide'), it, sweepOf(slug));
       if (slug === COLOSSAL_SLUG) renderColossalGuide(body.querySelector('.cg-guide'));
     }).catch(() => {

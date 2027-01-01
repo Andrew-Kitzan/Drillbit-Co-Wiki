@@ -28,6 +28,7 @@ A community wiki for the Roblox game **Drillbit & Co.** It's a plain static site
 - `data/items.json`: item data. Its `_readme` block explains the format.
 - `data/search-terms.js`: key terms for the search box (game words, and effects once they're in the game). Each gets a page at `#/term/<name>` listing the items that mention it. The comment at the top explains the format.
 - `data/effects.js`: the Effects page's (`#/effects`) lists of which items give, want, clash with, remove or are immune to each effect. Add new items here when they give or use an effect. The comment at the top explains the format.
+- "Portable Feedbacking" section (animated loop, `renderFeedbackGuide` in wiki.js): shown on items with `feedback` in `data/items.json`.
 - `data/p2w.js`: the P2W page's list of Robux purchases (price, obtainable, what each gives). The comment at the top explains the format.
 - `data/presents.js`: the Winter Event page's (`#/presents`) advent calendar (quest, dates and item for each day) and the list of winter item hunt items. The comment at the top explains the format.
 - `data/crystals.js`: the Crystals page's (`#/crystals`) numbers: crystals per rebirth, Index tiers (also shown on the Index page) and crystals per crate without gamepasses. The comment at the top explains the format.
