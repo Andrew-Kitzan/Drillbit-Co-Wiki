@@ -24,6 +24,7 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 - Powered and Raised Powered: Coal ore powers them, Firecrystal ore overcharges them.
 - Done 2027-01-01: shapes of all 27 conveyors (one picture from above, facing north) and their walls (close-ups). No walls: normal, Half, Quarter, Supercharged, the plain raised ones and the Ramp. Senders have a rim all around. Answered by the owner: ore only goes UP ramps; Reversible switches direction with a pop-up you click; several Receivers of one color get ore round robin; ore leaves a Receiver only at its front. ore can enter a Sender from any side. Still to learn: whether teleporting takes time, corners.
 - Portable feedbacking (owner's picture, 2027-01-01): a beam 2 tiles long covers two rows of Quarter Conveyors, so ore that turns around crosses it twice. In game, the white placement arrow points to where ore comes IN: its wide end is where ore leaves (read from that picture).
+- Every portable's beam is 2 tiles long (owner): Portable Upgrader, Derp Blaster, Dragon's Breath, Necrotite Breath. Dragon's Breath and Necrotite Breath are 3 wide on the side the beam comes out of, Portable Upgrader is 1. Still to see: where along that side the beam is, and how wide it is.
 - Next: upgraders of the other tiers, droppers.
 
 ## Before taking pictures
