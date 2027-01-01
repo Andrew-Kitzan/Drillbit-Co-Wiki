@@ -499,6 +499,7 @@ a.present-name:hover strong { color: var(--accent); }
 .item-table.tips-table td:first-child { min-width: 0; }
 .tips-table .is-best td { background: rgba(95,232,106,.14); font-weight: 800; }
 .tips-table .is-good td { background: rgba(95,232,106,.09); }
+.tips-table .is-middle td { background: rgba(255,165,60,.17); }
 .tips-table .is-bad td { background: rgba(255,107,107,.1); }
 .tips-note { margin: 8px 0 0; font-size: .85rem; line-height: 1.5; }
 

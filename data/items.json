@@ -19,7 +19,7 @@
       "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200c\" }. Left out when the item cannot be bought or is free.",
       "recipe": "Only Craftable items. { \"crystals\": crafting cost in crystals (null = not known yet), \"needs\": [{ \"item\": exact item name, \"count\": number }] }. Shown on the Crafting page and the item's page.",
       "tips": "Optional. An advice section on the item's page: { \"title\": heading, \"lead\": short answer in bold, \"text\": [paragraphs], \"table\": { \"head\": [column names], \"rows\": [[cells]], \"best\": number of the row to highlight, counting from 0 } }. \"note\" is small grey text under it. \"table\" and \"note\" are optional.",
-      "tables": "Optional. More tables for the item's page, shown last: a list with the same format as \"tips\" (\"lead\" and \"text\" are optional). \"marks\" in a table colours its rows: one of \"good\", \"bad\" or \"\" for each row.",
+      "tables": "Optional. More tables for the item's page, shown last: a list with the same format as \"tips\" (\"lead\" and \"text\" are optional). \"marks\" in a table colours its rows: one of \"good\" (green), \"middle\" (orange), \"bad\" (red) or \"\" for each row.",
       "noTeleported": "Optional. true for an upgrader that does nothing to ore that has been teleported. Left out of the Colossal Stone Dropper tutorial's boosts, because that ore is looped with teleporters."
     },
     "typeFields": {
@@ -1549,7 +1549,7 @@
               ],
               [
                 "+1K",
-                "Good",
+                "In between",
                 "1 in 19 (5.3%)"
               ],
               [
@@ -1572,13 +1572,13 @@
               "good",
               "good",
               "good",
-              "good",
+              "middle",
               "bad",
               "bad",
               "bad"
             ]
           },
-          "note": "Together: 16 in 19 (84.2%) good, 3 in 19 (15.8%) bad."
+          "note": "Together: 15 in 19 (78.9%) good, 1 in 19 (5.3%) in between, 3 in 19 (15.8%) bad."
         },
         {
           "title": "Destruction and scaling",
@@ -1591,8 +1591,8 @@
               "Chance the last one destroys it",
               "Survives all destruction rolls",
               "At least one bad outcome",
-              "All good outcomes",
-              "Survives with all good"
+              "No bad outcomes",
+              "Gets through"
             ],
             "rows": [
               [
@@ -1645,7 +1645,7 @@
               ]
             ]
           },
-          "note": "The last column is the ore that gets through: it isn't destroyed and never gets a bad outcome. The destroy formula starts at the 2nd Lambda."
+          "note": "Gets through means the ore isn't destroyed and never gets a bad outcome. The destroy formula starts at the 2nd Lambda."
         }
       ],
       "tips": {
