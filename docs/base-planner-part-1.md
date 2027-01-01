@@ -31,7 +31,7 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 - Dojo Training Ground needs `drags: 'left'` once it is measured.
 - ALL 6 Premium upgraders are in (10 pictures, 2027-01-01). Hoarded Treasure's gold light is an estimate (about the middle): the chest hides it from above, worked out from low pictures of both ends. Ore Flamethrower's and Paint Spill's beams are the owner's purple marks.
 - ALL 4 Secret upgraders are in (8 pictures, 2027-01-01). Derp Blaster has no conveyor: it fires out of its side like the portables, 2 tiles long and 1 wide (the owner's purple mark). MVP Upgrader's and Blaze Bringer's beams are near the EXIT. Blaze Bringer's (4.8) is an estimate from tilted pictures, about 0.3 either way.
-- ALL 6 Collectible upgraders are in (13 pictures, 2027-01-01). Clockwork Upgrader's beam is NOT confirmed (`check`): it may be the faint see-through sheet at 1.5, or the swinging gold pendulum behind it. Cupcake-inator's and Wrapped Present's beams are estimates (hidden from above). Wrapped Present's conveyor is off-center: 1 wide, on the right facing north.
+- ALL 6 Collectible upgraders are in (13 pictures, 2027-01-01). Clockwork Upgrader's upgrade part is the gold pendulum (the owner confirmed); the faint see-through sheet at 1.5 is only for looks. The pendulum's spot (about 1.9) and width (about 0.5) are estimates from one tilted picture, and whether it swings is not known. Cupcake-inator's and Wrapped Present's beams are estimates (hidden from above). Wrapped Present's conveyor is off-center: 1 wide, on the right facing north.
 - Next: Limited upgraders, droppers.
 
 ## Before taking pictures
