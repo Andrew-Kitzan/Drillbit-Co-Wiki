@@ -209,7 +209,8 @@ window.WIKI_UPDATES = [
     title: 'How upgraders and conveyors work',
     highlights: [
       'Selective Upgrader page: how its slanted wall works. Ore bigger than size 1.2 slides along it to the side',
-      'Rock Bottom and Ore Slump pages: they bring ore from the raised level down to the ground',
+      'Rock Bottom, Ore Slump and Snow Cap pages: they bring ore from the raised level down to the ground',
+      'Diamond Refiner and Crimsonsteel Archway pages: both are raised',
       'Conveyor Ramp, Reversible Conveyor and teleporter pages: how they work',
       'Lambda Upgrader page: only ore of size 1.75 or smaller fits through it. Its outcomes and odds are now in tables',
       'Precision Ore Scanner page: how its moving beam works, with a hit chance calculator',

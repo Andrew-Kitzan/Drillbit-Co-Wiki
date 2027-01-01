@@ -95,7 +95,7 @@ window.ITEM_POSITIONS = {
   'renewable-refiner': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [3.3], check: '' },
   'mystical-falls': { belt: [[4.5, 4], [4.5, 2.1], [4, 1.2], [3.3, 0.7], [2.7, 0.7], [2, 1.2], [1.5, 2.1], [1.5, 4]], beltWidth: 1, beams: [[[3, 0.15], [3, 1.25]]], note: 'The conveyor is a U: ore goes in and comes out on the same side.', check: 'The beam looks like the waterfall.' },
   'high-throttle': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [1.95, 2.7, 3.45], check: 'Maybe only one of the three upgrades the ore. The conveyor also looks like it goes uphill.' },
-  'snow-cap': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2, 1.8, 2, 0.8]], check: 'The conveyor looks like it goes downhill, so ore may have to come in raised.' },
+  'snow-cap': { belt: [[3, 0], [3, 4]], beltWidth: 2, raisedIn: true, beams: [[2, 1.8, 2, 0.8]], note: 'It brings ore from the raised level down to the ground.' },
   'alien-invasion': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.1, 1.3, 1.8, 1.8]], round: true, check: 'The beam looks like the green light under the ship.' },
   'dragons-breath': { beams: [[[1.5, 3], [1.5, 5]]], note: 'The beam is 2 tiles long and comes out of the mouth.', check: 'Its exact width is not measured.' },
   'electric-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },

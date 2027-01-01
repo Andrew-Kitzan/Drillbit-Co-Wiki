@@ -2938,6 +2938,7 @@
       "maxOreValue": 15000000000000000,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "It is raised, so ore has to come in from the raised level.",
         "Created by": "@taptap71",
         "Rebirth Life": "7+"
       },
@@ -2998,6 +2999,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 19.2,
       "extraInfo": {
+        "How it works": "It is raised, so ore has to come in from the raised level.",
         "Created by": "@valphex",
         "Rebirth Life": "30+"
       },
@@ -3229,6 +3231,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "Brings ore from the raised level down to the ground.",
         "Created by": "@crusanfrye",
         "Rebirth Life": "10+"
       },
