@@ -54,6 +54,11 @@ window.ITEM_POSITIONS = {
   'hardhat-dropper': { drops: [[1, 3.8]] },
   'gunium-dropper': { drops: [[1.05, 3.75]] },
   'bling-dropper': { drops: [[1.5, 3.6]] },
+  // Limited droppers, measured 2027-01-01 from pictures with the hitbox showing and the ore on the floor.
+  'twitchium-dropper': { drops: [[1.3, 4.5]] },
+  'freedom-dropper': { drops: [[2.6, 6.4]] },     // the ore had turned, so it may have rolled a little
+  'ninja-dojo': { drops: [[1.05, 3.85]] },
+  'globe-dropper': { drops: [[1.5, 4.7]] },
 
   // Furnaces, measured 2026-12-31. The selling cell is always at the front edge.
   // Ore can come in from any direction: it sells if it touches the cell before it touches the plot's floor.
