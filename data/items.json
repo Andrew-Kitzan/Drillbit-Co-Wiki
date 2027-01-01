@@ -12,7 +12,7 @@
       "buyable": "true if the item can be bought in the game (Shop and Premium items, apart from a few that are no longer sold), false if not.",
       "legacy": "true only for old items from before the big revamp (old P2W items and rewards) that can no longer be obtained, false otherwise. For newer items that stopped being obtainable, use unobtainable.",
       "seasonal": "Optional. true for items from a seasonal event (Summer, 4th of July, Halloween, ...).",
-      "unobtainable": "Optional. true for an item that can't be obtained any more but isn't a legacy item (e.g. last season's). Its page says \"No longer obtainable\".",
+      "unobtainable": "Optional. true for an item that can't be obtained right now but isn't a legacy item. Its page says \"No longer obtainable\". With seasonal: true it means its season is over but it may come back, so its page says \"Out of season\".",
       "obtain": "How the item is (or was) obtained, in plain words. null if not filled in yet.",
       "allEffects": "Optional. true if the item can give an ore any effect (its page then lists every effect).",
       "effects": "Optional. Effects the item gives that its description doesn't name, e.g. [\"Derpy\"]. Shown on its page.",
@@ -432,7 +432,8 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "From the old 4th of July event."
+      "unobtainable": true,
+      "obtain": "From the 4th of July event. Out of season right now, but it may come back when its season does."
     },
     {
       "name": "Ninja Dojo",
@@ -1973,7 +1974,8 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "From the old Summer event.",
+      "unobtainable": true,
+      "obtain": "From the Summer event. Out of season right now, but it may come back when its season does.",
       "multiCases": [
         {
           "multi": 2.5,
@@ -2123,7 +2125,7 @@
       "legacy": false,
       "seasonal": true,
       "unobtainable": true,
-      "obtain": "A Halloween limited from the Halloween event. Still in the game, but no longer obtainable since v2.1.0."
+      "obtain": "A Halloween limited from the Halloween event. Still in the game, but not obtainable since v2.1.0. Out of season right now, but it may come back when its season does."
     },
     {
       "name": "ROFLCOPTER",
@@ -3250,7 +3252,8 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "From the old Summer event.",
+      "unobtainable": true,
+      "obtain": "From the Summer event. Out of season right now, but it may come back when its season does.",
       "multiCases": [
         {
           "multi": 1.5,
@@ -3515,7 +3518,8 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "From the old Summer event.",
+      "unobtainable": true,
+      "obtain": "From the Summer event. Out of season right now, but it may come back when its season does.",
       "multiCases": [
         {
           "multi": 25
@@ -4199,7 +4203,8 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "From the old 4th of July event."
+      "unobtainable": true,
+      "obtain": "From the 4th of July event. Out of season right now, but it may come back when its season does."
     },
     {
       "name": "Torch",
@@ -4595,7 +4600,8 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "From the old 4th of July event."
+      "unobtainable": true,
+      "obtain": "From the 4th of July event. Out of season right now, but it may come back when its season does."
     },
     {
       "name": "Release Trophy",
@@ -4638,7 +4644,8 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "From the old Summer event."
+      "unobtainable": true,
+      "obtain": "From the Summer event. Out of season right now, but it may come back when its season does."
     },
     {
       "name": "Tiki Infuser",
@@ -4653,7 +4660,8 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "From the old Summer event."
+      "unobtainable": true,
+      "obtain": "From the Summer event. Out of season right now, but it may come back when its season does."
     },
     {
       "name": "Mobile Trophy",

@@ -189,11 +189,13 @@
   const tierStyle = (tier) => `--tier: ${TIER_COLORS[tier] || '#93a8b1'}`;
   const tierChip = (tier) => `<span class="item-chip item-chip-tier" style="${tierStyle(tier)}">${escapeHtml(tier)}</span>`;
   const LEGACY_NOTE = 'Legacy item: an old item from before the big revamp that can no longer be obtained. Old P2W items may come back during very limited-time events, at the dev&#39;s discretion.';
-  const SEASONAL_NOTE = 'Seasonal item: it comes from a seasonal event, like Summer or Halloween.';
+  const SEASONAL_NOTE = 'Seasonal item: it comes from a seasonal event, like Summer or Halloween. You can only get it during its season, but it may come back when the season does.';
   const legacyChip = (it) => it.legacy ? '<span class="item-chip item-chip-legacy">Legacy</span>' : '';
   const seasonalChip = (it) => it.seasonal ? '<span class="item-chip item-chip-seasonal">Seasonal</span>' : '';
+  // seasonal + unobtainable = its season is over, but it may come back.
+  const goneText = (it) => it.seasonal ? 'Out of season' : 'No longer obtainable';
   const buyChip = (it) => it.unobtainable
-    ? '<span class="item-chip item-chip-gone">No longer obtainable</span>'
+    ? `<span class="item-chip item-chip-gone">${goneText(it)}</span>`
     : it.buyable
     ? '<span class="item-chip item-chip-buy">Can be bought</span>'
     : '<span class="item-chip item-chip-nobuy">Can&#39;t be bought</span>';
@@ -265,7 +267,7 @@
   const priceCell = (it) => {
     const from = (it.extraInfo || {})['Obtained from'];
     if (from) return `From ${escapeHtml(from.toLowerCase())}`;
-    if (it.legacy || it.unobtainable) return '<span class="muted">No longer obtainable</span>';
+    if (it.legacy || it.unobtainable) return `<span class="muted">${goneText(it)}</span>`;
     if (!it.buyable && (it.rarity === 'Shop' || it.rarity === 'Premium')) return '<span class="muted">Not sold</span>';
     return priceHtml(it) || DASH;
   };
@@ -828,9 +830,8 @@
   const TIER_FILTER = ['offTier', 'All tiers', TIERS.map((t) => [t, t])];
   const GET_FILTER = ['offGet', 'Any way to get', [['seasonal', 'Seasonal'], ['p2w', 'P2W'], ['buy', 'Bought with cash or crystals'], ['other', 'Everything else (rebirth, crafting...)'], ['gone', 'No longer obtainable']]];
   // Every item is in exactly one of the GET_FILTER groups. Anything you can't get any more is in 'gone',
-  // even if it was seasonal or P2W.
-  const itemGone = (it) => !!(it.legacy || it.unobtainable || /^From the old /.test(it.obtain || ''));
-  const itemGroup = (it) => itemGone(it) ? 'gone' : it.seasonal ? 'seasonal' : P2W_ITEMS.has(it.name) ? 'p2w' : it.buyable ? 'buy' : 'other';
+  // even if it was P2W. Seasonal items stay in 'seasonal' when they're out of season: they may come back.
+  const itemGroup = (it) => it.seasonal ? 'seasonal' : it.legacy || it.unobtainable ? 'gone' : P2W_ITEMS.has(it.name) ? 'p2w' : it.buyable ? 'buy' : 'other';
   const filterMatches = (state, it) => !state.offTier.includes(it.rarity) && !state.offGet.includes(itemGroup(it));
 
   const filterBox = (value, label, cls = '') => `<label class="cr-check${cls}"><input type="checkbox" value="${value}" /> ${label}</label>`;
@@ -1444,7 +1445,7 @@
     if (price) stats.push(['Price', price]);
     popover.innerHTML = `
       <div class="idx-pop-head"><strong>${escapeHtml(it.name)}</strong>${tierChip(it.rarity)}</div>
-      <div class="idx-pop-type">${escapeHtml(it.type)} &middot; ${it.seasonal ? 'Seasonal &middot; ' : ''}${it.legacy ? 'Legacy, no longer obtainable' : it.unobtainable ? 'No longer obtainable' : it.buyable ? 'Can be bought' : 'Can&#39;t be bought'}</div>
+      <div class="idx-pop-type">${escapeHtml(it.type)} &middot; ${it.seasonal ? 'Seasonal &middot; ' : ''}${it.legacy ? 'Legacy, no longer obtainable' : it.unobtainable ? goneText(it) : it.buyable ? 'Can be bought' : 'Can&#39;t be bought'}</div>
       ${stats.length ? `<dl class="idx-pop-stats">${stats.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${k === 'Price' ? priceHtml(it) : escapeHtml(v)}</dd>`).join('')}</dl>` : ''}
       ${it.description ? `<p class="idx-pop-desc">${escapeHtml(it.description)}</p>` : ''}
       <p class="idx-pop-hint">Click for full details</p>`;
