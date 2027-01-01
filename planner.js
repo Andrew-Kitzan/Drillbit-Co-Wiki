@@ -1269,7 +1269,7 @@
           <li><strong>Move:</strong> drag an item you selected, or press Move and tap its new spot.</li>
           <li><strong>Look around:</strong> drag an empty spot to move the view. Pinch with two fingers to zoom.</li></ul></div>
         <p>The box marked <strong>SELL</strong> is the part of a furnace that sells ore. The <strong>yellow arrow</strong> shows which way an item faces.</p>
-        <p>On Shop and Rebirth upgraders, the <strong>blue lane</strong> is the conveyor and the <strong>pink parts</strong> do the upgrade, numbered in the order ore reaches them. Thin grey beams are only for looks. An orange <strong>FUEL</strong> box takes the ore that powers the upgrader. Rebirth upgraders are still being checked, and a few don't show their beam yet. Upgraders from other tiers don't show theirs yet.</p>
+        <p>On Shop and Rebirth upgraders, the <strong>blue lane</strong> is the conveyor and the <strong>pink parts</strong> do the upgrade, numbered in the order ore reaches them. Thin grey beams are only for looks. An orange <strong>FUEL</strong> box takes the ore that powers the upgrader. A few Rebirth ones are still being checked. Upgraders from other tiers don't show theirs yet.</p>
         <p>Each kind of conveyor has its own colour, and <strong>white arrows</strong> show which way it moves ore. Raised ones have a dashed edge. Zoom in to see their short names, or point at one (tap it on a phone) for its full name and speed.</p>`);
 
       const ACTIONS = {

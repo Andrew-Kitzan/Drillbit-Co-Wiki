@@ -81,8 +81,7 @@ window.ITEM_POSITIONS = {
   'helio-device': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5] },
   'satellite-enhancer': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1.3, 1.25, 1.4, 1.4]], round: true },
 
-  // Rebirth upgraders, measured 2027-01-01 from pictures facing north. Ones without beams have a beam that is hidden
-  // or unclear from above: they need a closer picture.
+  // Rebirth upgraders, measured 2027-01-01 from pictures facing north.
   'prismatic-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.85, 1.7, 0.3, 0.3]], note: 'The beam is the thin white bar in the middle, so it can miss ore near the sides.' },
   'plasma-upgrader': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [2.5], looks: [1] },
   'hacksaw': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2, 0.7, 2, 2.2]], note: 'It has no beam you can see: the whole space between the saws duplicates ore.' },
@@ -100,7 +99,7 @@ window.ITEM_POSITIONS = {
   'snow-cap': { belt: [[3, 0], [3, 4]], beltWidth: 2, raisedIn: true, beams: [[2, 1.8, 2, 0.8]], note: 'It brings ore from the raised level down to the ground.' },
   'alien-invasion': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.1, 1.3, 1.8, 1.8]], round: true, check: 'The beam looks like the green light under the ship.' },
   'dragons-breath': { beams: [[1, 3, 1, 2]], note: 'The beam comes out of the mouth. It is 1 tile wide and 2 tiles long.' },
-  'electric-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
+  'electric-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.83, 1.08, 0.35, 0.35]], round: true, note: 'The beam is the thin yellow column in the middle, so it can miss ore near the sides. The gold spikes around it are just for looks.' },
   'space-monolith': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.35, 1.85, 1.3, 1.3]], round: true, check: 'The beam looks like the glowing column in the middle.' },
 
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
