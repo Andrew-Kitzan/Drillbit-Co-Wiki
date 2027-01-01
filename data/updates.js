@@ -215,7 +215,7 @@ window.WIKI_UPDATES = [
       'Index page: the filters now work like the ones on the MPA page, with P2W and no longer obtainable items too',
       'Old event items, like Fall Manor and Krakatoa, now say "Out of season", because they may come back when their season does',
       'Tool Menu: added Base Planner. You can build bases with any item, save several of them, share them with a link and save a picture. The controls are shown in the bottom right, and every furnace shows where its selling cell is. It is still WIP: stats like cash per second and the optimizer are coming later',
-      'Arctic Odyssey: size corrected to 6x5',
+      'Sizes corrected: Arctic Odyssey is 6x5, Globe Dropper is 3x4 and Diamondgate Archway is 3x6',
       'Phones: the whole site fits small screens better. Wide tables are now cards, item names stay in view on the MPA tables, and buttons and text boxes are easier to tap',
     ],
   },
