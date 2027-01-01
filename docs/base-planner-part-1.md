@@ -64,6 +64,9 @@ Setup: a 2 wide conveyor going into the side of a 1 wide row of Quarter Conveyor
 - Ore turns (spins) a little in the corner, so the same ore can end up in a slightly different lane each time (about 0.1).
 - The Iron Dropper's ore landed only about 1 tile before the row, so at 24 (and maybe 18) it had not reached full speed: about 16 studs per second at 24. The owner then tested it again with a longer run (picture, 2027-01-01): a 2 tile conveyor, then a 2 tile speed 24 conveyor, the same run Colossal Stone had. Size 1 still STAYS ON and ends up at about 0.5, the middle of the row.
 
+- Making a fast turn safe (owner, 2027-01-01, with a picture): put a Conveyor Wall on the far side of the turn, or a Tall Conveyor Wall if the turn is raised. In the picture size 1 ore from Nuclear Upgrader (48) stays on with one Conveyor Wall. After the turn it stays close to the wall's side (roughly 0.2 from the far edge, read from one picture), not in the middle.
+- So the planner should warn about a fast turn with no wall, and suggest the wall.
+
 Still to test: whether a normal conveyor between a fast upgrader and the turn slows ore down enough (Nuclear Upgrader is the only item with 48; 36 is Space Monolith, and Accelerator Upgrader and Crimsonsteel Causeway, which are raised), sizes between 1 and 2.2 at 24, Colossal Stone at 12, 2 wide turns, raised to ground turns. Don't guess these.
 
 ## Before taking pictures
