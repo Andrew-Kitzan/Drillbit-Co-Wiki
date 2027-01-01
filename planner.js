@@ -1053,7 +1053,7 @@
       // ---- Details panel, buttons and hints ----
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
       function partsHtml(slug) {      // the measured belt and beams in words, for upgraders
-        const { belt: lane, beltWidth, beams, check, raisedIn, raisedOut, fuel, walls, fits, looks, note, wide } = placeOf(slug);
+        const { belt: lane, beltWidth, beams, check, raisedIn, raisedOut, fuel, walls, fits, looks, note, wide, drags } = placeOf(slug);
         if (!beams && lane && check !== undefined) return `<h3>Conveyor</h3><dl><dt>Conveyor</dt><dd>${beltWidth} wide</dd></dl><p class="bp-small muted">The beam isn't shown yet. ${esc(check)}</p>${note ? `<p class="bp-small">${esc(note)}</p>` : ''}`;
         if (!beams) return note ? `<p class="bp-small">${esc(note)}</p>` : '';
         const at = !lane || lane.length > 3 ? [] : beams.map((b) => (typeof b === 'number' ? b : Array.isArray(b[0]) ? null : `${b[1]} to ${Math.round((b[1] + b[3]) * 100) / 100}`)).filter((v) => v !== null);
@@ -1065,6 +1065,7 @@
           ${looks ? '<p class="bp-small">Only the pink beam upgrades the ore. The thin grey ones are just for looks.</p>' : ''}
           ${fits && !walls ? `<p class="bp-warn">Only ore of size ${fits} or smaller fits through it.</p>` : ''}
           ${fits && walls ? `<p class="bp-small">The grey line is a wall. Ore up to size ${fits} fits under it. Bigger ore slides along it to the side.</p>` : ''}
+          ${drags ? `<p class="bp-warn">Ore can drag on the ${drags} wall (going the way ore moves), stop, and get destroyed.</p>` : ''}
           ${raisedIn ? '<p class="bp-warn">Ore has to come in from a raised conveyor.</p>' : ''}
           ${raisedOut ? '<p class="bp-warn">Ore comes out raised, so put a raised conveyor after it.</p>' : ''}
           ${check !== undefined ? `<p class="bp-small muted">The beams aren't confirmed yet. ${esc(check)}</p>` : ''}`;

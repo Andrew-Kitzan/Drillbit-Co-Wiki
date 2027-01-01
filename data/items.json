@@ -2235,6 +2235,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "Ore can drag on the left wall (going the way the ore moves). Sometimes it stops there and gets destroyed for not moving.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": false,
@@ -2972,6 +2973,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 18,
       "extraInfo": {
+        "How it works": "Ore can drag on the right wall (going the way the ore moves). Sometimes it stops there and gets destroyed for not moving.",
         "Created by": "@crusanfrye",
         "Rebirth Life": "20+"
       },
@@ -3175,6 +3177,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "Ore can drag on the left wall (going the way the ore moves). Sometimes it stops there and gets destroyed for not moving.",
         "Created by": "@crusanfrye",
         "Rebirth Life": "4+"
       },

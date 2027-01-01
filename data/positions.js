@@ -11,6 +11,7 @@
 //                                 goes in to where it comes out (more points if it turns; 4 or more is a curve)
 //   beltWidth: 2                  how wide that conveyor is
 //   outline: [[x, y], ...]        the edge of that conveyor all the way round, only when it isn't the same width everywhere
+//   drags: 'left' or 'right'      the side (going the way ore moves) where ore can drag on the wall, stop and get destroyed
 //   lanes: [[[x, y], ...], ...]   the ways ore goes, when there is more than one (belt is then the middle of them all)
 //   wide: '...'                   the conveyor's width in words, when beltWidth doesn't say it all
 //   beams: [...]                  the parts that do the upgrade, in the order ore reaches them. Each one is either
@@ -89,7 +90,7 @@ window.ITEM_POSITIONS = {
   'plasma-upgrader': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [0.75], looks: [2.3] },
   'hacksaw': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2, 0.7, 2, 2.2]], note: 'It has no beam you can see: the whole space between the saws duplicates ore.' },
   'diamond-refiner': { belt: [[1.5, 0], [1.5, 3]], beltWidth: 1, raised: true, beams: [0.85] },
-  'venomous-fang': { belt: [[2, 0], [2, 1.3], [3, 3.3], [3, 4]], beltWidth: 2, beams: [[[3.1, 1.57], [1.4, 2.26]]] },
+  'venomous-fang': { belt: [[2, 0], [2, 1.3], [3, 3.3], [3, 4]], beltWidth: 2, beams: [[[3.1, 1.57], [1.4, 2.26]]], drags: 'right' },
   'crimsonsteel-archway': { belt: [[1.5, 0], [1.5, 6]], beltWidth: 1, raised: true, beams: [4.95], looks: [1.05] },
   'ore-sapper': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [1.4] },
   'enchanted-glade': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.3, 1.4, 1.4, 1.4]], round: true, note: 'The beam is the cone of light. It does not reach the sides of the conveyor, so it can miss ore there.' },
@@ -97,7 +98,7 @@ window.ITEM_POSITIONS = {
   'golden-blessing': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2, 1.6, 2, 0.85]], note: 'The beam is the thick golden light inside the tunnel.' },
   'renewable-refiner': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [3.3] },
   'mystical-falls': { belt: [[4.5, 4], [4.5, 2.45], [4.3, 1.7], [3.75, 1.15], [3, 0.95], [2.25, 1.15], [1.7, 1.7], [1.5, 2.45], [1.5, 4]], beltWidth: 1, beams: [[2.75, 0.45, 0.5, 1]], note: 'The conveyor is a U: ore goes in and comes out on the same side. The beam is the waterfall, halfway around.' },
-  'fossil-enhancer': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1, 1.1, 2, 0.8]], note: 'The beam is the thick yellow light under the skull. The skull hides where it starts and ends, so those two spots are estimates.' },
+  'fossil-enhancer': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1, 1.1, 2, 0.8]], drags: 'left', note: 'The beam is the thick yellow light under the skull. The skull hides where it starts and ends, so those two spots are estimates.' },
   'high-throttle': { belt: [[2, 0], [2, 4]], beltWidth: 2, raisedOut: true, beams: [2], looks: [2.75, 3.5], note: 'It brings ore from the ground up to the raised level.' },
   'snow-cap': { belt: [[3, 0], [3, 4]], beltWidth: 2, raisedIn: true, beams: [[2, 1.8, 2, 0.8]], note: 'It brings ore from the raised level down to the ground.' },
   'alien-invasion': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.1, 1.3, 1.8, 1.8]], round: true, note: 'The beam is the green light under the ship.' },
