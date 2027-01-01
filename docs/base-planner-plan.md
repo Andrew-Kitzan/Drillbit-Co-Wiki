@@ -71,7 +71,7 @@ Each batch is sent as straight-down screenshots with the game's "show other item
 - How long stuck ore lasts before it is destroyed
 - Whether teleporting takes time
 - Precision Ore Scanner hit chance
-- What droppers do at the ore limit (default 50, highest 150)
+- ~~What droppers do at the ore limit (default 50, highest 150)~~ They stop until there is room (owner)
 - Whether a looped ore keeps its use counts (Max Upgrades)
 
 ## Done when
