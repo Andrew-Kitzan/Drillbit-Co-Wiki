@@ -76,24 +76,28 @@ window.ITEM_POSITIONS = {
   'helio-device': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5], check: '' },
   'satellite-enhancer': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1.35, 1.3, 1.3, 1.3]], check: 'The beam is a round spot.' },
 
-  // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones fill their whole size, so they need no entry.
+  // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
+  // Supercharged) fill their whole size and have no walls, so they need no entry. Walls are from close-up pictures.
+  // The raised rim around the teleport Senders isn't listed: the ore has to get in over it.
   // VIP is a plain 2x2 like Noob and Zombie, and Patriotic is like Bling and Crystalline (owner).
-  'ultracharged-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
+  'ultracharged-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 0], [1, 2]], [[3, 0], [3, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
   'crystalline-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 0], [1, 2]], [[3, 0], [3, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
   'bling-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 0], [1, 2]], [[3, 0], [3, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
   'patriotic-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 0], [1, 2]], [[3, 0], [3, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
-  'blue-teleport-receiver': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
-  'red-teleport-receiver': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
-  'green-teleport-receiver': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
-  'reversible-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
+  'blue-teleport-receiver': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 2], [1, 0.1], [3, 0.1], [3, 2]]], note: 'Walls on both sides and the back. Ore only comes out at the front.' },
+  'red-teleport-receiver': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 2], [1, 0.1], [3, 0.1], [3, 2]]], note: 'Walls on both sides and the back. Ore only comes out at the front.' },
+  'green-teleport-receiver': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 2], [1, 0.1], [3, 0.1], [3, 2]]], note: 'Walls on both sides and the back. Ore only comes out at the front.' },
+  'reversible-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 0], [1, 2]]], note: 'The arrow panel is a wall on that side of the belt.' },
   'noob-conveyor': { walls: [[[0.1, 0], [0.1, 2]], [[1.9, 0], [1.9, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
   'zombie-conveyor': { walls: [[[0.1, 0], [0.1, 2]], [[1.9, 0], [1.9, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
   'vip-conveyor': { walls: [[[0.1, 0], [0.1, 2]], [[1.9, 0], [1.9, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
-  'centering-conveyor': { walls: [[[0, 1.35], [0.5, 2]], [[2, 1.35], [1.5, 2]]] },
-  'raised-left-conveyor-converter': { raised: true, walls: [[[0, 0.95], [1.05, 2]]] },
-  'raised-right-conveyor-converter': { raised: true, walls: [[[2, 0.95], [0.95, 2]]] },
+  'centering-conveyor': { walls: [[[0.1, 0.9], [0.1, 1.35], [0.5, 2]], [[1.9, 0.9], [1.9, 1.35], [1.5, 2]]], note: 'The walls in the front half push ore to the middle.' },
+  'raised-left-conveyor-converter': { raised: true, walls: [[[0.1, 0], [0.1, 0.95], [1.05, 2]], [[1.9, 0], [1.9, 2]]], note: 'Walls on both sides. The slanted one pushes ore to the left half, seen from the way ore moves.' },
+  'raised-right-conveyor-converter': { raised: true, walls: [[[1.9, 0], [1.9, 0.95], [0.95, 2]], [[0.1, 0], [0.1, 2]]], note: 'Walls on both sides. The slanted one pushes ore to the right half, seen from the way ore moves.' },
   'raised-conveyor': { raised: true },
   'raised-half-conveyor': { raised: true },
   'raised-quarter-conveyor': { raised: true },
+  'conveyor-wall': { walls: [[[0.2, 0], [0.2, 2]]] },
+  'large-conveyor-wall': { walls: [[[0.2, 0], [0.2, 2]]] },
   'conveyor-ramp': { note: 'One end is on the ground and the other is raised. The yellow arrow points to the raised end.' },
 };

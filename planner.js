@@ -568,7 +568,7 @@
             [tx, mid] = [Math.cos(turn) * off * s, Math.sin(turn) * off * s];
             [tagW, tagH] = p.r % 2 ? [il, beltWidth] : [beltWidth, il];
           }
-          const ty = mid + (p.r === 2 ? 1 : -1) * (tagH * s / 2 - font * 0.72);
+          const ty = mid + (p.r === 2 ? 1 : -1) * (tagH * s / 2 - font * 0.72 - (tag === 'Receiver' ? s * 0.24 : 0));   // Receivers have a wall there
           const tw = Math.min(c.measureText(tag).width + font * 0.5, tagW * s - gap * 2);
           c.fillStyle = 'rgba(8,16,23,.88)';
           c.fillRect(tx - tw / 2, ty - font * 0.6, tw, font * 1.2);
