@@ -896,12 +896,16 @@
   };
   // Filters above the tables. They work on all three at once and are remembered.
   const MPA_DEFAULTS = { q: '', type: '', tier: '', get: '', tiles: '', best: false };
+  // P2W items: every item a purchase in data/p2w.js gives.
+  const P2W_ITEMS = new Set((window.P2W_PRODUCTS || []).flatMap((p) => p.gives.map((g) => (typeof g === 'string' ? g : g.item))).filter(Boolean));
   const mpaState = Object.assign({}, MPA_DEFAULTS, loadSaved('mpa-filters', {}));
   const mpaItemMatches = (it) =>
     (!mpaState.tier || it.rarity === mpaState.tier) &&
     (mpaState.get !== 'get' || (!it.legacy && !it.unobtainable && !/^From the old /.test(it.obtain || ''))) &&
     (mpaState.get !== 'buy' || !!it.buyable) &&
-    (mpaState.get !== 'no-seasonal' || !it.seasonal);
+    (mpaState.get !== 'no-seasonal' || !it.seasonal) &&
+    (mpaState.get !== 'no-p2w' || !P2W_ITEMS.has(it.name)) &&
+    (mpaState.get !== 'p2w' || P2W_ITEMS.has(it.name));
   function mpaFilterRows(rows) {
     const q = mpaState.q.trim().toLowerCase();
     const maxTiles = parseInt(mpaState.tiles, 10);
@@ -1005,6 +1009,8 @@
           <option value="get">Hide no longer obtainable</option>
           <option value="buy">Can be bought</option>
           <option value="no-seasonal">Hide seasonal items</option>
+          <option value="no-p2w">Hide P2W items</option>
+          <option value="p2w">Only P2W items</option>
         </select>
         <label class="mpa-tiles">Max tiles <input type="number" data-f="tiles" min="1" step="1" inputmode="numeric" placeholder="Any" /></label>
         <label class="cr-check idx-ingame"><input type="checkbox" data-f="best" /> Best row only</label>
