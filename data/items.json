@@ -2438,6 +2438,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 24,
       "extraInfo": {
+        "How it works": "Ore that hits the red point in the middle slides off to one side, and both sides upgrade it. That takes slightly longer, so be careful with ore that has a destruction timer.",
         "Created by": "@C0nitex, @crusanfrye"
       },
       "buyable": false,
