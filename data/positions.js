@@ -16,7 +16,7 @@
 //                                 [[x, y], [x, y]] a line (diagonal beams, and beams that point off the item)
 //   looks: [...]                  beams that are only for looks and don't upgrade (same format as beams)
 //   fuel: [x, y, width, length]   where the ore that powers it goes (Coal or Firecrystal)
-//   walls: [[[x, y], [x, y]], ...]  slanted walls that push ore along the belt
+//   walls: [[[x, y], [x, y]], ...]  walls on the belt: slanted ones push ore along, side ones keep it out
 //   fits: 1.2                     ore up to this size goes under those walls
 //   raisedIn: true                ore goes in raised and comes out on the ground
 //   note: '...'                   something confirmed that players should know, shown in the planner
@@ -79,13 +79,16 @@ window.ITEM_POSITIONS = {
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones fill their whole size, so they need no entry.
   // VIP is a plain 2x2 like Noob and Zombie, and Patriotic is like Bling and Crystalline (owner).
   'ultracharged-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
-  'crystalline-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
-  'bling-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
-  'patriotic-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
+  'crystalline-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 0], [1, 2]], [[3, 0], [3, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
+  'bling-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 0], [1, 2]], [[3, 0], [3, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
+  'patriotic-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 0], [1, 2]], [[3, 0], [3, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
   'blue-teleport-receiver': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
   'red-teleport-receiver': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
   'green-teleport-receiver': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
   'reversible-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
+  'noob-conveyor': { walls: [[[0.1, 0], [0.1, 2]], [[1.9, 0], [1.9, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
+  'zombie-conveyor': { walls: [[[0.1, 0], [0.1, 2]], [[1.9, 0], [1.9, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
+  'vip-conveyor': { walls: [[[0.1, 0], [0.1, 2]], [[1.9, 0], [1.9, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
   'centering-conveyor': { walls: [[[0, 1.35], [0.5, 2]], [[2, 1.35], [1.5, 2]]] },
   'raised-left-conveyor-converter': { raised: true, walls: [[[0, 0.95], [1.05, 2]]] },
   'raised-right-conveyor-converter': { raised: true, walls: [[[2, 0.95], [0.95, 2]]] },
