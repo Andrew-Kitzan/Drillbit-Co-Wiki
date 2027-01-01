@@ -71,6 +71,8 @@
     { key: 'mpa',          title: 'MPA',          accent: '#8a5cd6', accentHover: '#d3b5ff', keywords: 'dropper droppers cash per second cps mpu mps multi per unit area second compounding upgrader upgraders furnace furnaces base building efficiency best',
       image: 'icons/wiki/mpa-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%' },
     { key: 'plot-sizes',   title: 'Plot Sizes',   accent: '#5a9e3f', accentHover: '#b6f08f', keywords: 'plot size upgrade upgrades level levels base land space tiles bigger expand cost', image: 'icons/wiki/plot-sizes-bg.jpg', imageFit: 'label-bottom', imagePosition: 'center 88%' },
+    { key: 'ore-sizes',    title: 'Ore Sizes',    accent: '#4a86b8', accentHover: '#a9dcff', keywords: 'ore size sizes big small bigger smaller fit fits dropper droppers upgrader shrinker expander shrink expand max limit require',
+      image: 'icons/wiki/ore-sizes-bg.svg', imageFit: 'label-bottom', imagePosition: 'center' },
     { key: 'effects',      title: 'Effects',      accent: '#d65a2f', accentHover: '#ffb08f',
       keywords: 'effect ore effects status fire frost corroded nuclear golden sparkles rainbow derpy',
       image: 'icons/wiki/effects-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 45%' },
@@ -528,6 +530,76 @@
           </tbody>
         </table>
       </div>`;
+  }
+
+  // ---- Ore Sizes page ----
+  // Upgraders that care about ore size. min / max: the ore sizes they upgrade. sets: the size the ore is afterwards.
+  // Upgraders that big ore can't fit through aren't listed here: they come from "Max Ore Size" in data/items.json.
+  // Dropper sizes come from "oreSize" there.
+  const ORE_SIZE_RULES = [
+    { name: 'Ore Expander', max: 1, sets: 1.75, note: 'Gives 2x and makes the ore bigger.' },
+    { name: 'Ore Shrinker', min: 1.7, sets: 0.9, note: 'Gives 2x and makes the ore smaller.' },
+    { name: 'Big Ore Upgrader', min: 1.75, note: 'Gives 1.6x. The ore also has to be worth $10K to $1M.' },
+    { name: 'Selective Upgrader', note: 'Ore up to size 1.2 fits under its slanted wall. Bigger ore slides along the wall to the side.' },
+    { name: 'Precision Ore Scanner', note: 'Its beam moves, so small ore is easier to miss. Its page has the hit chance for each size.' },
+  ];
+  const sizeRange = (r) => r.max ? `${r.max} or smaller` : r.min ? `${r.min} or bigger` : 'Any size';
+  const sizeWorks = (r, size) => (r.min || r.max) && (!r.min || size >= r.min) && (!r.max || size <= r.max);
+
+  function renderOreSizesPage(body) {
+    body.innerHTML = '<p class="muted">Loading items...</p>';
+    loadItems().then(() => {
+      const byName = new Map(ITEMS.map((it) => [it.name, it]));
+      const fits = ITEMS.filter((it) => it.type === 'Upgrader' && it.extraInfo && it.extraInfo['Max Ore Size'])
+        .map((it) => ({ name: it.name, fits: Number(it.extraInfo['Max Ore Size']) }))
+        .sort((a, b) => a.fits - b.fits || a.name.localeCompare(b.name));
+      const droppers = ITEMS.filter((it) => it.type === 'Dropper' && it.oreSize);
+      const changers = ORE_SIZE_RULES.filter((r) => r.sets);
+      const sizes = [...new Set([...droppers.map((it) => Number(it.oreSize)), ...changers.map((r) => r.sets)])].sort((a, b) => a - b);
+      const chip = (name) => {
+        const it = byName.get(name);
+        return `<a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}"><img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="36" height="36" style="${tierStyle(it.rarity)}" /><span>${escapeHtml(name)}</span></a>`;
+      };
+      const chips = (names, none) => names.length ? `<div class="p2w-gives">${names.map(chip).join('')}</div>` : `<span class="muted">${none}</span>`;
+      const row = (r, range, sets, note) => {
+        const it = byName.get(r.name);
+        return `<tr><td><a class="item-link" href="#/item/${it.slug}" data-slug="${it.slug}">
+            <img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(it.rarity)}" />
+            <span>${escapeHtml(it.name)}</span></a></td>
+          <td><strong>${range}</strong></td><td>${sets ? `<strong>${sets}</strong>` : '<span class="muted">Same</span>'}</td><td>${note}</td></tr>`;
+      };
+      body.innerHTML = `
+        <p>Every dropper makes ore of a certain size, from <strong>${sizes[0]}</strong> to <strong>${sizes[sizes.length - 1]}</strong>. Some upgraders only work on small or big ore, and some are too small for big ore to fit through.</p>
+        <p class="muted">${quickLook('an item')}</p>
+        <h3 class="wiki-section-heading">Upgraders and ore size</h3>
+        <table class="item-table stack-table">
+          <thead><tr><th>Upgrader</th><th>Ore size needed</th><th>Size after</th><th>Notes</th></tr></thead>
+          <tbody>${ORE_SIZE_RULES.map((r) => row(r, sizeRange(r), r.sets, r.note)).join('')}
+          ${fits.map((r) => row(r, `${r.fits} or smaller`, null, 'Bigger ore doesn\'t fit through.')).join('')}</tbody>
+        </table>
+        <p class="muted">The other upgraders have no size limit that we know of.</p>
+        <h3 class="wiki-section-heading">Using the Expander and the Shrinker together</h3>
+        <ul>
+          <li><strong>Ore of size 1 or smaller:</strong> Ore Expander first. The ore becomes 1.75, which is big enough for the Ore Shrinker.</li>
+          <li><strong>Ore of size 1.7 or bigger:</strong> Ore Shrinker first. The ore becomes 0.9, which is small enough for the Ore Expander.</li>
+          <li><strong>Ore in between:</strong> neither one gives it a boost.</li>
+        </ul>
+        <h3 class="wiki-section-heading">Ore size of every dropper</h3>
+        <table class="item-table stack-table size-table">
+          <thead><tr><th>Ore size</th><th>Droppers</th><th>Gets a size boost from</th><th>Doesn't fit through</th></tr></thead>
+          <tbody>${sizes.map((s) => {
+            const from = changers.filter((r) => r.sets === s).map((r) => `<p class="muted">Also any ore after the ${r.name}.</p>`).join('');
+            const made = droppers.filter((it) => Number(it.oreSize) === s).map((it) => it.name);
+            return `<tr><td><strong class="size-num">${s}</strong></td>
+              <td><div>${made.length ? chips(made) : ''}${made.length ? from : from.replace('Also any', 'No dropper. Any')}</div></td>
+              <td>${chips(ORE_SIZE_RULES.filter((r) => sizeWorks(r, s)).map((r) => r.name), 'None')}</td>
+              <td>${chips(fits.filter((r) => s > r.fits).map((r) => r.name), 'Fits everywhere')}</td></tr>`;
+          }).join('')}</tbody>
+        </table>`;
+      body.querySelectorAll('table').forEach((t) => wireCardGrid(t, 'ore-sizes'));
+    }).catch(() => {
+      body.innerHTML = '<p class="muted">The item list could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+    });
   }
 
   // ---- Crates page ----
@@ -1304,6 +1376,7 @@
     crates: renderCratesPage,
     abbreviations: renderAbbreviationsPage,
     'plot-sizes': renderPlotSizesPage,
+    'ore-sizes': renderOreSizesPage,
     rebirth: renderRebirthPage,
     'base-planner': (body) => window.BasePlanner.open(body, {
       loadItems, itemStats, itemPrice, money, escapeHtml, tiers: TIERS, tierColors: TIER_COLORS, plotLevels: PLOT_LEVELS,

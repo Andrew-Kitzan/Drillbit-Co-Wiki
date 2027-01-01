@@ -361,6 +361,13 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 .item-effect-name:hover { text-decoration: underline; }
 
 /* ---- Effects page ---- */
+.size-num { color: var(--accent); font-size: 1.25rem; }
+.size-table td p { margin: 6px 0 0; }
+@media (min-width: 901px) {
+  .size-table th:first-child { width: 90px; }
+  .size-table th:nth-child(2) { width: 50%; }
+  .size-table td:nth-child(2) .p2w-gives { display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); }
+}
 .fx-jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
 .fx-jump button { padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: #13212d; color: var(--text); font: inherit; font-size: .82rem; font-weight: 800; cursor: pointer; }
 .fx-jump button:hover { border-color: var(--accent); color: var(--accent); }

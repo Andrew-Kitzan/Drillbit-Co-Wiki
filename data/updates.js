@@ -206,8 +206,9 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2027-01-01',
-    title: 'How upgraders and conveyors work',
+    title: 'Ore Sizes page, and how upgraders and conveyors work',
     highlights: [
+      'New Ore Sizes button: the ore size of every dropper, which upgraders need a certain size, what the Ore Shrinker and Ore Expander do to it, and where big ore doesn\'t fit',
       'Selective Upgrader page: how its slanted wall works. Ore bigger than size 1.2 slides along it to the side',
       'Rock Bottom, Ore Slump and Snow Cap pages: they bring ore from the raised level down to the ground',
       'High Throttle page: it brings ore from the ground up to the raised level',
