@@ -58,6 +58,7 @@ Each batch is sent as straight-down screenshots with the game's "show other item
 
 - Furnaces take ore from any direction. It sells if it touches the selling cell before it touches the plot's floor.
 - The biggest ore size is 2.2.
+- Only two Shop items can block ore because of its size (owner): Lambda lets through ore up to 1.75, and Selective's slanted wall lets ore up to 1.2 go under it. Every other Shop item lets any size through (Ore Expander, Ore Shrinker and Big Ore only use the size to decide if they upgrade).
 - Raised items can only be reached by something that is also raised (or a ramp).
 
 ## Game rules to test

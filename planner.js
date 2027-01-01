@@ -1043,7 +1043,8 @@
           ${fuel ? '<p class="bp-small">The orange FUEL box is where the ore that powers it goes. Coal powers it, Firecrystal overcharges it.</p>' : ''}
           ${note ? `<p class="bp-small">${esc(note)}</p>` : ''}
           ${looks ? '<p class="bp-small">Only the pink beam upgrades the ore. The thin grey ones are just for looks.</p>' : ''}
-          ${fits ? `<p class="bp-small">The grey line is a wall. Ore up to size ${fits} fits under it. Bigger ore slides along it to the side.</p>` : ''}
+          ${fits && !walls ? `<p class="bp-warn">Only ore of size ${fits} or smaller fits through it.</p>` : ''}
+          ${fits && walls ? `<p class="bp-small">The grey line is a wall. Ore up to size ${fits} fits under it. Bigger ore slides along it to the side.</p>` : ''}
           ${raisedIn ? '<p class="bp-warn">Ore has to come in from a raised conveyor.</p>' : ''}
           ${check !== undefined ? `<p class="bp-small muted">The beams aren't confirmed yet. ${esc(check)}</p>` : ''}`;
       }

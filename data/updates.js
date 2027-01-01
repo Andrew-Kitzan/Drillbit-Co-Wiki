@@ -211,6 +211,7 @@ window.WIKI_UPDATES = [
       'Selective Upgrader page: how its slanted wall works. Ore bigger than size 1.2 slides along it to the side',
       'Rock Bottom and Ore Slump pages: they bring ore from the raised level down to the ground',
       'Conveyor Ramp, Reversible Conveyor and teleporter pages: how they work',
+      'Lambda Upgrader page: only ore of size 1.75 or smaller fits through it',
       'Precision Ore Scanner page: how its moving beam works, with a hit chance calculator',
       'Base Planner: press 1 to 4 to switch between droppers, upgraders, furnaces and conveyors',
       'Base Planner: Selective Upgrader shows its slanted wall. Incremental and Ore Purifier show that only their first beam upgrades the ore, and Quad Rays only the front half of its first X, and more beam spots are confirmed. Conveyors show where their belt and walls are, and which ones are raised. New items face the same way as the last one you placed or moved',

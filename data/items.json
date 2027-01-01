@@ -1501,6 +1501,8 @@
       "maxOreValue": null,
       "conveyorSpeed": 24,
       "extraInfo": {
+        "Max Ore Size": "1.75",
+        "Ore that fits": "Only ore of size 1.75 or smaller fits through it. Ore from these droppers is too big: Kunzite, Adurite, Amethyst, Unobtainium, Ninja Dojo, Painite Goliath, Godly Stone and Colossal Stone. An Ore Shrinker makes ore size 0.9, so it fits after that.",
         "Destruction": "Every time a Lambda upgrades an ore, it first rolls to destroy it. The chance goes up with each Lambda the ore has been through: the 1st Lambda upgrade is always safe, the 2nd has a 25% chance to destroy it, the 3rd 50%, the 4th 62.5%, and so on. Chance to destroy on the k-th Lambda upgrade = 1 - 1.5 / k.",
         "Outcomes": "An ore that survives gets one random outcome from 19 equally likely slots. Every Lambda rolls on its own. Good: 2.2x (13/19), 3.2x (1/19), 6x & Sparkle (1/19), +1K (1/19). Bad: Fling (ore flung off) & 2.2x (1/19), Set value to 1 (1/19), Explosion (ore destroyed) (1/19).",
         "Scaling with n Lambdas": "Survives the destruction rolls = 1.5^(n - 1) / n!; at least one bad outcome = 1 - (16/19)^n; all good outcomes = (16/19)^n; survives with all good = 1.5^(n - 1) / n! x (16/19)^n",

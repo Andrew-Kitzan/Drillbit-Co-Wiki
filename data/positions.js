@@ -20,7 +20,7 @@
 //   looks: [...]                  beams that are only for looks and don't upgrade (same format as beams)
 //   fuel: [x, y, width, length]   where the ore that powers it goes (Coal or Firecrystal)
 //   walls: [[[x, y], [x, y]], ...]  walls on the belt: slanted ones push ore along, side ones keep it out
-//   fits: 1.2                     ore up to this size goes under those walls
+//   fits: 1.2                     the biggest ore size that goes under those walls, or through the item if it has none
 //   raisedIn: true                ore goes in raised and comes out on the ground
 //   note: '...'                   something confirmed that players should know, shown in the planner
 //   check: '...'                  the owner hasn't confirmed the beams yet; the text says what is unclear (may be empty)
@@ -68,7 +68,7 @@ window.ITEM_POSITIONS = {
   'nuclear-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1, 0.9, 2, 1.2]] },
   'ore-slump': { belt: [[2, 0], [2, 2]], beltWidth: 2, raisedIn: true, beams: [1.1], looks: [0.55], note: 'It brings ore from the raised level down to the ground.' },
   'precision-ore-scanner': { belt: [[3, 0], [3, 2]], beltWidth: 2, beams: [[2.08, 0.92, 1.84, 0.16]], sweep: { speed: 6.5, reach: 2.5, size: 0.5 }, note: 'The beam is small and swings from side to side about once every second, so it can miss ore. The pink strip is the path it takes.' },
-  'lambda-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [0.7], check: 'The roof hides most of it. The beam may be longer, or there may be one at each end.' },
+  'lambda-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1, 0.7, 2, 1.45]], fits: 1.75, check: 'The green fills the tunnel from one end to the other, but the exact spot where the ore gets upgraded is hidden by the roof. It upgrades each ore once.' },
   'fine-point-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1.8, 1.4, 0.4, 0.6]], check: 'A thin slanted beam in the middle of the belt. It may miss ore on the sides.' },
   'x-ray-refiner': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1.75, 0.75, 0.5, 0.25]], check: 'A small beam in the middle of the belt.' },
   'enforced-upgrader': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [0.85, 1.45, 2.05], check: 'Maybe only one of the 3 beams upgrades the ore.' },
