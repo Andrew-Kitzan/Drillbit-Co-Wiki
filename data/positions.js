@@ -109,7 +109,7 @@ window.ITEM_POSITIONS = {
   'hot-rod': { belt: [[3, 0], [3, 6]], beltWidth: 2, outline: [[2, 0], [2, 1.35], [1.6, 2.2], [1.6, 4], [2, 4.7], [2, 6], [4, 6], [4, 4.7], [4.4, 4], [4.4, 2.2], [4, 1.35], [4, 0]], beams: [[1.6, 2.8, 0.9, 0.45], [3.5, 2.8, 0.9, 0.45]], walls: [[[2.5, 2.75], [3, 1.8], [3.5, 2.75]]], note: 'The red point in the middle splits the ore to the left and right. Each side has its own beam, and both upgrade.' },
   'plasma-reducer': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [0.7], looks: [2.55] },
   'recyclable-refiner': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [4] },
-  'plas-diamond-refiner': { belt: [[1.5, 0], [1.5, 4]], beltWidth: 1, raised: true, check: 'Its beam is still being measured.' },
+  'plas-diamond-refiner': { belt: [[1.5, 0], [1.5, 4]], beltWidth: 1, raised: true, beams: [0.5], looks: [1.8] },
   'enchanted-falls': { belt: [[1.5, 5], [1.5, 3.4], [1.7, 2.65], [2.25, 2.1], [3, 1.9], [3.75, 2.1], [4.3, 2.65], [4.5, 3.4], [4.5, 5]], beltWidth: 1, note: 'The conveyor is a U: ore goes in and comes out on the same side.', check: 'Its beam is still being measured.' },
   'diamondgate-archway': { belt: [[1.5, 0], [1.5, 6]], beltWidth: 1, raised: true, check: 'Its beam is still being measured.' },
   'plasma-turbine': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'Its beam is still being measured.' },
