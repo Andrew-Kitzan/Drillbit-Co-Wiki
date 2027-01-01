@@ -1677,6 +1677,7 @@
       "maxOreValue": 250000000000000000000,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "Powered by": "Coal or Firecrystal ore",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -1714,6 +1715,7 @@
       "maxOreValue": 25000000000000000000000,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "Powered by": "Coal or Firecrystal ore",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,

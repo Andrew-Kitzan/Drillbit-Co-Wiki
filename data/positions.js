@@ -14,7 +14,7 @@
 //                                 1.5             across the whole belt, 1.5 tiles after the ore goes in
 //                                 [x, y, w, l]    an area
 //                                 [[x, y], [x, y]] a line (diagonal beams, and beams that point off the item)
-//   coal: [x, y, width, length]   where the coal that powers it goes
+//   fuel: [x, y, width, length]   where the ore that powers it goes (Coal or Firecrystal)
 //   raisedIn: true                ore goes in raised and comes out on the ground
 //   check: '...'                  the owner hasn't confirmed the beams yet; the text says what is unclear (may be empty)
 //   size: '6x5'                   only when the space it takes facing south differs from its size in items.json
@@ -66,8 +66,8 @@ window.ITEM_POSITIONS = {
   'x-ray-refiner': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1.75, 0.75, 0.5, 0.25]], check: 'A small beam in the middle of the belt.' },
   'enforced-upgrader': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [0.85, 1.45, 2.05], check: '' },
   'pinpoint-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1.75, 0.8, 0.5, 0.4]], check: 'A small beam in the middle, hidden under the arch.' },
-  'powered-upgrader': { belt: [[1, 0], [1, 2]], beltWidth: 2, coal: [3, 0, 2, 2], beams: [1.5], check: 'The beam was off in the pictures, so this is from its icon.' },
-  'raised-powered-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, raised: true, coal: [1, 0, 2, 2], beams: [0.9], check: 'The beam was off in the pictures, so this is from its icon.' },
+  'powered-upgrader': { belt: [[1, 0], [1, 2]], beltWidth: 2, fuel: [3, 0, 2, 2], beams: [1.5], check: 'The beam was off in the pictures, so this is from its icon.' },
+  'raised-powered-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, raised: true, fuel: [1, 0, 2, 2], beams: [0.9], check: 'The beam was off in the pictures, so this is from its icon.' },
   'plasma-junction': { belt: [[3, 0], [3, 3], [6, 3]], beltWidth: 2, beams: [[[3.8, 2.3], [2.8, 3.3]]], check: 'The beam comes down at an angle on the corner.' },
   'helio-device': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5], check: '' },
   'satellite-enhancer': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1.35, 1.3, 1.3, 1.3]], check: 'The beam is a round spot.' },
