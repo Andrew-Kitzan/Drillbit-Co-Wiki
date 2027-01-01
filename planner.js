@@ -10,6 +10,36 @@
   const DIRS = [[0, 1], [-1, 0], [0, -1], [1, 0]];   // down, left, up, right
   const TYPES = [['Dropper', 'Droppers'], ['Upgrader', 'Upgraders'], ['Furnace', 'Furnaces'], ['Conveyor', 'Conveyors'], ['Decoration', 'Decor']];
   const TYPE_COLORS = { Dropper: '#5fb4ff', Upgrader: '#b98cff', Furnace: '#ff8a5f', Conveyor: '#8fa6b3', Decoration: '#6fcf8a' };
+  // Conveyors look alike in the game, so each kind gets its own colour and short name on the plot.
+  const CONVEYOR_LOOKS = {
+    'conveyor': ['#6f9dc4', ''],
+    'half-conveyor': ['#6f9dc4', ''],
+    'quarter-conveyor': ['#6f9dc4', ''],
+    'centering-conveyor': ['#e4ecf2', 'Center'],
+    'reversible-conveyor': ['#ffb02e', 'Reversible'],
+    'supercharged-conveyor': ['#ff4b45', 'Super'],
+    'ultracharged-conveyor': ['#ff4fe0', 'Ultracharged'],
+    'raised-conveyor': ['#27d3c3', 'Raised'],
+    'raised-half-conveyor': ['#27d3c3', ''],
+    'raised-quarter-conveyor': ['#27d3c3', ''],
+    'raised-left-conveyor-converter': ['#9be15d', 'Left'],
+    'raised-right-conveyor-converter': ['#c79bff', 'Right'],
+    'conveyor-ramp': ['#27d3c3', 'Ramp'],
+    'conveyor-wall': ['#a8aeb4', 'Wall'],
+    'large-conveyor-wall': ['#d9dde1', 'Large'],
+    'blue-teleport-sender': ['#2fd6ee', 'Sender'],
+    'blue-teleport-receiver': ['#2fd6ee', 'Receiver'],
+    'green-teleport-sender': ['#4dea3a', 'Sender'],
+    'green-teleport-receiver': ['#4dea3a', 'Receiver'],
+    'red-teleport-sender': ['#ff4b45', 'Sender'],
+    'red-teleport-receiver': ['#ff4b45', 'Receiver'],
+    'vip-conveyor': ['#ffd23d', 'VIP'],
+    'bling-conveyor': ['#d9b400', 'Bling'],
+    'crystalline-conveyor': ['#f7a8f5', 'Crystalline'],
+    'noob-conveyor': ['#f4f04a', 'Noob'],
+    'zombie-conveyor': ['#a9f0b4', 'Zombie'],
+    'patriotic-conveyor': ['#6c8cff', 'Patriotic'],
+  };
   const STORE = 'base-planner:v1';
   const MAX_CODE = 20000;      // longest share code that will be read
   const DEFAULT_SIZE = 20;
@@ -154,6 +184,7 @@
       let view = { scale: 24, x: 0, y: 0 };   // pixels per tile, and where tile (0, 0) is
       let panel = { type: 'Conveyor', tier: '', q: '', recent: [] };
       let fitted = false;
+      let hovered = null;             // placed item under the mouse: its name shows in the hint
 
       // ---- Plot maths ----
       const fits = (x, y, w, h) => x >= 0 && y >= 0 && x + w <= base.size && y + h <= base.size;
@@ -420,20 +451,21 @@
         }
         return img;
       }
-      // Plain belts are drawn as arrows; everything else shows its icon.
+      const colorOf = (it) => (CONVEYOR_LOOKS[it.slug] || [TYPE_COLORS[it.type]])[0];
+      // Belts that carry ore straight to their front.
       const isBelt = (it) => it.type === 'Conveyor' && it.conveyorSpeed > 0 && !/Ramp|Teleport|Converter|Reversible/.test(it.name);
       function drawPiece(c, p, s, look) {
         const it = bySlug.get(p.slug);
         const [w, h] = dims(p.slug, p.r);
         const [iw, il] = dims(p.slug, 0);
-        const color = look === 'bad' ? '#ff5b5b' : look === 'ok' ? '#6fe08a' : TYPE_COLORS[it.type];
+        const color = look === 'bad' ? '#ff5b5b' : look === 'ok' ? '#6fe08a' : colorOf(it);
         const gap = Math.min(1, s * 0.04);
         c.save();
         c.translate((p.x + w / 2) * s, (p.y + h / 2) * s);
         c.globalAlpha = look ? 0.85 : 1;
         c.fillStyle = '#16242f';
         c.fillRect(-w * s / 2 + gap, -h * s / 2 + gap, w * s - gap * 2, h * s - gap * 2);
-        c.globalAlpha = look ? 0.4 : 0.26;
+        c.globalAlpha = look ? 0.4 : it.type === 'Conveyor' ? 0.34 : 0.26;
         c.fillStyle = color;
         c.fillRect(-w * s / 2 + gap, -h * s / 2 + gap, w * s - gap * 2, h * s - gap * 2);
         c.globalAlpha = 1;
@@ -441,31 +473,51 @@
         c.strokeStyle = color;
         if (/^Raised/.test(it.name) && it.type === 'Conveyor') c.setLineDash([s * 0.22, s * 0.14]);   // raised belts: dashed edge
         c.strokeRect(-w * s / 2 + gap + c.lineWidth / 2, -h * s / 2 + gap + c.lineWidth / 2, w * s - gap * 2 - c.lineWidth, h * s - gap * 2 - c.lineWidth);
-        const belt = isBelt(it) && !/Centering/.test(it.name);
-        if (!belt) {
-          const img = iconOf(p.slug);
-          const d = Math.min(w, h) * s * 0.92;
-          if (img.complete && img.naturalWidth) c.drawImage(img, -d / 2, -d / 2, d, d);
-        }
         c.setLineDash([]);
-        // Arrows point to the item's front (down the screen at r = 0).
-        c.rotate(p.r * Math.PI / 2);
+        const conveyor = it.type === 'Conveyor';
+        const turn = p.r * Math.PI / 2;
+        const thin = conveyor && iw !== il && Math.min(iw, il) === 1 && isBelt(it);   // half belts: icon on one tile, arrow on the other
+        const img = iconOf(p.slug);
+        const d = Math.min(w, h) * s * (conveyor && !thin && iw > 1 ? 0.76 : 0.92);
+        // Icons always stay upright. On belts they sit a little back, to leave room for the arrow.
+        const back = conveyor && iw > 1 && !thin ? 0.14 * s : 0;
+        const ix = (thin && w > h ? -0.5 * s : 0) + Math.sin(turn) * back;
+        const iy = (thin && h > w ? -0.5 * s : 0) - Math.cos(turn) * back;
+        if (img.complete && img.naturalWidth) c.drawImage(img, ix - d / 2, iy - d / 2, d, d);
+        // The arrow points to the item's front (down the screen at r = 0).
+        c.save();
+        c.translate(thin && w > h ? 0.5 * s : 0, thin && h > w ? 0.5 * s : 0);
+        c.rotate(turn);
         c.lineCap = 'round';
         c.lineJoin = 'round';
-        const arrow = (cy, half) => {
-          c.beginPath();
-          c.moveTo(-half, cy - half * 0.45);
-          c.lineTo(0, cy + half * 0.45);
-          c.lineTo(half, cy - half * 0.45);
-          c.strokeStyle = 'rgba(0,0,0,.75)';
-          c.lineWidth = Math.max(2.5, s * 0.17);
-          c.stroke();
-          c.strokeStyle = !belt ? '#ffd36b' : it.conveyorSpeed >= 20 ? '#ff8fe0' : it.conveyorSpeed > 12 ? '#7fe0ff' : '#e8f1f5';   // faster belts: blue, then pink
-          c.lineWidth = Math.max(1.2, s * 0.09);
-          c.stroke();
-        };
-        if (belt) for (let k = 0; k < il; k++) arrow((k + 0.5 - il / 2) * s, Math.min(iw * 0.3, 0.45) * s);
-        else arrow((il / 2 - 0.22) * s, 0.26 * s);
+        const big = isBelt(it);
+        const half = (!big ? 0.26 : iw === 1 ? 0.25 : thin ? 0.3 : 0.48) * s;
+        const at = (thin ? 0 : il / 2 - (big && iw > 1 ? 0.34 : 0.22)) * s;
+        c.beginPath();
+        c.moveTo(-half, at - half * 0.45);
+        c.lineTo(0, at + half * 0.45);
+        c.lineTo(half, at - half * 0.45);
+        c.strokeStyle = 'rgba(0,0,0,.8)';
+        c.lineWidth = Math.max(2.5, s * 0.19);
+        c.stroke();
+        c.strokeStyle = big ? '#fff' : '#ffd36b';
+        c.lineWidth = Math.max(1.2, s * 0.1);
+        c.stroke();
+        c.restore();
+        // A short name on the edge away from the arrow, once it is big enough to read.
+        const tag = conveyor && CONVEYOR_LOOKS[p.slug] && CONVEYOR_LOOKS[p.slug][1];
+        const font = s * 0.36;
+        if (tag && font >= 8) {
+          c.font = `800 ${font}px system-ui, sans-serif`;
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          const ty = (p.r === 2 ? 1 : -1) * (h * s / 2 - font * 0.72);
+          const tw = Math.min(c.measureText(tag).width + font * 0.5, w * s - gap * 2);
+          c.fillStyle = 'rgba(8,16,23,.88)';
+          c.fillRect(-tw / 2, ty - font * 0.6, tw, font * 1.2);
+          c.fillStyle = color;
+          c.fillText(tag, 0, ty + font * 0.05, tw - font * 0.3);
+        }
         c.restore();
       }
       function drawBase(c, s, skip) {
@@ -653,6 +705,7 @@
         const tile = toTile(p);
         if (!gesture) {
           if (carry && e.pointerType !== 'touch') { pointerTile = tile; dirty(); }
+          else if (!carry && itemAt(tile.x, tile.y) !== hovered) { hovered = itemAt(tile.x, tile.y); drawHint(); }
           return;
         }
         if (!known) return;
@@ -724,7 +777,7 @@
       on(stage, 'pointermove', pointerMove);
       on(stage, 'pointerup', (e) => pointerUp(e, false));
       on(stage, 'pointercancel', (e) => pointerUp(e, true));
-      on(canvas, 'pointerleave', () => { if (!gesture && carry && !carry.move) { pointerTile = null; dirty(); } });
+      on(canvas, 'pointerleave', () => { hovered = null; drawHint(); if (!gesture && carry && !carry.move) { pointerTile = null; dirty(); } });
       on(canvas, 'contextmenu', (e) => e.preventDefault());
       on(canvas, 'wheel', (e) => {
         e.preventDefault();
@@ -765,7 +818,7 @@
         const list = ITEMS.filter((it) => (q ? it.name.toLowerCase().includes(q) : it.type === panel.type) && (!panel.tier || it.rarity === panel.tier));
         const held = carry && carry.single;
         const card = (it) => `
-          <button type="button" class="bp-card" data-slug="${it.slug}" aria-pressed="${held === it.slug}" style="--tier: ${wiki.tierColors[it.rarity]}" title="${esc(it.name)}">
+          <button type="button" class="bp-card" data-slug="${it.slug}" aria-pressed="${held === it.slug}" style="--tier: ${wiki.tierColors[it.rarity]}${it.type === 'Conveyor' ? `; --look: ${colorOf(it)}` : ''}" title="${esc(it.name)}">
             <img src="${esc(it.icon)}" alt="" loading="lazy" width="48" height="48" />
             <span class="bp-card-name">${esc(it.name)}</span><small>${it.size.replace('x', ' x ')}</small>
           </button>`;
@@ -862,13 +915,22 @@
           : selected.size ? button('rotate', 'rotate', 'Rotate') + button('move', 'move', 'Move') + button('copy', 'copy', 'Copy') + button('remove', 'trash', 'Delete') + button('info', 'info', 'Info')
           : button('items', 'items', 'Items') + button('info', 'info', 'Base info');
         $('.bp-dock').innerHTML = dock;
+        drawHint();
+        canvas.style.cursor = carry ? 'copy' : 'default';
+        dirty();
+      }
+      function drawHint() {
+        const shown = !carry && (hovered && base.items.includes(hovered) ? hovered : selected.size === 1 ? [...selected][0] : null);
+        if (shown) {
+          const it = bySlug.get(shown.slug);
+          $('.bp-hint').innerHTML = `<strong>${esc(it.name)}</strong>${it.conveyorSpeed > 0 ? ` Speed ${it.conveyorSpeed}` : ''}`;
+          return;
+        }
         const belt = carry && carry.single && isBelt(bySlug.get(carry.single));
         const name = carry && carry.single ? bySlug.get(carry.single).name : carry ? plural(carry.pieces.length, 'item') : '';
         const mouse = !carry ? '' : carry.move ? 'Click where it should go' : carry.single ? 'Click to place, or drag to place a row' : 'Click to place';
         const finger = !carry ? '' : carry.move ? 'Tap where it should go' : belt ? 'Tap to place, or drag to draw a belt' : 'Tap to place';
         $('.bp-hint').innerHTML = carry ? `<strong>${esc(name)}</strong> <span class="bp-mouse">${mouse}</span><span class="bp-finger">${finger}</span>` : '';
-        canvas.style.cursor = carry ? 'copy' : 'default';
-        dirty();
       }
 
       let toastTimer = 0;
@@ -910,7 +972,7 @@
         for (const [slug, px, py, r] of entry.items) {
           if (!bySlug.has(slug)) continue;
           const [w, h] = dims(slug, r);
-          x.fillStyle = TYPE_COLORS[bySlug.get(slug).type];
+          x.fillStyle = colorOf(bySlug.get(slug));
           x.fillRect(px * s, py * s, Math.max(1, w * s - 0.5), Math.max(1, h * s - 0.5));
         }
         return c.toDataURL();
@@ -994,7 +1056,7 @@
           <li><strong>Move:</strong> drag an item you selected, or press Move and tap its new spot.</li>
           <li><strong>Look around:</strong> drag an empty spot to move the view. Pinch with two fingers to zoom.</li></ul></div>
         <p>The <strong>yellow arrow</strong> shows an item's front. The planner doesn't know yet where each item's belt and upgrade part are, so check in the game that your belts line up.</p>
-        <p>Belt arrows: <strong>white</strong> is normal speed, <strong>blue</strong> is faster and <strong>pink</strong> is the fastest. Raised belts have a dashed edge.</p>`);
+        <p>Each kind of conveyor has its own colour, and <strong>white arrows</strong> show which way it moves ore. Raised ones have a dashed edge. Zoom in to see their short names, or point at one (tap it on a phone) for its full name and speed.</p>`);
 
       const ACTIONS = {
         undo: () => step(undo, redo),

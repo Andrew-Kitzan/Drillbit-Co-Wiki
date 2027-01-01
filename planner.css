@@ -62,6 +62,7 @@ html.planner-open .tool-nav-toggle-label { left: 54px; }
 .bp-card { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; padding: 7px 4px; border: 1px solid color-mix(in srgb, var(--tier) 45%, transparent); border-radius: 8px; background: #13212d; color: var(--text); cursor: pointer; }
 .bp-card:hover, .bp-card:focus-visible { border-color: var(--accent); outline: none; }
 .bp-card[aria-pressed="true"] { border-color: var(--accent); background: #3a2f18; box-shadow: 0 0 0 1px var(--accent); }
+.bp-card[style*="--look"] { border-bottom: 4px solid var(--look); }
 .bp-card img { width: 46px; height: 46px; object-fit: contain; }
 .bp-card-name { max-width: 100%; font-size: .7rem; font-weight: 700; line-height: 1.2; text-align: center; overflow-wrap: break-word; }
 .bp-card small { margin-top: auto; color: var(--muted); font-size: .7rem; }
