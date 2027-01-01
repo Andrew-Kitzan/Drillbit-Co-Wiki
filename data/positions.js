@@ -47,7 +47,7 @@ window.ITEM_POSITIONS = {
   'ore-modernizer': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1, 0.65, 2, 0.7]] },
   'advanced-ore-upgrader': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [2] },
   'incremental-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [0.4], looks: [0.95, 1.5] },
-  'quad-rays-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[[1, 0.5], [3, 1.15]], [[3, 0.5], [1, 1.15]]], looks: [[[1, 1.15], [3, 1.8]], [[3, 1.15], [1, 1.8]], [[1, 1.8], [3, 2.45]], [[3, 1.8], [1, 2.45]]] },
+  'quad-rays-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[[1, 0.5], [2, 0.8]], [[3, 0.5], [2, 0.8]]], check: 'Ore probably has to touch the front half of the first X.', looks: [[[2, 0.8], [1, 1.15]], [[2, 0.8], [3, 1.15]], [[1, 1.15], [3, 1.8]], [[3, 1.15], [1, 1.8]], [[1, 1.8], [3, 2.45]], [[3, 1.8], [1, 2.45]]] },
   'ore-purifier': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [1], looks: [3] },
   'portable-upgrader': { beams: [[[2, 0.5], [4, 0.5]]] },
   'ore-expander': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5] },
