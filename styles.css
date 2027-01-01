@@ -406,6 +406,9 @@ a.p2w-give:hover { color: var(--accent); text-decoration: underline; }
 .mpa-jump { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
 .mpa-jump button { padding: 9px 18px; border: 1px solid var(--line); border-radius: 8px; background: #13212d; color: var(--text); font: inherit; font-weight: 800; cursor: pointer; }
 .mpa-jump button:hover, .mpa-jump button:focus-visible { border-color: var(--accent); color: var(--accent); outline: none; }
+.mpa-jump[hidden] { display: none; }
+.mpa-tiles { display: inline-flex; align-items: center; gap: 8px; font-size: .84rem; font-weight: 800; }
+.idx-toolbar .mpa-tiles input { flex: none; width: 76px; min-width: 0; }
 .mpa-table th { padding: 0; }
 .mpa-table th button { width: 100%; padding: 10px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left; white-space: nowrap; cursor: pointer; }
 .mpa-table th button:hover, .mpa-table th button:focus-visible { background: rgba(242,184,75,.14); outline: none; }

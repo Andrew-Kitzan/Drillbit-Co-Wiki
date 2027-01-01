@@ -894,11 +894,32 @@
       ],
     },
   };
+  // Filters above the tables. They work on all three at once and are remembered.
+  const MPA_DEFAULTS = { q: '', type: '', tier: '', get: '', tiles: '', best: false };
+  const mpaState = Object.assign({}, MPA_DEFAULTS, loadSaved('mpa-filters', {}));
+  const mpaItemMatches = (it) =>
+    (!mpaState.tier || it.rarity === mpaState.tier) &&
+    (mpaState.get !== 'get' || (!it.legacy && !it.unobtainable && !/^From the old /.test(it.obtain || ''))) &&
+    (mpaState.get !== 'buy' || !!it.buyable) &&
+    (mpaState.get !== 'no-seasonal' || !it.seasonal);
+  function mpaFilterRows(rows) {
+    const q = mpaState.q.trim().toLowerCase();
+    const maxTiles = parseInt(mpaState.tiles, 10);
+    const list = rows.filter((r) => mpaItemMatches(r.it) &&
+      (!(maxTiles > 0) || r.area <= maxTiles) &&
+      (!q || `${r.name} ${r.when}`.toLowerCase().includes(q)));
+    if (!mpaState.best) return list;
+    const best = new Map();
+    for (const r of list) if (!best.has(r.it) || r.mpa > best.get(r.it).mpa) best.set(r.it, r);
+    return [...best.values()];
+  }
+
+  // Draws one table and returns the function that redraws it (after a filter change).
   function renderMpaTable(wrap, table) {
     const { noun, cols } = table;
     const rows = table.rows();
     const included = new Set(rows.map((r) => r.it));
-    const left = ITEMS.filter((it) => it.type === table.type && !included.has(it));
+    const allLeft = ITEMS.filter((it) => it.type === table.type && !included.has(it));
     const num = (n) => String(Math.round(n * 100) / 100);
     const cash = (r, key) => `<td class="mpa-score${table.sort.key === key ? ' is-sorted' : ''}">${money(r[key])}</td>`;
     const cell = {
@@ -920,17 +941,21 @@
     function draw() {
       const { key, dir } = table.sort;
       const by = key === 'size' ? 'area' : key;
-      const sorted = [...rows].sort((a, b) => {
+      const shown = mpaFilterRows(rows);
+      const q = mpaState.q.trim().toLowerCase();
+      const left = allLeft.filter((it) => mpaItemMatches(it) && it.name.toLowerCase().includes(q));
+      const items = new Set(shown.map((r) => r.it)).size;
+      const sorted = [...shown].sort((a, b) => {
         if (by === 'name') return dir * a.name.localeCompare(b.name);
         if (a[by] === null || b[by] === null) return (a[by] === null) - (b[by] === null);   // NULL always last
         return dir * (a[by] - b[by]) || a.name.localeCompare(b.name);
       });
       wrap.innerHTML = `
-          <p class="muted">Click a column heading to sort by it. Click ${/^[aeiou]/.test(noun) ? 'an' : 'a'} ${noun} to open its page.</p>
-          <div class="item-table-wrap"><table class="item-table mpa-table">
+          <p class="muted">Click a column heading to sort by it. Click ${/^[aeiou]/.test(noun) ? 'an' : 'a'} ${noun} to open its page. <strong>Showing ${items} of ${included.size} ${noun}s.</strong></p>
+          ${shown.length ? `<div class="item-table-wrap"><table class="item-table mpa-table">
             <thead><tr>${cols.map(([k, label]) => `<th aria-sort="${k === key ? (dir < 0 ? 'descending' : 'ascending') : 'none'}"><button type="button" data-sort="${k}">${label}${k === key ? (dir < 0 ? ' &#9660;' : ' &#9650;') : ''}</button></th>`).join('')}</tr></thead>
             <tbody>${sorted.map((r) => `<tr>${cols.map(([k]) => (cell[k] ? cell[k](r) : score(r, k))).join('')}</tr>`).join('')}</tbody>
-          </table></div>
+          </table></div>` : `<p>No ${noun}s match these filters.</p>`}
           ${left.length ? `<p class="muted mpa-left">Not listed, because ${table.missing || 'they have no set multiplier'}: ${left.map((it) => escapeHtml(it.name)).join(', ')}.</p>` : ''}`;
     }
     draw();
@@ -943,6 +968,7 @@
       wrap.querySelector(`[data-sort="${key}"]`).focus();
     });
     wireCardGrid(wrap, currentKey());
+    return draw;
   }
 
   function renderMpaPage(body) {
@@ -965,22 +991,75 @@
         <button type="button" data-jump="furnaces">Furnaces</button>
         <button type="button" data-jump="droppers">Droppers</button>
       </div>
+      <div class="idx-toolbar mpa-filters">
+        <input type="search" data-f="q" placeholder="Search, like Hacksaw or Fire..." aria-label="Search the tables" />
+        <select data-f="type" aria-label="Type">
+          <option value="">All types</option>
+          <option value="upgraders">Upgraders</option>
+          <option value="furnaces">Furnaces</option>
+          <option value="droppers">Droppers</option>
+        </select>
+        <select data-f="tier" aria-label="Tier"><option value="">All tiers</option>${TIERS.map((t) => `<option value="${t}">${t}</option>`).join('')}</select>
+        <select data-f="get" aria-label="How to get">
+          <option value="">Any way to get</option>
+          <option value="get">Hide no longer obtainable</option>
+          <option value="buy">Can be bought</option>
+          <option value="no-seasonal">Hide seasonal items</option>
+        </select>
+        <label class="mpa-tiles">Max tiles <input type="number" data-f="tiles" min="1" step="1" inputmode="numeric" placeholder="Any" /></label>
+        <label class="cr-check idx-ingame"><input type="checkbox" data-f="best" /> Best row only</label>
+        <button type="button" class="idx-reset">Reset</button>
+      </div>
+      <p class="muted"><strong>Max tiles</strong> is the most area an item can take up, like 30 for a 6 x 5. <strong>Best row only</strong> shows each item once, with its highest MPA.</p>
+      <section data-part="upgraders">
       <h3 class="wiki-section-heading" data-section="upgraders">Upgraders</h3>
       <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. If the multi changes with each use (Incremental Upgrader), the "placed" rows count that many in a row, with their total multi, length, area and time. The "looped" rows send the ore through the same one again, so they only use the space of one. The conveyors you need to loop the ore back are not counted. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA.</p>
       <div class="mpa-list" data-table="upgraders"><p class="muted">Loading upgraders...</p></div>
+      </section>
+      <section data-part="furnaces">
       <h3 class="wiki-section-heading" data-section="furnaces">Furnaces</h3>
       <p class="muted">Furnaces only have an MPA, because ore doesn't travel through them. Furnaces with more than one multi get a row for each. An ore only goes into one furnace, so if you have the space, the biggest multi still earns the most. MPA helps when space is tight.</p>
       <div class="mpa-list" data-table="furnaces"><p class="muted">Loading furnaces...</p></div>
+      </section>
+      <section data-part="droppers">
       <h3 class="wiki-section-heading" data-section="droppers">Droppers</h3>
       <p class="muted">Cash / Sec counts the ore value, the drop speed and how many ore come out in each drop. Drop speed is the seconds between drops, so lower is faster. If you have plenty of space, go by Cash / Sec. If space is tight, go by Cash / Sec per Tile. Boosts from effects an ore starts with (like Golden) are not counted.</p>
-      <div class="mpa-list" data-table="droppers"><p class="muted">Loading droppers...</p></div>`;
+      <div class="mpa-list" data-table="droppers"><p class="muted">Loading droppers...</p></div>
+      </section>`;
     body.querySelector('.mpa-jump').addEventListener('click', (e) => {
       const btn = e.target.closest('[data-jump]');
       if (btn) body.querySelector(`[data-section="${btn.dataset.jump}"]`).scrollIntoView();
     });
     const wraps = [...body.querySelectorAll('.mpa-list')];
+    const controls = [...body.querySelectorAll('.mpa-filters [data-f]')];
+    let redraws = [];
+    const fillControls = () => controls.forEach((el) => {
+      if (el.type === 'checkbox') el.checked = !!mpaState[el.dataset.f];
+      else el.value = mpaState[el.dataset.f];
+    });
+    // Picking a type hides the other tables (and the jump buttons, which aren't needed then).
+    const showParts = () => {
+      body.querySelectorAll('[data-part]').forEach((s) => { s.hidden = !!mpaState.type && s.dataset.part !== mpaState.type; });
+      body.querySelector('.mpa-jump').hidden = !!mpaState.type;
+    };
+    const filtersChanged = () => {
+      saveValue('mpa-filters', mpaState);
+      showParts();
+      redraws.forEach((draw) => draw());
+    };
+    controls.forEach((el) => el.addEventListener(el.matches('[type=search], [type=number]') ? 'input' : 'change', () => {
+      mpaState[el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value;
+      filtersChanged();
+    }));
+    body.querySelector('.mpa-filters .idx-reset').addEventListener('click', () => {
+      Object.assign(mpaState, MPA_DEFAULTS);
+      fillControls();
+      filtersChanged();
+    });
+    fillControls();
+    showParts();
     loadItems().then(() => {
-      wraps.forEach((wrap) => renderMpaTable(wrap, MPA_TABLES[wrap.dataset.table]));
+      redraws = wraps.map((wrap) => renderMpaTable(wrap, MPA_TABLES[wrap.dataset.table]));
     }).catch(() => {
       wraps.forEach((wrap) => {
         wrap.innerHTML = '<p class="muted">The items could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
