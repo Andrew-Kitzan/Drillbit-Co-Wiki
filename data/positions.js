@@ -8,7 +8,7 @@
 //   sell: [x, y, width, length]   a furnace's selling cell
 //   raised: true                  can only be reached by something that is also raised
 //   belt: [[x, y], [x, y]]        the conveyor on an upgrader: the line along its middle, from where ore
-//                                 goes in to where it comes out (more points if it turns)
+//                                 goes in to where it comes out (more points if it turns; 4 or more is a curve)
 //   beltWidth: 2                  how wide that conveyor is
 //   beams: [...]                  the parts that do the upgrade, in the order ore reaches them. Each one is either
 //                                 1.5             across the whole belt, 1.5 tiles after the ore goes in
@@ -79,6 +79,27 @@ window.ITEM_POSITIONS = {
   'plasma-junction': { belt: [[3, 0], [3, 3], [6, 3]], beltWidth: 2, beams: [[[3.9, 2.1], [2.1, 3.9]]], note: 'The conveyor turns left. Ore is pushed into the middle of the conveyor, where the beam crosses the corner.' },
   'helio-device': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5] },
   'satellite-enhancer': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1.3, 1.25, 1.4, 1.4]], round: true },
+
+  // Rebirth upgraders, measured 2027-01-01 from pictures facing north. Ones without beams have a beam that is hidden
+  // or unclear from above: they need a closer picture. Fossil Enhancer isn't listed because its conveyor is hidden too.
+  'prismatic-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.85, 1.7, 0.3, 0.3]], check: 'The beam looks like the thin white bar in the middle.' },
+  'plasma-upgrader': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
+  'hacksaw': { belt: [[3, 0], [3, 4]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
+  'diamond-refiner': { belt: [[1.5, 0], [1.5, 3]], beltWidth: 1, raised: true, beams: [0.85], check: '' },
+  'venomous-fang': { belt: [[2, 0], [2, 1.3], [3, 3.3], [3, 4]], beltWidth: 2, beams: [[[3.1, 1.57], [1.4, 2.26]]], check: '' },
+  'crimsonsteel-archway': { belt: [[1.5, 0], [1.5, 6]], beltWidth: 1, raised: true, beams: [1.05, 4.95], check: 'There is a red beam under each tower. Maybe only one of them upgrades the ore.' },
+  'ore-sapper': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [1.4], check: '' },
+  'enchanted-glade': { belt: [[3, 0], [3, 4]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
+  'ethereal-island': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [2], check: '' },
+  'golden-blessing': { belt: [[3, 0], [3, 4]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
+  'renewable-refiner': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [3.3], check: '' },
+  'mystical-falls': { belt: [[4.5, 4], [4.5, 2.1], [4, 1.2], [3.3, 0.7], [2.7, 0.7], [2, 1.2], [1.5, 2.1], [1.5, 4]], beltWidth: 1, beams: [[[3, 0.15], [3, 1.25]]], note: 'The conveyor is a U: ore goes in and comes out on the same side.', check: 'The beam looks like the waterfall.' },
+  'high-throttle': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [1.95, 2.7, 3.45], check: 'Maybe only one of the three upgrades the ore. The conveyor also looks like it goes uphill.' },
+  'snow-cap': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2, 1.8, 2, 0.8]], check: 'The conveyor looks like it goes downhill, so ore may have to come in raised.' },
+  'alien-invasion': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.1, 1.3, 1.8, 1.8]], round: true, check: 'The beam looks like the green light under the ship.' },
+  'dragons-breath': { beams: [[[1.5, 3], [1.5, 5]]], note: 'The beam is 2 tiles long and comes out of the mouth.', check: 'Its exact width is not measured.' },
+  'electric-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
+  'space-monolith': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.35, 1.85, 1.3, 1.3]], round: true, check: 'The beam looks like the glowing column in the middle.' },
 
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
   // Supercharged) fill their whole size and have no walls, so they need no entry. Walls are from close-up pictures.
