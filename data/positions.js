@@ -15,6 +15,7 @@
 //                                 [x, y, w, l]    an area
 //                                 [[x, y], [x, y]] a line (diagonal beams, and beams that point off the item)
 //   fuel: [x, y, width, length]   where the ore that powers it goes (Coal or Firecrystal)
+//   wall: { line: [[x, y], [x, y]], fits: 1.2 }   a wall over the belt; ore up to size `fits` goes under it
 //   raisedIn: true                ore goes in raised and comes out on the ground
 //   check: '...'                  the owner hasn't confirmed the beams yet; the text says what is unclear (may be empty)
 //   size: '6x5'                   only when the space it takes facing south differs from its size in items.json
@@ -40,8 +41,8 @@ window.ITEM_POSITIONS = {
   'winterheart': { sell: [2, 3, 2, 2] },
 
   // Shop upgraders, measured 2026-12-31 from pictures facing north (turned around here, so ore moves down).
-  'basic-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [1], check: '' },
-  'selective-upgrader': { belt: [[1, 0], [1, 2]], beltWidth: 2, beams: [1.85], check: '' },
+  'basic-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [0.95] },
+  'selective-upgrader': { belt: [[1, 0], [1, 2]], beltWidth: 2, beams: [1.9], wall: { line: [[0, 0], [2, 2]], fits: 1.2 } },
   'ore-modernizer': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1, 0.65, 2, 0.7]], check: '' },
   'advanced-ore-upgrader': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [2], check: '' },
   'incremental-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [0.45, 1, 1.55], check: '' },

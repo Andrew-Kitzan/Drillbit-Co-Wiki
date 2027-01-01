@@ -579,7 +579,7 @@
       // The belt and upgrade beams of an upgrader, where they really are (data/positions.js).
       // Called with the middle of the item as (0, 0).
       function drawParts(c, p, s) {
-        const { belt: lane, beltWidth, beams } = placeOf(p.slug);
+        const { belt: lane, beltWidth, beams, wall } = placeOf(p.slug);
         if (!lane && !beams) return;
         const [iw, il] = dims(p.slug, 0);
         const turn = p.r * Math.PI / 2;
@@ -643,6 +643,15 @@
             c.lineWidth = 0.07;
             c.strokeStyle = '#ff9ae4';
             c.strokeRect(...b);
+          }
+        }
+        if (wall) {
+          for (const [width, color] of [[0.3, 'rgba(8,16,23,.9)'], [0.18, '#a9a3ad']]) {
+            c.beginPath();
+            wall.line.forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y)));
+            c.lineWidth = width;
+            c.strokeStyle = color;
+            c.stroke();
           }
         }
         // Number the beams when there are several, in the order ore reaches them.
@@ -1007,13 +1016,14 @@
       // ---- Details panel, buttons and hints ----
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
       function partsHtml(slug) {      // the measured belt and beams in words, for upgraders
-        const { belt: lane, beltWidth, beams, check, raisedIn, fuel } = placeOf(slug);
+        const { belt: lane, beltWidth, beams, check, raisedIn, fuel, wall } = placeOf(slug);
         if (!beams) return '';
         const at = beams.map((b) => (typeof b === 'number' ? b : Array.isArray(b[0]) ? null : `${b[1]} to ${Math.round((b[1] + b[3]) * 100) / 100}`)).filter((v) => v !== null);
         return `<h3>Conveyor and beams</h3><dl>
             ${lane ? `<dt>Conveyor</dt><dd>${beltWidth} wide</dd>` : ''}
             ${at.length ? `<dt>Beam${at.length > 1 ? 's' : ''}, in tiles from where ore goes in</dt><dd>${at.join(', ')}</dd>` : ''}</dl>
           ${fuel ? '<p class="bp-small">The orange FUEL box is where the ore that powers it goes. Coal powers it, Firecrystal overcharges it.</p>' : ''}
+          ${wall ? `<p class="bp-small">The grey line is a wall. Ore up to size ${wall.fits} fits under it. Bigger ore slides along it to the side.</p>` : ''}
           ${raisedIn ? '<p class="bp-warn">Ore has to come in from a raised conveyor.</p>' : ''}
           ${check !== undefined ? `<p class="bp-small muted">The beams aren't confirmed yet. ${esc(check)}</p>` : ''}`;
       }

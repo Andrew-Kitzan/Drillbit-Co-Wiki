@@ -205,6 +205,14 @@ window.GAME_UPDATES = [
 
 window.WIKI_UPDATES = [
   {
+    date: '2027-01-01',
+    title: 'Selective Upgrader wall',
+    highlights: [
+      'Selective Upgrader page: how its slanted wall works. Ore bigger than size 1.2 slides along it to the side',
+      'Base Planner: Selective Upgrader shows its slanted wall',
+    ],
+  },
+  {
     date: '2026-12-31',
     title: 'Alien Invasion and Tiki Evaluator multipliers',
     highlights: [

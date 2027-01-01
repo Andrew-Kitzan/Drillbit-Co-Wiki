@@ -954,6 +954,7 @@
       "maxOreValue": 1000,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "Slanted wall": "Ore up to size 1.2 just fits under it. Bigger ore slides along the wall to the right side of the conveyor (when the upgrader faces south).",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
