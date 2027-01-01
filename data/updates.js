@@ -206,9 +206,10 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2027-01-01',
-    title: 'Selective Upgrader wall',
+    title: 'How upgraders work',
     highlights: [
       'Selective Upgrader page: how its slanted wall works. Ore bigger than size 1.2 slides along it to the side',
+      'Rock Bottom page: it brings ore from the raised level down to the ground',
       'Base Planner: Selective Upgrader shows its slanted wall. Incremental and Ore Purifier show that only their first beam upgrades the ore, and Quad Rays only the front half of its first X, and more beam spots are confirmed',
     ],
   },

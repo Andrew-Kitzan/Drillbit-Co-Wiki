@@ -1387,6 +1387,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "Brings ore from the raised level down to the ground.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
