@@ -82,7 +82,7 @@ window.ITEM_POSITIONS = {
   'satellite-enhancer': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1.3, 1.25, 1.4, 1.4]], round: true },
 
   // Rebirth upgraders, measured 2027-01-01 from pictures facing north. Ones without beams have a beam that is hidden
-  // or unclear from above: they need a closer picture. Fossil Enhancer isn't listed because its conveyor is hidden too.
+  // or unclear from above: they need a closer picture.
   'prismatic-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.85, 1.7, 0.3, 0.3]], note: 'The beam is the thin white bar in the middle, so it can miss ore near the sides.' },
   'plasma-upgrader': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [2.5], looks: [1] },
   'hacksaw': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2, 0.7, 2, 2.2]], note: 'It has no beam you can see: the whole space between the saws duplicates ore.' },
@@ -95,6 +95,7 @@ window.ITEM_POSITIONS = {
   'golden-blessing': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2, 1.6, 2, 0.85]], note: 'The beam is the thick golden light inside the tunnel.' },
   'renewable-refiner': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [3.3], check: '' },
   'mystical-falls': { belt: [[4.5, 4], [4.5, 2.45], [4.3, 1.7], [3.75, 1.15], [3, 0.95], [2.25, 1.15], [1.7, 1.7], [1.5, 2.45], [1.5, 4]], beltWidth: 1, beams: [[2.75, 0.45, 0.5, 1]], note: 'The conveyor is a U: ore goes in and comes out on the same side. The beam is the waterfall, halfway around.' },
+  'fossil-enhancer': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1, 1.1, 2, 0.8]], note: 'The beam is the thick yellow light under the skull.', check: 'The skull hides where the light starts and ends, so those two spots are not exact.' },
   'high-throttle': { belt: [[2, 0], [2, 4]], beltWidth: 2, raisedOut: true, beams: [2], looks: [2.75, 3.5], note: 'It brings ore from the ground up to the raised level.' },
   'snow-cap': { belt: [[3, 0], [3, 4]], beltWidth: 2, raisedIn: true, beams: [[2, 1.8, 2, 0.8]], note: 'It brings ore from the raised level down to the ground.' },
   'alien-invasion': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.1, 1.3, 1.8, 1.8]], round: true, check: 'The beam looks like the green light under the ship.' },
