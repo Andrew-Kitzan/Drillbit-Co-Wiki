@@ -76,7 +76,7 @@ window.ITEM_POSITIONS = {
   'pinpoint-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1.7, 0.62, 0.6, 0.6]], round: true, note: 'The beam is a small ball in the middle, under the arch, so it can miss ore near the sides.' },
   'powered-upgrader': { belt: [[1, 0], [1, 2]], beltWidth: 2, fuel: [3, 0, 2, 2], beams: [1.45] },
   'raised-powered-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, raised: true, fuel: [1, 0, 2, 2], beams: [1.15] },
-  'plasma-junction': { belt: [[3, 0], [3, 3], [6, 3]], beltWidth: 2, beams: [[[3.9, 2.1], [2.1, 3.9]]], note: 'The conveyor turns left: ore goes in at IN and comes out at OUT. Ore is pushed into the middle of the conveyor, where the beam crosses the corner.' },
+  'plasma-junction': { belt: [[3, 0], [3, 3], [6, 3]], beltWidth: 2, beams: [[[3.9, 2.1], [2.1, 3.9]]], note: 'The conveyor turns left. Ore is pushed into the middle of the conveyor, where the beam crosses the corner.' },
   'helio-device': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5] },
   'satellite-enhancer': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1.3, 1.25, 1.4, 1.4]], round: true },
 

@@ -214,7 +214,7 @@ window.WIKI_UPDATES = [
       'Lambda Upgrader page: only ore of size 1.75 or smaller fits through it. Its outcomes and odds are now in tables',
       'Precision Ore Scanner page: how its moving beam works, with a hit chance calculator',
       'Base Planner: press 1 to 4 to switch between droppers, upgraders, furnaces and conveyors',
-      'Base Planner: Selective Upgrader shows its slanted wall. Plasma Junction has a big arrow from IN to OUT. Incremental, Ore Purifier and Enforced show that only their first beam upgrades the ore, and Quad Rays only the front half of its first X, and the beams of all 31 Shop upgraders are now confirmed. Conveyors show where their belt and walls are, and which ones are raised. New items face the same way as the last one you placed or moved',
+      'Base Planner: Selective Upgrader shows its slanted wall. Incremental, Ore Purifier and Enforced show that only their first beam upgrades the ore, and Quad Rays only the front half of its first X, and the beams of all 31 Shop upgraders are now confirmed. Conveyors show where their belt and walls are, and which ones are raised. New items face the same way as the last one you placed or moved',
     ],
   },
   {
