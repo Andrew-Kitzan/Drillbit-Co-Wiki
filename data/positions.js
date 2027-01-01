@@ -116,7 +116,7 @@ window.ITEM_POSITIONS = {
   'enchanted-falls': { belt: [[1.5, 5], [1.5, 3.4], [1.7, 2.65], [2.25, 2.1], [3, 1.9], [3.75, 2.1], [4.3, 2.65], [4.5, 3.4], [4.5, 5]], beltWidth: 1, beams: [[2.72, 1.4, 0.56, 1]], note: 'The conveyor is a U: ore goes in and comes out on the same side. The falling water upgrades the ore. The spotlight is just for looks.' },
   'crimsonsteel-causeway': { belt: [[2, 0], [2, 6]], beltWidth: 1.4, wide: '2 wide at the ends, 1.4 in between', raised: true, outline: [[1, 0], [1.3, 0.35], [1.3, 5.65], [1, 6], [3, 6], [2.7, 5.65], [2.7, 0.35], [3, 0]], beams: [4.6], looks: [1.5] },
   'diamondgate-archway': { belt: [[1.5, 0], [1.5, 6]], beltWidth: 1, raised: true, beams: [4.35], looks: [1.65] },
-  'plasma-turbine': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'Its beam is still being measured.' },
+  'plasma-turbine': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [2.65], looks: [0.8] },
   'plasma-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'Its beam is still being measured.' },
   'tri-prism-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, check: 'Its beam is still being measured.' },
 
