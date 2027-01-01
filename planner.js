@@ -618,7 +618,7 @@
           return;
         }
         if (pointers.size > 2) return;
-        if (e.button === 1 || e.button === 2 || spaceDown) { gesture = { kind: 'pan', last: p, start: p, right: e.button === 2 }; return; }
+        if (e.button === 1 || e.button === 2 || spaceDown) { gesture = { kind: 'pan', last: p }; return; }
         if (touch) { gesture = { kind: 'tap', start: p, last: p, from: tile, hit: itemAt(tile.x, tile.y) }; return; }
         if (carry) {
           pointerTile = tile;
@@ -673,7 +673,7 @@
           const { from, hit, last } = gesture;
           if (carry && !gesture.mouse && carry.single && isBelt(bySlug.get(carry.single))) startLine(from);   // one finger draws belts
           else if (!carry && hit && selected.has(hit)) startDrag(from);
-          else gesture = { kind: 'pan', last, start: last };
+          else gesture = { kind: 'pan', last };
         }
         if (gesture.kind === 'pan') {
           view.x += p.px - gesture.last.px;
@@ -704,8 +704,6 @@
           pointerTile = null;         // no red preview on top of what was just placed
         } else if (done.kind === 'drag') {
           if (cancelled || !drop()) { carry = null; pointerTile = null; }   // no room: it goes back
-        } else if (done.kind === 'pan' && done.right && !cancelled) {
-          if (carry && Math.hypot(done.last.px - done.start.px, done.last.py - done.start.py) < 4) cancel();
         } else if (done.kind === 'tap' && !cancelled) {
           if (done.mouse) { if (selected.size > 1) selected = new Set([done.hit]); }
           else if (carry) {
@@ -749,7 +747,7 @@
           else used = false;
         } else if (key === 'r') rotate();
         else if (key === 'delete' || key === 'backspace') remove();
-        else if (key === 'escape') { if (carry) cancel(); else { selected.clear(); closeSheets(); refresh(); } }
+        else if (key === 'q' || key === 'escape') { if (carry) cancel(); else { selected.clear(); closeSheets(); refresh(); } }
         else if (key === 'm') lift([...selected]);
         else if (key === 'f') fit();
         else if (key === ' ' && !e.target.matches('button')) spaceDown = true;
@@ -846,8 +844,8 @@
       // Bottom right on PC: the controls that work right now. Each list has 8 rows so the box keeps its size.
       const VIEW_KEYS = [['Scroll', 'Zoom'], ['Right drag', 'Move the view']];
       function keysHtml() {
-        const [title, keys] = carry ? ['Placing', [['Click', carry.move ? 'Put it down' : 'Place'], carry.single ? ['Drag', 'Place a row'] : ['Delete', carry.move ? 'Delete' : ''], ['R', 'Rotate'], ['Esc', carry.move ? 'Put it back' : 'Stop placing'], ['Ctrl + Z', 'Undo'], ['F', 'Fit the plot']].filter(([, v]) => v)]
-          : selected.size ? ['Selected', [['R', 'Rotate'], ['Drag', 'Move'], ['Arrows', 'Move 1 tile'], ['Ctrl + C', 'Copy'], ['Delete', 'Delete'], ['Esc', 'Unselect']]]
+        const [title, keys] = carry ? ['Placing', [['Click', carry.move ? 'Put it down' : 'Place'], carry.single ? ['Drag', 'Place a row'] : ['Delete', carry.move ? 'Delete' : ''], ['R', 'Rotate'], ['Q', carry.move ? 'Put it back' : 'Stop placing'], ['Ctrl + Z', 'Undo'], ['F', 'Fit the plot']].filter(([, v]) => v)]
+          : selected.size ? ['Selected', [['R', 'Rotate'], ['Drag', 'Move'], ['Arrows', 'Move 1 tile'], ['Ctrl + C', 'Copy'], ['Delete', 'Delete'], ['Q', 'Unselect']]]
           : ['Controls', [['Click', 'Select'], ['Drag', 'Select several'], ['Ctrl + A', 'Select all'], ['Ctrl + Z', 'Undo'], ['Ctrl + Y', 'Redo'], ['F', 'Fit the plot']]];
         return `<h3>${title}</h3><dl>${keys.concat(VIEW_KEYS).map(([k, v]) => `<dt><kbd>${k}</kbd></dt><dd>${v}</dd>`).join('')}</dl>`;
       }
@@ -989,7 +987,7 @@
           <li><strong>Select:</strong> click an item, or drag a box over several. Hold <kbd>Shift</kbd> to add more.</li>
           <li><strong>Move:</strong> drag what you selected, or nudge it with the arrow keys.</li>
           <li><strong>Look around:</strong> scroll to zoom. Drag with the right or middle mouse button to move the view.</li></ul>
-          <table><tbody>${[['R', 'Rotate'], ['Delete', 'Delete'], ['M', 'Pick up and move'], ['Ctrl + C', 'Copy'], ['Ctrl + V', 'Paste'], ['Ctrl + Z', 'Undo'], ['Ctrl + Y', 'Redo'], ['Ctrl + A', 'Select everything'], ['F', 'Fit the whole plot'], ['Esc', 'Stop placing']].map(([k, v]) => `<tr><td><kbd>${k}</kbd></td><td>${v}</td></tr>`).join('')}</tbody></table></div>
+          <table><tbody>${[['R', 'Rotate'], ['Delete', 'Delete'], ['M', 'Pick up and move'], ['Ctrl + C', 'Copy'], ['Ctrl + V', 'Paste'], ['Ctrl + Z', 'Undo'], ['Ctrl + Y', 'Redo'], ['Ctrl + A', 'Select everything'], ['F', 'Fit the whole plot'], ['Q', 'Stop placing']].map(([k, v]) => `<tr><td><kbd>${k}</kbd></td><td>${v}</td></tr>`).join('')}</tbody></table></div>
         <div class="bp-finger"><ul>
           <li><strong>Place:</strong> press Items, pick one, then tap a tile. With a belt, drag your finger to draw a row.</li>
           <li><strong>Select:</strong> tap an item. The buttons at the bottom rotate, move, copy or delete it.</li>
