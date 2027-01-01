@@ -121,6 +121,14 @@ window.ITEM_POSITIONS = {
   'plasma-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.3, 1.8, 1.4, 1.4]], looks: [0.75], round: true, note: 'The beam is the yellow column and the glow around it. It covers most of the conveyor, but not the very edges.' },
   'tri-prism-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.83, 1.83, 0.35, 0.35]], note: 'The beam is the white bar in the middle, so it can miss ore near the sides.' },
 
+  // Premium upgraders, measured 2027-01-01 from pictures facing north. Paint Spill and Ore Flamethrower: the owner's purple marks.
+  'builders-club-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [0.9] },
+  'hoarded-treasure': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5], note: 'The beam is the gold light inside the chest. The chest hides it from above, so its exact spot is an estimate.' },
+  'bling-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [0.77] },
+  'oil-well': { belt: [[1.5, 0], [1.5, 2]], beltWidth: 1, beams: [0.85] },
+  'paint-spill': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1, 0.95, 2, 0.3]], note: 'The beam goes straight across the conveyor, in the middle of the paint.' },
+  'ore-flamethrower': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1, 1.15, 2, 0.6]], note: 'The flames from both sides are one beam.' },
+
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
   // Supercharged) fill their whole size and have no walls, so they need no entry. Walls are from close-up pictures.
   // Teleport Senders have a low rim, but it doesn't block ore: it can go in from any side (owner).
