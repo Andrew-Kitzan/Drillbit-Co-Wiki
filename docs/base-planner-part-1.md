@@ -42,6 +42,28 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 - ALL 9 Rebirth droppers and Plasmacrystal are in (10 pictures, 2027-01-01).
 - Painite Goliath, Netrozite, Necrocrystal and Prismakunzite are in too (4 pictures, 2027-01-01), so ALL 41 droppers are done. Corium and Prismakunzite were measured again from the owner's videos: ore falls straight down. Prismakunzite's falls tilted and hops off sideways after touching the bare plot; not seen yet on a conveyor.
 
+## Turns (measured from the owner's video, 2027-01-01)
+
+Setup: a 2 wide conveyor going into the side of a 1 wide row of Quarter Conveyors (speed 12), all on the ground, no walls. Ore came in on the middle of the 2 wide conveyor. Distances are from the FAR edge of the row to the middle of the ore (0.5 = middle of the row, below 0 = past the edge).
+
+| Ore | Speed before the turn | Ends up at | Result |
+|---|---|---|---|
+| Size 1 (Iron) | 12 | 0.40 | stays on, every ore |
+| Size 1 (Iron) | 18 | 0.29 | stays on, every ore |
+| Size 1 (Iron) | 24 | 0.52 | stays on, every ore (but not at full speed, see below) |
+| Size 2.2 (Colossal Stone) | 18 | 0.25 to 0.37 | stays on, 3 of 3, with part of it hanging over the edge |
+| Size 2.2 (Colossal Stone) | 24 | -0.11, then slides on to about -0.25 to -0.35 | FALLS OFF the far side, 3 of 3 |
+| Size 2.2 (Colossal Stone) | 24, but started in the middle of the fast conveyor | 0.12 | stays on, 1 of 1 |
+
+- Ore starts to slow down and turn when its FRONT touches the row, not when its middle does.
+- It keeps sliding forward while it starts to move sideways. It falls when its middle goes past the far edge.
+- On the row, ore moved 4 tiles per second = 12 studs per second, so conveyor speed is studs per second.
+- After the turn ore stays in its new lane. Quarter Conveyors don't bring it back to the middle. That matters for thin beams.
+- Ore turns (spins) a little in the corner, so the same ore can end up in a slightly different lane each time (about 0.1).
+- The Iron Dropper's ore landed only about 1 tile before the row, so at 24 (and maybe 18) it had not reached full speed: about 16 studs per second at 24. Size 1 at a full 24 is NOT proven yet.
+
+Still to test: size 1 with a longer fast conveyor, sizes between 1 and 2.2 at 24, Colossal Stone at 12, 2 wide turns, raised to ground turns. Don't guess these.
+
 ## Before taking pictures
 
 - Settings: turn on "show other item hitboxes".
@@ -65,7 +87,7 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 1. ~~Furnaces: which sides can ore go in from?~~ Answered: any side (see Progress).
 2. ~~Portable Upgrader: how far does it reach?~~ Answered: the beams in the planner (2 tiles long).
 3. (Conveyors: answered, see Progress.) When placing a furnace, does the game's arrow point to where the ore comes in, or away from it?
-4. Conveyor turn: ore STAYS ON around a corner made of two normal Conveyors, speed 12 (owner, 2027-01-01). Faster conveyors are not tested yet. Players mostly use Quarter Conveyors for turns, since they take less space. The owner is going to test how conveyor speed and ore size change what happens in a turn. Don't guess this before the results are in.
+4. Conveyor turn: partly answered, see "Turns" below. Raised to ground turns and a few others are still to be tested.
 5. Centering Conveyor: can ore enter from the side?
 6. ~~Can items overlap or go above others?~~ Answered 2027-01-01: no, once an item takes up a tile nothing else can be placed there, raised items included.
 7. ~~Max uses~~ Answered 2027-01-01: the ore just passes through with no change. The upgrade part flashes black to show there was a problem.
