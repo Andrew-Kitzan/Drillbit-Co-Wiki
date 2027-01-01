@@ -18,6 +18,7 @@
 //   fuel: [x, y, width, length]   where the ore that powers it goes (Coal or Firecrystal)
 //   wall: { line: [[x, y], [x, y]], fits: 1.2 }   a wall over the belt; ore up to size `fits` goes under it
 //   raisedIn: true                ore goes in raised and comes out on the ground
+//   note: '...'                   something confirmed that players should know, shown in the planner
 //   check: '...'                  the owner hasn't confirmed the beams yet; the text says what is unclear (may be empty)
 //   size: '6x5'                   only when the space it takes facing south differs from its size in items.json
 window.ITEM_POSITIONS = {
@@ -53,7 +54,7 @@ window.ITEM_POSITIONS = {
   'ore-expander': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5] },
   'waste-refiner': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [2] },
   'big-ore-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [0.9] },
-  'solar-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5] },   // a slope: it touches the belt here and rises toward the exit
+  'solar-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1, 1.5, 2, 1.2]], note: 'The beam is a slope: it starts on the conveyor and rises toward the exit. All of it upgrades ore.' },
   'acid-plant': { belt: [[3, 0], [3, 2]], beltWidth: 2, beams: [0.95] },
   'ore-wash': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [0.55] },
   'ore-shrinker': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [1], check: 'The beam is hidden under the roof.' },
