@@ -10,6 +10,7 @@
 //   belt: [[x, y], [x, y]]        the conveyor on an upgrader: the line along its middle, from where ore
 //                                 goes in to where it comes out (more points if it turns; 4 or more is a curve)
 //   beltWidth: 2                  how wide that conveyor is
+//   outline: [[x, y], ...]        the edge of that conveyor all the way round, only when it isn't the same width everywhere
 //   beams: [...]                  the parts that do the upgrade, in the order ore reaches them. Each one is either
 //                                 1.5             across the whole belt, 1.5 tiles after the ore goes in
 //                                 [x, y, w, l]    an area
@@ -83,7 +84,7 @@ window.ITEM_POSITIONS = {
 
   // Rebirth upgraders, measured 2027-01-01 from pictures facing north.
   'prismatic-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.85, 1.7, 0.3, 0.3]], note: 'The beam is the thin white bar in the middle, so it can miss ore near the sides.' },
-  'plasma-upgrader': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [2.5], looks: [1] },
+  'plasma-upgrader': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [2.3], looks: [0.75] },
   'hacksaw': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2, 0.7, 2, 2.2]], note: 'It has no beam you can see: the whole space between the saws duplicates ore.' },
   'diamond-refiner': { belt: [[1.5, 0], [1.5, 3]], beltWidth: 1, raised: true, beams: [0.85] },
   'venomous-fang': { belt: [[2, 0], [2, 1.3], [3, 3.3], [3, 4]], beltWidth: 2, beams: [[[3.1, 1.57], [1.4, 2.26]]] },
@@ -101,6 +102,19 @@ window.ITEM_POSITIONS = {
   'dragons-breath': { beams: [[1, 3, 1, 2]], note: 'The beam comes out of the mouth. It is 1 tile wide and 2 tiles long.' },
   'electric-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.83, 1.08, 0.35, 0.35]], round: true, note: 'The beam is the thin yellow column in the middle, so it can miss ore near the sides. The gold spikes around it are just for looks.' },
   'space-monolith': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.35, 1.85, 1.3, 1.3]], round: true, note: 'The beam is the glowing column in the middle, so it can miss ore near the sides.' },
+
+  // Craftable upgraders, measured 2027-01-01 from pictures facing north. The owner is sending the beams one by one:
+  // `check` and no beams = not sent yet. Viper's Pit, Crimsonsteel Causeway and Necrotic Breath aren't measured yet.
+  'fallout-enhancer': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.7, 2.2, 0.6, 0.6]], round: true, note: 'The beam is the green column in the middle, so it can miss ore near the sides. The green splash around it is just for looks.' },
+  'hot-rod': { belt: [[3, 0], [3, 6]], beltWidth: 2, outline: [[2, 0], [2, 1.35], [1.6, 2.2], [1.6, 4], [2, 4.7], [2, 6], [4, 6], [4, 4.7], [4.4, 4], [4.4, 2.2], [4, 1.35], [4, 0]], beams: [[1.6, 2.8, 0.9, 0.45], [3.5, 2.8, 0.9, 0.45]], walls: [[[2.5, 2.75], [3, 1.8], [3.5, 2.75]]], note: 'The red point in the middle splits the ore to the left and right. Each side has its own beam, and both upgrade.' },
+  'plasma-reducer': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [0.7], looks: [2.55] },
+  'recyclable-refiner': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [4] },
+  'plas-diamond-refiner': { belt: [[1.5, 0], [1.5, 4]], beltWidth: 1, raised: true, check: 'Its beam is still being measured.' },
+  'enchanted-falls': { belt: [[1.5, 5], [1.5, 3.4], [1.7, 2.65], [2.25, 2.1], [3, 1.9], [3.75, 2.1], [4.3, 2.65], [4.5, 3.4], [4.5, 5]], beltWidth: 1, note: 'The conveyor is a U: ore goes in and comes out on the same side.', check: 'Its beam is still being measured.' },
+  'diamondgate-archway': { belt: [[1.5, 0], [1.5, 6]], beltWidth: 1, raised: true, check: 'Its beam is still being measured.' },
+  'plasma-turbine': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'Its beam is still being measured.' },
+  'plasma-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'Its beam is still being measured.' },
+  'tri-prism-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, check: 'Its beam is still being measured.' },
 
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
   // Supercharged) fill their whole size and have no walls, so they need no entry. Walls are from close-up pictures.
