@@ -271,6 +271,7 @@
         const entry = { id: base.id, name: base.name, size: base.size, updated: Date.now(), items: base.items.map((i) => [i.slug, i.x, i.y, i.r]) };
         store.bases = [entry, ...store.bases.filter((b) => b.id !== base.id)];
         store.current = base.id;
+        store.facing = facing;
         let ok = true;
         try { localStorage.setItem(STORE, JSON.stringify(store)); } catch (e) { ok = false; }
         $('.bp-saved').textContent = ok ? 'Saved' : 'Not saved';
@@ -312,8 +313,13 @@
       };
 
       // ---- Actions ----
+      // The way the last placed, moved or turned item faces. New items start that way; it is saved with the bases.
+      let facing = [0, 1, 2, 3].includes(readStore().facing) ? readStore().facing : 0;
+      function rememberFacing(list) {
+        if (list.length && list.every((p) => p.r === list[0].r)) facing = list[0].r;   // a mixed group has no single direction
+      }
       function pick(slug) {
-        const r = carry && carry.single ? carry.pieces[0].r : 0;
+        const r = carry && carry.single ? carry.pieces[0].r : facing;
         const pieces = [{ slug, x: 0, y: 0, r }];
         carry = { pieces, ...groupSize(pieces), move: null, single: slug };
         selected.clear();
@@ -343,6 +349,7 @@
           carry = null;
         }
         base.items.push(...list);
+        rememberFacing(list);
         commit();
         return true;
       }
@@ -370,6 +377,7 @@
           begin();
           base.items = base.items.filter((it) => !selected.has(it)).concat(list);
           selected = new Set(list);
+          rememberFacing(list);
           commit();
           return;
         }
@@ -415,6 +423,7 @@
         begin();
         base.items = base.items.filter((it) => !selected.has(it)).concat(list);
         selected = new Set(list);
+        rememberFacing(list);
         commit();
       }
       function step(from, to) {
@@ -921,7 +930,7 @@
         gesture = null;
         if (!done) return;
         if (done.kind === 'line') {
-          if (cancelled) { base.items = done.items; before = null; } else commit();
+          if (cancelled) { base.items = done.items; before = null; } else { rememberFacing(carry.pieces); commit(); }
           pointerTile = null;         // no red preview on top of what was just placed
         } else if (done.kind === 'drag') {
           if (cancelled || !drop()) { carry = null; pointerTile = null; }   // no room: it goes back
