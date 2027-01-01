@@ -16,7 +16,8 @@
 //                                 [[x, y], [x, y]] a line (diagonal beams, and beams that point off the item)
 //   looks: [...]                  beams that are only for looks and don't upgrade (same format as beams)
 //   fuel: [x, y, width, length]   where the ore that powers it goes (Coal or Firecrystal)
-//   wall: { line: [[x, y], [x, y]], fits: 1.2 }   a wall over the belt; ore up to size `fits` goes under it
+//   walls: [[[x, y], [x, y]], ...]  slanted walls that push ore along the belt
+//   fits: 1.2                     ore up to this size goes under those walls
 //   raisedIn: true                ore goes in raised and comes out on the ground
 //   note: '...'                   something confirmed that players should know, shown in the planner
 //   check: '...'                  the owner hasn't confirmed the beams yet; the text says what is unclear (may be empty)
@@ -44,7 +45,7 @@ window.ITEM_POSITIONS = {
 
   // Shop upgraders, measured 2026-12-31 from pictures facing north (turned around here, so ore moves down).
   'basic-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [0.95] },
-  'selective-upgrader': { belt: [[1, 0], [1, 2]], beltWidth: 2, beams: [1.9], wall: { line: [[0, 0], [2, 2]], fits: 1.2 } },
+  'selective-upgrader': { belt: [[1, 0], [1, 2]], beltWidth: 2, beams: [1.9], walls: [[[0, 0], [2, 2]]], fits: 1.2 },
   'ore-modernizer': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1, 0.65, 2, 0.7]] },
   'advanced-ore-upgrader': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [2] },
   'incremental-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [0.4], looks: [0.95, 1.5] },
@@ -74,4 +75,22 @@ window.ITEM_POSITIONS = {
   'plasma-junction': { belt: [[3, 0], [3, 3], [6, 3]], beltWidth: 2, beams: [[[3.8, 2.3], [2.8, 3.3]]], check: 'The beam comes down at an angle on the corner.' },
   'helio-device': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5], check: '' },
   'satellite-enhancer': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1.35, 1.3, 1.3, 1.3]], check: 'The beam is a round spot.' },
+
+  // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones fill their whole size, so they need no entry.
+  // VIP is a plain 2x2 like Noob and Zombie, and Patriotic is like Bling and Crystalline (owner).
+  'ultracharged-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
+  'crystalline-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
+  'bling-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
+  'patriotic-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
+  'blue-teleport-receiver': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
+  'red-teleport-receiver': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
+  'green-teleport-receiver': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
+  'reversible-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2 },
+  'centering-conveyor': { walls: [[[0, 1.35], [0.5, 2]], [[2, 1.35], [1.5, 2]]] },
+  'raised-left-conveyor-converter': { raised: true, walls: [[[0, 0.95], [1.05, 2]]] },
+  'raised-right-conveyor-converter': { raised: true, walls: [[[2, 0.95], [0.95, 2]]] },
+  'raised-conveyor': { raised: true },
+  'raised-half-conveyor': { raised: true },
+  'raised-quarter-conveyor': { raised: true },
+  'conveyor-ramp': { note: 'One end is on the ground and the other is raised. The yellow arrow points to the raised end.' },
 };

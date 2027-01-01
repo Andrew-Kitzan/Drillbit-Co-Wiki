@@ -486,7 +486,7 @@
         const ix = (thin && w > h ? -0.5 * s : 0) + Math.sin(turn) * back;
         const iy = (thin && h > w ? -0.5 * s : 0) - Math.cos(turn) * back;
         const { sell, raised, raisedIn, fuel, belt: lane, beltWidth } = placeOf(p.slug);
-        drawParts(c, p, s);
+        if (lane) drawParts(c, p, s);
         if (!fuel && img.complete && img.naturalWidth) {
           if (lane) {                 // beside the belt, so the belt and beams stay clear
             const left = Math.min(...lane.map(([x]) => x)) - beltWidth / 2;
@@ -497,6 +497,7 @@
             c.drawImage(img, px * Math.cos(turn) - size / 2, px * Math.sin(turn) - size / 2, size, size);
           } else c.drawImage(img, ix - d / 2, iy - d / 2, d, d);
         }
+        if (!lane) drawParts(c, p, s);
         // A cell that takes ore: a bright box with its name in it.
         const cell = ([x, y, cw, cl], rgb, name, up) => {
           c.save();
@@ -579,8 +580,8 @@
       // The belt and upgrade beams of an upgrader, where they really are (data/positions.js).
       // Called with the middle of the item as (0, 0).
       function drawParts(c, p, s) {
-        const { belt: lane, beltWidth, beams, looks, wall } = placeOf(p.slug);
-        if (!lane && !beams) return;
+        const { belt: lane, beltWidth, beams, looks, walls } = placeOf(p.slug);
+        if (!lane && !beams && !walls) return;
         const [iw, il] = dims(p.slug, 0);
         const turn = p.r * Math.PI / 2;
         c.save();
@@ -645,10 +646,10 @@
             c.strokeRect(...b);
           }
         }
-        if (wall) {
+        for (const wall of walls || []) {
           for (const [width, color] of [[0.3, 'rgba(8,16,23,.9)'], [0.18, '#a9a3ad']]) {
             c.beginPath();
-            wall.line.forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y)));
+            wall.forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y)));
             c.lineWidth = width;
             c.strokeStyle = color;
             c.stroke();
@@ -1016,8 +1017,8 @@
       // ---- Details panel, buttons and hints ----
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
       function partsHtml(slug) {      // the measured belt and beams in words, for upgraders
-        const { belt: lane, beltWidth, beams, check, raisedIn, fuel, wall, looks, note } = placeOf(slug);
-        if (!beams) return '';
+        const { belt: lane, beltWidth, beams, check, raisedIn, fuel, walls, fits, looks, note } = placeOf(slug);
+        if (!beams) return note ? `<p class="bp-small">${esc(note)}</p>` : '';
         const at = beams.map((b) => (typeof b === 'number' ? b : Array.isArray(b[0]) ? null : `${b[1]} to ${Math.round((b[1] + b[3]) * 100) / 100}`)).filter((v) => v !== null);
         return `<h3>Conveyor and beams</h3><dl>
             ${lane ? `<dt>Conveyor</dt><dd>${beltWidth} wide</dd>` : ''}
@@ -1025,7 +1026,7 @@
           ${fuel ? '<p class="bp-small">The orange FUEL box is where the ore that powers it goes. Coal powers it, Firecrystal overcharges it.</p>' : ''}
           ${note ? `<p class="bp-small">${esc(note)}</p>` : ''}
           ${looks ? '<p class="bp-small">Only the pink beam upgrades the ore. The thin grey ones are just for looks.</p>' : ''}
-          ${wall ? `<p class="bp-small">The grey line is a wall. Ore up to size ${wall.fits} fits under it. Bigger ore slides along it to the side.</p>` : ''}
+          ${fits ? `<p class="bp-small">The grey line is a wall. Ore up to size ${fits} fits under it. Bigger ore slides along it to the side.</p>` : ''}
           ${raisedIn ? '<p class="bp-warn">Ore has to come in from a raised conveyor.</p>' : ''}
           ${check !== undefined ? `<p class="bp-small muted">The beams aren't confirmed yet. ${esc(check)}</p>` : ''}`;
       }
