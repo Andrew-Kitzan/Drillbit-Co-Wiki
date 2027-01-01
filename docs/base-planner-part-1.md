@@ -14,6 +14,12 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 - Keep a ruler (Quarter Conveyors) touching the item in the same picture, so the position can be counted in tiles.
 - If a part is hidden from above, add a second picture from the side.
 
+## Progress
+
+- Done 2026-12-31: selling cells of all 17 furnaces (`data/positions.js`).
+- Still to confirm for furnaces: how deep Krakatoa's cell is, which sides ore can come in from, and Arctic Odyssey's size (6x5 facing south in the pictures, 5x6 on the wiki).
+- Next: upgraders.
+
 ## Before taking pictures
 
 - Settings: turn on "show other item hitboxes".

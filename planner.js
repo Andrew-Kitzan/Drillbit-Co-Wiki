@@ -125,8 +125,10 @@
     function start(ITEMS) {
       const bySlug = new Map(ITEMS.map((it) => [it.slug, it]));
       const SIZES = wiki.plotLevels.map(([side]) => side);
+      const placeOf = (slug) => (window.ITEM_POSITIONS || {})[slug] || {};     // measured parts: data/positions.js
+      const sizeOf = (slug) => placeOf(slug).size || bySlug.get(slug).size;
       const dims = (slug, r) => {
-        const [w, l] = bySlug.get(slug).size.split('x').map(Number);
+        const [w, l] = sizeOf(slug).split('x').map(Number);
         return r % 2 ? [l, w] : [w, l];
       };
 
@@ -471,7 +473,7 @@
         c.globalAlpha = 1;
         c.lineWidth = Math.max(1, s * 0.05);
         c.strokeStyle = color;
-        if (/^Raised/.test(it.name) && it.type === 'Conveyor') c.setLineDash([s * 0.22, s * 0.14]);   // raised belts: dashed edge
+        if (placeOf(p.slug).raised || (/^Raised/.test(it.name) && it.type === 'Conveyor')) c.setLineDash([s * 0.22, s * 0.14]);   // raised: dashed edge
         c.strokeRect(-w * s / 2 + gap + c.lineWidth / 2, -h * s / 2 + gap + c.lineWidth / 2, w * s - gap * 2 - c.lineWidth, h * s - gap * 2 - c.lineWidth);
         c.setLineDash([]);
         const conveyor = it.type === 'Conveyor';
@@ -484,6 +486,32 @@
         const ix = (thin && w > h ? -0.5 * s : 0) + Math.sin(turn) * back;
         const iy = (thin && h > w ? -0.5 * s : 0) - Math.cos(turn) * back;
         if (img.complete && img.naturalWidth) c.drawImage(img, ix - d / 2, iy - d / 2, d, d);
+        const { sell, raised } = placeOf(p.slug);
+        if (sell) {                   // the selling cell, which is also the front, so no arrow is needed
+          c.save();
+          c.rotate(turn);
+          const [sx, sy, sw, sl] = [(sell[0] - iw / 2) * s, (sell[1] - il / 2) * s, sell[2] * s, sell[3] * s];
+          const edge = Math.max(1.5, s * 0.1);
+          c.fillStyle = 'rgba(255,211,107,.3)';
+          c.fillRect(sx, sy, sw, sl);
+          c.strokeStyle = '#ffd36b';
+          c.lineWidth = edge;
+          c.strokeRect(sx + edge / 2, sy + edge / 2, sw - edge, sl - edge);
+          c.translate(sx + sw / 2, sy + sl / 2);
+          c.rotate(-turn);
+          const size = s * 0.5;
+          if (size >= 8) {
+            c.font = `900 ${size}px system-ui, sans-serif`;
+            c.textAlign = 'center';
+            c.textBaseline = 'middle';
+            c.lineWidth = size * 0.28;
+            c.strokeStyle = 'rgba(8,16,23,.95)';
+            c.strokeText('SELL', 0, 0);
+            c.fillStyle = '#ffd36b';
+            c.fillText('SELL', 0, 0);
+          }
+          c.restore();
+        }
         // The arrow points to the item's front (down the screen at r = 0).
         c.save();
         c.translate(thin && w > h ? 0.5 * s : 0, thin && h > w ? 0.5 * s : 0);
@@ -493,6 +521,7 @@
         const big = isBelt(it);
         const half = (!big ? 0.26 : iw === 1 ? 0.25 : thin ? 0.3 : 0.48) * s;
         const at = (thin ? 0 : il / 2 - (big && iw > 1 ? 0.34 : 0.22)) * s;
+        c.globalAlpha = sell ? 0 : 1;
         c.beginPath();
         c.moveTo(-half, at - half * 0.45);
         c.lineTo(0, at + half * 0.45);
@@ -505,7 +534,7 @@
         c.stroke();
         c.restore();
         // A short name on the edge away from the arrow, once it is big enough to read.
-        const tag = conveyor && CONVEYOR_LOOKS[p.slug] && CONVEYOR_LOOKS[p.slug][1];
+        const tag = conveyor ? (CONVEYOR_LOOKS[p.slug] || [])[1] : raised && 'Raised';
         const font = s * 0.36;
         if (tag && font >= 8) {
           c.font = `800 ${font}px system-ui, sans-serif`;
@@ -820,7 +849,7 @@
         const card = (it) => `
           <button type="button" class="bp-card" data-slug="${it.slug}" aria-pressed="${held === it.slug}" style="--tier: ${wiki.tierColors[it.rarity]}${it.type === 'Conveyor' ? `; --look: ${colorOf(it)}` : ''}" title="${esc(it.name)}">
             <img src="${esc(it.icon)}" alt="" loading="lazy" width="48" height="48" />
-            <span class="bp-card-name">${esc(it.name)}</span><small>${it.size.replace('x', ' x ')}</small>
+            <span class="bp-card-name">${esc(it.name)}</span><small>${sizeOf(it.slug).replace('x', ' x ')}</small>
           </button>`;
         const recent = panel.recent.length && !q ? `<h3>Recent</h3><div class="bp-grid is-recent">${panel.recent.map((s) => card(bySlug.get(s))).join('')}</div>` : '';
         const box = $('.bp-list');
@@ -859,7 +888,8 @@
             <div class="bp-info-head"><img src="${esc(one.icon)}" alt="" width="64" height="64" style="--tier: ${wiki.tierColors[one.rarity]}" />
               <div><h2>${esc(one.name)}</h2><p class="muted">${one.rarity} ${one.type}</p></div></div>
             ${list.length ? tools : ''}
-            <dl>${wiki.itemStats(one).concat(price ? [['Price', price]] : []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+            <dl>${wiki.itemStats(one).map(([k, v]) => [k, k === 'Size' ? sizeOf(one.slug).replace('x', ' x ') : v]).concat(price ? [['Price', price]] : []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+            ${placeOf(one.slug).raised ? '<p class="bp-warn">This is raised, so a belt on the ground can&#39;t reach it. Use a raised conveyor or a ramp.</p>' : ''}
             ${one.description ? `<p>${esc(one.description)}</p>` : ''}
             <a href="#/item/${one.slug}" target="_blank" rel="noopener">Open its wiki page</a>`;
         }
@@ -1055,7 +1085,7 @@
           <li><strong>Select:</strong> tap an item. The buttons at the bottom rotate, move, copy or delete it.</li>
           <li><strong>Move:</strong> drag an item you selected, or press Move and tap its new spot.</li>
           <li><strong>Look around:</strong> drag an empty spot to move the view. Pinch with two fingers to zoom.</li></ul></div>
-        <p>The <strong>yellow arrow</strong> shows an item's front. The planner doesn't know yet where each item's belt and upgrade part are, so check in the game that your belts line up.</p>
+        <p>The box marked <strong>SELL</strong> is the part of a furnace that sells ore. On other items a <strong>yellow arrow</strong> shows the front. The planner doesn't know yet where the belt is on each upgrader, so check in the game that your belts line up.</p>
         <p>Each kind of conveyor has its own colour, and <strong>white arrows</strong> show which way it moves ore. Raised ones have a dashed edge. Zoom in to see their short names, or point at one (tap it on a phone) for its full name and speed.</p>`);
 
       const ACTIONS = {

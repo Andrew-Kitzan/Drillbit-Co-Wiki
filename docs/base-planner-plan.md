@@ -1,6 +1,7 @@
 # Base Planner plan
 
 Status: **WIP**. The builder (part 1 under Parts) works: `planner.js` and `planner.css`, opened from the Tool Menu (`#/base-planner`).
+Measured so far (`data/positions.js`): the selling cell of all 17 furnaces.
 Next: collect real measurements (`base-planner-part-1.md`). **Do not start the simulator until the owner says there is enough data.**
 
 ## Decided by the owner (2026-12-31)

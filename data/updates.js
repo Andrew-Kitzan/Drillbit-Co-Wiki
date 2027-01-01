@@ -214,7 +214,7 @@ window.WIKI_UPDATES = [
       'MPA page: new filters for type, tier, how to get it (including P2W and seasonal) and max tiles. Tick the ones you want to see. There is also a search box and a "Best row only" switch',
       'Index page: the filters now work like the ones on the MPA page, with P2W and no longer obtainable items too',
       'Old event items, like Fall Manor and Krakatoa, now say "Out of season", because they may come back when their season does',
-      'Tool Menu: added Base Planner. You can build bases with any item, save several of them, share them with a link and save a picture. The controls are shown in the bottom right. It is still WIP: stats like cash per second and the optimizer are coming later',
+      'Tool Menu: added Base Planner. You can build bases with any item, save several of them, share them with a link and save a picture. The controls are shown in the bottom right, and every furnace shows where its selling cell is. It is still WIP: stats like cash per second and the optimizer are coming later',
       'Phones: the whole site fits small screens better. Wide tables are now cards, item names stay in view on the MPA tables, and buttons and text boxes are easier to tap',
     ],
   },
