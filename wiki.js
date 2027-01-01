@@ -1798,7 +1798,7 @@ hit chance    = 1 - miss / (2 x &pi;)</pre>
   // The loop is the owner's, built from Quarter Conveyors. Ore crosses the beam in both rows, 3 tiles (9 studs) apart.
   const FEEDBACK_BELTS = [[3, 0, 90], [2, 0, 90], [1, 0, 90], [0, 0, 0], [0, 1, -90], [1, 1, -90], [2, 1, 0], [2, 2, 0], [2, 3, 0]];   // x, y, turn of the arrow
   function renderFeedbackGuide(host, it) {
-    const { survive, note } = it.feedback;
+    const { survive, note, beamWide } = it.feedback;
     const value = (hits) => `${Number((it.multi ** hits).toPrecision(3))}x`;
     const [long, wide] = it.size.split('x').map(Number);      // portables: length x width, with the beam coming out of the width side
     const loops = Math.floor(it.maxUpgrades / 2);
@@ -1810,7 +1810,7 @@ hit chance    = 1 - miss / (2 x &pi;)</pre>
         <div class="feedback-demo" style="--long: ${long}; --wide: ${wide}" role="img" aria-label="Ore moves past the beam, turns around and moves past it again">
           <span class="fb-item"><img src="${escapeHtml(it.icon)}" alt="" /></span>
           ${FEEDBACK_BELTS.map(([x, y, turn]) => `<i class="fb-belt" style="--x: ${x}; --y: ${y}; --turn: ${turn}deg"></i>`).join('')}
-          <i class="fb-beam"></i>
+          <i class="fb-beam"${beamWide ? ` style="--beam: ${beamWide}"` : ''}></i>
           <i class="fb-ore"><b>1x</b><b>${value(1)}</b><b>${value(2)}</b></i>
         </div>
         <p>One portable can upgrade the same ore 2 times. The ore goes past the beam, turns around and goes past it again.</p>

@@ -529,7 +529,7 @@ a.present-name:hover strong { color: var(--accent); }
 .fb-item img { width: 100%; height: auto; }
 .fb-belt { top: calc((var(--long) + var(--y)) * var(--u)); left: calc(var(--x) * var(--u)); width: var(--u); height: var(--u); border: 1px solid rgba(126,200,255,.45); background: #12344c; }
 .fb-belt::after { content: ""; position: absolute; inset: 0; margin: auto; width: 26%; height: 26%; border: solid rgba(255,255,255,.6); border-width: 0 3px 3px 0; transform: rotate(calc(var(--turn) + 45deg)); }
-.fb-beam { top: calc(var(--long) * var(--u)); left: calc(1.36 * var(--u)); width: calc(.28 * var(--u)); height: calc(2 * var(--u)); background: #ff6ad5; animation: fb-beam var(--time) linear infinite; }
+.fb-beam { top: calc(var(--long) * var(--u)); left: calc((1.5 - var(--beam, .28) / 2) * var(--u)); width: calc(var(--beam, .28) * var(--u)); height: calc(2 * var(--u)); opacity: .8; background: #ff6ad5; animation: fb-beam var(--time) linear infinite; }
 .fb-ore { top: calc((var(--long) + .19) * var(--u)); left: calc(4.19 * var(--u)); width: calc(.62 * var(--u)); height: calc(.62 * var(--u)); border: 2px solid #0a1117; border-radius: 4px; background: #b9c3cb; animation: fb-ore var(--time) linear infinite; }
 .fb-ore b { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: #fff; font: 900 .84rem/1 system-ui, sans-serif; -webkit-text-stroke: 4px #0a1117; paint-order: stroke fill; opacity: 0; animation: fb-start var(--time) linear infinite; }
 .fb-ore b:nth-child(2) { animation-name: fb-once; color: #ffb0ea; }

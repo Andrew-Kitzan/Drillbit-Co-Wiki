@@ -94,11 +94,11 @@ window.ITEM_POSITIONS = {
   'ethereal-island': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [2], check: '' },
   'golden-blessing': { belt: [[3, 0], [3, 4]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
   'renewable-refiner': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [3.3], check: '' },
-  'mystical-falls': { belt: [[4.5, 4], [4.5, 2.1], [4, 1.2], [3.3, 0.7], [2.7, 0.7], [2, 1.2], [1.5, 2.1], [1.5, 4]], beltWidth: 1, beams: [[[3, 0.15], [3, 1.25]]], note: 'The conveyor is a U: ore goes in and comes out on the same side.', check: 'The beam looks like the waterfall.' },
+  'mystical-falls': { belt: [[4.5, 4], [4.5, 2.45], [4.3, 1.7], [3.75, 1.15], [3, 0.95], [2.25, 1.15], [1.7, 1.7], [1.5, 2.45], [1.5, 4]], beltWidth: 1, beams: [[2.75, 0.45, 0.5, 1]], note: 'The conveyor is a U: ore goes in and comes out on the same side. The beam is the waterfall, halfway around.' },
   'high-throttle': { belt: [[2, 0], [2, 4]], beltWidth: 2, raisedOut: true, beams: [2], looks: [2.75, 3.5], note: 'It brings ore from the ground up to the raised level.' },
   'snow-cap': { belt: [[3, 0], [3, 4]], beltWidth: 2, raisedIn: true, beams: [[2, 1.8, 2, 0.8]], note: 'It brings ore from the raised level down to the ground.' },
   'alien-invasion': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.1, 1.3, 1.8, 1.8]], round: true, check: 'The beam looks like the green light under the ship.' },
-  'dragons-breath': { beams: [[[1.5, 3], [1.5, 5]]], note: 'The beam is 2 tiles long and comes out of the mouth.', check: 'Its exact width is not measured.' },
+  'dragons-breath': { beams: [[1, 3, 1, 2]], note: 'The beam comes out of the mouth. It is 1 tile wide and 2 tiles long.' },
   'electric-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
   'space-monolith': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.35, 1.85, 1.3, 1.3]], round: true, check: 'The beam looks like the glowing column in the middle.' },
 
