@@ -51,6 +51,7 @@ Setup: a 2 wide conveyor going into the side of a 1 wide row of Quarter Conveyor
 | Size 1 (Iron) | 12 | 0.40 | stays on, every ore |
 | Size 1 (Iron) | 18 | 0.29 | stays on, every ore |
 | Size 1 (Iron) | 24 | 0.52 | stays on, every ore |
+| Size 1 (Iron) | 48, 2 tiles of it (Nuclear Upgrader, straight into the turn) | past the far edge | FALLS OFF (owner, with a picture, 2027-01-01) |
 | Size 2.2 (Colossal Stone) | 18 | 0.25 to 0.37 | stays on, 3 of 3, with part of it hanging over the edge |
 | Size 2.2 (Colossal Stone) | 24 | -0.11, then slides on to about -0.25 to -0.35 | FALLS OFF the far side, 3 of 3 |
 | Size 2.2 (Colossal Stone) | 24, but started in the middle of the fast conveyor | 0.12 | stays on, 1 of 1 |
@@ -62,7 +63,7 @@ Setup: a 2 wide conveyor going into the side of a 1 wide row of Quarter Conveyor
 - Ore turns (spins) a little in the corner, so the same ore can end up in a slightly different lane each time (about 0.1).
 - The Iron Dropper's ore landed only about 1 tile before the row, so at 24 (and maybe 18) it had not reached full speed: about 16 studs per second at 24. The owner then tested it again with a longer run (picture, 2027-01-01): a 2 tile conveyor, then a 2 tile speed 24 conveyor, the same run Colossal Stone had. Size 1 still STAYS ON and ends up at about 0.5, the middle of the row.
 
-Still to test: sizes between 1 and 2.2 at 24, Colossal Stone at 12, 2 wide turns, raised to ground turns. Don't guess these.
+Still to test: size 1 at 36 (Accelerator Upgrader, Crimsonsteel Causeway and Space Monolith; Nuclear Upgrader is the only item with 48), whether a normal conveyor between Nuclear Upgrader and the turn slows ore down enough, sizes between 1 and 2.2 at 24, Colossal Stone at 12, 2 wide turns, raised to ground turns. Don't guess these.
 
 ## Before taking pictures
 
