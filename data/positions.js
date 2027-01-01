@@ -23,6 +23,7 @@
 //   walls: [[[x, y], [x, y]], ...]  walls on the belt: slanted ones push ore along, side ones keep it out
 //   fits: 1.2                     the biggest ore size that goes under those walls, or through the item if it has none
 //   raisedIn: true                ore goes in raised and comes out on the ground
+//   raisedOut: true               ore goes in on the ground and comes out raised
 //   note: '...'                   something confirmed that players should know, shown in the planner
 //   check: '...'                  the owner hasn't confirmed the beams yet; the text says what is unclear (may be empty)
 //   size: '6x5'                   only when the space it takes facing south differs from its size in items.json
@@ -82,7 +83,7 @@ window.ITEM_POSITIONS = {
 
   // Rebirth upgraders, measured 2027-01-01 from pictures facing north. Ones without beams have a beam that is hidden
   // or unclear from above: they need a closer picture. Fossil Enhancer isn't listed because its conveyor is hidden too.
-  'prismatic-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.85, 1.7, 0.3, 0.3]], check: 'The beam looks like the thin white bar in the middle.' },
+  'prismatic-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.85, 1.7, 0.3, 0.3]], note: 'The beam is the thin white bar in the middle, so it can miss ore near the sides.' },
   'plasma-upgrader': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
   'hacksaw': { belt: [[3, 0], [3, 4]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
   'diamond-refiner': { belt: [[1.5, 0], [1.5, 3]], beltWidth: 1, raised: true, beams: [0.85] },
@@ -94,7 +95,7 @@ window.ITEM_POSITIONS = {
   'golden-blessing': { belt: [[3, 0], [3, 4]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
   'renewable-refiner': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [3.3], check: '' },
   'mystical-falls': { belt: [[4.5, 4], [4.5, 2.1], [4, 1.2], [3.3, 0.7], [2.7, 0.7], [2, 1.2], [1.5, 2.1], [1.5, 4]], beltWidth: 1, beams: [[[3, 0.15], [3, 1.25]]], note: 'The conveyor is a U: ore goes in and comes out on the same side.', check: 'The beam looks like the waterfall.' },
-  'high-throttle': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [1.95, 2.7, 3.45], check: 'Maybe only one of the three upgrades the ore. The conveyor also looks like it goes uphill.' },
+  'high-throttle': { belt: [[2, 0], [2, 4]], beltWidth: 2, raisedOut: true, beams: [2], looks: [2.75, 3.5], note: 'It brings ore from the ground up to the raised level.' },
   'snow-cap': { belt: [[3, 0], [3, 4]], beltWidth: 2, raisedIn: true, beams: [[2, 1.8, 2, 0.8]], note: 'It brings ore from the raised level down to the ground.' },
   'alien-invasion': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.1, 1.3, 1.8, 1.8]], round: true, check: 'The beam looks like the green light under the ship.' },
   'dragons-breath': { beams: [[[1.5, 3], [1.5, 5]]], note: 'The beam is 2 tiles long and comes out of the mouth.', check: 'Its exact width is not measured.' },

@@ -3201,6 +3201,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 24,
       "extraInfo": {
+        "How it works": "Brings ore from the ground up to the raised level.",
         "Created by": "@crusanfrye",
         "Rebirth Life": "4+"
       },

@@ -496,7 +496,7 @@
         const back = conveyor && iw > 1 && !thin ? 0.14 * s : 0;
         const ix = (thin && w > h ? -0.5 * s : 0) + Math.sin(turn) * back;
         const iy = (thin && h > w ? -0.5 * s : 0) - Math.cos(turn) * back;
-        const { sell, raised, raisedIn, fuel, belt: lane, beltWidth } = placeOf(p.slug);
+        const { sell, raised, raisedIn, raisedOut, fuel, belt: lane, beltWidth } = placeOf(p.slug);
         if (lane) drawParts(c, p, s);
         if (!fuel && img.complete && img.naturalWidth) {
           if (lane) {                 // beside the belt, so the belt and beams stay clear
@@ -567,7 +567,7 @@
         c.restore();
         }
         // A short name on the edge away from the arrow, once it is big enough to read.
-        const tag = conveyor ? (CONVEYOR_LOOKS[p.slug] || [])[1] : raised ? 'Raised' : raisedIn && 'Raised in';
+        const tag = conveyor ? (CONVEYOR_LOOKS[p.slug] || [])[1] : raised ? 'Raised' : raisedIn ? 'Raised in' : raisedOut && 'Raised out';
         const font = s * 0.36;
         if (tag && font >= 8) {
           c.font = `800 ${font}px system-ui, sans-serif`;
@@ -579,7 +579,7 @@
             [tx, mid] = [Math.cos(turn) * off * s, Math.sin(turn) * off * s];
             [tagW, tagH] = p.r % 2 ? [il, beltWidth] : [beltWidth, il];
           }
-          const ty = mid + (p.r === 2 ? 1 : -1) * (tagH * s / 2 - font * 0.72 - (tag === 'Receiver' ? s * 0.24 : 0));   // Receivers have a wall there
+          const ty = mid + (p.r === 2 ? 1 : -1) * (raisedOut && p.r % 2 === 0 ? -1 : 1) * (tagH * s / 2 - font * 0.72 - (tag === 'Receiver' ? s * 0.24 : 0));   // Receivers have a wall there
           const tw = Math.min(c.measureText(tag).width + font * 0.5, tagW * s - gap * 2);
           c.fillStyle = 'rgba(8,16,23,.88)';
           c.fillRect(tx - tw / 2, ty - font * 0.6, tw, font * 1.2);
@@ -1043,7 +1043,7 @@
       // ---- Details panel, buttons and hints ----
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
       function partsHtml(slug) {      // the measured belt and beams in words, for upgraders
-        const { belt: lane, beltWidth, beams, check, raisedIn, fuel, walls, fits, looks, note } = placeOf(slug);
+        const { belt: lane, beltWidth, beams, check, raisedIn, raisedOut, fuel, walls, fits, looks, note } = placeOf(slug);
         if (!beams && lane && check !== undefined) return `<h3>Conveyor</h3><dl><dt>Conveyor</dt><dd>${beltWidth} wide</dd></dl><p class="bp-small muted">The beam isn't shown yet. ${esc(check)}</p>`;
         if (!beams) return note ? `<p class="bp-small">${esc(note)}</p>` : '';
         const at = beams.map((b) => (typeof b === 'number' ? b : Array.isArray(b[0]) ? null : `${b[1]} to ${Math.round((b[1] + b[3]) * 100) / 100}`)).filter((v) => v !== null);
@@ -1056,6 +1056,7 @@
           ${fits && !walls ? `<p class="bp-warn">Only ore of size ${fits} or smaller fits through it.</p>` : ''}
           ${fits && walls ? `<p class="bp-small">The grey line is a wall. Ore up to size ${fits} fits under it. Bigger ore slides along it to the side.</p>` : ''}
           ${raisedIn ? '<p class="bp-warn">Ore has to come in from a raised conveyor.</p>' : ''}
+          ${raisedOut ? '<p class="bp-warn">Ore comes out raised, so put a raised conveyor after it.</p>' : ''}
           ${check !== undefined ? `<p class="bp-small muted">The beams aren't confirmed yet. ${esc(check)}</p>` : ''}`;
       }
       function infoHtml() {
