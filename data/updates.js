@@ -216,7 +216,7 @@ window.WIKI_UPDATES = [
       'Lambda Upgrader page: only ore of size 1.75 or smaller fits through it. Its outcomes and odds are now in tables',
       'Precision Ore Scanner page: how its moving beam works, with a hit chance calculator',
       'New "Portable Feedbacking" section on the Portable Upgrader, Dragon\'s Breath and Necrotic Breath pages: how to hit an ore 2 times with one portable',
-      'Base Planner: Rebirth upgraders now show their conveyor and where their beam is. Craftable ones are being added',
+      'Base Planner: Rebirth and Craftable upgraders now show their conveyor and where their beam is',
       'Fixed a name: Necrotite Breath is now Necrotic Breath, as in the game',
       'Base Planner: press 1 to 4 to switch between droppers, upgraders, furnaces and conveyors. Decorations no longer have a button, but you can still find them by searching',
       'Base Planner: Selective Upgrader shows its slanted wall. Incremental, Ore Purifier and Enforced show that only their first beam upgrades the ore, and Quad Rays only the front half of its first X, and the beams of all 31 Shop upgraders are now confirmed. Conveyors show where their belt and walls are, and which ones are raised. New items face the same way as the last one you placed or moved',

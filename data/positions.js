@@ -105,8 +105,7 @@ window.ITEM_POSITIONS = {
   'electric-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.3, 0.55, 1.4, 1.4]], round: true, note: 'The beam is the yellow column and the glow around it. It covers most of the conveyor, but not the very edges.' },
   'space-monolith': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.35, 1.85, 1.3, 1.3]], round: true, note: 'The beam is the glowing column in the middle, so it can miss ore near the sides.' },
 
-  // Craftable upgraders, measured 2027-01-01 from pictures facing north. The owner is sending the beams one by one:
-  // `check` and no beams = not sent yet. Necrotic Breath isn't measured yet.
+  // Craftable upgraders, measured 2027-01-01 from pictures facing north. Beams shown by the owner.
   'fallout-enhancer': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.7, 2.2, 0.6, 0.6]], round: true, note: 'The beam is the green column in the middle, so it can miss ore near the sides. The green splash around it is just for looks.' },
   'hot-rod': { belt: [[3, 0], [3, 6]], beltWidth: 2, wide: '2 wide, 2.8 in the middle', outline: [[2, 0], [2, 1.35], [1.6, 2.2], [1.6, 4], [2, 4.7], [2, 6], [4, 6], [4, 4.7], [4.4, 4], [4.4, 2.2], [4, 1.35], [4, 0]], beams: [[1.6, 2.8, 0.9, 0.45], [3.5, 2.8, 0.9, 0.45]], walls: [[[2.5, 2.75], [3, 1.8], [3.5, 2.75]]], note: 'The red point in the middle splits the ore to the left and right. Each side has its own beam, and both upgrade.' },
   'plasma-reducer': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [0.7], looks: [2.55] },
@@ -115,10 +114,11 @@ window.ITEM_POSITIONS = {
   'vipers-pit': { belt: [[3, 0], [3, 5]], beltWidth: 4, wide: '2 lanes, 1 wide each', lanes: [[[1.5, 0], [1.5, 1.5], [2.4, 4], [2.5, 5]], [[4.5, 0], [4.5, 1.5], [3.6, 4], [3.5, 5]]], outline: [[1, 0], [1, 1.5], [2, 4.1], [2, 5], [4, 5], [4, 4.1], [5, 1.5], [5, 0], [4, 0], [4, 1.5], [3, 4], [2, 1.5], [2, 0]], beams: [[[2.1, 4.05], [2.55, 4.05]], [[3.45, 4.05], [3.9, 4.05]]], note: 'Ore goes in on either side of the snake. The two lanes join at the exit, and each lane has its own beam, coming from a fang.' },
   'enchanted-falls': { belt: [[1.5, 5], [1.5, 3.4], [1.7, 2.65], [2.25, 2.1], [3, 1.9], [3.75, 2.1], [4.3, 2.65], [4.5, 3.4], [4.5, 5]], beltWidth: 1, beams: [[2.72, 1.4, 0.56, 1]], note: 'The conveyor is a U: ore goes in and comes out on the same side. The falling water upgrades the ore. The spotlight is just for looks.' },
   'crimsonsteel-causeway': { belt: [[2, 0], [2, 6]], beltWidth: 1.4, wide: '2 wide at the ends, 1.4 in between', raised: true, outline: [[1, 0], [1.3, 0.35], [1.3, 5.65], [1, 6], [3, 6], [2.7, 5.65], [2.7, 0.35], [3, 0]], beams: [4.6], looks: [1.5] },
+  'necrotic-breath': { beams: [[4, 1, 2, 1]], note: 'The beam comes out of the mouth. It is 1 tile wide and 2 tiles long.' },
   'diamondgate-archway': { belt: [[1.5, 0], [1.5, 6]], beltWidth: 1, raised: true, beams: [4.35], looks: [1.65] },
   'plasma-turbine': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [0.8], looks: [2.65] },
   'plasma-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.3, 1.8, 1.4, 1.4]], looks: [0.75], round: true, note: 'The beam is the yellow column and the glow around it. It covers most of the conveyor, but not the very edges.' },
-  'tri-prism-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, check: 'Its beam is still being measured.' },
+  'tri-prism-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.83, 1.83, 0.35, 0.35]], note: 'The beam is the white bar in the middle, so it can miss ore near the sides.' },
 
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
   // Supercharged) fill their whole size and have no walls, so they need no entry. Walls are from close-up pictures.

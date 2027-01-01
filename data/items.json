@@ -2803,7 +2803,7 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
-      "feedback": {"note": "On Quarter Conveyors the second hit comes 0.75 seconds after the first. Ore is destroyed 2 seconds after the first hit, so put a furnace close to the end."},
+      "feedback": {"beamWide": 1, "note": "On Quarter Conveyors the second hit comes 0.75 seconds after the first. Ore is destroyed 2 seconds after the first hit, so put a furnace close to the end."},
       "extraInfo": {
         "Created by": "@taptap71"
       },
