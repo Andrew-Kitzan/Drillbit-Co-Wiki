@@ -3565,7 +3565,7 @@
       "name": "Arctic Odyssey",
       "type": "Furnace",
       "rarity": "Limited",
-      "size": "5x6",
+      "size": "6x5",
       "description": "Multiplies ore value by 85x.",
       "icon": "icons/items/arctic-odyssey.png",
       "multi": 85,

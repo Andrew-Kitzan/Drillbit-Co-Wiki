@@ -54,6 +54,11 @@ Each batch is sent as straight-down screenshots with the game's "show other item
 4. **Premium, Limited, Secret, Collectible.**
 5. **Craftable and the odd shapes**: Plasma Junction, Mystical Falls, Enchanted Falls, Viper's Pit, Fossil Enhancer, Dojo Training Ground.
 
+## Game rules confirmed by the owner
+
+- Furnaces take ore from any direction. It sells if it touches the selling cell before it touches the plot's floor.
+- Raised items can only be reached by something that is also raised (or a ramp).
+
 ## Game rules to test
 
 - The fastest belt speed ore can turn at without falling off, with and without a wall

@@ -10,6 +10,7 @@
 //   size: '6x5'                   only when the space it takes facing south differs from its size in items.json
 window.ITEM_POSITIONS = {
   // Furnaces, measured 2026-12-31. The selling cell is always at the front edge.
+  // Ore can come in from any direction: it sells if it touches the cell before it touches the plot's floor.
   'basic-furnace': { sell: [0, 0, 2, 2] },
   'efficient-furnace': { sell: [0, 1, 2, 2] },
   'fantastic-furnace': { sell: [2, 0, 2, 2] },
@@ -17,11 +18,11 @@ window.ITEM_POSITIONS = {
   'raised-furnace': { sell: [1, 3, 2, 2], raised: true },
   'futuristic-furnace': { sell: [1, 2, 2, 2] },
   'galactic-furnace': { sell: [2, 2, 2, 2] },
-  'krakatoa': { sell: [2, 4, 2, 1] },            // only 1 tile deep can be seen; the rest may be under the volcano
+  'krakatoa': { sell: [2, 3, 2, 2] },            // the back half is under the volcano, so ore rarely gets in there
   'sakuras-promise': { sell: [2, 2, 2, 2] },
   'toxic-throne': { sell: [2, 3, 2, 2] },
   'ice-fishing-lake': { sell: [2, 2, 2, 2] },
-  'arctic-odyssey': { sell: [3, 3, 2, 2], size: '6x5' },
+  'arctic-odyssey': { sell: [3, 3, 2, 2] },
   'final-harvest': { sell: [2, 3, 2, 2] },
   'natures-touch': { sell: [2, 3, 2, 2] },
   'toxic-wasteland': { sell: [0, 3, 2, 2] },

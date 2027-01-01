@@ -17,7 +17,7 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 ## Progress
 
 - Done 2026-12-31: selling cells of all 17 furnaces (`data/positions.js`).
-- Still to confirm for furnaces: how deep Krakatoa's cell is, which sides ore can come in from, and Arctic Odyssey's size (6x5 facing south in the pictures, 5x6 on the wiki).
+- Furnace rules from the owner: ore can come in from any direction, as long as it touches the selling cell before it touches the plot's floor. Krakatoa's cell goes under the volcano, but it is hard to get ore in there.
 - Next: upgraders.
 
 ## Before taking pictures
@@ -40,7 +40,7 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 
 ## Small tests (answer in words)
 
-1. Furnaces: can ore go in from the front, the back and both sides? Test each side with a belt.
+1. ~~Furnaces: which sides can ore go in from?~~ Answered: any side (see Progress).
 2. Portable Upgrader: how many tiles in front of it can a belt be and still get the upgrade? Does it reach across a 2-wide belt?
 3. When placing a furnace, does the game's arrow point to where the ore comes in, or away from it?
 4. Conveyor turn: does ore go around a corner made of two normal Conveyors without falling off?
