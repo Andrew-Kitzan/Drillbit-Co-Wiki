@@ -1,0 +1,1025 @@
+// Base Planner tool (#/base-planner). Plan: docs/base-planner-plan.md
+// wiki.js calls BasePlanner.open(element, helpers) when the page opens.
+//
+// A placed item is { slug, x, y, r }: x / y = its top-left tile on the plot,
+// r = quarter turns clockwise. At r = 0 the item's front points down the screen.
+// Sizes are width x length, so a 4x3 item facing down is 4 tiles wide and 3 tall.
+(() => {
+  'use strict';
+
+  const DIRS = [[0, 1], [-1, 0], [0, -1], [1, 0]];   // down, left, up, right
+  const TYPES = [['Dropper', 'Droppers'], ['Upgrader', 'Upgraders'], ['Furnace', 'Furnaces'], ['Conveyor', 'Conveyors'], ['Decoration', 'Decor']];
+  const TYPE_COLORS = { Dropper: '#5fb4ff', Upgrader: '#b98cff', Furnace: '#ff8a5f', Conveyor: '#8fa6b3', Decoration: '#6fcf8a' };
+  const STORE = 'base-planner:v1';
+  const MAX_CODE = 20000;      // longest share code that will be read
+  const DEFAULT_SIZE = 20;
+  const SPEEDS = { minZoom: 6, maxZoom: 90 };   // pixels per tile
+
+  const ICONS = {
+    undo: 'M9 7H15a5 5 0 0 1 0 10H8M9 7l3.5-3.5M9 7l3.5 3.5',
+    redo: 'M15 7H9a5 5 0 0 0 0 10h7M15 7l-3.5-3.5M15 7l-3.5 3.5',
+    rotate: 'M19 12a7 7 0 1 1-2.2-5.1M19 3.5V8h-4.5',
+    move: 'M12 3v18M3 12h18M12 3 9.5 5.5M12 3l2.5 2.5M12 21l-2.5-2.5M12 21l2.5-2.5M3 12l2.5-2.5M3 12l2.5 2.5M21 12l-2.5-2.5M21 12l-2.5 2.5',
+    copy: 'M9 9h11v11H9zM5 15H4V4h11v1',
+    trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5',
+    items: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+    info: 'M12 11v6M12 7.5v.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+    close: 'M6 6l12 12M18 6 6 18',
+    share: 'M12 15V4M12 4 8 8M12 4l4 4M5 12v8h14v-8',
+    picture: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9v.5',
+    help: 'M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.1-1.5 2.4M12 17v.5M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z',
+    more: 'M5 12h.5M12 12h.5M19 12h.5',
+    fit: 'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+    select: 'M5 3l14 8-6 2-3 6z',
+  };
+  const svg = (name) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${ICONS[name]}"/></svg>`;
+  const button = (action, icon, label, extra = '') => `<button type="button" class="bp-btn" data-do="${action}" title="${label}" ${extra}>${svg(icon)}<span>${label}</span></button>`;
+
+  // ---- Saved bases (this browser only) ----
+  function readStore() {
+    try {
+      const s = JSON.parse(localStorage.getItem(STORE));
+      if (s && Array.isArray(s.bases)) return s;
+    } catch (e) { /* nothing saved, or storage is blocked */ }
+    return { current: null, bases: [] };
+  }
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  // ---- Share codes: "1" + compressed, or "0" + plain when the browser can't compress ----
+  const toBase64 = (bytes) => {
+    let s = '';
+    for (const b of bytes) s += String.fromCharCode(b);
+    return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  };
+  const fromBase64 = (text) => Uint8Array.from(atob(text.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+  const pump = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+
+  async function encodeBase(base) {
+    const slugs = [...new Set(base.items.map((i) => i.slug))];
+    const data = { n: base.name, s: base.size, i: slugs, p: base.items.flatMap((i) => [slugs.indexOf(i.slug), i.x, i.y, i.r]) };
+    const bytes = new TextEncoder().encode(JSON.stringify(data));
+    if (!window.CompressionStream) return '0' + toBase64(bytes);
+    return '1' + toBase64(await pump(bytes, new CompressionStream('deflate-raw')));
+  }
+  async function decodeBase(code) {
+    if (code.length > MAX_CODE || !/^[01][\w-]+$/.test(code)) throw new Error('bad code');
+    let bytes = fromBase64(code.slice(1));
+    if (code[0] === '1') bytes = await pump(bytes, new DecompressionStream('deflate-raw'));
+    const d = JSON.parse(new TextDecoder().decode(bytes));
+    const items = [];
+    for (let k = 0; k + 3 < d.p.length; k += 4) items.push({ slug: d.i[d.p[k]], x: d.p[k + 1], y: d.p[k + 2], r: d.p[k + 3] });
+    return { name: String(d.n || 'Shared base').slice(0, 40), size: d.s, items };
+  }
+  const codeInUrl = () => (location.hash.match(/^#\/?base-planner\?b=([\w-]+)$/) || [])[1];
+  // wiki.js tidies the address while it starts up, so remember a shared link from before that.
+  let pendingCode = codeInUrl();
+
+  let closeLast = null;        // stops the previous planner's listeners
+
+  function open(host, wiki) {
+    if (closeLast) closeLast();
+    const stop = new AbortController();
+    closeLast = () => stop.abort();
+    const on = (el, type, fn, opts) => el.addEventListener(type, fn, { ...opts, signal: stop.signal });
+    const esc = wiki.escapeHtml;
+    const code = codeInUrl() || pendingCode;
+    pendingCode = null;
+
+    host.innerHTML = '<div class="bp"><p class="bp-loading">Loading items...</p></div>';
+    const root = host.firstElementChild;
+    wiki.loadItems().then((items) => { if (!stop.signal.aborted) start(items); }).catch((err) => {
+      console.error(err);
+      root.innerHTML = '<p class="bp-loading">The items could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
+    });
+
+    function start(ITEMS) {
+      const bySlug = new Map(ITEMS.map((it) => [it.slug, it]));
+      const SIZES = wiki.plotLevels.map(([side]) => side);
+      const dims = (slug, r) => {
+        const [w, l] = bySlug.get(slug).size.split('x').map(Number);
+        return r % 2 ? [l, w] : [w, l];
+      };
+
+      root.innerHTML = `
+        <header class="bp-bar">
+          <button type="button" class="bp-name" data-do="bases" title="Your bases"><span class="bp-name-text"></span><span aria-hidden="true">&#9662;</span></button>
+          <em class="wip-tag">WIP</em>
+          <span class="bp-saved" role="status"></span>
+          <span class="bp-gap"></span>
+          ${button('undo', 'undo', 'Undo')}${button('redo', 'redo', 'Redo')}
+          <button type="button" class="bp-btn bp-more-btn" data-do="more" title="More" aria-expanded="false">${svg('more')}<span>More</span></button>
+          <div class="bp-more">
+            <label class="bp-size">Plot <select aria-label="Plot size">${SIZES.map((s, i) => `<option value="${s}">${s} x ${s} (Level ${i + 1})</option>`).join('')}</select></label>
+            ${button('share', 'share', 'Share')}${button('picture', 'picture', 'Save picture')}${button('help', 'help', 'Help')}
+          </div>
+        </header>
+        <aside class="bp-items" aria-label="Items">
+          <div class="bp-items-top">
+            <div class="bp-search"><input type="search" placeholder="Search all items..." aria-label="Search items" autocomplete="off" />
+              <button type="button" class="bp-btn bp-sheet-close" data-do="close-sheets" title="Close">${svg('close')}</button></div>
+            <div class="bp-tabs" role="group" aria-label="Item type">${TYPES.map(([t, label]) => `<button type="button" data-type="${t}">${label}</button>`).join('')}</div>
+            <select class="bp-tier" aria-label="Tier"><option value="">All tiers</option>${wiki.tiers.map((t) => `<option>${t}</option>`).join('')}</select>
+          </div>
+          <div class="bp-list"></div>
+        </aside>
+        <div class="bp-stage">
+          <canvas tabindex="0" aria-label="Your plot. Pick an item from the list, then click a tile to place it."></canvas>
+          <div class="bp-hint" role="status"></div>
+          <div class="bp-zoom">
+            <button type="button" data-do="zoom-out" title="Zoom out">&minus;</button>
+            <button type="button" data-do="fit" title="Fit the whole plot (F)">${svg('fit')}</button>
+            <button type="button" data-do="zoom-in" title="Zoom in">+</button>
+          </div>
+          <div class="bp-toast" role="alert" hidden></div>
+        </div>
+        <aside class="bp-info" aria-label="Details"></aside>
+        <nav class="bp-dock" aria-label="Building tools"></nav>
+        <dialog class="bp-dialog"></dialog>`;
+      const $ = (sel) => root.querySelector(sel);
+      const canvas = $('canvas');
+      const g = canvas.getContext('2d');
+      const stage = $('.bp-stage');
+      const dialog = $('.bp-dialog');
+
+      // ---- State ----
+      let base;                       // { id, name, size, items, shared }
+      let undo = [];
+      let redo = [];
+      let selected = new Set();       // placed item objects
+      let carry = null;               // { pieces, w, h, move: Set|null, single: slug|null }
+      let pointerTile = null;         // where the carried item would go, in tiles (fractions)
+      let clipboard = null;
+      let gesture = null;
+      let view = { scale: 24, x: 0, y: 0 };   // pixels per tile, and where tile (0, 0) is
+      let panel = { type: 'Conveyor', tier: '', q: '', recent: [] };
+      let fitted = false;
+
+      // ---- Plot maths ----
+      const fits = (x, y, w, h) => x >= 0 && y >= 0 && x + w <= base.size && y + h <= base.size;
+      function occupied(skip) {
+        const grid = new Uint8Array(base.size * base.size);
+        for (const it of base.items) {
+          if (skip && skip.has(it)) continue;
+          const [w, h] = dims(it.slug, it.r);
+          for (let y = it.y; y < it.y + h; y++) for (let x = it.x; x < it.x + w; x++) grid[y * base.size + x] = 1;
+        }
+        return grid;
+      }
+      function isFree(grid, x, y, w, h) {
+        if (!fits(x, y, w, h)) return false;
+        for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (grid[j * base.size + i]) return false;
+        return true;
+      }
+      const allFree = (grid, list) => list.every((p) => isFree(grid, p.x, p.y, ...dims(p.slug, p.r)));
+      const itemAt = (tx, ty) => base.items.find((it) => {
+        const [w, h] = dims(it.slug, it.r);
+        return tx >= it.x && ty >= it.y && tx < it.x + w && ty < it.y + h;
+      });
+      // Items -> a group whose top-left corner is (0, 0).
+      function toGroup(list) {
+        const x0 = Math.min(...list.map((p) => p.x));
+        const y0 = Math.min(...list.map((p) => p.y));
+        const pieces = list.map((p) => ({ slug: p.slug, x: p.x - x0, y: p.y - y0, r: p.r }));
+        return { x: x0, y: y0, pieces, ...groupSize(pieces) };
+      }
+      function groupSize(pieces) {
+        let w = 0, h = 0;
+        for (const p of pieces) {
+          const [pw, ph] = dims(p.slug, p.r);
+          w = Math.max(w, p.x + pw);
+          h = Math.max(h, p.y + ph);
+        }
+        return { w, h };
+      }
+      function rotateGroup(group) {   // a quarter turn clockwise
+        const pieces = group.pieces.map((p) => {
+          const ph = dims(p.slug, p.r)[1];
+          return { slug: p.slug, x: group.h - (p.y + ph), y: p.x, r: (p.r + 1) % 4 };
+        });
+        return { ...group, pieces, w: group.h, h: group.w };
+      }
+      // Where the carried group lands: centred on the pointer, kept inside the plot.
+      function carryPlace() {
+        if (!carry || !pointerTile) return null;
+        const clamp = (v, size) => Math.max(0, Math.min(base.size - size, v));
+        const x = clamp(Math.round(pointerTile.x - carry.w / 2), carry.w);
+        const y = clamp(Math.round(pointerTile.y - carry.h / 2), carry.h);
+        return carry.pieces.map((p) => ({ slug: p.slug, x: x + p.x, y: y + p.y, r: p.r }));
+      }
+
+      // ---- Saving, undo ----
+      const snapshot = () => JSON.stringify({ size: base.size, items: base.items });
+      function restore(text) {
+        const s = JSON.parse(text);
+        base.size = s.size;
+        base.items = s.items;
+        selected.clear();
+        carry = null;
+      }
+      let before = null;              // the base as it was before the change being made
+      function begin() { if (before === null) before = snapshot(); }
+      function commit() {
+        if (before !== null && before !== snapshot()) {
+          undo.push(before);
+          if (undo.length > 200) undo.shift();
+          redo = [];
+          save();
+        }
+        before = null;
+        refresh();
+      }
+      // A shared base stays in the address until it is saved, so refreshing the page doesn't lose it.
+      const setUrl = (shareCode) => history.replaceState(history.state, '', `#/base-planner${shareCode ? `?b=${shareCode}` : ''}`);
+      function save() {
+        if (base.shared) setUrl('');
+        base.shared = false;
+        const store = readStore();    // read again: another tab may have saved
+        const entry = { id: base.id, name: base.name, size: base.size, updated: Date.now(), items: base.items.map((i) => [i.slug, i.x, i.y, i.r]) };
+        store.bases = [entry, ...store.bases.filter((b) => b.id !== base.id)];
+        store.current = base.id;
+        let ok = true;
+        try { localStorage.setItem(STORE, JSON.stringify(store)); } catch (e) { ok = false; }
+        $('.bp-saved').textContent = ok ? 'Saved' : 'Not saved';
+        if (!ok) toast("This browser won't save your base. Use Share to keep a link to it.");
+      }
+      // Checks a base from storage or a link, and leaves out anything that can't be on the plot.
+      function useBase(data, shared) {
+        base = {
+          id: data.id || newId(),
+          name: String(data.name || 'My base').slice(0, 40),
+          size: SIZES.includes(data.size) ? data.size : DEFAULT_SIZE,
+          items: [],
+          shared: !!shared,
+        };
+        const list = data.items || [];
+        const grid = new Uint8Array(base.size * base.size);
+        for (const raw of list) {
+          const p = Array.isArray(raw) ? { slug: raw[0], x: raw[1], y: raw[2], r: raw[3] } : raw;
+          if (!bySlug.has(p.slug) || ![p.x, p.y, p.r].every(Number.isInteger) || p.r < 0 || p.r > 3) continue;
+          const [w, h] = dims(p.slug, p.r);
+          if (!isFree(grid, p.x, p.y, w, h)) continue;
+          for (let y = p.y; y < p.y + h; y++) for (let x = p.x; x < p.x + w; x++) grid[y * base.size + x] = 1;
+          base.items.push({ slug: p.slug, x: p.x, y: p.y, r: p.r });
+        }
+        undo = []; redo = []; before = null; carry = null;
+        selected.clear();
+        $('.bp-saved').textContent = shared ? 'Not saved yet' : '';
+        const lost = list.length - base.items.length;
+        if (lost) toast(`${lost} item${lost > 1 ? 's' : ''} could not be loaded and ${lost > 1 ? 'were' : 'was'} left out.`);
+        fit();
+        refresh();
+      }
+      const newBase = () => {
+        const names = new Set(readStore().bases.map((b) => b.name));
+        let n = 1;
+        while (names.has(`Base ${n}`)) n++;
+        useBase({ name: `Base ${n}`, size: base ? base.size : DEFAULT_SIZE });
+        setUrl('');
+      };
+
+      // ---- Actions ----
+      function pick(slug) {
+        const r = carry && carry.single ? carry.pieces[0].r : 0;
+        const pieces = [{ slug, x: 0, y: 0, r }];
+        carry = { pieces, ...groupSize(pieces), move: null, single: slug };
+        selected.clear();
+        pointerTile = null;
+        panel.recent = [slug, ...panel.recent.filter((s) => s !== slug)].slice(0, 5);
+        closeSheets();
+        drawList();
+        refresh();
+      }
+      function lift(list) {           // pick up placed items to move them
+        if (!list.length) return;
+        const group = toGroup(list);
+        carry = { pieces: group.pieces, w: group.w, h: group.h, move: new Set(list), single: null };
+        pointerTile = { x: group.x + group.w / 2, y: group.y + group.h / 2 };
+        closeSheets();
+        refresh();
+      }
+      function drop() {               // put down what is being carried
+        const list = carryPlace();
+        if (!list) return false;
+        if (!allFree(occupied(carry.move), list)) { toast("There isn't enough free space there."); return false; }
+        begin();
+        if (carry.move) {
+          const moving = carry.move;
+          base.items = base.items.filter((it) => !moving.has(it));
+          selected = new Set(list);
+          carry = null;
+        }
+        base.items.push(...list);
+        commit();
+        return true;
+      }
+      function cancel() {
+        carry = null;
+        pointerTile = null;
+        gesture = null;
+        drawList();
+        refresh();
+      }
+      function rotate() {
+        if (carry) { Object.assign(carry, rotateGroup(carry)); refresh(); return; }
+        if (!selected.size) return;
+        const old = toGroup([...selected]);
+        const turned = rotateGroup(old);
+        const clamp = (v, size) => Math.max(0, Math.min(base.size - size, v));
+        // Keep the middle in place; with odd sizes try the spots next to it too.
+        const x = Math.floor(old.x + (old.w - turned.w) / 2);
+        const y = Math.floor(old.y + (old.h - turned.h) / 2);
+        const grid = occupied(selected);
+        for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1], [-1, 0], [0, -1]]) {
+          const px = clamp(x + dx, turned.w), py = clamp(y + dy, turned.h);
+          const list = turned.pieces.map((p) => ({ ...p, x: px + p.x, y: py + p.y }));
+          if (!allFree(grid, list)) continue;
+          begin();
+          base.items = base.items.filter((it) => !selected.has(it)).concat(list);
+          selected = new Set(list);
+          commit();
+          return;
+        }
+        toast("There isn't enough space to rotate here. Move it first.");
+      }
+      function remove() {
+        if (carry && carry.move) { selected = carry.move; carry = null; }
+        if (!selected.size) return;
+        begin();
+        base.items = base.items.filter((it) => !selected.has(it));
+        selected.clear();
+        commit();
+      }
+      function copy() {
+        if (!selected.size) return;
+        clipboard = toGroup([...selected]);
+        paste();
+      }
+      function paste() {
+        if (!clipboard) return;
+        const one = clipboard.pieces.length === 1 ? clipboard.pieces[0].slug : null;
+        carry = { pieces: clipboard.pieces, w: clipboard.w, h: clipboard.h, move: null, single: one };
+        pointerTile = null;
+        selected.clear();
+        closeSheets();
+        drawList();
+        refresh();
+      }
+      function nudge(dx, dy) {
+        const list = [...selected].map((p) => ({ ...p, x: p.x + dx, y: p.y + dy }));
+        if (!list.length || !allFree(occupied(selected), list)) return;
+        begin();
+        base.items = base.items.filter((it) => !selected.has(it)).concat(list);
+        selected = new Set(list);
+        commit();
+      }
+      function step(from, to) {
+        if (gesture) return;
+        if (!from.length) return;
+        to.push(snapshot());
+        restore(from.pop());
+        save();
+        refresh();
+      }
+      function resizePlot(size) {
+        if (base.items.length) {
+          const all = toGroup(base.items);
+          if (all.w > size || all.h > size) { toast(`Your base is ${all.w} x ${all.h} tiles, so it doesn't fit on a ${size} x ${size} plot.`); refresh(); return; }
+          begin();
+          const dx = Math.min(0, size - (all.x + all.w)), dy = Math.min(0, size - (all.y + all.h));
+          base.items = base.items.map((p) => ({ ...p, x: p.x + dx, y: p.y + dy }));
+        } else begin();
+        selected.clear();
+        carry = null;
+        base.size = size;
+        commit();
+        fit();
+      }
+
+      // ---- Drawing ----
+      const images = new Map();
+      function iconOf(slug) {
+        let img = images.get(slug);
+        if (!img) {
+          img = new Image();
+          img.onload = dirty;
+          img.src = bySlug.get(slug).icon;
+          images.set(slug, img);
+        }
+        return img;
+      }
+      // Plain belts are drawn as arrows; everything else shows its icon.
+      const isBelt = (it) => it.type === 'Conveyor' && it.conveyorSpeed > 0 && !/Ramp|Teleport|Converter|Reversible/.test(it.name);
+      function drawPiece(c, p, s, look) {
+        const it = bySlug.get(p.slug);
+        const [w, h] = dims(p.slug, p.r);
+        const [iw, il] = dims(p.slug, 0);
+        const color = look === 'bad' ? '#ff5b5b' : look === 'ok' ? '#6fe08a' : TYPE_COLORS[it.type];
+        const gap = Math.min(1, s * 0.04);
+        c.save();
+        c.translate((p.x + w / 2) * s, (p.y + h / 2) * s);
+        c.globalAlpha = look ? 0.85 : 1;
+        c.fillStyle = '#16242f';
+        c.fillRect(-w * s / 2 + gap, -h * s / 2 + gap, w * s - gap * 2, h * s - gap * 2);
+        c.globalAlpha = look ? 0.4 : 0.26;
+        c.fillStyle = color;
+        c.fillRect(-w * s / 2 + gap, -h * s / 2 + gap, w * s - gap * 2, h * s - gap * 2);
+        c.globalAlpha = 1;
+        c.lineWidth = Math.max(1, s * 0.05);
+        c.strokeStyle = color;
+        if (/^Raised/.test(it.name) && it.type === 'Conveyor') c.setLineDash([s * 0.22, s * 0.14]);   // raised belts: dashed edge
+        c.strokeRect(-w * s / 2 + gap + c.lineWidth / 2, -h * s / 2 + gap + c.lineWidth / 2, w * s - gap * 2 - c.lineWidth, h * s - gap * 2 - c.lineWidth);
+        const belt = isBelt(it) && !/Centering/.test(it.name);
+        if (!belt) {
+          const img = iconOf(p.slug);
+          const d = Math.min(w, h) * s * 0.92;
+          if (img.complete && img.naturalWidth) c.drawImage(img, -d / 2, -d / 2, d, d);
+        }
+        c.setLineDash([]);
+        // Arrows point to the item's front (down the screen at r = 0).
+        c.rotate(p.r * Math.PI / 2);
+        c.lineCap = 'round';
+        c.lineJoin = 'round';
+        const arrow = (cy, half) => {
+          c.beginPath();
+          c.moveTo(-half, cy - half * 0.45);
+          c.lineTo(0, cy + half * 0.45);
+          c.lineTo(half, cy - half * 0.45);
+          c.strokeStyle = 'rgba(0,0,0,.75)';
+          c.lineWidth = Math.max(2.5, s * 0.17);
+          c.stroke();
+          c.strokeStyle = !belt ? '#ffd36b' : it.conveyorSpeed >= 20 ? '#ff8fe0' : it.conveyorSpeed > 12 ? '#7fe0ff' : '#e8f1f5';   // faster belts: blue, then pink
+          c.lineWidth = Math.max(1.2, s * 0.09);
+          c.stroke();
+        };
+        if (belt) for (let k = 0; k < il; k++) arrow((k + 0.5 - il / 2) * s, Math.min(iw * 0.3, 0.45) * s);
+        else arrow((il / 2 - 0.22) * s, 0.26 * s);
+        c.restore();
+      }
+      function drawBase(c, s, skip) {
+        c.fillStyle = '#0d1720';
+        c.fillRect(0, 0, base.size * s, base.size * s);
+        for (let i = 0; i <= base.size; i++) {
+          c.strokeStyle = i % 5 ? 'rgba(147,168,177,.16)' : 'rgba(147,168,177,.38)';
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(i * s, 0); c.lineTo(i * s, base.size * s);
+          c.moveTo(0, i * s); c.lineTo(base.size * s, i * s);
+          c.stroke();
+        }
+        for (const p of base.items) if (!skip || !skip.has(p)) drawPiece(c, p, s);
+      }
+      let frame = 0;
+      function dirty() { if (!frame) frame = requestAnimationFrame(draw); }
+      function draw() {
+        frame = 0;
+        if (!root.isConnected || !base) return;
+        const dpr = window.devicePixelRatio || 1;
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        g.clearRect(0, 0, canvas.width, canvas.height);
+        g.translate(view.x, view.y);
+        const s = view.scale;
+        drawBase(g, s, carry && carry.move);
+        g.strokeStyle = '#f2b84b';
+        g.lineWidth = 2;
+        g.strokeRect(-1, -1, base.size * s + 2, base.size * s + 2);
+        g.lineWidth = Math.max(2, s * 0.1);
+        for (const p of selected) {
+          if (carry) break;
+          const [w, h] = dims(p.slug, p.r);
+          g.strokeRect(p.x * s + 1, p.y * s + 1, w * s - 2, h * s - 2);
+        }
+        const ghost = carryPlace();
+        if (ghost) {
+          const ok = allFree(occupied(carry.move), ghost);
+          for (const p of ghost) drawPiece(g, p, s, ok ? 'ok' : 'bad');
+        }
+        if (gesture && gesture.kind === 'box') {
+          const { from, to } = gesture;
+          g.fillStyle = 'rgba(242,184,75,.15)';
+          g.lineWidth = 1.5;
+          g.fillRect(from.x * s, from.y * s, (to.x - from.x) * s, (to.y - from.y) * s);
+          g.strokeRect(from.x * s, from.y * s, (to.x - from.x) * s, (to.y - from.y) * s);
+        }
+      }
+
+      // ---- View: zoom and pan ----
+      function keepInView() {         // at least a bit of the plot always stays on screen
+        const side = base.size * view.scale, edge = 60;
+        view.x = Math.max(edge - side, Math.min(stage.clientWidth - edge, view.x));
+        view.y = Math.max(edge - side, Math.min(stage.clientHeight - edge, view.y));
+        dirty();
+      }
+      function fit() {
+        const w = stage.clientWidth, h = stage.clientHeight;
+        if (!w || !h) return;
+        const top = 12, bottom = 52;  // leaves room for the zoom buttons
+        view.scale = Math.max(SPEEDS.minZoom, Math.min((w - 24) / base.size, (h - top - bottom) / base.size));
+        view.x = (w - base.size * view.scale) / 2;
+        view.y = top + (h - top - bottom - base.size * view.scale) / 2;
+        fitted = true;
+        dirty();
+      }
+      function zoomAt(px, py, factor) {
+        const next = Math.max(SPEEDS.minZoom, Math.min(SPEEDS.maxZoom, view.scale * factor));
+        const k = next / view.scale;
+        view.x = px - (px - view.x) * k;
+        view.y = py - (py - view.y) * k;
+        view.scale = next;
+        fitted = false;
+        keepInView();
+      }
+      const zoomMiddle = (f) => zoomAt(stage.clientWidth / 2, stage.clientHeight / 2, f);
+      const resizer = new ResizeObserver(() => {
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.round(stage.clientWidth * dpr);
+        canvas.height = Math.round(stage.clientHeight * dpr);
+        if (!base) return;
+        if (fitted) fit(); else keepInView();
+        draw();                       // right away, so the plot doesn't blink
+      });
+      resizer.observe(stage);
+      stop.signal.addEventListener('abort', () => resizer.disconnect());
+
+      // ---- Mouse and touch ----
+      // gesture.kind: 'pan' | 'line' (place a row) | 'box' (select) | 'drag' (move) | 'tap' (undecided) | 'pinch'
+      const pointers = new Map();
+      const spot = (e) => {
+        const b = canvas.getBoundingClientRect();
+        return { px: e.clientX - b.left, py: e.clientY - b.top };
+      };
+      const toTile = ({ px, py }) => ({ x: (px - view.x) / view.scale, y: (py - view.y) / view.scale });
+      let spaceDown = false;
+
+      // A row of the same item from where the press started to the pointer, along one axis.
+      function layLine(tile) {
+        const { slug } = carry.pieces[0];
+        const from = gesture.from;
+        const dx = tile.x - from.x, dy = tile.y - from.y;
+        const across = Math.abs(dx) > Math.abs(dy);
+        const far = Math.max(Math.abs(dx), Math.abs(dy));
+        let r = gesture.r;
+        // A row of belts points the way it was dragged.
+        if (isBelt(bySlug.get(slug)) && far > 0.8) r = across ? (dx > 0 ? 3 : 1) : (dy > 0 ? 0 : 2);
+        const [w, h] = dims(slug, r);
+        const clamp = (v, size) => Math.max(0, Math.min(base.size - size, v));
+        const x0 = clamp(Math.round(from.x - w / 2), w), y0 = clamp(Math.round(from.y - h / 2), h);
+        const size = across ? w : h;
+        const sign = (across ? dx : dy) < 0 ? -1 : 1;
+        const end = across ? tile.x : tile.y;
+        const start = across ? x0 : y0;
+        base.items = gesture.items.slice();
+        const grid = occupied();
+        for (let n = 0; n <= base.size; n++) {
+          const at = start + sign * n * size;
+          // Stop once the next one would start past the pointer.
+          if (n && (sign > 0 ? at > end : at + size < end)) break;
+          const p = { slug, x: across ? at : x0, y: across ? y0 : at, r };
+          if (!isFree(grid, p.x, p.y, w, h)) continue;
+          base.items.push(p);
+        }
+        carry.pieces = [{ slug, x: 0, y: 0, r }];
+        Object.assign(carry, groupSize(carry.pieces));
+        pointerTile = tile;
+        if (base.items.length === gesture.items.length && !gesture.told) { gesture.told = true; toast("There isn't enough free space there."); }
+        dirty();
+      }
+      function startLine(tile) {
+        begin();
+        gesture = { kind: 'line', from: tile, items: base.items, r: carry.pieces[0].r };
+        layLine(tile);
+      }
+
+      function pointerDown(e) {
+        if (e.target !== canvas) return;
+        canvas.focus({ preventScroll: true });
+        closeSheets();
+        const p = spot(e);
+        pointers.set(e.pointerId, p);
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* the pointer is already gone */ }
+        const tile = toTile(p);
+        const touch = e.pointerType === 'touch';
+        if (pointers.size === 2) {    // second finger: zoom instead, and drop what the first one started
+          endGesture(true);
+          const [a, b] = [...pointers.values()];
+          gesture = { kind: 'pinch', dist: Math.hypot(a.px - b.px, a.py - b.py), mid: { px: (a.px + b.px) / 2, py: (a.py + b.py) / 2 } };
+          return;
+        }
+        if (pointers.size > 2) return;
+        if (e.button === 1 || e.button === 2 || spaceDown) { gesture = { kind: 'pan', last: p, start: p, right: e.button === 2 }; return; }
+        if (touch) { gesture = { kind: 'tap', start: p, last: p, from: tile, hit: itemAt(tile.x, tile.y) }; return; }
+        if (carry) {
+          pointerTile = tile;
+          if (carry.single && !carry.move) startLine(tile);
+          else { drop(); gesture = null; }
+          return;
+        }
+        const hit = itemAt(tile.x, tile.y);
+        const add = e.shiftKey || e.ctrlKey || e.metaKey;
+        if (!hit) {
+          gesture = { kind: 'box', from: tile, to: tile, keep: add ? new Set(selected) : new Set() };
+          if (!add) selected.clear();
+        } else {
+          if (add && selected.has(hit)) selected.delete(hit);
+          else if (add) selected.add(hit);
+          else if (!selected.has(hit)) selected = new Set([hit]);
+          gesture = add ? null : { kind: 'tap', start: p, last: p, from: tile, hit, mouse: true };
+        }
+        refresh();
+      }
+      function startDrag(from) {
+        const list = [...selected];
+        const group = toGroup(list);
+        lift(list);
+        // Keep hold of the spot that was grabbed.
+        gesture = { kind: 'drag', dx: group.x + group.w / 2 - from.x, dy: group.y + group.h / 2 - from.y };
+      }
+      function pointerMove(e) {
+        const p = spot(e);
+        const known = pointers.has(e.pointerId);
+        if (known) pointers.set(e.pointerId, p);
+        const tile = toTile(p);
+        if (!gesture) {
+          if (carry && e.pointerType !== 'touch') { pointerTile = tile; dirty(); }
+          return;
+        }
+        if (!known) return;
+        if (gesture.kind === 'pinch') {
+          if (pointers.size < 2) return;
+          const [a, b] = [...pointers.values()];
+          const dist = Math.hypot(a.px - b.px, a.py - b.py);
+          const mid = { px: (a.px + b.px) / 2, py: (a.py + b.py) / 2 };
+          view.x += mid.px - gesture.mid.px;
+          view.y += mid.py - gesture.mid.py;
+          zoomAt(mid.px, mid.py, dist / (gesture.dist || 1));
+          gesture.dist = dist;
+          gesture.mid = mid;
+          return;
+        }
+        if (gesture.kind === 'tap') {
+          if (Math.hypot(p.px - gesture.start.px, p.py - gesture.start.py) < (gesture.mouse ? 4 : 9)) return;
+          const { from, hit, last } = gesture;
+          if (carry && !gesture.mouse && carry.single && isBelt(bySlug.get(carry.single))) startLine(from);   // one finger draws belts
+          else if (!carry && hit && selected.has(hit)) startDrag(from);
+          else gesture = { kind: 'pan', last, start: last };
+        }
+        if (gesture.kind === 'pan') {
+          view.x += p.px - gesture.last.px;
+          view.y += p.py - gesture.last.py;
+          gesture.last = p;
+          fitted = false;
+          keepInView();
+        } else if (gesture.kind === 'line') layLine(tile);
+        else if (gesture.kind === 'drag') { pointerTile = { x: tile.x + gesture.dx, y: tile.y + gesture.dy }; dirty(); }
+        else if (gesture.kind === 'box') {
+          gesture.to = tile;
+          const x0 = Math.min(gesture.from.x, tile.x), x1 = Math.max(gesture.from.x, tile.x);
+          const y0 = Math.min(gesture.from.y, tile.y), y1 = Math.max(gesture.from.y, tile.y);
+          selected = new Set(gesture.keep);
+          for (const it of base.items) {
+            const [w, h] = dims(it.slug, it.r);
+            if (it.x < x1 && it.x + w > x0 && it.y < y1 && it.y + h > y0) selected.add(it);
+          }
+          dirty();
+        }
+      }
+      function endGesture(cancelled) {
+        const done = gesture;
+        gesture = null;
+        if (!done) return;
+        if (done.kind === 'line') {
+          if (cancelled) { base.items = done.items; before = null; } else commit();
+          pointerTile = null;         // no red preview on top of what was just placed
+        } else if (done.kind === 'drag') {
+          if (cancelled || !drop()) { carry = null; pointerTile = null; }   // no room: it goes back
+        } else if (done.kind === 'pan' && done.right && !cancelled) {
+          if (carry && Math.hypot(done.last.px - done.start.px, done.last.py - done.start.py) < 4) cancel();
+        } else if (done.kind === 'tap' && !cancelled) {
+          if (done.mouse) { if (selected.size > 1) selected = new Set([done.hit]); }
+          else if (carry) {
+            pointerTile = done.from;
+            const placed = drop();
+            if (placed && carry) pointerTile = null;      // ready to place another one
+          } else if (done.hit) selected = selected.size === 1 && selected.has(done.hit) ? new Set() : new Set([done.hit]);
+          else selected.clear();
+        }
+        refresh();
+      }
+      function pointerUp(e, cancelled) {
+        if (!pointers.delete(e.pointerId)) return;
+        if (gesture && gesture.kind === 'pinch') { if (!pointers.size) gesture = null; return; }
+        endGesture(cancelled);
+      }
+      on(stage, 'pointerdown', pointerDown);
+      on(stage, 'pointermove', pointerMove);
+      on(stage, 'pointerup', (e) => pointerUp(e, false));
+      on(stage, 'pointercancel', (e) => pointerUp(e, true));
+      on(canvas, 'pointerleave', () => { if (!gesture && carry && !carry.move) { pointerTile = null; dirty(); } });
+      on(canvas, 'contextmenu', (e) => e.preventDefault());
+      on(canvas, 'wheel', (e) => {
+        e.preventDefault();
+        const p = spot(e);
+        zoomAt(p.px, p.py, Math.exp(-Math.max(-100, Math.min(100, e.deltaY)) * 0.0022));
+      }, { passive: false });
+
+      // ---- Keyboard ----
+      on(document, 'keydown', (e) => {
+        if (!root.isConnected || dialog.open || document.querySelector('dialog[open]')) return;
+        if (e.target.matches('input, select, textarea')) { if (e.key === 'Escape') e.target.blur(); return; }
+        const key = e.key.toLowerCase();
+        let used = true;
+        if (e.ctrlKey || e.metaKey) {
+          if (key === 'z') e.shiftKey ? step(redo, undo) : step(undo, redo);
+          else if (key === 'y') step(redo, undo);
+          else if (key === 'c' && selected.size) copy();
+          else if (key === 'v' && clipboard) paste();
+          else if (key === 'a') { carry = null; selected = new Set(base.items); refresh(); }
+          else used = false;
+        } else if (key === 'r') rotate();
+        else if (key === 'delete' || key === 'backspace') remove();
+        else if (key === 'escape') { if (carry) cancel(); else { selected.clear(); closeSheets(); refresh(); } }
+        else if (key === 'm') lift([...selected]);
+        else if (key === 'f') fit();
+        else if (key === ' ' && !e.target.matches('button')) spaceDown = true;
+        else if (key.startsWith('arrow') && selected.size) nudge((key === 'arrowright') - (key === 'arrowleft'), (key === 'arrowdown') - (key === 'arrowup'));
+        else used = false;
+        if (used) e.preventDefault();
+      });
+      on(document, 'keyup', (e) => { if (e.key === ' ') spaceDown = false; });
+      on(window, 'blur', () => { spaceDown = false; });
+
+      // ---- Item list ----
+      function drawList() {
+        const q = panel.q.trim().toLowerCase();
+        root.querySelectorAll('.bp-tabs button').forEach((b) => b.setAttribute('aria-pressed', String(!q && b.dataset.type === panel.type)));
+        const list = ITEMS.filter((it) => (q ? it.name.toLowerCase().includes(q) : it.type === panel.type) && (!panel.tier || it.rarity === panel.tier));
+        const held = carry && carry.single;
+        const card = (it) => `
+          <button type="button" class="bp-card" data-slug="${it.slug}" aria-pressed="${held === it.slug}" style="--tier: ${wiki.tierColors[it.rarity]}" title="${esc(it.name)}">
+            <img src="${esc(it.icon)}" alt="" loading="lazy" width="48" height="48" />
+            <span class="bp-card-name">${esc(it.name)}</span><small>${it.size.replace('x', ' x ')}</small>
+          </button>`;
+        const recent = panel.recent.length && !q ? `<h3>Recent</h3><div class="bp-grid is-recent">${panel.recent.map((s) => card(bySlug.get(s))).join('')}</div>` : '';
+        const box = $('.bp-list');
+        const top = box.scrollTop;
+        box.innerHTML = `${recent}${recent ? `<h3>${TYPES.find(([t]) => t === panel.type)[1]}</h3>` : ''}
+          ${list.length ? `<div class="bp-grid">${list.map(card).join('')}</div>` : '<p class="muted">No items match.</p>'}`;
+        box.scrollTop = top;
+      }
+      on($('.bp-items'), 'click', (e) => {
+        const tab = e.target.closest('[data-type]');
+        const card = e.target.closest('[data-slug]');
+        if (tab) {
+          panel.type = tab.dataset.type;
+          panel.q = '';
+          $('.bp-search input').value = '';
+          drawList();
+          $('.bp-list').scrollTop = 0;
+        } else if (card) {
+          if (carry && carry.single === card.dataset.slug && !carry.move) cancel();
+          else pick(card.dataset.slug);
+        }
+      });
+      on($('.bp-search input'), 'input', (e) => { panel.q = e.target.value; drawList(); });
+      on($('.bp-tier'), 'change', (e) => { panel.tier = e.target.value; drawList(); });
+
+      // ---- Details panel, buttons and hints ----
+      const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+      function infoHtml() {
+        const list = [...selected];
+        const close = `<button type="button" class="bp-btn bp-sheet-close" data-do="close-sheets" title="Close">${svg('close')}</button>`;
+        const tools = `<div class="bp-tools">${button('rotate', 'rotate', 'Rotate')}${button('move', 'move', 'Move')}${button('copy', 'copy', 'Copy')}${button('remove', 'trash', 'Delete')}</div>`;
+        const one = list.length === 1 ? bySlug.get(list[0].slug) : !list.length && carry && carry.single ? bySlug.get(carry.single) : null;
+        if (one) {
+          const price = wiki.itemPrice(one);
+          return `${close}
+            <div class="bp-info-head"><img src="${esc(one.icon)}" alt="" width="64" height="64" style="--tier: ${wiki.tierColors[one.rarity]}" />
+              <div><h2>${esc(one.name)}</h2><p class="muted">${one.rarity} ${one.type}</p></div></div>
+            ${list.length ? tools : ''}
+            <dl>${wiki.itemStats(one).concat(price ? [['Price', price]] : []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+            ${one.description ? `<p>${esc(one.description)}</p>` : ''}
+            <a href="#/item/${one.slug}" target="_blank" rel="noopener">Open its wiki page</a>`;
+        }
+        if (list.length) return `${close}<h2>${list.length} items selected</h2>${tools}`;
+        const counts = new Map();
+        let tiles = 0, cash = 0, crystals = 0;
+        for (const p of base.items) {
+          const it = bySlug.get(p.slug);
+          const [w, h] = dims(p.slug, 0);
+          counts.set(p.slug, (counts.get(p.slug) || 0) + 1);
+          tiles += w * h;
+          if (it.cost) { if (it.cost.currency === 'cash') cash += it.cost.amount || 0; else crystals += it.cost.amount || 0; }
+        }
+        const over = [...counts].filter(([s, n]) => n > Number((bySlug.get(s).extraInfo || {})['Placement Limit'] || Infinity));
+        const sorted = [...counts].sort((a, b) => bySlug.get(a[0]).order - bySlug.get(b[0]).order);
+        return `${close}<h2>Your base</h2>
+          <dl><dt>Items</dt><dd>${base.items.length}</dd>
+            <dt>Tiles used</dt><dd>${tiles} of ${base.size * base.size}</dd>
+            <dt>Shop cost</dt><dd>${wiki.money(cash)}</dd>
+            ${crystals ? `<dt>Crystal cost</dt><dd>${crystals.toLocaleString('en-US')}</dd>` : ''}</dl>
+          ${over.map(([s, n]) => `<p class="bp-warn">The game only lets you place ${bySlug.get(s).extraInfo['Placement Limit']} ${esc(bySlug.get(s).name)}. You have ${n}.</p>`).join('')}
+          ${sorted.length ? `<h3>Items used</h3><p class="muted bp-small">Press one to select all of them.</p><div class="bp-used">${sorted.map(([s, n]) => `
+            <button type="button" data-all="${s}"><img src="${esc(bySlug.get(s).icon)}" alt="" width="30" height="30" /><span>${esc(bySlug.get(s).name)}</span><b>x${n}</b></button>`).join('')}</div>`
+          : '<p class="muted">Nothing placed yet. Pick an item, then press a tile.</p>'}
+          <p class="bp-soon">Cash per second and ore values are coming later.</p>`;
+      }
+      on($('.bp-info'), 'click', (e) => {
+        const all = e.target.closest('[data-all]');
+        if (!all) return;
+        selected = new Set(base.items.filter((p) => p.slug === all.dataset.all));
+        closeSheets();
+        refresh();
+      });
+
+      function refresh() {
+        $('.bp-name-text').textContent = base.name;
+        $('.bp-size select').value = String(base.size);
+        root.querySelector('[data-do="undo"]').disabled = !undo.length;
+        root.querySelector('[data-do="redo"]').disabled = !redo.length;
+        $('.bp-info').innerHTML = infoHtml();
+        // Phone buttons: only the ones that do something right now.
+        const dock = carry ? button('rotate', 'rotate', 'Rotate') + (carry.move ? button('remove', 'trash', 'Delete') : button('items', 'items', 'Items')) + button('cancel', 'close', carry.move ? 'Cancel' : 'Done')
+          : selected.size ? button('rotate', 'rotate', 'Rotate') + button('move', 'move', 'Move') + button('copy', 'copy', 'Copy') + button('remove', 'trash', 'Delete') + button('info', 'info', 'Info')
+          : button('items', 'items', 'Items') + button('info', 'info', 'Base info');
+        $('.bp-dock').innerHTML = dock;
+        const belt = carry && carry.single && isBelt(bySlug.get(carry.single));
+        const name = carry && carry.single ? bySlug.get(carry.single).name : carry ? plural(carry.pieces.length, 'item') : '';
+        const mouse = !carry ? '' : carry.move ? 'Click where it should go' : carry.single ? 'Click to place, or drag to place a row' : 'Click to place';
+        const finger = !carry ? '' : carry.move ? 'Tap where it should go' : belt ? 'Tap to place, or drag to draw a belt' : 'Tap to place';
+        $('.bp-hint').innerHTML = carry ? `<strong>${esc(name)}</strong> <span class="bp-mouse">${mouse} &middot; <kbd>R</kbd> rotate &middot; <kbd>Esc</kbd> stop</span><span class="bp-finger">${finger}</span>` : '';
+        canvas.style.cursor = carry ? 'copy' : 'default';
+        dirty();
+      }
+
+      let toastTimer = 0;
+      function toast(text) {
+        const el = $('.bp-toast');
+        el.textContent = text;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { el.hidden = true; }, 3500);
+      }
+
+      // Phone: the item list and details slide up; "More" drops down.
+      function closeSheets() {
+        root.classList.remove('show-items', 'show-info', 'show-more');
+        $('.bp-more-btn').setAttribute('aria-expanded', 'false');
+      }
+      function toggleSheet(name) {
+        const openNow = !root.classList.contains(name);
+        closeSheets();
+        root.classList.toggle(name, openNow);
+        if (name === 'show-more') $('.bp-more-btn').setAttribute('aria-expanded', String(openNow));
+      }
+
+      // ---- Dialogs ----
+      function showDialog(title, html) {
+        closeSheets();
+        dialog.innerHTML = `<div class="bp-dialog-head"><h2>${title}</h2><button type="button" class="bp-btn" data-do="close-dialog" title="Close">${svg('close')}</button></div>${html}`;
+        if (!dialog.open) dialog.showModal();
+      }
+      on(dialog, 'click', (e) => { if (e.target === dialog) dialog.close(); });
+
+      function preview(entry) {       // small picture of a saved base
+        const c = document.createElement('canvas');
+        c.width = c.height = 64;
+        const x = c.getContext('2d');
+        const s = 64 / entry.size;
+        x.fillStyle = '#0d1720';
+        x.fillRect(0, 0, 64, 64);
+        for (const [slug, px, py, r] of entry.items) {
+          if (!bySlug.has(slug)) continue;
+          const [w, h] = dims(slug, r);
+          x.fillStyle = TYPE_COLORS[bySlug.get(slug).type];
+          x.fillRect(px * s, py * s, Math.max(1, w * s - 0.5), Math.max(1, h * s - 0.5));
+        }
+        return c.toDataURL();
+      }
+      function basesDialog() {
+        const { bases } = readStore();
+        showDialog('Your bases', `
+          <label class="bp-field">Name of this base<input type="text" class="bp-rename" maxlength="40" value="${esc(base.name)}" /></label>
+          <div class="bp-row">${button('new', 'items', 'New base')}${button('duplicate', 'copy', 'Copy this base')}</div>
+          <p class="muted bp-small">Every change is saved by itself, in this browser only. To keep a base somewhere else, use Share.</p>
+          <div class="bp-bases">${bases.map((b) => `
+            <div class="bp-base${b.id === base.id ? ' is-open' : ''}">
+              <button type="button" class="bp-base-open" data-open="${esc(b.id)}"><img src="${preview(b)}" alt="" width="64" height="64" />
+                <span><strong>${esc(b.name)}</strong><small>${b.size} x ${b.size}, ${plural(b.items.length, 'item')}${b.id === base.id ? ' (open now)' : ''}</small></span></button>
+              <button type="button" class="bp-btn" data-delete="${esc(b.id)}" title="Delete ${esc(b.name)}">${svg('trash')}</button>
+            </div>`).join('') || '<p class="muted">No saved bases yet. Place an item and it saves by itself.</p>'}</div>`);
+      }
+      on(dialog, 'change', (e) => {
+        if (!e.target.matches('.bp-rename')) return;
+        base.name = e.target.value.trim().slice(0, 40) || 'My base';
+        save();
+        refresh();
+        if (dialog.open) basesDialog();
+      });
+      on(dialog, 'click', (e) => {
+        const openBtn = e.target.closest('[data-open]');
+        const del = e.target.closest('[data-delete]');
+        if (openBtn) {
+          const store = readStore();
+          const found = store.bases.find((b) => b.id === openBtn.dataset.open);
+          dialog.close();
+          if (!found || found.id === base.id) return;
+          useBase(found);
+          setUrl('');
+          try { localStorage.setItem(STORE, JSON.stringify({ ...store, current: found.id })); } catch (err) { /* it still opens */ }
+        } else if (del) {
+          const store = readStore();
+          const found = store.bases.find((b) => b.id === del.dataset.delete);
+          if (found) showDialog('Delete this base?', `<p><strong>${esc(found.name)}</strong> has ${plural(found.items.length, 'item')}. This can't be undone.</p>
+            <div class="bp-row"><button type="button" class="bp-btn is-danger" data-really="${esc(found.id)}">${svg('trash')}<span>Delete it</span></button>${button('bases', 'close', 'Keep it')}</div>`);
+        } else if (e.target.closest('[data-really]')) {
+          const id = e.target.closest('[data-really]').dataset.really;
+          const store = readStore();
+          store.bases = store.bases.filter((b) => b.id !== id);
+          try { localStorage.setItem(STORE, JSON.stringify(store)); } catch (err) { /* storage is blocked */ }
+          if (id === base.id) { if (store.bases[0]) useBase(store.bases[0]); else newBase(); }
+          basesDialog();
+        }
+      });
+      async function shareDialog() {
+        if (!base.items.length) { toast('Place some items first, then share your base.'); return; }
+        const link = `${location.origin}${location.pathname}#/base-planner?b=${await encodeBase(base)}`;
+        showDialog('Share this base', `
+          <p>Anyone with this link gets their own copy of your base. Changes you make later need a new link.</p>
+          <label class="bp-field">Link<input type="text" class="bp-link" readonly value="${esc(link)}" /></label>
+          <div class="bp-row">${button('copy-link', 'copy', 'Copy link')}</div>`);
+      }
+      function savePicture() {
+        const s = 40;
+        const c = document.createElement('canvas');
+        c.width = c.height = base.size * s;
+        drawBase(c.getContext('2d'), s);
+        c.toBlob((blob) => {
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = `${base.name.replace(/[^\w -]+/g, '').trim() || 'base'}.png`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+        });
+      }
+      const helpDialog = () => showDialog('How to build', `
+        <div class="bp-mouse"><ul>
+          <li><strong>Place:</strong> pick an item, then click a tile. Drag to place a row. Belts point the way you drag.</li>
+          <li><strong>Select:</strong> click an item, or drag a box over several. Hold <kbd>Shift</kbd> to add more.</li>
+          <li><strong>Move:</strong> drag what you selected, or nudge it with the arrow keys.</li>
+          <li><strong>Look around:</strong> scroll to zoom. Drag with the right or middle mouse button to move the view.</li></ul>
+          <table><tbody>${[['R', 'Rotate'], ['Delete', 'Delete'], ['M', 'Pick up and move'], ['Ctrl + C', 'Copy'], ['Ctrl + V', 'Paste'], ['Ctrl + Z', 'Undo'], ['Ctrl + Y', 'Redo'], ['Ctrl + A', 'Select everything'], ['F', 'Fit the whole plot'], ['Esc', 'Stop placing']].map(([k, v]) => `<tr><td><kbd>${k}</kbd></td><td>${v}</td></tr>`).join('')}</tbody></table></div>
+        <div class="bp-finger"><ul>
+          <li><strong>Place:</strong> press Items, pick one, then tap a tile. With a belt, drag your finger to draw a row.</li>
+          <li><strong>Select:</strong> tap an item. The buttons at the bottom rotate, move, copy or delete it.</li>
+          <li><strong>Move:</strong> drag an item you selected, or press Move and tap its new spot.</li>
+          <li><strong>Look around:</strong> drag an empty spot to move the view. Pinch with two fingers to zoom.</li></ul></div>
+        <p>The <strong>yellow arrow</strong> shows an item's front. The planner doesn't know yet where each item's belt and upgrade part are, so check in the game that your belts line up.</p>
+        <p>Belt arrows: <strong>white</strong> is normal speed, <strong>blue</strong> is faster and <strong>pink</strong> is the fastest. Raised belts have a dashed edge.</p>`);
+
+      const ACTIONS = {
+        undo: () => step(undo, redo),
+        redo: () => step(redo, undo),
+        rotate, remove, copy, cancel, fit,
+        move: () => lift([...selected]),
+        items: () => toggleSheet('show-items'),
+        info: () => toggleSheet('show-info'),
+        more: () => toggleSheet('show-more'),
+        'close-sheets': closeSheets,
+        'close-dialog': () => dialog.close(),
+        'zoom-in': () => zoomMiddle(1.3),
+        'zoom-out': () => zoomMiddle(1 / 1.3),
+        bases: basesDialog,
+        new: () => { dialog.close(); newBase(); },
+        duplicate: () => { base = { ...base, id: newId(), name: `${base.name} copy`.slice(0, 40), items: base.items.map((p) => ({ ...p })) }; undo = []; redo = []; selected.clear(); carry = null; save(); refresh(); basesDialog(); },
+        share: () => { closeSheets(); shareDialog().catch((err) => { console.error(err); toast("The link couldn't be made."); }); },
+        picture: () => { closeSheets(); savePicture(); },
+        help: helpDialog,
+        'copy-link': async () => {
+          const box = $('.bp-link');
+          try { await navigator.clipboard.writeText(box.value); } catch (e) { box.select(); document.execCommand('copy'); }
+          dialog.close();
+          toast('Link copied.');
+        },
+      };
+      on(root, 'click', (e) => {
+        const btn = e.target.closest('[data-do]');
+        if (btn && ACTIONS[btn.dataset.do]) ACTIONS[btn.dataset.do]();
+      });
+      on($('.bp-size select'), 'change', (e) => { resizePlot(Number(e.target.value)); e.target.blur(); });
+
+      // ---- Open the last base, or a shared one ----
+      const store = readStore();
+      const last = store.bases.find((b) => b.id === store.current) || store.bases[0];
+      if (last) useBase(last); else newBase();
+      drawList();
+      if (code) {
+        decodeBase(code).then((data) => {
+          useBase(data, true);
+          setUrl(code);
+          toast('This is a shared base. Change anything to save your own copy.');
+        }).catch(() => { setUrl(''); toast("That link doesn't work. It may have been cut short."); });
+      }
+    }
+  }
+
+  window.BasePlanner = { open };
+})();

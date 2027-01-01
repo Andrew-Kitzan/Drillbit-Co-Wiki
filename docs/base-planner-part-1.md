@@ -1,0 +1,48 @@
+# Base Planner part 1: what the owner needs to send
+
+Goal: know exactly how the 15 starter items work, so the simulator can be built and checked against a real base.
+
+**[Open the test setup in the Base Planner](https://andrew-kitzan.github.io/Drillbit-Co-Wiki/#/base-planner?b=1VVDRbsMgDPyViudEKkmApV-x96kPNCUdUgoZSTpt0_59BmyWKlLubN8d4B_m2Im96rAe-GE1y3pYzLrNrGILOzXHill2emPL6p2pr8HPswkwG7x7mC8f6ccGXhPqXWvwetqJbfBuV77raXxSGwd-627PEZnWn3qaoL7oxQ71Nt-CvqaUxUxmWO3D7Js-mPrugTv7nY92QzB3OAAutNPNPqz6Mj158wnjFpweDNRmHO1gwVp6ZzDCMo4Vhy__W0QB2EDFERvEFrFDJJ0EjFXOEZgjcK4wR2GOwhyFOaroYk5X9ZjTp3lEmeacYxCQhkhLpCMiiBSXys_qkl1EguKONJKSJSVLSpYklpQskwss-WEqkqh5SXeNElGQH4H0oMmNvmAawI-Th4t_kofxubyloELSUtJW85oVtiKRlN4S6YgIIkWT1tKmc_Ct7Z6l0C5dB5tqz7rCIPn8-wc)**
+
+It needs a 20 x 20 plot (Level 6). On a smaller plot, place the groups one at a time.
+The columns of Quarter Conveyors are rulers: each one is 1 tile.
+
+## Before taking pictures
+
+- Settings: turn on "show other item hitboxes".
+- Every item faces the same way: ore moves toward the bottom of the picture.
+- Camera straight above. Zoom in until one group fills the screen.
+- Item names don't need to be visible, but keep the same order as the setup.
+
+## Pictures
+
+| # | Picture | How | What it shows |
+|---|---|---|---|
+| 1 | Stone, Coal, Iron Dropper | Straight down, droppers running, just as an ore lands. One each is best | Drop point |
+| 2 | Basic, Selective, Ore Modernizer | Straight down, while holding a conveyor so hitboxes and belt beams show | Belt position |
+| 3 | Incremental, Portable | Same as 2 | Belt position, Portable's direction |
+| 4 | The same 5 upgraders | From the side, low camera | Where the upgrade part is along the belt |
+| 5 | Basic and Efficient Furnace | Straight down | Which tiles take ore |
+| 6 | Conveyor, Half, Quarter, Centering, Wall | Straight down, while holding a conveyor | Direction, walls |
+
+## Small tests (answer in words)
+
+1. Furnaces: can ore go in from the front, the back and both sides? Test each side with a belt.
+2. Portable Upgrader: how many tiles in front of it can a belt be and still get the upgrade? Does it reach across a 2-wide belt?
+3. When placing a furnace, does the game's arrow point to where the ore comes in, or away from it?
+4. Conveyor turn: does ore go around a corner made of two normal Conveyors without falling off?
+5. Centering Conveyor: can ore enter from the side?
+6. Can any items overlap or be placed above others, like a Raised Conveyor over a normal one?
+7. Max uses: when an ore goes through an upgrader it has used up, does it just pass through?
+8. Ore Limit: when it is reached, do droppers stop, or do old ores disappear?
+
+## One real base, to check the simulator
+
+A small working base made only from the 15 items: 1 dropper, 2 or 3 upgraders, 1 furnace.
+
+- A straight-down picture of the whole base (or its Base Planner share link)
+- Cash/sec after running for 30 seconds, and again after a minute
+- Seconds for one ore to go from the dropper to the furnace
+- Ore Limit setting
+- Anything that boosts cash (gamepasses, MVP, potions)
+- The game's layout code for the same base

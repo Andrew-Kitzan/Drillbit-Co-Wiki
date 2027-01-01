@@ -1,7 +1,7 @@
 # Base Planner plan
 
-Status: **WIP**. Only the placeholder page (`#/base-planner`, opened from the Tool Menu) exists.
-The owner sends item measurements in batches once this plan is agreed.
+Status: **WIP**. The builder (part 1 under Parts) works: `planner.js` and `planner.css`, opened from the Tool Menu (`#/base-planner`).
+Next: the simulator. It needs the measurements listed in `base-planner-part-1.md`.
 
 ## Decided by the owner (2026-12-31)
 

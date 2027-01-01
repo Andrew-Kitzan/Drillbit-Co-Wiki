@@ -78,15 +78,7 @@
       image: 'icons/wiki/winter-event-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%' },
     // Plan: docs/base-planner-plan.md
     { key: 'base-planner', title: 'Base Planner', keywords: 'tool tools builder build layout layouts design designs simulator simulate optimizer optimize generate grid wip',
-      searchOnly: true, tool: true,
-      body: `
-        <p><span class="wip-tag">WIP</span> This tool is still being made, so you can't use it yet.</p>
-        <p>The Base Planner will let you:</p>
-        <ul>
-          <li><strong>Build</strong> a base on a grid with any item, then save, load and share it</li>
-          <li><strong>Simulate</strong> it to see stats the game doesn't show, like an ore's value after each upgrader</li>
-          <li><strong>Optimize</strong> it for the fastest rebirth or the most cash per minute</li>
-        </ul>` },
+      searchOnly: true, tool: true },
   ];
 
   const $ = (sel) => document.querySelector(sel);
@@ -1311,6 +1303,9 @@
     abbreviations: renderAbbreviationsPage,
     'plot-sizes': renderPlotSizesPage,
     rebirth: renderRebirthPage,
+    'base-planner': (body) => window.BasePlanner.open(body, {
+      loadItems, itemStats, itemPrice, money, escapeHtml, tiers: TIERS, tierColors: TIER_COLORS, plotLevels: PLOT_LEVELS,
+    }),
     conveyor: (body) => renderItemTable(body, 'Conveyor',
       'Every conveyor in the game, with its size, tier, conveyor speed and price.',
       [['Size', sizeCell], ['Tier', tierCell], ['Speed', (it) => cellText(it.conveyorSpeed)], ['Price', priceCell], ['How to get', obtainCell], ['Notes', notesCell]]),
@@ -1855,7 +1850,7 @@
   const homeView = $('#wiki-home-view');
   const pageView = $('#wiki-page-view');
   const homeUrl = () => location.pathname + location.search;
-  const currentKey = () => location.hash.replace(/^#\/?/, '');
+  const currentKey = () => location.hash.replace(/^#\/?/, '').replace(/\?.*$/, '');   // ?b=... is a shared base
   const isItemKey = (key) => /^item\/[a-z0-9-]+$/.test(key);
   const isTermKey = (key) => /^term\/[a-z0-9-]+$/.test(key);
   const onPage = () => pageByKey.has(currentKey()) || isItemKey(currentKey()) || isTermKey(currentKey());
@@ -1891,6 +1886,7 @@
     hidePopover();
     // Highlight the open tool in the Tool Menu.
     const openTool = page && page.tool ? key : 'wiki';
+    document.documentElement.classList.toggle('planner-open', key === 'base-planner');
     document.querySelectorAll('.tool-nav-item').forEach((el) => {
       if (el.dataset.tool === openTool) el.setAttribute('aria-current', 'true');
       else el.removeAttribute('aria-current');
