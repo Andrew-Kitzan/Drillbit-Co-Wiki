@@ -209,7 +209,7 @@ window.WIKI_UPDATES = [
     title: 'Selective Upgrader wall',
     highlights: [
       'Selective Upgrader page: how its slanted wall works. Ore bigger than size 1.2 slides along it to the side',
-      'Base Planner: Selective Upgrader shows its slanted wall. Incremental and Ore Purifier show that only their first beam upgrades the ore, and more beam spots are confirmed',
+      'Base Planner: Selective Upgrader shows its slanted wall. Incremental and Ore Purifier show that only their first beam upgrades the ore, and Quad Rays only the front half of its first X, and more beam spots are confirmed',
     ],
   },
   {
