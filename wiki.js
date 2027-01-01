@@ -895,17 +895,32 @@
     },
   };
   // Filters above the tables. They work on all three at once and are remembered.
-  const MPA_DEFAULTS = { q: '', type: '', tier: '', get: '', tiles: '', best: false };
+  const MPA_DEFAULTS = { q: '', type: [], tier: [], get: [], tiles: '', best: false };
+  // The tick-box dropdowns: key, text when nothing is ticked, [value, label] choices.
+  const MPA_MULTI = [
+    ['type', 'All types', [['upgraders', 'Upgraders'], ['furnaces', 'Furnaces'], ['droppers', 'Droppers']]],
+    ['tier', 'All tiers', TIERS.map((t) => [t, t])],
+    ['get', 'Any way to get', [['get', 'Hide no longer obtainable'], ['buy', 'Can be bought'], ['no-seasonal', 'Hide seasonal items'],
+      ['seasonal', 'Only seasonal items'], ['no-p2w', 'Hide P2W items'], ['p2w', 'Only P2W items']]],
+  ];
+  const MPA_OPPOSITE = { 'no-seasonal': 'seasonal', seasonal: 'no-seasonal', 'no-p2w': 'p2w', p2w: 'no-p2w' };   // ticking one unticks the other
   // P2W items: every item a purchase in data/p2w.js gives.
   const P2W_ITEMS = new Set((window.P2W_PRODUCTS || []).flatMap((p) => p.gives.map((g) => (typeof g === 'string' ? g : g.item))).filter(Boolean));
   const mpaState = Object.assign({}, MPA_DEFAULTS, loadSaved('mpa-filters', {}));
+  // These used to hold one choice as text: turn an old saved one into a list.
+  for (const [key] of MPA_MULTI) if (!Array.isArray(mpaState[key])) mpaState[key] = mpaState[key] ? [mpaState[key]] : [];
+  // Types and tiers: any of the ticked ones. Ways to get: every ticked one has to fit.
+  const MPA_GET = {
+    get: (it) => !it.legacy && !it.unobtainable && !/^From the old /.test(it.obtain || ''),
+    buy: (it) => !!it.buyable,
+    'no-seasonal': (it) => !it.seasonal,
+    seasonal: (it) => !!it.seasonal,
+    'no-p2w': (it) => !P2W_ITEMS.has(it.name),
+    p2w: (it) => P2W_ITEMS.has(it.name),
+  };
   const mpaItemMatches = (it) =>
-    (!mpaState.tier || it.rarity === mpaState.tier) &&
-    (mpaState.get !== 'get' || (!it.legacy && !it.unobtainable && !/^From the old /.test(it.obtain || ''))) &&
-    (mpaState.get !== 'buy' || !!it.buyable) &&
-    (mpaState.get !== 'no-seasonal' || !it.seasonal) &&
-    (mpaState.get !== 'no-p2w' || !P2W_ITEMS.has(it.name)) &&
-    (mpaState.get !== 'p2w' || P2W_ITEMS.has(it.name));
+    (!mpaState.tier.length || mpaState.tier.includes(it.rarity)) &&
+    mpaState.get.every((g) => !MPA_GET[g] || MPA_GET[g](it));
   function mpaFilterRows(rows) {
     const q = mpaState.q.trim().toLowerCase();
     const maxTiles = parseInt(mpaState.tiles, 10);
@@ -975,6 +990,11 @@
     return draw;
   }
 
+  // Close an open filter list when you click anywhere else or press Escape.
+  const closeMpaMenus = (except) => document.querySelectorAll('.mpa-multi[open]').forEach((d) => { if (d !== except) d.open = false; });
+  document.addEventListener('click', (e) => closeMpaMenus(e.target.closest('.mpa-multi')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMpaMenus(); });
+
   function renderMpaPage(body) {
     body.innerHTML = `
       <p>For late-game base building, when you are trying to fit in as much as you can. These numbers show how much multiplier each upgrader or furnace gives for the space or time it takes up, and how much cash each dropper makes. <strong>Higher is better.</strong></p>
@@ -997,26 +1017,16 @@
       </div>
       <div class="idx-toolbar mpa-filters">
         <input type="search" data-f="q" placeholder="Search, like Hacksaw or Fire..." aria-label="Search the tables" />
-        <select data-f="type" aria-label="Type">
-          <option value="">All types</option>
-          <option value="upgraders">Upgraders</option>
-          <option value="furnaces">Furnaces</option>
-          <option value="droppers">Droppers</option>
-        </select>
-        <select data-f="tier" aria-label="Tier"><option value="">All tiers</option>${TIERS.map((t) => `<option value="${t}">${t}</option>`).join('')}</select>
-        <select data-f="get" aria-label="How to get">
-          <option value="">Any way to get</option>
-          <option value="get">Hide no longer obtainable</option>
-          <option value="buy">Can be bought</option>
-          <option value="no-seasonal">Hide seasonal items</option>
-          <option value="no-p2w">Hide P2W items</option>
-          <option value="p2w">Only P2W items</option>
-        </select>
+        ${MPA_MULTI.map(([key, , options]) => `
+        <details class="mpa-multi" data-multi="${key}">
+          <summary></summary>
+          <div class="mpa-menu">${options.map(([v, label]) => `<label class="cr-check"><input type="checkbox" value="${v}" /> ${label}</label>`).join('')}</div>
+        </details>`).join('')}
         <label class="mpa-tiles">Max tiles <input type="number" data-f="tiles" min="1" step="1" inputmode="numeric" placeholder="Any" /></label>
         <label class="cr-check idx-ingame"><input type="checkbox" data-f="best" /> Best row only</label>
         <button type="button" class="idx-reset">Reset</button>
       </div>
-      <p class="muted"><strong>Max tiles</strong> is the most area an item can take up, like 30 for a 6 x 5. <strong>Best row only</strong> shows each item once, with its highest MPA.</p>
+      <p class="muted"><strong>Max tiles</strong> is the most area an item can take up, like 30 for a 6 x 5. <strong>Best row only</strong> shows each item once, with its highest MPA. You can tick more than one choice in each list.</p>
       <section data-part="upgraders">
       <h3 class="wiki-section-heading" data-section="upgraders">Upgraders</h3>
       <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. If the multi changes with each use (Incremental Upgrader), the "placed" rows count that many in a row, with their total multi, length, area and time. The "looped" rows send the ore through the same one again, so they only use the space of one. The conveyors you need to loop the ore back are not counted. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA.</p>
@@ -1043,10 +1053,18 @@
       if (el.type === 'checkbox') el.checked = !!mpaState[el.dataset.f];
       else el.value = mpaState[el.dataset.f];
     });
-    // Picking a type hides the other tables (and the jump buttons, which aren't needed then).
+    const fillMulti = () => MPA_MULTI.forEach(([key, none, options]) => {
+      const box = body.querySelector(`[data-multi="${key}"]`);
+      const picked = options.filter(([v]) => mpaState[key].includes(v)).map(([, label]) => label);
+      box.querySelector('summary').textContent = !picked.length ? none : picked.length < 3 ? picked.join(' + ') : `${picked.length} picked`;
+      box.classList.toggle('is-on', picked.length > 0);
+      box.querySelectorAll('input').forEach((i) => { i.checked = mpaState[key].includes(i.value); });
+    });
+    // Picking types hides the other tables and their jump buttons.
     const showParts = () => {
-      body.querySelectorAll('[data-part]').forEach((s) => { s.hidden = !!mpaState.type && s.dataset.part !== mpaState.type; });
-      body.querySelector('.mpa-jump').hidden = !!mpaState.type;
+      body.querySelectorAll('[data-part]').forEach((s) => { s.hidden = mpaState.type.length > 0 && !mpaState.type.includes(s.dataset.part); });
+      body.querySelectorAll('.mpa-jump [data-jump]').forEach((b) => { b.hidden = mpaState.type.length > 0 && !mpaState.type.includes(b.dataset.jump); });
+      body.querySelector('.mpa-jump').hidden = mpaState.type.length === 1;
     };
     const filtersChanged = () => {
       saveValue('mpa-filters', mpaState);
@@ -1057,12 +1075,21 @@
       mpaState[el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value;
       filtersChanged();
     }));
+    body.querySelectorAll('.mpa-multi').forEach((box) => box.addEventListener('change', (e) => {
+      const key = box.dataset.multi, v = e.target.value;
+      const rest = mpaState[key].filter((x) => x !== v && x !== MPA_OPPOSITE[v]);
+      mpaState[key] = e.target.checked ? [...rest, v] : rest;
+      fillMulti();
+      filtersChanged();
+    }));
     body.querySelector('.mpa-filters .idx-reset').addEventListener('click', () => {
       Object.assign(mpaState, MPA_DEFAULTS);
       fillControls();
+      fillMulti();
       filtersChanged();
     });
     fillControls();
+    fillMulti();
     showParts();
     loadItems().then(() => {
       redraws = wraps.map((wrap) => renderMpaTable(wrap, MPA_TABLES[wrap.dataset.table]));

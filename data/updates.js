@@ -211,7 +211,7 @@ window.WIKI_UPDATES = [
       'Alien Invasion page: new section explaining its overall multiplier (5.12x on average)',
       'MPA page: Alien Invasion now has one row with its overall MPA instead of separate 4x and 16x rows',
       'Tiki Evaluator: removed the 1.6x multiplier for ore without Fire. It was a bug in the game. It is 2.5x with Fire only',
-      'MPA page: new filters for type, tier, how to get it (including P2W) and max tiles, plus a search box and a "Best row only" switch',
+      'MPA page: new filters for type, tier, how to get it (including P2W and seasonal) and max tiles. You can pick several at once. There is also a search box and a "Best row only" switch',
     ],
   },
   {
