@@ -6,6 +6,8 @@
 // The top-left corner is 0, 0. x goes right, y goes down, 1 = one tile (3 studs).
 //
 //   sell: [x, y, width, length]   a furnace's selling cell
+//   drops: [[x, y], ...]          where a dropper's ore lands on the floor (the middle of the ore), one per ore.
+//                                 y is past the item's front edge, so it is bigger than the item's length
 //   raised: true                  can only be reached by something that is also raised
 //   belt: [[x, y], [x, y]]        the conveyor on an upgrader: the line along its middle, from where ore
 //                                 goes in to where it comes out (more points if it turns; 4 or more is a curve)
@@ -33,6 +35,21 @@
 //   check: '...'                  the owner hasn't confirmed the beams yet; the text says what is unclear (may be empty)
 //   size: '6x5'                   only when the space it takes facing south differs from its size in items.json
 window.ITEM_POSITIONS = {
+  // Shop droppers, measured 2027-01-01 from pictures of ore on the floor, by counting floor tiles (about 0.1 either way).
+  'stone-dropper': { drops: [[1, 2.6]] },
+  'silver-dropper': { drops: [[1.5, 4.7]] },
+  'coal-dropper': { drops: [[1, 2.6]] },
+  'iron-dropper': { drops: [[1, 4.1]] },
+  'gold-dropper': { drops: [[2, 4.15]] },
+  'sapphire-dropper': { drops: [[1.55, 4.55]] },
+  'ruby-dropper': { drops: [[2.15, 3.5]] },
+  'emerald-dropper': { drops: [[1.6, 5.05]] },
+  'platinum-dropper': { drops: [[1.55, 4.55]] },
+  'diamond-dropper': { drops: [[1.25, 4.6]] },
+  'amethyst-dropper': { drops: [[1.15, 4.9], [2.85, 4.9]] },
+  'uranium-dropper': { drops: [[1.4, 4.45]] },
+  // Unobtainium Dropper: 2.1 from the left, but its front edge is hidden, so it lands either 0.95 or 1.95 in front.
+
   // Furnaces, measured 2026-12-31. The selling cell is always at the front edge.
   // Ore can come in from any direction: it sells if it touches the cell before it touches the plot's floor.
   'basic-furnace': { sell: [0, 0, 2, 2] },

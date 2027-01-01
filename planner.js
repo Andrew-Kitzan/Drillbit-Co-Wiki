@@ -590,8 +590,8 @@
       // The belt and upgrade beams of an upgrader, where they really are (data/positions.js).
       // Called with the middle of the item as (0, 0).
       function drawParts(c, p, s) {
-        const { belt: lane, beltWidth, beams, looks, walls, round, outline, lanes } = placeOf(p.slug);
-        if (!lane && !beams && !walls) return;
+        const { belt: lane, beltWidth, beams, looks, walls, round, outline, lanes, drops } = placeOf(p.slug);
+        if (!lane && !beams && !walls && !drops) return;
         const [iw, il] = dims(p.slug, 0);
         const turn = p.r * Math.PI / 2;
         c.save();
@@ -685,6 +685,21 @@
             c.stroke();
           }
         }
+        // Where a dropper's ore lands: a box as big as the ore, with a line to the dropper.
+        for (const [x, y] of drops || []) {
+          const ore = Number(bySlug.get(p.slug).oreSize) / 3;
+          for (const [width, color] of [[0.2, 'rgba(8,16,23,.85)'], [0.1, '#8dff7a']]) {
+            c.lineWidth = width;
+            c.strokeStyle = color;
+            c.beginPath();
+            c.moveTo(x, il - 0.05);
+            c.lineTo(x, y - ore / 2);
+            c.stroke();
+            c.strokeRect(x - ore / 2, y - ore / 2, ore, ore);
+          }
+          c.fillStyle = 'rgba(141,255,122,.45)';
+          c.fillRect(x - ore / 2, y - ore / 2, ore, ore);
+        }
         // Number the beams when there are several, in the order ore reaches them.
         const size = s * 0.46;
         const label = (text, x, y, color) => {
@@ -721,9 +736,9 @@
         }
         const shown = base.items.filter((p) => !skip || !skip.has(p));
         for (const p of shown) drawPiece(c, p, s);
-        // Beams that reach past their item go on top of its neighbours.
+        // Beams and ore landing spots that reach past their item go on top of its neighbours.
         for (const p of shown) {
-          if (!placeOf(p.slug).beams || placeOf(p.slug).belt) continue;
+          if (!placeOf(p.slug).drops && (!placeOf(p.slug).beams || placeOf(p.slug).belt)) continue;
           const [w, h] = dims(p.slug, p.r);
           c.save();
           c.translate((p.x + w / 2) * s, (p.y + h / 2) * s);
@@ -1054,7 +1069,11 @@
       // ---- Details panel, buttons and hints ----
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
       function partsHtml(slug) {      // the measured belt and beams in words, for upgraders
-        const { belt: lane, beltWidth, beams, check, raisedIn, raisedOut, fuel, walls, fits, looks, note, wide, drags } = placeOf(slug);
+        const { belt: lane, beltWidth, beams, check, raisedIn, raisedOut, fuel, walls, fits, looks, note, wide, drags, drops } = placeOf(slug);
+        if (drops) {
+          const away = Math.round((drops[0][1] - dims(slug, 0)[1]) * 100) / 100;
+          return `<h3>Where its ore lands</h3><p class="bp-small">The green ${drops.length > 1 ? 'boxes show' : 'box shows'} where the ore lands and how big it is: about ${away} tiles in front of the dropper.</p>`;
+        }
         if (!beams && lane && check !== undefined) return `<h3>Conveyor</h3><dl><dt>Conveyor</dt><dd>${beltWidth} wide</dd></dl><p class="bp-small muted">The beam isn't shown yet. ${esc(check)}</p>${fits && !walls ? `<p class="bp-warn">Only ore of size ${fits} or smaller fits through it.</p>` : ''}${note ? `<p class="bp-small">${esc(note)}</p>` : ''}`;
         if (!beams) return note ? `<p class="bp-small">${esc(note)}</p>` : '';
         const at = !lane || lane.length > 3 ? [] : beams.map((b) => (typeof b === 'number' ? b : Array.isArray(b[0]) ? null : `${b[1]} to ${Math.round((b[1] + b[3]) * 100) / 100}`)).filter((v) => v !== null);
@@ -1281,6 +1300,7 @@
           <li><strong>Move:</strong> drag an item you selected, or press Move and tap its new spot.</li>
           <li><strong>Look around:</strong> drag an empty spot to move the view. Pinch with two fingers to zoom.</li></ul></div>
         <p>The box marked <strong>SELL</strong> is the part of a furnace that sells ore. The <strong>yellow arrow</strong> shows which way an item faces.</p>
+        <p>The <strong>green box</strong> in front of a dropper is where its ore lands. Only Shop droppers have one so far.</p>
         <p>On upgraders, the <strong>blue lane</strong> is the conveyor and the <strong>pink parts</strong> do the upgrade, numbered in the order ore reaches them. Thin grey beams are only for looks. An orange <strong>FUEL</strong> box takes the ore that powers the upgrader. All upgraders are done. Some spots are estimates: the item's details say so.</p>
         <p>Each kind of conveyor has its own colour, and <strong>white arrows</strong> show which way it moves ore. Raised ones have a dashed edge. Zoom in to see their short names, or point at one (tap it on a phone) for its full name and speed.</p>`);
 

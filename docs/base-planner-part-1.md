@@ -34,7 +34,8 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 - ALL 6 Collectible upgraders are in (13 pictures, 2027-01-01). Clockwork Upgrader's upgrade part is the gold pendulum (the owner confirmed); the faint see-through sheet at 1.5 is only for looks. The pendulum's spot (about 1.9) and width (about 0.5) are estimates from one tilted picture, and whether it swings is not known. Cupcake-inator's and Wrapped Present's beams are estimates (hidden from above). Wrapped Present's conveyor is off-center: 1 wide, on the right facing north.
 - The Limited upgraders are in (15 pictures, 2027-01-01). Santa's Sleigh: the gold light under the seat, seen from both ends, about 0.5 to 1.45 (estimate). Dog and Cat Upgrader: the head is the upgrade part, as wide as the conveyor (the owner confirmed it). Autumn Twister: same size as the Overdrives (1.4 wide). Estimates: Tiki Evaluator, Fall Manor, ROFLCOPTER (hidden from above). The owner's picture shows Tiki's hitbox is 5x4, as in items.json, and that its gold light fills about 1.8 tiles of the temple. Tiki's and Fall Manor's light can be seen from both ends, so it is taken as one light that fills the middle, not two beams.
 - Biggest ore that fits (from the owner): 1.6 for Cupcake-inator, Tiki Evaluator, Hoarded Treasure and Fall Manor, 1.75 for Santa's Sleigh.
-- ALL upgraders are in. Next: droppers.
+- ALL upgraders are in.
+- Shop droppers: 12 of 13 landing spots are in (13 pictures, 2027-01-01, ore on the floor). Flattened with the floor tiles, so about 0.1 either way. Amethyst drops 2 ores at once, side by side. Still needed: Unobtainium's footprint (a picture with its hitbox showing), because its body hides the front edge. Next: Rebirth, Secret, Premium, Craftable, Limited and Collectible droppers.
 
 ## Before taking pictures
 
