@@ -68,13 +68,13 @@ window.ITEM_POSITIONS = {
   'tolenium-dropper': { drops: [[2, 3.65]] },
   'x-bow': { drops: [[2.45, 6.95]] },
   'brimstone-dropper': { drops: [[1.05, 3.65]] },
-  // Rebirth droppers, measured 2027-01-01 the same way. Corium's and Aerosol's ore had turned a little.
+  // Rebirth droppers, measured 2027-01-01 the same way. Corium's (from a video) and Aerosol's ore lands turned a little.
   'firecrystal-dropper': { drops: [[2, 4.9]] },
   'kunzite-dropper': { drops: [[2.1, 6.35]] },
   'necrotite-dropper': { drops: [[1.5, 3.75]] },
   'painite-dropper': { drops: [[1.5, 5.8]] },
   'adurite-dropper': { drops: [[2, 6.25]] },
-  'corium-dropper': { drops: [[2.9, 4.3]] },
+  'corium-dropper': { drops: [[2.75, 4.3]] },
   'meltdown-dropper': { drops: [[2, 5.6]] },
   'aerosol-dropper': { drops: [[1.1, 4.6], [2.9, 4.6]] },
   'colossal-stone-dropper': { drops: [[3, 7.3]] },
@@ -83,8 +83,8 @@ window.ITEM_POSITIONS = {
   'painite-goliath': { drops: [[2.5, 6.8]] },
   'netrozite-dropper': { drops: [[2.05, 6.75]] },
   'necrocrystal-dropper': { drops: [[2, 4.6]] },
-  // Prismakunzite's ore was still falling in the picture (about 0.8 tiles up), so this is the spot right below it.
-  'prismakunzite-dropper': { drops: [[2, 6.75]] },
+  // From a video: where Prismakunzite's ore first touches the floor. It falls tilted, so on the bare plot it then hops off sideways.
+  'prismakunzite-dropper': { drops: [[2, 6.7]] },
 
   // Furnaces, measured 2026-12-31. The selling cell is always at the front edge.
   // Ore can come in from any direction: it sells if it touches the cell before it touches the plot's floor.
