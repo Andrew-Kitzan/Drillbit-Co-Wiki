@@ -487,7 +487,7 @@
         const iy = (thin && h > w ? -0.5 * s : 0) - Math.cos(turn) * back;
         if (img.complete && img.naturalWidth) c.drawImage(img, ix - d / 2, iy - d / 2, d, d);
         const { sell, raised } = placeOf(p.slug);
-        if (sell) {                   // the selling cell, which is also the front, so no arrow is needed
+        if (sell) {                   // the selling cell; its label makes room for the arrow at the front
           c.save();
           c.rotate(turn);
           const [sx, sy, sw, sl] = [(sell[0] - iw / 2) * s, (sell[1] - il / 2) * s, sell[2] * s, sell[3] * s];
@@ -497,7 +497,7 @@
           c.strokeStyle = '#ffd36b';
           c.lineWidth = edge;
           c.strokeRect(sx + edge / 2, sy + edge / 2, sw - edge, sl - edge);
-          c.translate(sx + sw / 2, sy + sl / 2);
+          c.translate(sx + sw / 2, sy + sl / 2 - (sell[3] > 1 ? 0.34 * s : 0));
           c.rotate(-turn);
           const size = s * 0.5;
           if (size >= 8) {
@@ -519,9 +519,10 @@
         c.lineCap = 'round';
         c.lineJoin = 'round';
         const big = isBelt(it);
-        const half = (!big ? 0.26 : iw === 1 ? 0.25 : thin ? 0.3 : 0.48) * s;
-        const at = (thin ? 0 : il / 2 - (big && iw > 1 ? 0.34 : 0.22)) * s;
-        c.globalAlpha = sell ? 0 : 1;
+        const half = (sell ? 0.36 : !big ? 0.26 : iw === 1 ? 0.25 : thin ? 0.3 : 0.48) * s;
+        // On a furnace the arrow is in the selling cell, or just behind it if the cell is only 1 tile long.
+        if (sell) c.translate((sell[0] + sell[2] / 2 - iw / 2) * s, 0);
+        const at = (sell ? (sell[3] > 1 ? il / 2 - 0.42 : sell[1] - il / 2 - 0.35) : thin ? 0 : il / 2 - (big && iw > 1 ? 0.34 : 0.22)) * s;
         c.beginPath();
         c.moveTo(-half, at - half * 0.45);
         c.lineTo(0, at + half * 0.45);
@@ -1085,7 +1086,7 @@
           <li><strong>Select:</strong> tap an item. The buttons at the bottom rotate, move, copy or delete it.</li>
           <li><strong>Move:</strong> drag an item you selected, or press Move and tap its new spot.</li>
           <li><strong>Look around:</strong> drag an empty spot to move the view. Pinch with two fingers to zoom.</li></ul></div>
-        <p>The box marked <strong>SELL</strong> is the part of a furnace that sells ore. On other items a <strong>yellow arrow</strong> shows the front. The planner doesn't know yet where the belt is on each upgrader, so check in the game that your belts line up.</p>
+        <p>The box marked <strong>SELL</strong> is the part of a furnace that sells ore. The <strong>yellow arrow</strong> shows which way an item faces. The planner doesn't know yet where the belt is on each upgrader, so check in the game that your belts line up.</p>
         <p>Each kind of conveyor has its own colour, and <strong>white arrows</strong> show which way it moves ore. Raised ones have a dashed edge. Zoom in to see their short names, or point at one (tap it on a phone) for its full name and speed.</p>`);
 
       const ACTIONS = {
