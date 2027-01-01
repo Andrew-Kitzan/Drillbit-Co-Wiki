@@ -1,7 +1,7 @@
 # Base Planner plan
 
 Status: **WIP**. The builder (part 1 under Parts) works: `planner.js` and `planner.css`, opened from the Tool Menu (`#/base-planner`).
-Measured so far (`data/positions.js`): the selling cell of all 17 furnaces, and the belts and beams of all 31 Shop upgraders (beams read from pictures, waiting for the owner to confirm: every entry with `check`).
+Measured so far (`data/positions.js`): the selling cell of all 17 furnaces, and the belts and beams of all 31 Shop upgraders (all confirmed by the owner 2027-01-01).
 Next: collect real measurements (`base-planner-part-1.md`). **Do not start the simulator until the owner says there is enough data.**
 
 ## Decided by the owner (2026-12-31)
