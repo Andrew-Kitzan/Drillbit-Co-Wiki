@@ -35,20 +35,25 @@
 //   check: '...'                  the owner hasn't confirmed the beams yet; the text says what is unclear (may be empty)
 //   size: '6x5'                   only when the space it takes facing south differs from its size in items.json
 window.ITEM_POSITIONS = {
-  // Shop droppers, measured 2027-01-01 from pictures of ore on the floor, by counting floor tiles (about 0.1 either way).
+  // Shop droppers, measured 2027-01-01 from pictures, by counting floor tiles (about 0.2 either way).
+  // In some pictures the ore was still falling (it looked too big), which is corrected for.
   'stone-dropper': { drops: [[1, 2.6]] },
   'silver-dropper': { drops: [[1.5, 4.7]] },
   'coal-dropper': { drops: [[1, 2.6]] },
   'iron-dropper': { drops: [[1, 4.1]] },
   'gold-dropper': { drops: [[2, 4.15]] },
-  'sapphire-dropper': { drops: [[1.55, 4.55]] },
-  'ruby-dropper': { drops: [[2.15, 3.5]] },
-  'emerald-dropper': { drops: [[1.6, 5.05]] },
-  'platinum-dropper': { drops: [[1.55, 4.55]] },
-  'diamond-dropper': { drops: [[1.25, 4.6]] },
+  'sapphire-dropper': { drops: [[1.55, 4.6]] },
+  'ruby-dropper': { drops: [[1.95, 3.85]] },
+  'emerald-dropper': { drops: [[1.5, 5.15]] },
+  'platinum-dropper': { drops: [[1.5, 4.7]] },
+  'diamond-dropper': { drops: [[1, 4.85]] },
   'amethyst-dropper': { drops: [[1.15, 4.9], [2.85, 4.9]] },
-  'uranium-dropper': { drops: [[1.4, 4.45]] },
-  // Unobtainium Dropper: 2.1 from the left, but its front edge is hidden, so it lands either 0.95 or 1.95 in front.
+  'unobtainium-dropper': { drops: [[2.05, 6.25]] },
+  'uranium-dropper': { drops: [[1.2, 4.8]] },
+  // Premium droppers, measured 2027-01-01 the same way.
+  'hardhat-dropper': { drops: [[1, 3.8]] },
+  'gunium-dropper': { drops: [[1.05, 3.75]] },
+  'bling-dropper': { drops: [[1.5, 3.6]] },
 
   // Furnaces, measured 2026-12-31. The selling cell is always at the front edge.
   // Ore can come in from any direction: it sells if it touches the cell before it touches the plot's floor.
