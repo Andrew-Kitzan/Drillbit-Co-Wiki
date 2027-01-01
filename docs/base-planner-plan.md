@@ -1,7 +1,7 @@
 # Base Planner plan
 
 Status: **WIP**. The builder (part 1 under Parts) works: `planner.js` and `planner.css`, opened from the Tool Menu (`#/base-planner`).
-Measured so far (`data/positions.js`): the selling cell of all 17 furnaces.
+Measured so far (`data/positions.js`): the selling cell of all 17 furnaces, and the belts and beams of all 31 Shop upgraders (beams read from pictures, waiting for the owner to confirm: every entry with `check`).
 Next: collect real measurements (`base-planner-part-1.md`). **Do not start the simulator until the owner says there is enough data.**
 
 ## Decided by the owner (2026-12-31)
@@ -12,7 +12,7 @@ Next: collect real measurements (`base-planner-part-1.md`). **Do not start the s
 - The optimizer lets the player choose: fastest rebirth, or most cash/min. Fastest rebirth only asks which rebirth (Life) they are on. That gives the rebirth cost, using the same formula as the Rebirth page.
 - Loops are fully supported, with an "Allow loops" switch for the optimizer.
 - The optimizer has a "Use Shop items" switch. Shop items cost cash, so some players don't want to need another setup first just to pay for them. When it is on, show the total Shop cost of the base.
-- No guessed data. Nothing is simulated or drawn from a guess: an item without confirmed measurements has none.
+- No guessed data. Nothing is simulated or drawn from a guess: an item without confirmed measurements has none. Exception the owner asked for: beams of upgraders are read from pictures as well as possible and marked `check` until the owner confirms them. The simulator must not use an entry that still has `check`.
 - The builder must show where the selling cell is on each furnace and where the conveyor is on each upgrader, once they are confirmed.
 - The game gives a code for shared layouts. Whether it can be read is not known yet.
 

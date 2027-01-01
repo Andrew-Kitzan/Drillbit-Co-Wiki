@@ -485,8 +485,18 @@
         const back = conveyor && iw > 1 && !thin ? 0.14 * s : 0;
         const ix = (thin && w > h ? -0.5 * s : 0) + Math.sin(turn) * back;
         const iy = (thin && h > w ? -0.5 * s : 0) - Math.cos(turn) * back;
-        if (img.complete && img.naturalWidth) c.drawImage(img, ix - d / 2, iy - d / 2, d, d);
-        const { sell, raised } = placeOf(p.slug);
+        const { sell, raised, raisedIn, coal, belt: lane, beltWidth } = placeOf(p.slug);
+        drawParts(c, p, s);
+        if (img.complete && img.naturalWidth) {
+          if (lane) {                 // beside the belt, so the belt and beams stay clear
+            const left = Math.min(...lane.map(([x]) => x)) - beltWidth / 2;
+            const right = iw - Math.max(...lane.map(([x]) => x)) - beltWidth / 2;
+            const room = Math.max(left, right);
+            const size = (room ? Math.min(il, room * (room > 1 ? 1 : 1.3)) : 0.95) * s;
+            const px = ((room ? (left >= right ? room / 2 : iw - room / 2) : iw / 2) - iw / 2) * s;
+            c.drawImage(img, px * Math.cos(turn) - size / 2, px * Math.sin(turn) - size / 2, size, size);
+          } else c.drawImage(img, ix - d / 2, iy - d / 2, d, d);
+        }
         if (sell) {                   // the selling cell; its label makes room for the arrow at the front
           c.save();
           c.rotate(turn);
@@ -513,6 +523,7 @@
           c.restore();
         }
         // The arrow points to the item's front (down the screen at r = 0).
+        if (!lane) {                  // upgraders with a known belt show their direction on it instead (drawParts)
         c.save();
         c.translate(thin && w > h ? 0.5 * s : 0, thin && h > w ? 0.5 * s : 0);
         c.rotate(turn);
@@ -534,8 +545,9 @@
         c.lineWidth = Math.max(1.2, s * 0.1);
         c.stroke();
         c.restore();
+        }
         // A short name on the edge away from the arrow, once it is big enough to read.
-        const tag = conveyor ? (CONVEYOR_LOOKS[p.slug] || [])[1] : raised && 'Raised';
+        const tag = conveyor ? (CONVEYOR_LOOKS[p.slug] || [])[1] : raised ? (coal ? 'Raised + coal' : 'Raised') : raisedIn ? 'Raised in' : coal && 'Coal';
         const font = s * 0.36;
         if (tag && font >= 8) {
           c.font = `800 ${font}px system-ui, sans-serif`;
@@ -550,6 +562,102 @@
         }
         c.restore();
       }
+      // The belt and upgrade beams of an upgrader, where they really are (data/positions.js).
+      // Called with the middle of the item as (0, 0).
+      function drawParts(c, p, s) {
+        const { belt: lane, beltWidth, beams, coal } = placeOf(p.slug);
+        if (!lane && !beams) return;
+        const [iw, il] = dims(p.slug, 0);
+        const turn = p.r * Math.PI / 2;
+        c.save();
+        c.rotate(turn);
+        c.scale(s, s);
+        c.translate(-iw / 2, -il / 2);
+        c.lineCap = 'butt';
+        c.lineJoin = 'miter';
+        if (coal) {
+          c.fillStyle = 'rgba(10,10,12,.8)';
+          c.fillRect(coal[0] + 0.15, coal[1] + 0.15, coal[2] - 0.3, coal[3] - 0.3);
+        }
+        if (lane) {
+          const path = (width, color) => {
+            c.beginPath();
+            lane.forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y)));
+            c.lineWidth = width;
+            c.strokeStyle = color;
+            c.stroke();
+          };
+          path(beltWidth, 'rgba(126,200,255,.9)');
+          path(beltWidth - 0.14, '#12344c');
+          // Arrows along the belt.
+          const wing = beltWidth > 1 ? 0.5 : 0.28;
+          for (let k = 1; k < lane.length; k++) {
+            const [[x0, y0], [x1, y1]] = [lane[k - 1], lane[k]];
+            const long = Math.hypot(x1 - x0, y1 - y0);
+            const [dx, dy] = [(x1 - x0) / long, (y1 - y0) / long];
+            for (let at = 0.35; at < long; at += 1) {
+              if (k < lane.length - 1 && at > long - 1) break;      // leave the corner free
+              if (k > 1 && at < 1) continue;
+              const [cx, cy] = [x0 + dx * at, y0 + dy * at];
+              const h = wing * 0.42;
+              c.beginPath();
+              c.moveTo(cx - dx * h - dy * wing, cy - dy * h + dx * wing);
+              c.lineTo(cx + dx * h, cy + dy * h);
+              c.lineTo(cx - dx * h + dy * wing, cy - dy * h - dx * wing);
+              c.lineWidth = 0.1;
+              c.strokeStyle = 'rgba(255,255,255,.75)';
+              c.stroke();
+            }
+          }
+        }
+        const spots = [];
+        for (const b of beams || []) {
+          const line = (from, to) => {
+            for (const [width, color] of [[0.24, 'rgba(8,16,23,.85)'], [0.14, '#ff6ad5']]) {
+              c.beginPath();
+              c.moveTo(...from);
+              c.lineTo(...to);
+              c.lineWidth = width;
+              c.strokeStyle = color;
+              c.stroke();
+            }
+          };
+          if (typeof b === 'number') {
+            const [x, y] = lane[0];
+            line([x - beltWidth / 2, y + b], [x + beltWidth / 2, y + b]);
+            spots.push([x + beltWidth / 2 + 0.32, y + b]);
+          } else if (Array.isArray(b[0])) line(b[0], b[1]);
+          else {
+            c.fillStyle = 'rgba(255,106,213,.5)';
+            c.fillRect(...b);
+            c.lineWidth = 0.07;
+            c.strokeStyle = '#ff9ae4';
+            c.strokeRect(...b);
+          }
+        }
+        // Number the beams when there are several, in the order ore reaches them.
+        const size = s * 0.46;
+        const label = (text, x, y, color) => {
+          c.save();
+          c.translate(x, y);
+          c.rotate(-turn);
+          c.scale(1 / s, 1 / s);
+          c.font = `900 ${size}px system-ui, sans-serif`;
+          c.textAlign = 'center';
+          c.textBaseline = 'middle';
+          c.lineWidth = size * 0.28;
+          c.lineJoin = 'round';
+          c.strokeStyle = 'rgba(8,16,23,.95)';
+          c.strokeText(text, 0, 0);
+          c.fillStyle = color;
+          c.fillText(text, 0, 0);
+          c.restore();
+        };
+        if (size >= 8) {
+          if (spots.length > 1) spots.forEach(([x, y], k) => label(String(k + 1), x, y, '#ffb0ea'));
+        }
+        c.restore();
+      }
       function drawBase(c, s, skip) {
         c.fillStyle = '#0d1720';
         c.fillRect(0, 0, base.size * s, base.size * s);
@@ -561,7 +669,17 @@
           c.moveTo(0, i * s); c.lineTo(base.size * s, i * s);
           c.stroke();
         }
-        for (const p of base.items) if (!skip || !skip.has(p)) drawPiece(c, p, s);
+        const shown = base.items.filter((p) => !skip || !skip.has(p));
+        for (const p of shown) drawPiece(c, p, s);
+        // Beams that reach past their item go on top of its neighbours.
+        for (const p of shown) {
+          if (!placeOf(p.slug).beams || placeOf(p.slug).belt) continue;
+          const [w, h] = dims(p.slug, p.r);
+          c.save();
+          c.translate((p.x + w / 2) * s, (p.y + h / 2) * s);
+          drawParts(c, p, s);
+          c.restore();
+        }
       }
       let frame = 0;
       function dirty() { if (!frame) frame = requestAnimationFrame(draw); }
@@ -878,6 +996,16 @@
 
       // ---- Details panel, buttons and hints ----
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+      function partsHtml(slug) {      // the measured belt and beams in words, for upgraders
+        const { belt: lane, beltWidth, beams, check, raisedIn } = placeOf(slug);
+        if (!beams) return '';
+        const at = beams.map((b) => (typeof b === 'number' ? b : Array.isArray(b[0]) ? null : `${b[1]} to ${Math.round((b[1] + b[3]) * 100) / 100}`)).filter((v) => v !== null);
+        return `<h3>Conveyor and beams</h3><dl>
+            ${lane ? `<dt>Conveyor</dt><dd>${beltWidth} wide</dd>` : ''}
+            ${at.length ? `<dt>Beam${at.length > 1 ? 's' : ''}, in tiles from where ore goes in</dt><dd>${at.join(', ')}</dd>` : ''}</dl>
+          ${raisedIn ? '<p class="bp-warn">Ore has to come in from a raised conveyor.</p>' : ''}
+          ${check !== undefined ? `<p class="bp-small muted">The beams aren't confirmed yet. ${esc(check)}</p>` : ''}`;
+      }
       function infoHtml() {
         const list = [...selected];
         const close = `<button type="button" class="bp-btn bp-sheet-close" data-do="close-sheets" title="Close">${svg('close')}</button>`;
@@ -890,6 +1018,7 @@
               <div><h2>${esc(one.name)}</h2><p class="muted">${one.rarity} ${one.type}</p></div></div>
             ${list.length ? tools : ''}
             <dl>${wiki.itemStats(one).map(([k, v]) => [k, k === 'Size' ? sizeOf(one.slug).replace('x', ' x ') : v]).concat(price ? [['Price', price]] : []).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
+            ${partsHtml(one.slug)}
             ${placeOf(one.slug).raised ? '<p class="bp-warn">This is raised, so a belt on the ground can&#39;t reach it. Use a raised conveyor or a ramp.</p>' : ''}
             ${one.description ? `<p>${esc(one.description)}</p>` : ''}
             <a href="#/item/${one.slug}" target="_blank" rel="noopener">Open its wiki page</a>`;
@@ -1086,7 +1215,8 @@
           <li><strong>Select:</strong> tap an item. The buttons at the bottom rotate, move, copy or delete it.</li>
           <li><strong>Move:</strong> drag an item you selected, or press Move and tap its new spot.</li>
           <li><strong>Look around:</strong> drag an empty spot to move the view. Pinch with two fingers to zoom.</li></ul></div>
-        <p>The box marked <strong>SELL</strong> is the part of a furnace that sells ore. The <strong>yellow arrow</strong> shows which way an item faces. The planner doesn't know yet where the belt is on each upgrader, so check in the game that your belts line up.</p>
+        <p>The box marked <strong>SELL</strong> is the part of a furnace that sells ore. The <strong>yellow arrow</strong> shows which way an item faces.</p>
+        <p>On Shop upgraders, the <strong>blue lane</strong> is the conveyor and the <strong>pink parts</strong> do the upgrade, numbered in the order ore reaches them. The pink parts aren't all confirmed yet, and other upgraders don't show theirs yet.</p>
         <p>Each kind of conveyor has its own colour, and <strong>white arrows</strong> show which way it moves ore. Raised ones have a dashed edge. Zoom in to see their short names, or point at one (tap it on a phone) for its full name and speed.</p>`);
 
       const ACTIONS = {
