@@ -30,7 +30,8 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 - ALL 13 Craftable upgraders are in.
 - Dojo Training Ground needs `drags: 'left'` once it is measured.
 - ALL 6 Premium upgraders are in (10 pictures, 2027-01-01). Hoarded Treasure's gold light is an estimate (about the middle): the chest hides it from above, worked out from low pictures of both ends. Ore Flamethrower's and Paint Spill's beams are the owner's purple marks.
-- Next: Secret, Limited and Collectible ones, droppers.
+- ALL 4 Secret upgraders are in (8 pictures, 2027-01-01). Derp Blaster has no conveyor: it fires out of its side like the portables, 2 tiles long and 1 wide (the owner's purple mark). MVP Upgrader's and Blaze Bringer's beams are near the EXIT. Blaze Bringer's (4.8) is an estimate from tilted pictures, about 0.3 either way.
+- Next: Limited and Collectible ones, droppers.
 
 ## Before taking pictures
 

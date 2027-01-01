@@ -129,6 +129,12 @@ window.ITEM_POSITIONS = {
   'paint-spill': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1, 0.95, 2, 0.3]], note: 'The beam goes straight across the conveyor, in the middle of the paint.' },
   'ore-flamethrower': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1, 1.15, 2, 0.6]], note: 'The flames from both sides are one beam.' },
 
+  // Secret upgraders, measured 2027-01-01 from pictures facing north. Derp Blaster: the owner's purple mark.
+  'derp-blaster': { beams: [[2, 0.5, 2, 1]] },
+  'castle-fortress': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [0.7] },
+  'mvp-upgrader': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [3.3] },
+  'blaze-bringer': { belt: [[3, 0], [3, 6]], beltWidth: 2, beams: [4.8], note: 'The beam is the yellow light near the exit. It was measured from tilted pictures, so its exact spot is an estimate.' },
+
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
   // Supercharged) fill their whole size and have no walls, so they need no entry. Walls are from close-up pictures.
   // Teleport Senders have a low rim, but it doesn't block ore: it can go in from any side (owner).
