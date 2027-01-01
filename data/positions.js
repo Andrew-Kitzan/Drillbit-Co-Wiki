@@ -59,6 +59,10 @@ window.ITEM_POSITIONS = {
   'freedom-dropper': { drops: [[2.6, 6.4]] },     // the ore had turned, so it may have rolled a little
   'ninja-dojo': { drops: [[1.05, 3.85]] },
   'globe-dropper': { drops: [[1.5, 4.7]] },
+  // Collectible droppers, measured 2027-01-01 the same way.
+  'emperor-dropper': { drops: [[1.5, 3.6]] },
+  'mammoth-dropper': { drops: [[0.95, 7.6], [4.2, 7.6]] },     // one from each tusk
+  'godly-stone-dropper': { drops: [[1.5, 3.9]] },
 
   // Furnaces, measured 2026-12-31. The selling cell is always at the front edge.
   // Ore can come in from any direction: it sells if it touches the cell before it touches the plot's floor.
