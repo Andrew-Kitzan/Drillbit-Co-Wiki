@@ -981,7 +981,10 @@
         else if (key === 'q' || key === 'escape') { if (carry) cancel(); else { selected.clear(); closeSheets(); refresh(); } }
         else if (key === 'm') lift([...selected]);
         else if (key === 'f') fit();
-        else if (key >= '1' && key <= String(TYPE_KEYS) && !e.altKey) showType(TYPES[key - 1][0]);
+        else if (key >= '1' && key <= String(TYPE_KEYS) && !e.altKey) {
+          if (document.activeElement.matches('.bp-tabs button')) document.activeElement.blur();   // or the last clicked one keeps its outline
+          showType(TYPES[key - 1][0]);
+        }
         else if (key === ' ' && !e.target.matches('button')) spaceDown = true;
         else if (key.startsWith('arrow') && selected.size) nudge((key === 'arrowright') - (key === 'arrowleft'), (key === 'arrowdown') - (key === 'arrowup'));
         else used = false;

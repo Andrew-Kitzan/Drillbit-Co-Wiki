@@ -1719,6 +1719,79 @@
     update();
   }
 
+  // ---- Moving beam breakdown, on the page of an item with `sweep` in data/positions.js ----
+  // The formula is explained in docs/base-planner-plan.md. Distances are in studs; the belt is 6 wide.
+  const sweepOf = (slug) => ((window.ITEM_POSITIONS || {})[slug] || {}).sweep;
+  const SWEEP_LANES = [['middle', 'Middle of the belt', 0], ['half', 'Halfway to the edge', 0.5], ['edge', 'Edge of the belt', 1]];
+  function sweepChance(sweep, beltSpeed, ore, lanePart) {
+    const lane = lanePart * Math.max(0, 3 - ore / 2);
+    const reach = (ore + sweep.size) / 2;
+    const turn = sweep.speed * (ore + sweep.size) / beltSpeed;
+    const hi = Math.min(1, (lane + reach) / sweep.reach);
+    const lo = Math.max(-1, Math.min(1, (lane - reach) / sweep.reach));
+    const miss = Math.max(0, Math.PI - 2 * Math.asin(hi) - turn) + Math.max(0, Math.PI + 2 * Math.asin(lo) - turn);
+    return 1 - miss / (2 * Math.PI);
+  }
+  function renderSweepGuide(host, it, sweep) {
+    const swing = 2 * Math.PI / sweep.speed;
+    const chance = (ore, part) => sweepChance(sweep, it.conveyorSpeed, ore, part);
+    // Never rounds a small chance to miss up to 100%.
+    const percent = (c) => `${c > 0.9999 ? 100 : Math.min(99, Math.round(c * 100))}%`;
+    const sizes = [...new Set(ITEMS.filter((x) => x.type === 'Dropper' && x.oreSize).map((x) => x.oreSize))].sort((a, b) => a - b);
+    host.innerHTML = `
+      <h3 class="wiki-section-heading">How the beam moves</h3>
+      <div class="item-info-text sweep-text">
+        <div class="sweep-demo" aria-hidden="true" style="--swing: ${swing / 2}s; --pass: ${9 / it.conveyorSpeed}s"><i class="sweep-ore"></i><i class="sweep-beam"></i></div>
+        <p>The beam is only ${sweep.size} studs wide, on a belt that is 6 studs wide. It swings from one side to the other and back in <strong>${swing.toFixed(2)} seconds</strong>. It is fastest in the middle and slows down near the edges.</p>
+        <p>Ore only gets upgraded if the beam touches it while it passes. Bigger ore is easier to hit: it is wider, and it also takes longer to go past the beam.</p>
+        <p>An ore can get this upgrade ${it.maxUpgrades} times, so it needs ${it.maxUpgrades} hits for the full x${it.multi ** it.maxUpgrades}.</p>
+      </div>
+      <h3 class="wiki-section-heading">Hit chance</h3>
+      <div class="rb-calc">
+        <label for="sw-size">Your ore size</label>
+        <input id="sw-size" class="rb-input" type="number" min="0.1" max="6" step="0.1" inputmode="decimal" />
+        <label for="sw-lane">Where the ore is</label>
+        <select id="sw-lane" class="rb-input sweep-select">${SWEEP_LANES.map(([k, label]) => `<option value="${k}">${label}</option>`).join('')}</select>
+      </div>
+      <div class="item-stats sweep-results" aria-live="polite"></div>
+      <table class="item-table sweep-table">
+        <thead><tr><th>Ore Size</th>${SWEEP_LANES.map(([, label]) => `<th>${label}</th>`).join('')}</tr></thead>
+        <tbody>${sizes.map((s) => `<tr><td>${s}</td>${SWEEP_LANES.map(([, , part]) => `<td>${percent(chance(s, part))}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table>
+      <p class="muted">This is the chance that one scanner hits an ore once. The table has every ore size that droppers make.</p>
+      <h3 class="wiki-section-heading">Formula</h3>
+      <pre class="sweep-formula">beam position = ${sweep.reach} x sin(${sweep.speed} x seconds)
+reach         = (ore size + ${sweep.size}) / 2
+turn          = ${sweep.speed} x (ore size + ${sweep.size}) / ${it.conveyorSpeed}
+hi            = (lane + reach) / ${sweep.reach}, at most 1
+lo            = (lane - reach) / ${sweep.reach}, at least -1
+miss          = max(0, &pi; - 2 x asin(hi) - turn)
+              + max(0, &pi; + 2 x asin(lo) - turn)
+hit chance    = 1 - miss / (2 x &pi;)</pre>
+      <p class="muted">Lane is how many studs the middle of the ore is from the middle of the belt. ${it.conveyorSpeed} is this item's conveyor speed.</p>
+      <p class="muted">The movement was measured from a video of the game. The hit chances are worked out from it and haven't been tested in the game yet, so they can be a little off.</p>`;
+    const size = host.querySelector('#sw-size');
+    const lane = host.querySelector('#sw-lane');
+    size.value = loadSaved('sweep-ore-size', '1');
+    lane.value = loadSaved('sweep-lane', 'middle');
+    if (!lane.value) lane.value = 'middle';
+    const update = () => {
+      const ore = Number(size.value);
+      const ok = ore > 0 && ore <= 6;
+      const c = ok ? chance(ore, SWEEP_LANES.find(([k]) => k === lane.value)[2]) : 0;
+      host.querySelector('.sweep-results').innerHTML = ok
+        ? [['Hit chance', percent(c)], ['Missed out of 100 ores', c > 0.9999 ? 'None' : `About ${Math.max(1, Math.round((1 - c) * 100))}`]]
+          .map(([k, v]) => `<div class="item-stat"><span>${k}</span><strong>${v}</strong></div>`).join('')
+        : '<p class="muted">Type an ore size from 0.1 to 6.</p>';
+      const demo = host.querySelector('.sweep-demo');
+      const part = SWEEP_LANES.find(([k]) => k === lane.value)[2];
+      if (ok) { demo.style.setProperty('--ore', ore); demo.style.setProperty('--lane', part * Math.max(0, 3 - ore / 2)); }
+    };
+    size.addEventListener('input', () => { saveValue('sweep-ore-size', size.value); update(); });
+    lane.addEventListener('change', () => { saveValue('sweep-lane', lane.value); update(); });
+    update();
+  }
+
   // "How to do Day N" on a present's page: its quest guide from data/presents.js.
   function presentGuide(it) {
     const p = (window.PRESENTS || []).find((x) => x.item === it.name && x.guide);
@@ -1792,7 +1865,9 @@
         ${presentGuide(it)}
         ${itemTips(it.tips)}
         ${longExtras.map(([k, v]) => `<h3 class="wiki-section-heading">${escapeHtml(k)}</h3><div class="item-info-text">${formatInfo(String(v))}</div>`).join('')}
-        ${slug === COLOSSAL_SLUG ? '<div class="cg-guide"></div>' : ''}`;
+        ${slug === COLOSSAL_SLUG ? '<div class="cg-guide"></div>' : ''}
+        ${sweepOf(slug) ? '<div class="sweep-guide"></div>' : ''}`;
+      if (sweepOf(slug)) renderSweepGuide(body.querySelector('.sweep-guide'), it, sweepOf(slug));
       if (slug === COLOSSAL_SLUG) renderColossalGuide(body.querySelector('.cg-guide'));
     }).catch(() => {
       body.innerHTML = '<p class="muted">The item could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';

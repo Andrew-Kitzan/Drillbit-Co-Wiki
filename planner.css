@@ -55,7 +55,9 @@ html.planner-open .tool-nav-toggle-label { left: 54px; }
 .bp-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
 .bp-tabs button { flex: 1 1 auto; min-height: 32px; padding: 0 9px; border: 1px solid var(--line); border-radius: 7px; background: #13212d; color: var(--muted); font-size: .76rem; font-weight: 800; cursor: pointer; }
 .bp-tabs kbd { margin-right: 5px; padding: 0 4px; font-size: .68rem; }
-.bp-tabs button:hover, .bp-tabs button:focus-visible { border-color: var(--accent); outline: none; }
+.bp-tabs button:focus-visible { border-color: var(--accent); outline: none; }
+/* No gold on hover: with the 1 to 4 keys, the button under the mouse would look picked too. */
+@media (hover: hover) { .bp-tabs button:not([aria-pressed="true"]):hover { background: #1b2d3c; color: var(--text); } }
 .bp-tabs button[aria-pressed="true"] { border-color: #a9822f; background: #3a2f18; color: var(--accent); }
 .bp-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px; }
 .bp-list h3:first-child { margin-top: 0; }

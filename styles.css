@@ -500,6 +500,23 @@ a.present-name:hover strong { color: var(--accent); }
 .tips-table .is-best td { background: rgba(95,232,106,.14); font-weight: 800; }
 .tips-note { margin: 8px 0 0; font-size: .85rem; line-height: 1.5; }
 
+/* ---- Moving beam breakdown (Precision Ore Scanner's page) ---- */
+/* Seen from above at 24px per stud: the belt is 6 x 6 studs and ore moves down. */
+.sweep-text { overflow: hidden; line-height: 1.65; }
+.sweep-text p { margin-bottom: 10px; }
+.sweep-demo { --u: 24px; --ore: 1; --lane: 0; position: relative; float: right; overflow: hidden; width: calc(6 * var(--u)); height: calc(6 * var(--u)); margin: 2px 0 10px 20px; border: solid #7ec8ff; border-width: 0 3px; box-sizing: content-box; background: #12344c; }
+.sweep-demo i { position: absolute; }
+.sweep-beam { top: calc(2.75 * var(--u)); left: calc(.25 * var(--u)); width: calc(.5 * var(--u)); height: calc(.5 * var(--u)); background: #ff6ad5; animation: sweep-beam var(--swing) cubic-bezier(.37,0,.63,1) infinite alternate; }
+.sweep-ore { top: calc(-1.5 * var(--u) - var(--ore) * var(--u) / 2); left: calc((3 + var(--lane) - var(--ore) / 2) * var(--u)); width: calc(var(--ore) * var(--u)); height: calc(var(--ore) * var(--u)); border-radius: 3px; background: #b9c3cb; animation: sweep-ore var(--pass) linear infinite; }
+@keyframes sweep-beam { to { transform: translateX(calc(5 * var(--u))); } }
+@keyframes sweep-ore { to { transform: translateY(calc(9 * var(--u))); } }
+.sweep-table { margin-bottom: 10px; }
+.sweep-select { width: auto; max-width: 100%; }
+.sweep-results { margin-bottom: 14px; }
+.sweep-formula { overflow-x: auto; margin: 0 0 10px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; background: rgba(19,33,45,.6); font-size: .86rem; line-height: 1.6; }
+@media (prefers-reduced-motion: reduce) { .sweep-demo i { animation: none; } .sweep-ore { top: calc(1 * var(--u)); } }
+@media (max-width: 560px) { .sweep-demo { float: none; margin: 2px auto 14px; } .sweep-formula { padding: 10px 8px; font-size: .66rem; } .sweep-table :is(th, td) { padding: 8px 6px; } }
+
 /* ---- Quest guides on the presents' item pages ---- */
 .present-guide { line-height: 1.7; margin-bottom: 12px; }
 .present-guide ol { margin: 0 0 12px; }
