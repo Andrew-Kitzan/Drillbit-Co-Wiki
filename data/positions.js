@@ -18,7 +18,7 @@ window.ITEM_POSITIONS = {
   'raised-furnace': { sell: [1, 3, 2, 2], raised: true },
   'futuristic-furnace': { sell: [1, 2, 2, 2] },
   'galactic-furnace': { sell: [2, 2, 2, 2] },
-  'krakatoa': { sell: [2, 3, 2, 2] },            // the back half is under the volcano, so ore rarely gets in there
+  'krakatoa': { sell: [2, 4, 2, 1] },            // the open strip in front; the rest is under the volcano (owner: show 1 long)
   'sakuras-promise': { sell: [2, 2, 2, 2] },
   'toxic-throne': { sell: [2, 3, 2, 2] },
   'ice-fishing-lake': { sell: [2, 2, 2, 2] },

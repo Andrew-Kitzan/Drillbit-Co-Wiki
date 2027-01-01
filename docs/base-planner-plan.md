@@ -57,6 +57,7 @@ Each batch is sent as straight-down screenshots with the game's "show other item
 ## Game rules confirmed by the owner
 
 - Furnaces take ore from any direction. It sells if it touches the selling cell before it touches the plot's floor.
+- The biggest ore size is 2.2.
 - Raised items can only be reached by something that is also raised (or a ramp).
 
 ## Game rules to test

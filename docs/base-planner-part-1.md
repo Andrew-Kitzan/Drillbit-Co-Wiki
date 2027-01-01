@@ -17,7 +17,7 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 ## Progress
 
 - Done 2026-12-31: selling cells of all 17 furnaces (`data/positions.js`).
-- Furnace rules from the owner: ore can come in from any direction, as long as it touches the selling cell before it touches the plot's floor. Krakatoa's cell goes under the volcano, but it is hard to get ore in there.
+- Furnace rules from the owner: ore can come in from any direction, as long as it touches the selling cell before it touches the plot's floor. Krakatoa's cell counts as 1 tile long: the rest is under the volcano, and even the biggest ore (size 2.2) fits in the open strip.
 - Next: upgraders.
 
 ## Before taking pictures
