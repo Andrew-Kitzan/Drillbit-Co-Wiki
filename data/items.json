@@ -3832,6 +3832,7 @@
       "icon": "icons/items/reversible-conveyor.png",
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "Click it in the game and use the pop-up to switch which way it moves ore.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -3922,6 +3923,7 @@
       "icon": "icons/items/conveyor-ramp.png",
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "Brings ore from the ground up to the raised level. Ore can't go down it.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -3997,6 +3999,7 @@
       "icon": "icons/items/blue-teleport-sender.png",
       "conveyorSpeed": 0,
       "extraInfo": {
+        "How it works": "Teleports ore to a Blue Teleport Receiver. If there is more than one, they take turns getting the ore.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -4012,6 +4015,7 @@
       "icon": "icons/items/blue-teleport-receiver.png",
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "Gets ore from a Blue Teleport Sender. Ore can only come out of its front. If there is more than one, they take turns getting the ore.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -4092,6 +4096,7 @@
       "icon": "icons/items/red-teleport-sender.png",
       "conveyorSpeed": 0,
       "extraInfo": {
+        "How it works": "Teleports ore to a Red Teleport Receiver. If there is more than one, they take turns getting the ore.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -4112,6 +4117,7 @@
       "icon": "icons/items/red-teleport-receiver.png",
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "Gets ore from a Red Teleport Sender. Ore can only come out of its front. If there is more than one, they take turns getting the ore.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -4132,6 +4138,7 @@
       "icon": "icons/items/green-teleport-sender.png",
       "conveyorSpeed": 0,
       "extraInfo": {
+        "How it works": "Teleports ore to a Green Teleport Receiver. If there is more than one, they take turns getting the ore.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -4152,6 +4159,7 @@
       "icon": "icons/items/green-teleport-receiver.png",
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "Gets ore from a Green Teleport Sender. Ore can only come out of its front. If there is more than one, they take turns getting the ore.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
