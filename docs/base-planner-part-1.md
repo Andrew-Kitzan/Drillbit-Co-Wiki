@@ -7,6 +7,13 @@ Goal: know exactly how the 15 starter items work, so the simulator can be built 
 It needs a 20 x 20 plot (Level 6). On a smaller plot, place the groups one at a time.
 The columns of Quarter Conveyors are rulers: each one is 1 tile.
 
+## Most important
+
+- **Furnaces:** the picture must show the selling cell (the part that sells the ore) and the furnace's outer edge.
+- **Upgraders:** the picture must show the whole conveyor, where it starts and ends, and the upgrader's outer edge.
+- Keep a ruler (Quarter Conveyors) touching the item in the same picture, so the position can be counted in tiles.
+- If a part is hidden from above, add a second picture from the side.
+
 ## Before taking pictures
 
 - Settings: turn on "show other item hitboxes".

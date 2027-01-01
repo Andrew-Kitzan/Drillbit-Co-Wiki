@@ -1,7 +1,7 @@
 # Base Planner plan
 
 Status: **WIP**. The builder (part 1 under Parts) works: `planner.js` and `planner.css`, opened from the Tool Menu (`#/base-planner`).
-Next: the simulator. It needs the measurements listed in `base-planner-part-1.md`.
+Next: collect real measurements (`base-planner-part-1.md`). **Do not start the simulator until the owner says there is enough data.**
 
 ## Decided by the owner (2026-12-31)
 
@@ -11,6 +11,8 @@ Next: the simulator. It needs the measurements listed in `base-planner-part-1.md
 - The optimizer lets the player choose: fastest rebirth, or most cash/min. Fastest rebirth only asks which rebirth (Life) they are on. That gives the rebirth cost, using the same formula as the Rebirth page.
 - Loops are fully supported, with an "Allow loops" switch for the optimizer.
 - The optimizer has a "Use Shop items" switch. Shop items cost cash, so some players don't want to need another setup first just to pay for them. When it is on, show the total Shop cost of the base.
+- No guessed data. Nothing is simulated or drawn from a guess: an item without confirmed measurements has none.
+- The builder must show where the selling cell is on each furnace and where the conveyor is on each upgrader, once they are confirmed.
 - The game gives a code for shared layouts. Whether it can be read is not known yet.
 
 ## Parts
@@ -25,7 +27,7 @@ Rules for the code:
 - One simulator, used by the builder's stats and the optimizer. Never a second copy of the rules.
 - Item stats come from `data/items.json`. Positions go in their own file, so an item's stats are only written once.
 - The optimizer runs in the background so the page doesn't freeze.
-- Every measurement is marked `checked` (seen in the game) or `guess`. The planner says "estimated" when a base uses a guess.
+- Only measurements confirmed in the game go in the positions file. If a base uses an item without them, the planner says so instead of showing a number.
 
 ## How positions are written
 
@@ -43,7 +45,7 @@ Rules for the code:
 
 ## Batches
 
-Each batch is sent as straight-down screenshots with the game's "show other item hitboxes" setting on. Several items can share one picture. Guesses are filled in first, so the owner only corrects what is wrong.
+Each batch is sent as straight-down screenshots with the game's "show other item hitboxes" setting on. Several items can share one picture.
 
 1. **Starter base**: Stone, Coal and Iron Dropper; Basic, Selective, Incremental and Portable Upgrader; Ore Modernizer; Basic and Efficient Furnace; Conveyor, Half, Quarter and Centering Conveyor; Conveyor Wall. Enough to build, simulate and compare with a real base.
 2. **Rest of the Shop**, including raised items, ramps and teleporters.
