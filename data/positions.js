@@ -123,7 +123,7 @@ window.ITEM_POSITIONS = {
 
   // Premium upgraders, measured 2027-01-01 from pictures facing north. Paint Spill and Ore Flamethrower: the owner's purple marks.
   'builders-club-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [0.9] },
-  'hoarded-treasure': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5], note: 'The beam is the gold light inside the chest. The chest hides it from above, so its exact spot is an estimate.' },
+  'hoarded-treasure': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5], fits: 1.6, note: 'The beam is the gold light inside the chest. The chest hides it from above, so its exact spot is an estimate.' },
   'bling-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [0.77] },
   'oil-well': { belt: [[1.5, 0], [1.5, 2]], beltWidth: 1, beams: [0.85] },
   'paint-spill': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1, 0.95, 2, 0.3]], note: 'The beam goes straight across the conveyor, in the middle of the paint.' },
@@ -138,10 +138,22 @@ window.ITEM_POSITIONS = {
   // Collectible upgraders, measured 2027-01-01 from pictures facing north. Sunset Paradise: the owner's purple mark.
   'sunset-paradise': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.25] },
   'clockwork-upgrader': { belt: [[2, 0], [2, 4]], beltWidth: 2, wide: '2 wide at the ends, 1 in between', outline: [[1, 0], [1, 0.5], [1.5, 1], [1.5, 3], [1, 3.4], [1, 4], [3, 4], [3, 3.4], [2.5, 3], [2.5, 1], [3, 0.5], [3, 0]], beams: [[1.75, 1.75, 0.5, 0.3]], looks: [[[1.5, 1.5], [2.5, 1.5]]], note: 'The upgrade part is the gold pendulum hanging in the clock, not the see-through sheet in front of it. Its exact spot is an estimate.' },
-  'cupcake-inator': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [0.9], note: 'The beam is the pink light under the cupcake. The cupcake hides it from above, so its exact spot is an estimate.' },
+  'cupcake-inator': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [0.9], fits: 1.6, note: 'The beam is the pink light under the cupcake. The cupcake hides it from above, so its exact spot is an estimate.' },
   'aether-gate': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[[2.35, 1], [3.65, 1]]], note: 'The yellow light in the gate is narrower than the conveyor, about 1.3 tiles wide.' },
   'wrapped-present': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, beams: [[0, 0.5, 1, 0.7]], note: 'The conveyor is not in the middle: facing north, it is on the right. The beam is the gold light inside the box. The box hides it from above, so its exact spot is an estimate.' },
   'snow-traveler': { belt: [[1.5, 0], [1.5, 3]], beltWidth: 1, beams: [[1, 0.3, 1, 1]] },
+
+  // Limited upgraders, measured 2027-01-01 from pictures facing north. Dojo Training Ground: the owner's purple mark.
+  'tiki-evaluator': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [[[1, 0.6], [3, 1.1]]], fits: 1.6, note: 'The pink line is where the gold light inside the temple starts. The light is slanted, like the temple. The temple hides it from above, so its exact spot is an estimate.' },
+  'dog-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, beams: [[0, 0.95, 1, 1]], note: 'The upgrade part is the head. Its exact spot is an estimate.' },
+  'cat-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, beams: [[0, 0.95, 1, 1]], note: 'The upgrade part is the head. Its exact spot is an estimate.' },
+  'sword-heights': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [1.5] },
+  'autumn-purifier': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [2] },
+  'autumn-twister': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.3, 1.3, 1.4, 1.4]], round: true, note: 'The beam is the tornado. It covers most of the conveyor, but not the very edges.' },
+  'dojo-training-ground': { belt: [[3, 0], [3, 1.1], [1, 2.9], [1, 4]], beltWidth: 2, lanes: [[[3, 0], [3, 1.1], [1, 2.9], [1, 4]]], outline: [[2, 0], [2, 0.7], [0, 2.5], [0, 4], [2, 4], [2, 3.3], [4, 1.5], [4, 0]], beams: [[[1.5, 1.25], [2.85, 2.55]]], drags: 'left', note: 'The upgrade part is where the swords swing. It goes straight across the slanted part and is about 0.7 tiles thick.' },
+  'fall-manor': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [[2, 0.7, 2, 1.2]], fits: 1.6, note: 'The beam is the gold light inside the house. The house hides it from above, so its exact spot is an estimate.' },
+  'roflcopter': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [[1, 2.6, 2, 0.7]], note: 'The beam is the white light under the front window, near the exit. Its exact spot is an estimate.' },
+  'santas-sleigh': { belt: [[2, 0], [2, 4]], beltWidth: 2, fits: 1.75, check: 'It needs a close-up picture first.' },
 
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
   // Supercharged) fill their whole size and have no walls, so they need no entry. Walls are from close-up pictures.

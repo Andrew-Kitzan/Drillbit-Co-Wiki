@@ -1054,7 +1054,7 @@
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
       function partsHtml(slug) {      // the measured belt and beams in words, for upgraders
         const { belt: lane, beltWidth, beams, check, raisedIn, raisedOut, fuel, walls, fits, looks, note, wide, drags } = placeOf(slug);
-        if (!beams && lane && check !== undefined) return `<h3>Conveyor</h3><dl><dt>Conveyor</dt><dd>${beltWidth} wide</dd></dl><p class="bp-small muted">The beam isn't shown yet. ${esc(check)}</p>${note ? `<p class="bp-small">${esc(note)}</p>` : ''}`;
+        if (!beams && lane && check !== undefined) return `<h3>Conveyor</h3><dl><dt>Conveyor</dt><dd>${beltWidth} wide</dd></dl><p class="bp-small muted">The beam isn't shown yet. ${esc(check)}</p>${fits && !walls ? `<p class="bp-warn">Only ore of size ${fits} or smaller fits through it.</p>` : ''}${note ? `<p class="bp-small">${esc(note)}</p>` : ''}`;
         if (!beams) return note ? `<p class="bp-small">${esc(note)}</p>` : '';
         const at = !lane || lane.length > 3 ? [] : beams.map((b) => (typeof b === 'number' ? b : Array.isArray(b[0]) ? null : `${b[1]} to ${Math.round((b[1] + b[3]) * 100) / 100}`)).filter((v) => v !== null);
         return `<h3>Conveyor and beams</h3><dl>
@@ -1280,7 +1280,7 @@
           <li><strong>Move:</strong> drag an item you selected, or press Move and tap its new spot.</li>
           <li><strong>Look around:</strong> drag an empty spot to move the view. Pinch with two fingers to zoom.</li></ul></div>
         <p>The box marked <strong>SELL</strong> is the part of a furnace that sells ore. The <strong>yellow arrow</strong> shows which way an item faces.</p>
-        <p>On upgraders, the <strong>blue lane</strong> is the conveyor and the <strong>pink parts</strong> do the upgrade, numbered in the order ore reaches them. Thin grey beams are only for looks. An orange <strong>FUEL</strong> box takes the ore that powers the upgrader. All upgraders are done except the Limited ones.</p>
+        <p>On upgraders, the <strong>blue lane</strong> is the conveyor and the <strong>pink parts</strong> do the upgrade, numbered in the order ore reaches them. Thin grey beams are only for looks. An orange <strong>FUEL</strong> box takes the ore that powers the upgrader. All upgraders are done except Santa's Sleigh, which only shows its conveyor.</p>
         <p>Each kind of conveyor has its own colour, and <strong>white arrows</strong> show which way it moves ore. Raised ones have a dashed edge. Zoom in to see their short names, or point at one (tap it on a phone) for its full name and speed.</p>`);
 
       const ACTIONS = {

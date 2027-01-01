@@ -1982,6 +1982,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "Max Ore Size": "1.6",
         "Created by": "@auxiliary_cord"
       },
       "buyable": false,
@@ -2105,6 +2106,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 21.6,
       "extraInfo": {
+        "Max Ore Size": "1.6",
         "Created by": "@auxiliary_cord"
       },
       "buyable": false,
@@ -2256,6 +2258,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "Max Ore Size": "1.6",
         "Created by": "@auxiliary_cord"
       },
       "buyable": false,
@@ -2302,6 +2305,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "Max Ore Size": "1.75",
         "Created by": "@auxiliary_cord"
       },
       "buyable": false,
@@ -3445,6 +3449,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "Max Ore Size": "1.6",
         "Created by": "@auxiliary_cord"
       },
       "buyable": false,
