@@ -110,7 +110,7 @@
           <button type="button" class="bp-btn bp-more-btn" data-do="more" title="More" aria-expanded="false">${svg('more')}<span>More</span></button>
           <div class="bp-more">
             <label class="bp-size">Plot <select aria-label="Plot size">${SIZES.map((s, i) => `<option value="${s}">${s} x ${s} (Level ${i + 1})</option>`).join('')}</select></label>
-            ${button('share', 'share', 'Share')}${button('picture', 'picture', 'Save picture')}${button('help', 'help', 'Help')}
+            ${button('clear', 'trash', 'Clear base')}${button('share', 'share', 'Share')}${button('picture', 'picture', 'Save picture')}${button('help', 'help', 'Help')}
           </div>
         </header>
         <aside class="bp-items" aria-label="Items">
@@ -350,6 +350,17 @@
         selected.clear();
         commit();
       }
+      function clearBase() {          // no "are you sure": Undo brings it all back
+        closeSheets();
+        if (!base.items.length) return;
+        begin();
+        base.items = [];
+        selected.clear();
+        carry = null;
+        commit();
+        drawList();
+        toast('Base cleared. Press Undo to bring it back.');
+      }
       function copy() {
         if (!selected.size) return;
         clipboard = toGroup([...selected]);
@@ -376,6 +387,7 @@
       function step(from, to) {
         if (gesture) return;
         if (!from.length) return;
+        $('.bp-toast').hidden = true;
         to.push(snapshot());
         restore(from.pop());
         save();
@@ -845,6 +857,7 @@
         $('.bp-size select').value = String(base.size);
         root.querySelector('[data-do="undo"]').disabled = !undo.length;
         root.querySelector('[data-do="redo"]').disabled = !redo.length;
+        root.querySelector('[data-do="clear"]').disabled = !base.items.length;
         $('.bp-info').innerHTML = infoHtml();
         // Phone buttons: only the ones that do something right now.
         const dock = carry ? button('rotate', 'rotate', 'Rotate') + (carry.move ? button('remove', 'trash', 'Delete') : button('items', 'items', 'Items')) + button('cancel', 'close', carry.move ? 'Cancel' : 'Done')
@@ -989,6 +1002,7 @@
         undo: () => step(undo, redo),
         redo: () => step(redo, undo),
         rotate, remove, copy, cancel, fit,
+        clear: clearBase,
         move: () => lift([...selected]),
         items: () => toggleSheet('show-items'),
         info: () => toggleSheet('show-info'),
