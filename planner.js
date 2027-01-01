@@ -133,6 +133,7 @@
           <div class="bp-toast" role="alert" hidden></div>
         </div>
         <aside class="bp-info" aria-label="Details"></aside>
+        <section class="bp-keys" aria-label="Controls"></section>
         <nav class="bp-dock" aria-label="Building tools"></nav>
         <dialog class="bp-dialog"></dialog>`;
       const $ = (sel) => root.querySelector(sel);
@@ -830,7 +831,16 @@
         refresh();
       });
 
+      // Bottom right on PC: the controls that work right now. Each list has 8 rows so the box keeps its size.
+      const VIEW_KEYS = [['Scroll', 'Zoom'], ['Right drag', 'Move the view']];
+      function keysHtml() {
+        const [title, keys] = carry ? ['Placing', [['Click', carry.move ? 'Put it down' : 'Place'], carry.single ? ['Drag', 'Place a row'] : ['Delete', carry.move ? 'Delete' : ''], ['R', 'Rotate'], ['Esc', carry.move ? 'Put it back' : 'Stop placing'], ['Ctrl + Z', 'Undo'], ['F', 'Fit the plot']].filter(([, v]) => v)]
+          : selected.size ? ['Selected', [['R', 'Rotate'], ['Drag', 'Move'], ['Arrows', 'Move 1 tile'], ['Ctrl + C', 'Copy'], ['Delete', 'Delete'], ['Esc', 'Unselect']]]
+          : ['Controls', [['Click', 'Select'], ['Drag', 'Select several'], ['Ctrl + A', 'Select all'], ['Ctrl + Z', 'Undo'], ['Ctrl + Y', 'Redo'], ['F', 'Fit the plot']]];
+        return `<h3>${title}</h3><dl>${keys.concat(VIEW_KEYS).map(([k, v]) => `<dt><kbd>${k}</kbd></dt><dd>${v}</dd>`).join('')}</dl>`;
+      }
       function refresh() {
+        $('.bp-keys').innerHTML = keysHtml();
         $('.bp-name-text').textContent = base.name;
         $('.bp-size select').value = String(base.size);
         root.querySelector('[data-do="undo"]').disabled = !undo.length;
@@ -845,7 +855,7 @@
         const name = carry && carry.single ? bySlug.get(carry.single).name : carry ? plural(carry.pieces.length, 'item') : '';
         const mouse = !carry ? '' : carry.move ? 'Click where it should go' : carry.single ? 'Click to place, or drag to place a row' : 'Click to place';
         const finger = !carry ? '' : carry.move ? 'Tap where it should go' : belt ? 'Tap to place, or drag to draw a belt' : 'Tap to place';
-        $('.bp-hint').innerHTML = carry ? `<strong>${esc(name)}</strong> <span class="bp-mouse">${mouse} &middot; <kbd>R</kbd> rotate &middot; <kbd>Esc</kbd> stop</span><span class="bp-finger">${finger}</span>` : '';
+        $('.bp-hint').innerHTML = carry ? `<strong>${esc(name)}</strong> <span class="bp-mouse">${mouse}</span><span class="bp-finger">${finger}</span>` : '';
         canvas.style.cursor = carry ? 'copy' : 'default';
         dirty();
       }
