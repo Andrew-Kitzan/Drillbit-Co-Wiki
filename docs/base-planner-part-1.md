@@ -37,7 +37,8 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 - ALL upgraders are in.
 - ALL 13 Shop and 3 Premium droppers: landing spots are in (17 pictures, 2027-01-01). Flattened with the floor tiles, about 0.2 either way. Ruby, Diamond, Uranium and Unobtainium were caught while still falling, so their spots were corrected with the camera's height (ore that is closer to the camera looks too big). Unobtainium was checked with a second picture that shows its hitbox. Emerald and Platinum have the same model but their ore was about 0.45 apart, so ore probably bounces or slides a little after it lands. Amethyst drops 2 ores at once, side by side.
 - ALL 4 Limited droppers are in (4 pictures, 2027-01-01, hitbox showing, ore on the floor). Freedom's ore had turned, so it may have rolled a little.
-- ALL 3 Collectible droppers are in (3 pictures, 2027-01-01, hitbox showing). Mammoth drops 2 ores at once, one from each tusk; they may have been just above the floor, so up to 0.2 off. Next: Rebirth, Secret and Craftable droppers.
+- ALL 3 Collectible droppers are in (3 pictures, 2027-01-01, hitbox showing). Mammoth drops 2 ores at once, one from each tusk; they may have been just above the floor, so up to 0.2 off.
+- ALL 4 Secret droppers are in (4 pictures, 2027-01-01, hitbox showing, ore on the floor). Next: Rebirth and Craftable droppers.
 
 ## Before taking pictures
 

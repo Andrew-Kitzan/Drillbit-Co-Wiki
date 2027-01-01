@@ -63,6 +63,11 @@ window.ITEM_POSITIONS = {
   'emperor-dropper': { drops: [[1.5, 3.6]] },
   'mammoth-dropper': { drops: [[0.95, 7.6], [4.2, 7.6]] },     // one from each tusk
   'godly-stone-dropper': { drops: [[1.5, 3.9]] },
+  // Secret droppers, measured 2027-01-01 the same way.
+  'crystalline-dropper': { drops: [[2.5, 4.35]] },
+  'tolenium-dropper': { drops: [[2, 3.65]] },
+  'x-bow': { drops: [[2.45, 6.95]] },
+  'brimstone-dropper': { drops: [[1.05, 3.65]] },
 
   // Furnaces, measured 2026-12-31. The selling cell is always at the front edge.
   // Ore can come in from any direction: it sells if it touches the cell before it touches the plot's floor.
