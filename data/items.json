@@ -19,6 +19,7 @@
       "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200c\" }. Left out when the item cannot be bought or is free.",
       "recipe": "Only Craftable items. { \"crystals\": crafting cost in crystals (null = not known yet), \"needs\": [{ \"item\": exact item name, \"count\": number }] }. Shown on the Crafting page and the item's page.",
       "tips": "Optional. An advice section on the item's page: { \"title\": heading, \"lead\": short answer in bold, \"text\": [paragraphs], \"table\": { \"head\": [column names], \"rows\": [[cells]], \"best\": number of the row to highlight, counting from 0 } }. \"note\" is small grey text under it. \"table\" and \"note\" are optional.",
+      "tables": "Optional. More tables for the item's page, shown last: a list with the same format as \"tips\" (\"lead\" and \"text\" are optional). \"marks\" in a table colours its rows: one of \"good\", \"bad\" or \"\" for each row.",
       "noTeleported": "Optional. true for an upgrader that does nothing to ore that has been teleported. Left out of the Colossal Stone Dropper tutorial's boosts, because that ore is looped with teleporters."
     },
     "typeFields": {
@@ -1502,10 +1503,7 @@
       "conveyorSpeed": 24,
       "extraInfo": {
         "Max Ore Size": "1.75",
-        "Ore that fits": "Only ore of size 1.75 or smaller fits through it. Ore from these droppers is too big: Kunzite, Adurite, Amethyst, Unobtainium, Ninja Dojo, Painite Goliath, Godly Stone and Colossal Stone. An Ore Shrinker makes ore size 0.9, so it fits after that.",
         "Destruction": "Every time a Lambda upgrades an ore, it first rolls to destroy it. The chance goes up with each Lambda the ore has been through: the 1st Lambda upgrade is always safe, the 2nd has a 25% chance to destroy it, the 3rd 50%, the 4th 62.5%, and so on. Chance to destroy on the k-th Lambda upgrade = 1 - 1.5 / k.",
-        "Outcomes": "An ore that survives gets one random outcome from 19 equally likely slots. Every Lambda rolls on its own. Good: 2.2x (13/19), 3.2x (1/19), 6x & Sparkle (1/19), +1K (1/19). Bad: Fling (ore flung off) & 2.2x (1/19), Set value to 1 (1/19), Explosion (ore destroyed) (1/19).",
-        "Scaling with n Lambdas": "Survives the destruction rolls = 1.5^(n - 1) / n!; at least one bad outcome = 1 - (16/19)^n; all good outcomes = (16/19)^n; survives with all good = 1.5^(n - 1) / n! x (16/19)^n",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -1520,6 +1518,125 @@
         {
           "multi": 2.2,
           "when": "Most common outcome"
+        }
+      ],
+      "tables": [
+        {
+          "title": "Outcomes",
+          "text": [
+            "An ore that survives the destruction roll gets one random outcome. There are 19 equally likely slots, and every Lambda rolls on its own."
+          ],
+          "table": {
+            "head": [
+              "Outcome",
+              "Good or bad",
+              "Chance"
+            ],
+            "rows": [
+              [
+                "2.2x",
+                "Good",
+                "13 in 19 (68.4%)"
+              ],
+              [
+                "3.2x",
+                "Good",
+                "1 in 19 (5.3%)"
+              ],
+              [
+                "6x & Sparkle",
+                "Good",
+                "1 in 19 (5.3%)"
+              ],
+              [
+                "+1K",
+                "Good",
+                "1 in 19 (5.3%)"
+              ],
+              [
+                "Fling (ore flung off) & 2.2x",
+                "Bad",
+                "1 in 19 (5.3%)"
+              ],
+              [
+                "Set value to 1",
+                "Bad",
+                "1 in 19 (5.3%)"
+              ],
+              [
+                "Explosion (ore destroyed)",
+                "Bad",
+                "1 in 19 (5.3%)"
+              ]
+            ],
+            "marks": [
+              "good",
+              "good",
+              "good",
+              "good",
+              "bad",
+              "bad",
+              "bad"
+            ]
+          },
+          "note": "Together: 16 in 19 (84.2%) good, 3 in 19 (15.8%) bad."
+        },
+        {
+          "title": "Scaling with more Lambdas",
+          "table": {
+            "head": [
+              "Lambdas",
+              "Survives the destruction rolls",
+              "At least one bad outcome",
+              "All good outcomes",
+              "Survives with all good"
+            ],
+            "rows": [
+              [
+                "1 Lambda",
+                "100%",
+                "16%",
+                "84%",
+                "84%"
+              ],
+              [
+                "2 Lambdas",
+                "75%",
+                "29%",
+                "71%",
+                "53%"
+              ],
+              [
+                "3 Lambdas",
+                "38%",
+                "40%",
+                "60%",
+                "22%"
+              ],
+              [
+                "4 Lambdas",
+                "14%",
+                "50%",
+                "50%",
+                "7.1%"
+              ],
+              [
+                "5 Lambdas",
+                "4.2%",
+                "58%",
+                "42%",
+                "1.8%"
+              ],
+              [
+                "n (formula)",
+                "1.5^(n - 1) / n!",
+                "1 - (16/19)^n",
+                "(16/19)^n",
+                "1.5^(n - 1) / n! x (16/19)^n"
+              ]
+            ]
+          },
+          "note": "The last column is the ore that gets through: it isn't destroyed and never gets a bad outcome."
         }
       ],
       "tips": {

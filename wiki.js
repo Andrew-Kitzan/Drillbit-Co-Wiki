@@ -678,7 +678,8 @@
   const termBySlug = new Map(TERMS.map((t) => [t.slug, t]));
   // The text of an item that search looks through (not its name or creator).
   const itemText = (it) => [it.description, it.obtain,
-    ...Object.entries(it.extraInfo || {}).filter(([k]) => k !== 'Created by').map(([, v]) => v)]
+    ...Object.entries(it.extraInfo || {}).filter(([k]) => k !== 'Created by').map(([, v]) => v),
+    ...(it.tables || []).flatMap((t) => t.table.rows.flat())]
     .filter(Boolean).join(' ').toLowerCase();
   const wordRegex = (w) => new RegExp(`(^|[^a-z0-9])${w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`);
   // Effects (type 'Effect') that an item's text mentions, in the order of data/search-terms.js.
@@ -1807,12 +1808,12 @@ hit chance    = 1 - miss / (2 x &pi;)</pre>
   // Optional advice section on an item's page ("tips" in data/items.json).
   function itemTips(t) {
     if (!t) return '';
-    const table = t.table ? `<div class="item-table-wrap"><table class="item-table tips-table">
+    const table = t.table ? `<div class="item-table-wrap"><table class="item-table tips-table${t.table.head.length > 3 ? ' stack-table' : ''}">
       <thead><tr>${t.table.head.map((h) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
-      <tbody>${t.table.rows.map((r, i) => `<tr${i === t.table.best ? ' class="is-best"' : ''}>${r.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
+      <tbody>${t.table.rows.map((r, i) => `<tr class="${i === t.table.best ? 'is-best' : t.table.marks ? `is-${t.table.marks[i] || 'plain'}` : ''}">${r.map((c) => `<td>${escapeHtml(c)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>` : '';
     return `<h3 class="wiki-section-heading">${escapeHtml(t.title)}</h3>
-      <div class="item-info-text"><p><strong>${escapeHtml(t.lead)}</strong></p>${t.text.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</div>
+      ${t.lead || t.text ? `<div class="item-info-text">${t.lead ? `<p><strong>${escapeHtml(t.lead)}</strong></p>` : ''}${(t.text || []).map((p) => `<p>${escapeHtml(p)}</p>`).join('')}</div>` : ''}
       ${table}${t.note ? `<p class="muted tips-note">${escapeHtml(t.note)}</p>` : ''}`;
   }
 
@@ -1865,6 +1866,7 @@ hit chance    = 1 - miss / (2 x &pi;)</pre>
         ${presentGuide(it)}
         ${itemTips(it.tips)}
         ${longExtras.map(([k, v]) => `<h3 class="wiki-section-heading">${escapeHtml(k)}</h3><div class="item-info-text">${formatInfo(String(v))}</div>`).join('')}
+        ${(it.tables || []).map(itemTips).join('')}
         ${slug === COLOSSAL_SLUG ? '<div class="cg-guide"></div>' : ''}
         ${sweepOf(slug) ? '<div class="sweep-guide"></div>' : ''}`;
       if (sweepOf(slug)) renderSweepGuide(body.querySelector('.sweep-guide'), it, sweepOf(slug));
