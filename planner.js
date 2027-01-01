@@ -591,7 +591,7 @@
       // The belt and upgrade beams of an upgrader, where they really are (data/positions.js).
       // Called with the middle of the item as (0, 0).
       function drawParts(c, p, s) {
-        const { belt: lane, beltWidth, beams, looks, walls, round, outline } = placeOf(p.slug);
+        const { belt: lane, beltWidth, beams, looks, walls, round, outline, lanes } = placeOf(p.slug);
         if (!lane && !beams && !walls) return;
         const [iw, il] = dims(p.slug, 0);
         const turn = p.r * Math.PI / 2;
@@ -623,17 +623,17 @@
             path(beltWidth - 0.14, '#12344c');
           }
           // Arrows along the belt.
-          const wing = beltWidth > 1 ? 0.5 : 0.28;
+          const wing = beltWidth > 1 && !lanes ? 0.5 : 0.28;
           let next = 0.35;
-          for (let k = 1; k < lane.length; k++) {
-            const [[x0, y0], [x1, y1]] = [lane[k - 1], lane[k]];
+          for (const way of lanes || [lane]) for (let k = 1; k < way.length; k++) {
+            const [[x0, y0], [x1, y1]] = [way[k - 1], way[k]];
             const long = Math.hypot(x1 - x0, y1 - y0);
             const [dx, dy] = [(x1 - x0) / long, (y1 - y0) / long];
-            const curve = lane.length > 3;                          // arrows keep an even distance all the way round
+            const curve = way.length > 3;                          // arrows keep an even distance all the way round
             if (k === 1) next = 0.35;
             let at = curve ? next : 0.35;
             for (; at < long; at += 1) {
-              if (!curve && k < lane.length - 1 && at > long - 1) break;      // leave the corner free
+              if (!curve && k < way.length - 1 && at > long - 1) break;      // leave the corner free
               if (!curve && k > 1 && at < 1) continue;
               const [cx, cy] = [x0 + dx * at, y0 + dy * at];
               const h = wing * 0.42;
@@ -1054,12 +1054,12 @@
       // ---- Details panel, buttons and hints ----
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
       function partsHtml(slug) {      // the measured belt and beams in words, for upgraders
-        const { belt: lane, beltWidth, beams, check, raisedIn, raisedOut, fuel, walls, fits, looks, note } = placeOf(slug);
+        const { belt: lane, beltWidth, beams, check, raisedIn, raisedOut, fuel, walls, fits, looks, note, wide } = placeOf(slug);
         if (!beams && lane && check !== undefined) return `<h3>Conveyor</h3><dl><dt>Conveyor</dt><dd>${beltWidth} wide</dd></dl><p class="bp-small muted">The beam isn't shown yet. ${esc(check)}</p>${note ? `<p class="bp-small">${esc(note)}</p>` : ''}`;
         if (!beams) return note ? `<p class="bp-small">${esc(note)}</p>` : '';
         const at = !lane || lane.length > 3 ? [] : beams.map((b) => (typeof b === 'number' ? b : Array.isArray(b[0]) ? null : `${b[1]} to ${Math.round((b[1] + b[3]) * 100) / 100}`)).filter((v) => v !== null);
         return `<h3>Conveyor and beams</h3><dl>
-            ${lane ? `<dt>Conveyor</dt><dd>${beltWidth} wide</dd>` : ''}
+            ${lane ? `<dt>Conveyor</dt><dd>${wide || `${beltWidth} wide`}</dd>` : ''}
             ${at.length ? `<dt>Beam${at.length > 1 ? 's' : ''}, in tiles from where ore goes in</dt><dd>${[...new Set(at)].join(', ')}</dd>` : ''}</dl>
           ${fuel ? '<p class="bp-small">The orange FUEL box is where the ore that powers it goes. Coal powers it, Firecrystal overcharges it.</p>' : ''}
           ${note ? `<p class="bp-small">${esc(note)}</p>` : ''}
