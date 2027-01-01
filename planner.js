@@ -1013,7 +1013,7 @@
         return `<h3>Conveyor and beams</h3><dl>
             ${lane ? `<dt>Conveyor</dt><dd>${beltWidth} wide</dd>` : ''}
             ${at.length ? `<dt>Beam${at.length > 1 ? 's' : ''}, in tiles from where ore goes in</dt><dd>${at.join(', ')}</dd>` : ''}</dl>
-          ${fuel ? '<p class="bp-small">The orange FUEL box is where the ore that powers it goes: Coal or Firecrystal.</p>' : ''}
+          ${fuel ? '<p class="bp-small">The orange FUEL box is where the ore that powers it goes. Coal powers it, Firecrystal overcharges it.</p>' : ''}
           ${raisedIn ? '<p class="bp-warn">Ore has to come in from a raised conveyor.</p>' : ''}
           ${check !== undefined ? `<p class="bp-small muted">The beams aren't confirmed yet. ${esc(check)}</p>` : ''}`;
       }

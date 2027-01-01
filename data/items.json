@@ -1677,7 +1677,7 @@
       "maxOreValue": 250000000000000000000,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Powered by": "Coal or Firecrystal ore",
+        "Powered by": "Coal ore (1.3x), or Firecrystal ore to overcharge it (3.5x)",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -1696,7 +1696,7 @@
         },
         {
           "multi": 3.5,
-          "when": "While overcharged (needs a 4 x 4 dropper)",
+          "when": "While overcharged (needs a 4 x 4 Firecrystal Dropper)",
           "needsSize": "4x4"
         }
       ]
@@ -1715,7 +1715,7 @@
       "maxOreValue": 25000000000000000000000,
       "conveyorSpeed": 12,
       "extraInfo": {
-        "Powered by": "Coal or Firecrystal ore",
+        "Powered by": "Coal ore (1.2x), or Firecrystal ore to overcharge it (3x)",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -1734,7 +1734,7 @@
         },
         {
           "multi": 3,
-          "when": "While overcharged (needs a 4 x 4 dropper)",
+          "when": "While overcharged (needs a 4 x 4 Firecrystal Dropper)",
           "needsSize": "4x4"
         }
       ]
