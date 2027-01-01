@@ -80,6 +80,11 @@ window.ITEM_POSITIONS = {
   'colossal-stone-dropper': { drops: [[3, 7.3]] },
   // Craftable droppers, measured 2027-01-01 the same way.
   'plasmacrystal-dropper': { drops: [[2, 6.25]] },
+  'painite-goliath': { drops: [[2.5, 6.8]] },
+  'netrozite-dropper': { drops: [[2.05, 6.75]] },
+  'necrocrystal-dropper': { drops: [[2, 4.6]] },
+  // Prismakunzite's ore was still falling in the picture (about 0.8 tiles up), so this is the spot right below it.
+  'prismakunzite-dropper': { drops: [[2, 6.75]] },
 
   // Furnaces, measured 2026-12-31. The selling cell is always at the front edge.
   // Ore can come in from any direction: it sells if it touches the cell before it touches the plot's floor.

@@ -1300,7 +1300,7 @@
           <li><strong>Move:</strong> drag an item you selected, or press Move and tap its new spot.</li>
           <li><strong>Look around:</strong> drag an empty spot to move the view. Pinch with two fingers to zoom.</li></ul></div>
         <p>The box marked <strong>SELL</strong> is the part of a furnace that sells ore. The <strong>yellow arrow</strong> shows which way an item faces.</p>
-        <p>The <strong>green box</strong> in front of a dropper is where its ore lands. It can be off by about 0.2 tiles. Painite Goliath, Netrozite, Necrocrystal and Prismakunzite don't have one yet.</p>
+        <p>The <strong>green box</strong> in front of a dropper is where its ore lands. It can be off by about 0.2 tiles.</p>
         <p>On upgraders, the <strong>blue lane</strong> is the conveyor and the <strong>pink parts</strong> do the upgrade, numbered in the order ore reaches them. Thin grey beams are only for looks. An orange <strong>FUEL</strong> box takes the ore that powers the upgrader. All upgraders are done. Some spots are estimates: the item's details say so.</p>
         <p>Each kind of conveyor has its own colour, and <strong>white arrows</strong> show which way it moves ore. Raised ones have a dashed edge. Zoom in to see their short names, or point at one (tap it on a phone) for its full name and speed.</p>`);
 

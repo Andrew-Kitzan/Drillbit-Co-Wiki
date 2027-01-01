@@ -39,7 +39,8 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 - ALL 4 Limited droppers are in (4 pictures, 2027-01-01, hitbox showing, ore on the floor). Freedom's ore had turned, so it may have rolled a little.
 - ALL 3 Collectible droppers are in (3 pictures, 2027-01-01, hitbox showing). Mammoth drops 2 ores at once, one from each tusk; they may have been just above the floor, so up to 0.2 off.
 - ALL 4 Secret droppers are in (4 pictures, 2027-01-01, hitbox showing, ore on the floor).
-- ALL 9 Rebirth droppers and Plasmacrystal are in (10 pictures, 2027-01-01). Next: Painite Goliath, Netrozite, Necrocrystal and Prismakunzite.
+- ALL 9 Rebirth droppers and Plasmacrystal are in (10 pictures, 2027-01-01).
+- Painite Goliath, Netrozite, Necrocrystal and Prismakunzite are in too (4 pictures, 2027-01-01), so ALL 41 droppers are done. Prismakunzite's ore was still in the air in its picture; its spot assumes ore falls straight down, as Netrozite's two ores (one in the air, one landed) showed.
 
 ## Before taking pictures
 
