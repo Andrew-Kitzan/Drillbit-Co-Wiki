@@ -40,7 +40,7 @@ Rules for the code:
 |---|---|
 | Dropper | Drop point (every point if it drops more than one ore), ground or raised |
 | Upgrader | Belt entry and exit (tiles, side, height), belt width, where the beam is |
-| Side beam (Portable Upgrader, Derp Blaster, Dragon's Breath, Necrotite Breath) | Which way it points, reach and width |
+| Side beam (Portable Upgrader, Derp Blaster, Dragon's Breath, Necrotic Breath) | Which way it points, reach and width |
 | Furnace | Tiles that take ore, which sides ore can come in from, ground or raised |
 | Conveyor | Entry and exit sides, walls, height. Ramps: height at both ends |
 

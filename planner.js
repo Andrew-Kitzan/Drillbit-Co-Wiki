@@ -291,6 +291,7 @@
         const grid = new Uint8Array(base.size * base.size);
         for (const raw of list) {
           const p = Array.isArray(raw) ? { slug: raw[0], x: raw[1], y: raw[2], r: raw[3] } : raw;
+          if (p.slug === 'necrotite-breath') p.slug = 'necrotic-breath';   // renamed; old saves and shared links
           if (!bySlug.has(p.slug) || ![p.x, p.y, p.r].every(Number.isInteger) || p.r < 0 || p.r > 3) continue;
           const [w, h] = dims(p.slug, p.r);
           if (!isFree(grid, p.x, p.y, w, h)) continue;

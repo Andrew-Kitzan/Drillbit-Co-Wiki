@@ -2788,12 +2788,12 @@
       }
     },
     {
-      "name": "Necrotite Breath",
+      "name": "Necrotic Breath",
       "type": "Upgrader",
       "rarity": "Craftable",
       "size": "4x3",
       "description": "Multiplies ore value by 8x up to 2 times. The first use ignites black Fire that cannot be extinguished and destroys the ore after 2 seconds.",
-      "icon": "icons/items/necrotite-breath.png",
+      "icon": "icons/items/necrotic-breath.png",
       "multi": 8,
       "additive": null,
       "maxUpgrades": 2,

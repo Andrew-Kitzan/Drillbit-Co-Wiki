@@ -103,6 +103,7 @@
   let itemsPromise = null;
   let ITEMS = [];               // shown items, in game order
   const itemBySlug = new Map();
+  const RENAMED_ITEMS = { 'necrotite-breath': 'necrotic-breath' };   // old page names, so old links still work
 
   function loadItems() {
     if (!itemsPromise) {
@@ -1849,6 +1850,7 @@ hit chance    = 1 - miss / (2 x &pi;)</pre>
   function renderItemPage(body, slug) {
     body.innerHTML = '<p class="muted">Loading item...</p>';
     loadItems().then(() => {
+      if (RENAMED_ITEMS[slug]) { slug = RENAMED_ITEMS[slug]; history.replaceState(history.state, '', `#/item/${slug}`); }
       const it = itemBySlug.get(slug);
       if (!it) {
         $('#wiki-page-title').textContent = 'Item not found';

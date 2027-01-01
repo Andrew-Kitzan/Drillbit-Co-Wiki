@@ -22,7 +22,7 @@ window.EFFECTS_PAGE = {
         ['Ore Flamethrower', 'Always'],
         ['Ore Slump', 'Only if it isn\'t the ore\'s first upgrade'],
         ['Dragon\'s Breath', 'Always, if the ore survives'],
-        ['Necrotite Breath', 'Black Fire: it counts as Fire, but can\'t be put out. It destroys the ore after 2 seconds, even if it is immune to Fire, and replaces any Fire timer already on the ore'],
+        ['Necrotic Breath', 'Black Fire: it counts as Fire, but can\'t be put out. It destroys the ore after 2 seconds, even if it is immune to Fire, and replaces any Fire timer already on the ore'],
         ['Enchanted Glade', 'Random: it can give any effect'],
       ],
       wants: [
@@ -73,7 +73,7 @@ window.EFFECTS_PAGE = {
         ['Ore Flamethrower', 'Gives Fire: Fire and Frost together make the ore explode'],
         ['Ore Slump', 'Gives Fire if it isn\'t the ore\'s first upgrade, which makes the ore explode'],
         ['Dragon\'s Breath', 'Gives Fire: Fire and Frost together make the ore explode'],
-        ['Necrotite Breath', 'Gives black Fire, which counts as Fire, so the ore explodes'],
+        ['Necrotic Breath', 'Gives black Fire, which counts as Fire, so the ore explodes'],
         ['Enchanted Glade', 'Its random effect can be Fire, which makes the ore explode'],
       ],
       removes: [
