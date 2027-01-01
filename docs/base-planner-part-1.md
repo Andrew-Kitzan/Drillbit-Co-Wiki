@@ -65,7 +65,7 @@ The columns of Quarter Conveyors are rulers: each one is 1 tile.
 1. ~~Furnaces: which sides can ore go in from?~~ Answered: any side (see Progress).
 2. ~~Portable Upgrader: how far does it reach?~~ Answered: the beams in the planner (2 tiles long).
 3. (Conveyors: answered, see Progress.) When placing a furnace, does the game's arrow point to where the ore comes in, or away from it?
-4. Conveyor turn: ore does NOT get around a corner made of two normal Conveyors (owner, 2027-01-01). Players mostly use Quarter Conveyors for turns, since they take less space. The owner is going to test how conveyor speed and ore size change what happens in a turn. Don't guess this before the results are in.
+4. Conveyor turn: ore STAYS ON around a corner made of two normal Conveyors, speed 12 (owner, 2027-01-01). Faster conveyors are not tested yet. Players mostly use Quarter Conveyors for turns, since they take less space. The owner is going to test how conveyor speed and ore size change what happens in a turn. Don't guess this before the results are in.
 5. Centering Conveyor: can ore enter from the side?
 6. ~~Can items overlap or go above others?~~ Answered 2027-01-01: no, once an item takes up a tile nothing else can be placed there, raised items included.
 7. ~~Max uses~~ Answered 2027-01-01: the ore just passes through with no change. The upgrade part flashes black to show there was a problem.
