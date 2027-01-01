@@ -78,7 +78,7 @@ window.ITEM_POSITIONS = {
 
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
   // Supercharged) fill their whole size and have no walls, so they need no entry. Walls are from close-up pictures.
-  // The raised rim around the teleport Senders isn't listed: the ore has to get in over it.
+  // Teleport Senders have a low rim, but it doesn't block ore: it can go in from any side (owner).
   // VIP is a plain 2x2 like Noob and Zombie, and Patriotic is like Bling and Crystalline (owner).
   'ultracharged-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 0], [1, 2]], [[3, 0], [3, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
   'crystalline-conveyor': { belt: [[2, 0], [2, 2]], beltWidth: 2, walls: [[[1, 0], [1, 2]], [[3, 0], [3, 2]]], note: 'Small walls on both sides, so ore can only come in from the back.' },
@@ -97,6 +97,9 @@ window.ITEM_POSITIONS = {
   'raised-conveyor': { raised: true },
   'raised-half-conveyor': { raised: true },
   'raised-quarter-conveyor': { raised: true },
+  'blue-teleport-sender': { note: 'Ore can go in from any side.' },
+  'red-teleport-sender': { note: 'Ore can go in from any side.' },
+  'green-teleport-sender': { note: 'Ore can go in from any side.' },
   'conveyor-wall': { walls: [[[0.2, 0], [0.2, 2]]] },
   'large-conveyor-wall': { walls: [[[0.2, 0], [0.2, 2]]] },
   'conveyor-ramp': { note: 'One end is on the ground and the other is raised. The yellow arrow points to the raised end. Ore only goes up it.' },

@@ -3999,7 +3999,7 @@
       "icon": "icons/items/blue-teleport-sender.png",
       "conveyorSpeed": 0,
       "extraInfo": {
-        "How it works": "Teleports ore to a Blue Teleport Receiver. If there is more than one, they take turns getting the ore.",
+        "How it works": "Teleports ore to a Blue Teleport Receiver. Ore can go in from any side. If there is more than one Receiver, they take turns getting the ore.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -4096,7 +4096,7 @@
       "icon": "icons/items/red-teleport-sender.png",
       "conveyorSpeed": 0,
       "extraInfo": {
-        "How it works": "Teleports ore to a Red Teleport Receiver. If there is more than one, they take turns getting the ore.",
+        "How it works": "Teleports ore to a Red Teleport Receiver. Ore can go in from any side. If there is more than one Receiver, they take turns getting the ore.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -4138,7 +4138,7 @@
       "icon": "icons/items/green-teleport-sender.png",
       "conveyorSpeed": 0,
       "extraInfo": {
-        "How it works": "Teleports ore to a Green Teleport Receiver. If there is more than one, they take turns getting the ore.",
+        "How it works": "Teleports ore to a Green Teleport Receiver. Ore can go in from any side. If there is more than one Receiver, they take turns getting the ore.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
