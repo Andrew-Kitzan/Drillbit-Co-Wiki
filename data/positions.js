@@ -85,7 +85,7 @@ window.ITEM_POSITIONS = {
   // or unclear from above: they need a closer picture. Fossil Enhancer isn't listed because its conveyor is hidden too.
   'prismatic-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.85, 1.7, 0.3, 0.3]], note: 'The beam is the thin white bar in the middle, so it can miss ore near the sides.' },
   'plasma-upgrader': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
-  'hacksaw': { belt: [[3, 0], [3, 4]], beltWidth: 2, check: 'A closer picture is needed to see where the beam is.' },
+  'hacksaw': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2, 0.7, 2, 2.2]], note: 'It has no beam you can see: the whole space between the saws duplicates ore.' },
   'diamond-refiner': { belt: [[1.5, 0], [1.5, 3]], beltWidth: 1, raised: true, beams: [0.85] },
   'venomous-fang': { belt: [[2, 0], [2, 1.3], [3, 3.3], [3, 4]], beltWidth: 2, beams: [[[3.1, 1.57], [1.4, 2.26]]], check: '' },
   'crimsonsteel-archway': { belt: [[1.5, 0], [1.5, 6]], beltWidth: 1, raised: true, beams: [4.95], looks: [1.05] },
