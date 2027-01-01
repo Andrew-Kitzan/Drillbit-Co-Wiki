@@ -579,7 +579,7 @@
       // The belt and upgrade beams of an upgrader, where they really are (data/positions.js).
       // Called with the middle of the item as (0, 0).
       function drawParts(c, p, s) {
-        const { belt: lane, beltWidth, beams, wall } = placeOf(p.slug);
+        const { belt: lane, beltWidth, beams, looks, wall } = placeOf(p.slug);
         if (!lane && !beams) return;
         const [iw, il] = dims(p.slug, 0);
         const turn = p.r * Math.PI / 2;
@@ -621,9 +621,9 @@
           }
         }
         const spots = [];
-        for (const b of beams || []) {
+        for (const [b, real] of [...(looks || []).map((v) => [v, false]), ...(beams || []).map((v) => [v, true])]) {
           const line = (from, to) => {
-            for (const [width, color] of [[0.24, 'rgba(8,16,23,.85)'], [0.14, '#ff6ad5']]) {
+            for (const [width, color] of real ? [[0.24, 'rgba(8,16,23,.85)'], [0.14, '#ff6ad5']] : [[0.06, 'rgba(190,205,214,.5)']]) {
               c.beginPath();
               c.moveTo(...from);
               c.lineTo(...to);
@@ -635,7 +635,7 @@
           if (typeof b === 'number') {
             const [x, y] = lane[0];
             line([x - beltWidth / 2, y + b], [x + beltWidth / 2, y + b]);
-            spots.push([x + beltWidth / 2 + 0.32, y + b]);
+            if (real) spots.push([x + beltWidth / 2 + 0.32, y + b]);
           } else if (Array.isArray(b[0])) line(b[0], b[1]);
           else {
             c.fillStyle = 'rgba(255,106,213,.5)';
@@ -1016,13 +1016,14 @@
       // ---- Details panel, buttons and hints ----
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
       function partsHtml(slug) {      // the measured belt and beams in words, for upgraders
-        const { belt: lane, beltWidth, beams, check, raisedIn, fuel, wall } = placeOf(slug);
+        const { belt: lane, beltWidth, beams, check, raisedIn, fuel, wall, looks } = placeOf(slug);
         if (!beams) return '';
         const at = beams.map((b) => (typeof b === 'number' ? b : Array.isArray(b[0]) ? null : `${b[1]} to ${Math.round((b[1] + b[3]) * 100) / 100}`)).filter((v) => v !== null);
         return `<h3>Conveyor and beams</h3><dl>
             ${lane ? `<dt>Conveyor</dt><dd>${beltWidth} wide</dd>` : ''}
             ${at.length ? `<dt>Beam${at.length > 1 ? 's' : ''}, in tiles from where ore goes in</dt><dd>${at.join(', ')}</dd>` : ''}</dl>
           ${fuel ? '<p class="bp-small">The orange FUEL box is where the ore that powers it goes. Coal powers it, Firecrystal overcharges it.</p>' : ''}
+          ${looks ? '<p class="bp-small">Only the pink beam upgrades the ore. The thin grey ones are just for looks.</p>' : ''}
           ${wall ? `<p class="bp-small">The grey line is a wall. Ore up to size ${wall.fits} fits under it. Bigger ore slides along it to the side.</p>` : ''}
           ${raisedIn ? '<p class="bp-warn">Ore has to come in from a raised conveyor.</p>' : ''}
           ${check !== undefined ? `<p class="bp-small muted">The beams aren't confirmed yet. ${esc(check)}</p>` : ''}`;
@@ -1237,7 +1238,7 @@
           <li><strong>Move:</strong> drag an item you selected, or press Move and tap its new spot.</li>
           <li><strong>Look around:</strong> drag an empty spot to move the view. Pinch with two fingers to zoom.</li></ul></div>
         <p>The box marked <strong>SELL</strong> is the part of a furnace that sells ore. The <strong>yellow arrow</strong> shows which way an item faces.</p>
-        <p>On Shop upgraders, the <strong>blue lane</strong> is the conveyor and the <strong>pink parts</strong> do the upgrade, numbered in the order ore reaches them. An orange <strong>FUEL</strong> box takes the ore that powers the upgrader. The pink parts aren't all confirmed yet, and other upgraders don't show theirs yet.</p>
+        <p>On Shop upgraders, the <strong>blue lane</strong> is the conveyor and the <strong>pink parts</strong> do the upgrade, numbered in the order ore reaches them. Thin grey beams are only for looks. An orange <strong>FUEL</strong> box takes the ore that powers the upgrader. The pink parts aren't all confirmed yet, and other upgraders don't show theirs yet.</p>
         <p>Each kind of conveyor has its own colour, and <strong>white arrows</strong> show which way it moves ore. Raised ones have a dashed edge. Zoom in to see their short names, or point at one (tap it on a phone) for its full name and speed.</p>`);
 
       const ACTIONS = {

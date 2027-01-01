@@ -14,6 +14,7 @@
 //                                 1.5             across the whole belt, 1.5 tiles after the ore goes in
 //                                 [x, y, w, l]    an area
 //                                 [[x, y], [x, y]] a line (diagonal beams, and beams that point off the item)
+//   looks: [...]                  beams that are only for looks and don't upgrade (same format as beams)
 //   fuel: [x, y, width, length]   where the ore that powers it goes (Coal or Firecrystal)
 //   wall: { line: [[x, y], [x, y]], fits: 1.2 }   a wall over the belt; ore up to size `fits` goes under it
 //   raisedIn: true                ore goes in raised and comes out on the ground
@@ -43,13 +44,13 @@ window.ITEM_POSITIONS = {
   // Shop upgraders, measured 2026-12-31 from pictures facing north (turned around here, so ore moves down).
   'basic-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [0.95] },
   'selective-upgrader': { belt: [[1, 0], [1, 2]], beltWidth: 2, beams: [1.9], wall: { line: [[0, 0], [2, 2]], fits: 1.2 } },
-  'ore-modernizer': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1, 0.65, 2, 0.7]], check: '' },
-  'advanced-ore-upgrader': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [2], check: '' },
-  'incremental-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [0.45, 1, 1.55], check: '' },
-  'quad-rays-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[[1, 0.5], [3, 1.15]], [[3, 0.5], [1, 1.15]], [[1, 1.15], [3, 1.8]], [[3, 1.15], [1, 1.8]], [[1, 1.8], [3, 2.45]], [[3, 1.8], [1, 2.45]]], check: 'The crossed beams are 3 X shapes in a row.' },
-  'ore-purifier': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [1, 3], check: '' },
-  'portable-upgrader': { beams: [[[2, 0.5], [4, 0.5]]], check: 'The beam looks 2 tiles long, and above the ground.' },
-  'ore-expander': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.6], check: 'The beam is hidden under the roof.' },
+  'ore-modernizer': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1, 0.65, 2, 0.7]] },
+  'advanced-ore-upgrader': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [2] },
+  'incremental-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [0.4], looks: [0.95, 1.5] },
+  'quad-rays-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[[1, 0.5], [3, 1.15]], [[3, 0.5], [1, 1.15]]], looks: [[[1, 1.15], [3, 1.8]], [[3, 1.15], [1, 1.8]], [[1, 1.8], [3, 2.45]], [[3, 1.8], [1, 2.45]]] },
+  'ore-purifier': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [1], looks: [3] },
+  'portable-upgrader': { beams: [[[2, 0.5], [4, 0.5]]] },
+  'ore-expander': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5] },
   'waste-refiner': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [2], check: '' },
   'big-ore-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1], check: '' },
   'solar-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5], check: 'The beam is a slope. This is where it touches the belt; it rises toward the exit.' },
@@ -60,12 +61,12 @@ window.ITEM_POSITIONS = {
   'accelerator-upgrader': { belt: [[1.5, 0], [1.5, 2]], beltWidth: 1, raised: true, beams: [1.1], check: '' },
   'rock-bottom': { belt: [[2, 0], [2, 2]], beltWidth: 2, raised: true, beams: [[1, 0.3, 2, 1.4]], check: 'The red part covers the whole top. It is not clear how ore goes in and comes out.' },
   'nuclear-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1, 0.9, 2, 1.2]], check: '' },
-  'ore-slump': { belt: [[2, 0], [2, 2]], beltWidth: 2, raisedIn: true, beams: [0.55, 1.1], check: 'It looks like ore goes in raised and slides down to the ground.' },
+  'ore-slump': { belt: [[2, 0], [2, 2]], beltWidth: 2, raisedIn: true, beams: [0.55, 1.1], check: 'It looks like ore goes in raised and slides down to the ground. Maybe only one of the 2 beams upgrades it.' },
   'precision-ore-scanner': { belt: [[3, 0], [3, 2]], beltWidth: 2, beams: [1], check: 'The thin beam is in a different place in each picture, so it seems to move from side to side.' },
   'lambda-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [0.7], check: 'The roof hides most of it. The beam may be longer, or there may be one at each end.' },
   'fine-point-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1.8, 1.4, 0.4, 0.6]], check: 'A thin slanted beam in the middle of the belt. It may miss ore on the sides.' },
   'x-ray-refiner': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1.75, 0.75, 0.5, 0.25]], check: 'A small beam in the middle of the belt.' },
-  'enforced-upgrader': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [0.85, 1.45, 2.05], check: '' },
+  'enforced-upgrader': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [0.85, 1.45, 2.05], check: 'Maybe only one of the 3 beams upgrades the ore.' },
   'pinpoint-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1.75, 0.8, 0.5, 0.4]], check: 'A small beam in the middle, hidden under the arch.' },
   'powered-upgrader': { belt: [[1, 0], [1, 2]], beltWidth: 2, fuel: [3, 0, 2, 2], beams: [1.5], check: 'The beam was off in the pictures, so this is from its icon.' },
   'raised-powered-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, raised: true, fuel: [1, 0, 2, 2], beams: [0.9], check: 'The beam was off in the pictures, so this is from its icon.' },
