@@ -1549,7 +1549,7 @@
               ],
               [
                 "+1K",
-                "In between",
+                "Neutral",
                 "1 in 19 (5.3%)"
               ],
               [
@@ -1578,7 +1578,7 @@
               "bad"
             ]
           },
-          "note": "Together: 15 in 19 (78.9%) good, 1 in 19 (5.3%) in between, 3 in 19 (15.8%) bad."
+          "note": "Together: 15 in 19 (78.9%) good, 1 in 19 (5.3%) neutral, 3 in 19 (15.8%) bad."
         },
         {
           "title": "Destruction and scaling",
