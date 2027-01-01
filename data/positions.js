@@ -135,6 +135,14 @@ window.ITEM_POSITIONS = {
   'mvp-upgrader': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [3.3] },
   'blaze-bringer': { belt: [[3, 0], [3, 6]], beltWidth: 2, beams: [4.8], note: 'The beam is the yellow light near the exit. It was measured from tilted pictures, so its exact spot is an estimate.' },
 
+  // Collectible upgraders, measured 2027-01-01 from pictures facing north. Sunset Paradise: the owner's purple mark.
+  'sunset-paradise': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.25] },
+  'clockwork-upgrader': { belt: [[2, 0], [2, 4]], beltWidth: 2, wide: '2 wide at the ends, 1 in between', outline: [[1, 0], [1, 0.5], [1.5, 1], [1.5, 3], [1, 3.4], [1, 4], [3, 4], [3, 3.4], [2.5, 3], [2.5, 1], [3, 0.5], [3, 0]], beams: [[[1.5, 1.5], [2.5, 1.5]]], check: 'It looks like the faint see-through sheet under the front of the clock.' },
+  'cupcake-inator': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [0.9], note: 'The beam is the pink light under the cupcake. The cupcake hides it from above, so its exact spot is an estimate.' },
+  'aether-gate': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[[2.35, 1], [3.65, 1]]], note: 'The yellow light in the gate is narrower than the conveyor, about 1.3 tiles wide.' },
+  'wrapped-present': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, beams: [[0, 0.5, 1, 0.7]], note: 'The conveyor is not in the middle: facing north, it is on the right. The beam is the gold light inside the box. The box hides it from above, so its exact spot is an estimate.' },
+  'snow-traveler': { belt: [[1.5, 0], [1.5, 3]], beltWidth: 1, beams: [[1, 0.3, 1, 1]] },
+
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
   // Supercharged) fill their whole size and have no walls, so they need no entry. Walls are from close-up pictures.
   // Teleport Senders have a low rim, but it doesn't block ore: it can go in from any side (owner).
