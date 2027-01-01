@@ -11,6 +11,7 @@
   //   imageSize, imagePosition - zoom in on part of the picture (CSS background-size / background-position)
   //   keywords  - extra words the search box should match
   //   searchOnly - true: no Navigate button, but the page still works and shows up in search
+  //   tool      - true: a Tool Menu tool, not a wiki page (add its button in index.html); shows as "Tool" in search
   //   body      - page HTML (leave empty for a "coming soon" placeholder)
   // These categories are placeholders: rename, add or remove freely.
   // ---------------------------------------------------------------------
@@ -70,6 +71,17 @@
       image: 'icons/wiki/effects-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 45%' },
     { key: 'presents',     title: 'Winter Event', accent: '#c93a3a', accentHover: '#8ff0a4', keywords: 'presents present gift gifts advent calendar daily quest quests christmas winter event item hunt map spawn',
       image: 'icons/wiki/winter-event-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%' },
+    // Plan: docs/base-planner-plan.md
+    { key: 'base-planner', title: 'Base Planner', keywords: 'tool tools builder build layout layouts design designs simulator simulate optimizer optimize generate grid wip',
+      searchOnly: true, tool: true,
+      body: `
+        <p><span class="wip-tag">WIP</span> This tool is still being made, so you can't use it yet.</p>
+        <p>The Base Planner will let you:</p>
+        <ul>
+          <li><strong>Build</strong> a base on a grid with any item, then save, load and share it</li>
+          <li><strong>Simulate</strong> it to see stats the game doesn't show, like an ore's value after each upgrader</li>
+          <li><strong>Optimize</strong> it for the fastest rebirth or the most cash per minute</li>
+        </ul>` },
   ];
 
   const $ = (sel) => document.querySelector(sel);
@@ -1844,6 +1856,12 @@
     const page = pageByKey.get(key);
     const body = $('#wiki-page-body');
     hidePopover();
+    // Highlight the open tool in the Tool Menu.
+    const openTool = page && page.tool ? key : 'wiki';
+    document.querySelectorAll('.tool-nav-item').forEach((el) => {
+      if (el.dataset.tool === openTool) el.setAttribute('aria-current', 'true');
+      else el.removeAttribute('aria-current');
+    });
     if (isItemKey(key)) {
       const backTerm = isTermKey(itemReturnKey) && termBySlug.get(itemReturnKey.slice('term/'.length));
       const back = itemReturnKey === '' ? { key: '', title: 'Navigate' }
@@ -1905,7 +1923,7 @@
     if (!q) { closeResults(); return; }
     const pageMatches = WIKI_PAGES.filter((p) =>
       `${p.title} ${p.key} ${p.keywords || ''}`.toLowerCase().includes(q))
-      .map((p) => ({ key: p.key, label: p.title, sub: '', kind: 'Page' }));
+      .map((p) => ({ key: p.key, label: p.title, sub: '', kind: p.tool ? 'Tool' : 'Page' }));
     // Key terms from data/search-terms.js.
     const termMatches = TERMS
       .filter((t) => t.words.some((w) => w.toLowerCase().includes(q)))
@@ -1979,7 +1997,7 @@
   $('#wiki-random').addEventListener('click', async () => {
     try { await loadItems(); } catch (e) { /* items can't load: pick from the rest */ }
     const keys = [
-      ...WIKI_PAGES.map((p) => p.key),
+      ...WIKI_PAGES.filter((p) => !p.tool).map((p) => p.key),
       ...ITEMS.map((it) => `item/${it.slug}`),
       ...TERMS.map((t) => `term/${t.slug}`),
     ].filter((k) => k !== currentKey());
@@ -2033,6 +2051,6 @@
     // Close on the X, or a click on the backdrop (outside the card).
     if (e.target === menu || e.target.closest('[data-tool-nav-action="close"]')) menu.close();
     const tool = e.target.closest('.tool-nav-item');
-    if (tool && tool.dataset.tool === 'wiki') { menu.close(); navigate(''); }
+    if (tool) { menu.close(); navigate(tool.dataset.tool === 'wiki' ? '' : tool.dataset.tool); }
   });
 })();

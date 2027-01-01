@@ -214,6 +214,7 @@ window.WIKI_UPDATES = [
       'MPA page: new filters for type, tier, how to get it (including P2W and seasonal) and max tiles. Tick the ones you want to see. There is also a search box and a "Best row only" switch',
       'Index page: the filters now work like the ones on the MPA page, with P2W and no longer obtainable items too',
       'Old event items, like Fall Manor and Krakatoa, now say "Out of season", because they may come back when their season does',
+      'Tool Menu: added Base Planner, a new tool for building, simulating and optimizing bases. It is still WIP, so it can\'t be used yet',
     ],
   },
   {

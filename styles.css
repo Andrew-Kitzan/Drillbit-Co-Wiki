@@ -52,6 +52,7 @@ input[type="search"] { -webkit-text-fill-color: var(--text); }
 .tool-nav-item:hover, .tool-nav-item:focus-visible { border-color: var(--accent); outline: none; }
 .tool-nav-item[aria-current="true"] { border-color: #a9822f; background: #3a2f18; }
 .tool-nav-item[aria-current="true"] strong { color: var(--accent); }
+.wip-tag { display: inline-block; margin: 0 4px; padding: 1px 7px; border: 1px solid #c79a5a; border-radius: 999px; background: rgba(199,154,90,.18); color: #f0c98a; font-size: .68rem; font-style: normal; font-weight: 900; }
 
 /* ---- Full-page wiki frame + background ---- */
 .wiki-frame {
