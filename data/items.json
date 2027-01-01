@@ -3064,6 +3064,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 16.8,
       "extraInfo": {
+        "How it works": "It is raised, so ore has to come in from the raised level.",
         "Created by": "@McFanOfMcdonalds2",
         "Rebirth Life": "15+"
       },
