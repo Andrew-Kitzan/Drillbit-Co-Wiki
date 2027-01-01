@@ -522,3 +522,73 @@ a.present-name:hover strong { color: var(--accent); }
 .cg-yours-tag { padding: 1px 7px; border-radius: 999px; background: rgba(95,232,106,.16); color: #8ff096; font-size: .72rem; font-weight: 800; }
 /* Keep the notes column wide enough that rows don't get very tall on phones. */
 .cg-table td:nth-child(3) { min-width: 260px; }
+
+/* =====================================================================
+   Phones and tablets. Kept at the end so it wins over the rules above.
+   ===================================================================== */
+.touch-only { display: none; }
+@media (hover: none) {
+  .hover-only { display: none; }
+  .touch-only { display: inline; }
+}
+
+/* Too narrow for the Tool Menu button and the search box side by side: search goes under it. */
+@media (max-width: 1000px) {
+  .wiki-topbar { padding-top: 70px; }
+  .tool-nav-toggle-label { position: absolute; }   /* scrolls away instead of covering the page */
+}
+
+/* iPhones zoom in on text boxes with text smaller than 16px. */
+@media (max-width: 640px), (pointer: coarse) {
+  .wiki-search input, .rb-input, .idx-toolbar input, .idx-toolbar select { font-size: 16px; }
+  .idx-toolbar input, .idx-toolbar select, .idx-toolbar button, .filter-list summary { height: 42px; }
+  .filter-menu .cr-check { padding: 10px 8px; }
+  .idx-toolbar input[type="checkbox"], .cr-check input { width: 20px; height: 20px; }
+  .wiki-page-back { padding: 11px 16px; }
+  .tool-nav-toggle { width: 40px; height: 40px; padding: 10px 9px; }
+  .tool-nav-toggle-label { left: 68px; height: 40px; }
+  .icon-button { width: 42px; height: 42px; }
+  .idx-tiers > summary { padding: 8px 0; }
+  .item-effect-name { padding: 6px 0; }
+}
+
+@media (max-width: 640px) {
+  .wiki-topbar { padding: 72px 12px 0; }
+  .wiki-random { position: absolute; top: 20px; right: 12px; height: 40px; padding: 0 14px; border-radius: 7px; background: #13212d; font-size: .78rem; }
+  .wiki-search { flex: 1 1 auto; }
+  .tool-nav-toggle { position: absolute; }   /* the up arrow brings it back */
+  .wiki-body { padding: 16px 12px 84px; }   /* room under the page for the up arrow */
+  .wiki-home-view, .wiki-page-view { gap: 16px; }
+  .wiki-page-body { padding: 16px 14px; overflow-wrap: break-word; }
+  .wiki-page-title { font-size: 1.4rem; }
+  .wiki-update-panel { padding: 14px; }
+  .idx-card-badge, .idx-card-note, .item-stat > span, .wip-tag, .abbr-table sup, .craft-half small { font-size: .7rem; }
+
+  /* Tables that stay tables: smaller, and the first column stays in view when swiping sideways. */
+  .item-table th, .rb-table td, .mpa-table th button, .mpa-formulas td:last-child { white-space: normal; }
+  .item-table td:first-child { min-width: 0; }
+  .rb-next .rb-table, .abbr-table { width: 100%; min-width: 0; }
+  .abbr-table td:last-child { overflow-wrap: anywhere; white-space: normal; }
+  .crate-table td { min-width: 96px; }
+  .mpa-table th button { padding: 7px 8px; }
+  .mpa-table td:first-child { min-width: 128px; max-width: 128px; }
+  .mpa-table .item-link { gap: 6px; font-size: .75rem; }
+  .mpa-table .item-link img { width: 30px; height: 30px; }
+  .mpa-when { margin-left: 0; font-weight: 400; }
+  .mpa-extra { white-space: normal; }
+  .mpa-table th:first-child, .mpa-table td:first-child,
+  .crate-table th:first-child, .crate-table td:first-child { position: sticky; left: 0; z-index: 1; background: #13212d; box-shadow: 1px 0 0 var(--line); }
+
+  /* Tables that turn into cards: the first column is the card's title. */
+  .stack-table, .stack-table tbody { display: block; min-width: 0; }
+  .stack-table thead { display: none; }
+  .stack-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin-bottom: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: rgba(8,14,18,.55); }
+  .item-table.stack-table td { display: block; min-width: 0; padding: 0; border: 0; background: none; white-space: normal; }
+  .item-table.stack-table td:first-child { grid-column: 1 / -1; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: .9rem; font-weight: 800; }
+  .stack-table td.is-empty { display: none !important; }
+  .stack-table td.is-wide { grid-column: 1 / -1; }
+  .stack-table td:not(:first-child):not([data-label=""])::before { content: attr(data-label); display: block; margin-bottom: 3px; color: var(--muted); font-size: .72rem; font-weight: 800; }
+  .item-table.stack-table td.craft-split { padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(to bottom right, transparent calc(50% - 1px), var(--line) calc(50% - 1px), var(--line) calc(50% + 1px), transparent calc(50% + 1px)); }
+  .stack-table td.craft-split::before { display: none !important; }
+  .stack-table .p2w-robux { flex-direction: row; gap: 6px; }
+}

@@ -8,8 +8,9 @@ The owner sends item measurements in batches once this plan is agreed.
 - It is a tool on this website, opened from the Tool Menu. It stays marked WIP until it is finished.
 - Mainly for PC, but it must also be usable on a phone.
 - Players can place **any** item, any number of times. Which items they own, and how many, only matters for generating and optimizing.
-- The optimizer lets the player choose: fastest rebirth, or most cash/min. Fastest rebirth also asks for the player's current numbers (see Open questions).
+- The optimizer lets the player choose: fastest rebirth, or most cash/min. Fastest rebirth only asks which rebirth (Life) they are on. That gives the rebirth cost, using the same formula as the Rebirth page.
 - Loops are fully supported, with an "Allow loops" switch for the optimizer.
+- The optimizer has a "Use Shop items" switch. Shop items cost cash, so some players don't want to need another setup first just to pay for them. When it is on, show the total Shop cost of the base.
 - The game gives a code for shared layouts. Whether it can be read is not known yet.
 
 ## Parts
@@ -68,5 +69,4 @@ Each batch is sent as straight-down screenshots with the game's "show other item
 
 ## Open questions
 
-- Fastest rebirth: which current numbers does the player type in? Suggested: Life (gives the rebirth cost), cash now, and current cash/sec.
 - Layout codes: one example code is needed to see whether the layout is inside it or it is only an ID that the game looks up.

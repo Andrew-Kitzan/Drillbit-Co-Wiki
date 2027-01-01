@@ -215,6 +215,7 @@ window.WIKI_UPDATES = [
       'Index page: the filters now work like the ones on the MPA page, with P2W and no longer obtainable items too',
       'Old event items, like Fall Manor and Krakatoa, now say "Out of season", because they may come back when their season does',
       'Tool Menu: added Base Planner, a new tool for building, simulating and optimizing bases. It is still WIP, so it can\'t be used yet',
+      'Phones: the whole site fits small screens better. Wide tables are now cards, item names stay in view on the MPA tables, and buttons and text boxes are easier to tap',
     ],
   },
   {

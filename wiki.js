@@ -31,6 +31,11 @@
   ];
   const FATHER_TIME_NAMES = FATHER_TIME_ITEMS.flatMap(([, names]) => names);
 
+  // Touch screens can't hover, so they get shorter text (see .hover-only / .touch-only in styles.css).
+  function quickLook(what) {
+    return `<span class="hover-only">Hover ${what} for a quick look, or click it to open its page.</span><span class="touch-only">Tap ${what} to open its page.</span>`;
+  }
+
   const WIKI_PAGES = [
     { key: 'index',        title: 'Index',        accent: '#c9541f', accentHover: '#ffb066', keywords: 'all items list database index tiers noob rookie novice advanced expert pro walk speed box luck double rebirth item in-game completion',
       image: 'icons/wiki/index-bg.webp' },
@@ -57,7 +62,7 @@
         <p>He holds any prior <strong>Secret</strong>, <strong>Collectible</strong>, <strong>Limited</strong>, <strong>Premium</strong> and <strong>Exotic</strong> tier items.</p>
         <p>These items will be unlocked once you are past <strong>Life 10</strong>, or one week after launch.</p>
         <h3 class="wiki-section-heading">Items held by Father Time</h3>
-        <p class="muted">${FATHER_TIME_NAMES.length} items. Hover an item for a quick look, or click it to open its page.</p>
+        <p class="muted">${FATHER_TIME_NAMES.length} items. ${quickLook('an item')}</p>
         <div id="father-time-items">
           ${FATHER_TIME_ITEMS.map(([title, names]) => `<h4 class="ft-group-title">${title}</h4><ul>${names.map((n) => `<li>${n}</li>`).join('')}</ul>`).join('')}
         </div>` },
@@ -255,8 +260,8 @@
     loadItems().then(() => {
       const list = ITEMS.filter((it) => it.type === type);
       wrap.innerHTML = `
-        <p class="muted">${list.length} items, in the order the game lists them. Hover a name for a quick look, or click it to open its page.</p>
-        <table class="item-table">
+        <p class="muted">${list.length} items, in the order the game lists them. ${quickLook('a name')}</p>
+        <table class="item-table stack-table">
           <thead><tr><th>${escapeHtml(type)}</th>${columns.map(([h]) => `<th>${escapeHtml(h)}</th>`).join('')}</tr></thead>
           <tbody>
             ${list.map((it) => `
@@ -412,7 +417,7 @@
         return `<tr><td>${name}</td><td>${tier}</td><td>${pct(p)}</td><td>${pct(atLeastOne)}</td><td>${perCopy < 10 ? perCopy.toFixed(1) : Math.round(perCopy)}</td></tr>`;
       }).join('');
       oddsWrap.innerHTML = `
-        <table class="item-table rb-table rb-odds-table">
+        <table class="item-table rb-table rb-odds-table stack-table">
           <thead><tr><th>Item</th><th>Tier</th><th>Chance per roll</th><th>Chance per rebirth</th><th>Avg. rebirths per copy</th></tr></thead>
           <tbody>${rows}</tbody>
         </table>
@@ -814,9 +819,9 @@
     loadItems().then(() => {
       const list = ITEMS.filter((it) => it.recipe).sort((a, b) => (a.recipe.crystals ?? Infinity) - (b.recipe.crystals ?? Infinity) || 0);
       wrap.innerHTML = `
-        <p class="muted">${list.length} recipes, cheapest first. Hover an item for a quick look, or click it to open its page.</p>
+        <p class="muted">${list.length} recipes, cheapest first. ${quickLook('an item')}</p>
         <p class="muted">If a recipe needs other crafted items, its cost box is split. <strong>This craft</strong> is the cost once you have those items. <strong>From scratch</strong> also adds the crystals to craft all of them.</p>
-        <table class="item-table">
+        <table class="item-table stack-table">
           <thead><tr><th>Item</th><th>Items needed</th><th>Crystal cost</th></tr></thead>
           <tbody>${list.map((it) => `
             <tr>
@@ -979,7 +984,7 @@
 
   // Draws one table and returns the function that redraws it (after a filter change).
   function renderMpaTable(wrap, table) {
-    const { noun, cols } = table;
+    const { noun } = table;
     const rows = table.rows();
     const included = new Set(rows.map((r) => r.it));
     const allLeft = ITEMS.filter((it) => it.type === table.type && !included.has(it));
@@ -1003,6 +1008,10 @@
     const score = (r, key) => `<td class="mpa-score${table.sort.key === key ? ' is-sorted' : ''}">${r[key] === null ? '<span class="muted">NULL</span>' : r[key].toFixed(3)}</td>`;
     function draw() {
       const { key, dir } = table.sort;
+      // Phones only fit about 3 columns: put the one it's sorted by right after the name.
+      const cols = window.matchMedia('(max-width: 640px)').matches && key !== 'name'
+        ? [table.cols[0], ...table.cols.filter(([k]) => k === key), ...table.cols.slice(1).filter(([k]) => k !== key)]
+        : table.cols;
       const by = key === 'size' ? 'area' : key;
       const shown = mpaFilterRows(rows);
       const q = mpaState.q.trim().toLowerCase();
@@ -1038,7 +1047,7 @@
     body.innerHTML = `
       <p>For late-game base building, when you are trying to fit in as much as you can. These numbers show how much multiplier each upgrader or furnace gives for the space or time it takes up, and how much cash each dropper makes. <strong>Higher is better.</strong></p>
       <div class="item-table-wrap">
-        <table class="item-table mpa-formulas">
+        <table class="item-table mpa-formulas stack-table">
           <thead><tr><th></th><th>What it is</th><th>Formula</th></tr></thead>
           <tbody>
             <tr><td><strong>MPU</strong></td><td>The compounding multi for one tile along the <strong>length</strong> of an upgrader.</td><td>Multi ^ (1 / Length)</td></tr>
@@ -1178,7 +1187,7 @@
         <li>Presents can't be opened yet. On <strong>January 1st, 2027</strong> they open into items you can use.</li>
       </ul>
       <div class="item-table-wrap">
-        <table class="item-table present-table">
+        <table class="item-table present-table stack-table">
           <thead><tr><th>Present</th><th>How to get it</th><th>Available</th></tr></thead>
           <tbody></tbody>
         </table>
@@ -1206,7 +1215,7 @@
       wireCardGrid(tbody, 'presents');
       const items = (window.ITEM_HUNT || []).map((n) => ITEMS.find((i) => i.name === n)).filter(Boolean);
       hunt.innerHTML = `
-        <table class="item-table">
+        <table class="item-table stack-table">
           <thead><tr><th>Item</th><th>Tier</th><th>Chance to spawn</th><th>Average wait</th><th>On the map right now</th><th>Where it spawns</th><th>Most you can have</th></tr></thead>
           <tbody>${items.map((it) => ({ it, t: huntTimes(it) })).map(({ it, t }) => `
             <tr>
@@ -1264,7 +1273,7 @@
         return `<span class="p2w-give">${g.icon ? `<img class="p2w-give-icon" src="${escapeHtml(g.icon)}" alt="" width="36" height="36" />` : ''}<span>${g.amount ? `<strong>${escapeHtml(g.amount)}</strong> ` : ''}${escapeHtml(g.text)}</span></span>`;
       }).join('')}</div>`;
       const table = (list) => `
-        <table class="item-table p2w-table">
+        <table class="item-table p2w-table stack-table">
           <thead><tr><th>Product</th><th>Cost</th><th>Obtainable?</th><th>Gives</th><th>Notes</th></tr></thead>
           <tbody>${list.map((p) => `
             <tr><td>${productCell(p)}</td><td>${costCell(p)}</td><td>${statusCell(p)}</td><td>${givesCell(p)}</td><td>${cellText(p.notes)}</td></tr>`).join('')}
@@ -1343,7 +1352,7 @@
   function renderIndexPage(body) {
     body.innerHTML = `
       <p>Every Dropper, Upgrader, Furnace, Conveyor and Decoration in the game, one card per item, in the order the game lists them.
-         Hover a card for a quick look, or click it to open its page.</p>
+         ${quickLook('a card')}</p>
       <details class="idx-tiers" open>
         <summary>Index tiers and rewards</summary>
         <p>The game has its own Index. Collect more of its items to reach a higher tier with better boosts.<span class="idx-total"></span></p>
@@ -1693,7 +1702,7 @@
         const note = l ? `<span class="${life && life >= l ? 'cg-unlocked' : 'muted'}">Rebirth item, Life ${l}+</span>` : tierChip(it.rarity);
         return `<tr><td>${guideIcon(it.name)}</td><td>${boost}</td><td>${note}${it.description ? `<br><span class="muted">${escapeHtml(it.description)}</span>` : ''}</td></tr>`;
       };
-      const table = (head, rows) => `<div class="item-table-wrap"><table class="item-table cg-table"><thead><tr><th>Item</th><th>${head}</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+      const table = (head, rows) => `<div class="item-table-wrap"><table class="item-table cg-table stack-table"><thead><tr><th>Item</th><th>${head}</th><th>Notes</th></tr></thead><tbody>${rows}</tbody></table></div>`;
       ownedBox.innerHTML = `
         <p>Every upgrader and furnace you own still counts, as long as your only dropper is the Stone Dropper. The higher your Life, the more you'll need them. The ones that go in your loops are the tick boxes at the top. These help too:</p>
         <p><strong>One-time boosts</strong> go in the finishing line, once the ore is as high as your loops can take it. Put ${guideIcon('Electric Overdrive')} or ${guideIcon('Plasma Overdrive')} right after your biggest one to repeat it. ${guideIcon('Hacksaw')} copies ore, which doubles what you sell.</p>
@@ -1794,6 +1803,30 @@
       body.innerHTML = '<p class="muted">The item could not be loaded. If you opened index.html straight from your computer, open the wiki website instead.</p>';
     });
   }
+
+  // ---- Phones: wide tables become cards (.stack-table in styles.css) ----
+  // Copies each column heading onto its cells, so the cards can show it above the value.
+  function labelStackTables() {
+    document.querySelectorAll('#wiki-page-body .stack-table').forEach((table) => {
+      const heads = [...table.querySelectorAll('thead th')].map((th) => th.textContent.trim());
+      table.querySelectorAll('tbody td:not([data-label])').forEach((td) => {
+        td.dataset.label = td.colSpan > 1 ? '' : heads[td.cellIndex] || '';
+        if (/^(—|-|)$/.test(td.textContent.trim()) && !td.querySelector('img')) td.classList.add('is-empty');
+        // Long text and lists of items get the full width of the card.
+        if (td.colSpan > 1 || td.textContent.trim().length > 24 || td.querySelector('.p2w-gives, .craft-half, a:not(:only-child)')) td.classList.add('is-wide');
+      });
+    });
+  }
+  new MutationObserver(labelStackTables).observe($('#wiki-page-body'), { childList: true, subtree: true });
+
+  // Filter lists: when one would open past the right edge of the screen, move it left to fit.
+  document.addEventListener('toggle', (e) => {
+    const menuBox = e.target.matches('.filter-list[open]') && e.target.querySelector('.filter-menu');
+    if (!menuBox) return;
+    menuBox.style.left = '';
+    const over = menuBox.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
+    if (over > 0) menuBox.style.left = `${-over}px`;
+  }, true);
 
   // ---- Navigate grid ----
   const grid = $('#wiki-nav-grid');
