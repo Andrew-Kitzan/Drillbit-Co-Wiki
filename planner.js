@@ -8,8 +8,7 @@
   'use strict';
 
   const DIRS = [[0, 1], [-1, 0], [0, -1], [1, 0]];   // down, left, up, right
-  const TYPES = [['Dropper', 'Droppers'], ['Upgrader', 'Upgraders'], ['Furnace', 'Furnaces'], ['Conveyor', 'Conveyors'], ['Decoration', 'Decor']];
-  const TYPE_KEYS = 4;                // the first 4 open with the keys 1 to 4
+  const TYPES = [['Dropper', 'Droppers'], ['Upgrader', 'Upgraders'], ['Furnace', 'Furnaces'], ['Conveyor', 'Conveyors']];   // the keys 1 to 4; decorations are only found by searching
   const TYPE_COLORS = { Dropper: '#5fb4ff', Upgrader: '#b98cff', Furnace: '#ff8a5f', Conveyor: '#8fa6b3', Decoration: '#6fcf8a' };
   // Conveyors look alike in the game, so each kind gets its own colour and short name on the plot.
   const CONVEYOR_LOOKS = {
@@ -150,7 +149,7 @@
           <div class="bp-items-top">
             <div class="bp-search"><input type="search" placeholder="Search all items..." aria-label="Search items" autocomplete="off" />
               <button type="button" class="bp-btn bp-sheet-close" data-do="close-sheets" title="Close">${svg('close')}</button></div>
-            <div class="bp-tabs" role="group" aria-label="Item type">${TYPES.map(([t, label], k) => `<button type="button" data-type="${t}">${k < TYPE_KEYS ? `<kbd>${k + 1}</kbd>` : ''}${label}</button>`).join('')}</div>
+            <div class="bp-tabs" role="group" aria-label="Item type">${TYPES.map(([t, label], k) => `<button type="button" data-type="${t}"><kbd>${k + 1}</kbd>${label}</button>`).join('')}</div>
             <select class="bp-tier" aria-label="Tier"><option value="">All tiers</option>${wiki.tiers.map((t) => `<option>${t}</option>`).join('')}</select>
           </div>
           <div class="bp-list"></div>
@@ -1001,7 +1000,7 @@
         else if (key === 'q' || key === 'escape') { if (carry) cancel(); else { selected.clear(); closeSheets(); refresh(); } }
         else if (key === 'm') lift([...selected]);
         else if (key === 'f') fit();
-        else if (key >= '1' && key <= String(TYPE_KEYS) && !e.altKey) {
+        else if (key >= '1' && key <= String(TYPES.length) && !e.altKey) {
           if (document.activeElement.matches('.bp-tabs button')) document.activeElement.blur();   // or the last clicked one keeps its outline
           showType(TYPES[key - 1][0]);
         }

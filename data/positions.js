@@ -117,7 +117,7 @@ window.ITEM_POSITIONS = {
   'crimsonsteel-causeway': { belt: [[2, 0], [2, 6]], beltWidth: 1.4, wide: '2 wide at the ends, 1.4 in between', raised: true, outline: [[1, 0], [1.3, 0.35], [1.3, 5.65], [1, 6], [3, 6], [2.7, 5.65], [2.7, 0.35], [3, 0]], beams: [4.6], looks: [1.5] },
   'diamondgate-archway': { belt: [[1.5, 0], [1.5, 6]], beltWidth: 1, raised: true, beams: [4.35], looks: [1.65] },
   'plasma-turbine': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [2.65], looks: [0.8] },
-  'plasma-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, check: 'Its beam is still being measured.' },
+  'plasma-overdrive': { belt: [[3, 0], [3, 5]], beltWidth: 2, beams: [[2.83, 2.33, 0.35, 0.35]], looks: [0.75], round: true, note: 'The beam is the thin yellow column in the middle, so it can miss ore near the sides. The gold spikes around it are just for looks.' },
   'tri-prism-enhancer': { belt: [[3, 0], [3, 4]], beltWidth: 2, check: 'Its beam is still being measured.' },
 
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
