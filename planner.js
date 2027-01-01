@@ -663,11 +663,12 @@
             const [x, y] = lane[0];
             line([x - beltWidth / 2, y + b], [x + beltWidth / 2, y + b]);
             if (real) spots.push([x + beltWidth / 2 + 0.32, y + b]);
-          } else if (Array.isArray(b[0])) line(b[0], b[1]);
+          } else if (Array.isArray(b[0]) && b.length === 2) line(b[0], b[1]);
           else {
             c.fillStyle = 'rgba(255,106,213,.5)';
             c.beginPath();
-            if (round) c.ellipse(b[0] + b[2] / 2, b[1] + b[3] / 2, b[2] / 2, b[3] / 2, 0, 0, Math.PI * 2);
+            if (Array.isArray(b[0])) { b.forEach(([x, y], k) => (k ? c.lineTo(x, y) : c.moveTo(x, y))); c.closePath(); }
+            else if (round) c.ellipse(b[0] + b[2] / 2, b[1] + b[3] / 2, b[2] / 2, b[3] / 2, 0, 0, Math.PI * 2);
             else c.rect(...b);
             c.fill();
             c.lineWidth = 0.07;
@@ -1280,7 +1281,7 @@
           <li><strong>Move:</strong> drag an item you selected, or press Move and tap its new spot.</li>
           <li><strong>Look around:</strong> drag an empty spot to move the view. Pinch with two fingers to zoom.</li></ul></div>
         <p>The box marked <strong>SELL</strong> is the part of a furnace that sells ore. The <strong>yellow arrow</strong> shows which way an item faces.</p>
-        <p>On upgraders, the <strong>blue lane</strong> is the conveyor and the <strong>pink parts</strong> do the upgrade, numbered in the order ore reaches them. Thin grey beams are only for looks. An orange <strong>FUEL</strong> box takes the ore that powers the upgrader. All upgraders are done except Santa's Sleigh, which only shows its conveyor.</p>
+        <p>On upgraders, the <strong>blue lane</strong> is the conveyor and the <strong>pink parts</strong> do the upgrade, numbered in the order ore reaches them. Thin grey beams are only for looks. An orange <strong>FUEL</strong> box takes the ore that powers the upgrader. All upgraders are done. Some spots are estimates: the item's details say so.</p>
         <p>Each kind of conveyor has its own colour, and <strong>white arrows</strong> show which way it moves ore. Raised ones have a dashed edge. Zoom in to see their short names, or point at one (tap it on a phone) for its full name and speed.</p>`);
 
       const ACTIONS = {

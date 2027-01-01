@@ -18,6 +18,7 @@
 //                                 1.5             across the whole belt, 1.5 tiles after the ore goes in
 //                                 [x, y, w, l]    an area
 //                                 [[x, y], [x, y]] a line (diagonal beams, and beams that point off the item)
+//                                 [[x, y], [x, y], [x, y], ...] a slanted area: its corners, all the way round
 //   sweep: { speed, reach, size } the beam moves from side to side along the area in beams:
 //                                 studs from the middle of the belt = reach x sin(speed x seconds), and the beam is
 //                                 size x size studs. The hit formula is in docs/base-planner-plan.md
@@ -144,16 +145,16 @@ window.ITEM_POSITIONS = {
   'snow-traveler': { belt: [[1.5, 0], [1.5, 3]], beltWidth: 1, beams: [[1, 0.3, 1, 1]] },
 
   // Limited upgraders, measured 2027-01-01 from pictures facing north. Dojo Training Ground: the owner's purple mark.
-  'tiki-evaluator': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [[[1, 0.6], [3, 1.1]]], fits: 1.6, note: 'The pink line is where the gold light inside the temple starts. The light is slanted, like the temple. The temple hides it from above, so its exact spot is an estimate.' },
-  'dog-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, beams: [[0, 0.95, 1, 1]], note: 'The upgrade part is the head. Its exact spot is an estimate.' },
-  'cat-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, beams: [[0, 0.95, 1, 1]], note: 'The upgrade part is the head. Its exact spot is an estimate.' },
+  'tiki-evaluator': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [[[1, 0.6], [3, 1.1], [3, 2.9], [1, 2.4]]], fits: 1.6, note: 'The gold light fills the temple and is slanted like it. The temple hides it from above, so its exact spot is an estimate.' },
+  'dog-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, beams: [[-0.1, 0.8, 1.2, 1.2]], round: true, note: 'The upgrade part is the head. It is a bit wider than the conveyor. Its exact spot is an estimate.' },
+  'cat-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, beams: [[-0.1, 0.8, 1.2, 1.2]], round: true, note: 'The upgrade part is the head. It is a bit wider than the conveyor. Its exact spot is an estimate.' },
   'sword-heights': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [1.5] },
   'autumn-purifier': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [2] },
   'autumn-twister': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.3, 1.3, 1.4, 1.4]], round: true, note: 'The beam is the tornado. It covers most of the conveyor, but not the very edges.' },
-  'dojo-training-ground': { belt: [[3, 0], [3, 1.1], [1, 2.9], [1, 4]], beltWidth: 2, lanes: [[[3, 0], [3, 1.1], [1, 2.9], [1, 4]]], outline: [[2, 0], [2, 0.7], [0, 2.5], [0, 4], [2, 4], [2, 3.3], [4, 1.5], [4, 0]], beams: [[[1.5, 1.25], [2.85, 2.55]]], drags: 'left', note: 'The upgrade part is where the swords swing. It goes straight across the slanted part and is about 0.7 tiles thick.' },
+  'dojo-training-ground': { belt: [[3, 0], [3, 1.1], [1, 2.9], [1, 4]], beltWidth: 2, lanes: [[[3, 0], [3, 1.1], [1, 2.9], [1, 4]]], outline: [[2, 0], [2, 0.7], [0, 2.5], [0, 4], [2, 4], [2, 3.3], [4, 1.5], [4, 0]], beams: [[[1.72, 0.95], [3.05, 2.35], [2.53, 2.82], [1.22, 1.4]]], drags: 'left', note: 'The upgrade part is the area where the swords are. It goes straight across the slanted part.' },
   'fall-manor': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [[2, 0.7, 2, 1.2]], fits: 1.6, note: 'The beam is the gold light inside the house. The house hides it from above, so its exact spot is an estimate.' },
   'roflcopter': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [[1, 2.6, 2, 0.7]], note: 'The beam is the white light under the front window, near the exit. Its exact spot is an estimate.' },
-  'santas-sleigh': { belt: [[2, 0], [2, 4]], beltWidth: 2, fits: 1.75, check: 'It needs a close-up picture first.' },
+  'santas-sleigh': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [[1, 0.5, 2, 0.95]], fits: 1.75, note: 'The beam is the gold light under the seat. The seat hides it from above, so its exact spot is an estimate.' },
 
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
   // Supercharged) fill their whole size and have no walls, so they need no entry. Walls are from close-up pictures.
