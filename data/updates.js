@@ -211,7 +211,7 @@ window.WIKI_UPDATES = [
       'Selective Upgrader page: how its slanted wall works. Ore bigger than size 1.2 slides along it to the side',
       'Rock Bottom, Ore Slump and Snow Cap pages: they bring ore from the raised level down to the ground',
       'High Throttle page: it brings ore from the ground up to the raised level',
-      'Diamond Refiner, Plas-Diamond Refiner, Crimsonsteel Archway and Ethereal Island pages: all four are raised',
+      'Diamond Refiner, Plas-Diamond Refiner, Crimsonsteel Archway, Crimsonsteel Causeway, Diamondgate Archway and Ethereal Island pages: all six are raised',
       'Conveyor Ramp, Reversible Conveyor and teleporter pages: how they work',
       'Lambda Upgrader page: only ore of size 1.75 or smaller fits through it. Its outcomes and odds are now in tables',
       'Precision Ore Scanner page: how its moving beam works, with a hit chance calculator',

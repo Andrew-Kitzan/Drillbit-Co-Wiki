@@ -2627,6 +2627,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 36,
       "extraInfo": {
+        "How it works": "It is raised, so ore has to come in from the raised level.",
         "Created by": "@C0nitex"
       },
       "buyable": false,
@@ -2689,6 +2690,7 @@
       "maxOreValue": 50000000000000000000000000000,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "It is raised, so ore has to come in from the raised level.",
         "Created by": "@crusanfrye"
       },
       "buyable": false,
