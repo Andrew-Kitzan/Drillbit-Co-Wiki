@@ -820,6 +820,55 @@
     });
   }
 
+  // ---- Tick-box filter lists (Index and MPA pages) ----
+  // Each list is [key, text when everything is ticked, [value, label] choices]. Ticked = shown.
+  // The page's state keeps a list of the choices that are NOT ticked under that key, so everything shows by default.
+  // P2W items: every item a purchase in data/p2w.js gives.
+  const P2W_ITEMS = new Set((window.P2W_PRODUCTS || []).flatMap((p) => p.gives.map((g) => (typeof g === 'string' ? g : g.item))).filter(Boolean));
+  const TIER_FILTER = ['offTier', 'All tiers', TIERS.map((t) => [t, t])];
+  const GET_FILTER = ['offGet', 'Any way to get', [['seasonal', 'Seasonal'], ['p2w', 'P2W'], ['buy', 'Bought with cash or crystals'], ['other', 'Everything else (rebirth, crafting...)']]];
+  // Every item is in exactly one of the GET_FILTER groups.
+  const itemGroup = (it) => it.seasonal ? 'seasonal' : P2W_ITEMS.has(it.name) ? 'p2w' : it.buyable ? 'buy' : 'other';
+  const itemGone = (it) => !!(it.legacy || it.unobtainable || /^From the old /.test(it.obtain || ''));
+  // 'gone' (no longer obtainable) is its own switch: it applies on top of the groups.
+  const filterMatches = (state, it) => !state.offTier.includes(it.rarity) && !state.offGet.includes(itemGroup(it)) &&
+    !(state.offGet.includes('gone') && itemGone(it));
+
+  const filterBox = (value, label, cls = '') => `<label class="cr-check${cls}"><input type="checkbox" value="${value}" /> ${label}</label>`;
+  const filterMenus = (lists) => lists.map(([key, , options]) => `
+        <details class="filter-list" data-list="${key}">
+          <summary></summary>
+          <div class="filter-menu">${filterBox('all', 'Show all', ' filter-all')}${options.map(([v, label]) => filterBox(v, label)).join('')}${key === 'offGet' ? filterBox('gone', 'No longer obtainable', ' filter-gone') : ''}</div>
+        </details>`).join('');
+
+  // Makes the lists inside root work. Returns a function that redraws the ticks (after a Reset).
+  function wireFilterMenus(root, lists, state, onChange) {
+    const fill = () => lists.forEach(([key, none, options]) => {
+      const box = root.querySelector(`[data-list="${key}"]`);
+      const off = state[key];
+      const on = options.filter(([v]) => !off.includes(v)).map(([, label]) => label);
+      box.querySelector('summary').textContent = (on.length === options.length ? none : !on.length ? 'None ticked' : on.length < 3 ? on.join(' + ') : `${on.length} of ${options.length}`)
+        + (off.includes('gone') ? ' (still obtainable)' : '');
+      box.classList.toggle('is-on', off.length > 0);
+      box.querySelectorAll('input').forEach((i) => { i.checked = i.value === 'all' ? !off.length : !off.includes(i.value); });
+    });
+    lists.forEach(([key, , options]) => root.querySelector(`[data-list="${key}"]`).addEventListener('change', (e) => {
+      const v = e.target.value;
+      const rest = state[key].filter((x) => x !== v);
+      // Show all: ticks everything, or (when everything is ticked) unticks every choice except "No longer obtainable".
+      if (v === 'all') state[key] = e.target.checked ? [] : options.map(([x]) => x);
+      else state[key] = e.target.checked ? rest : [...rest, v];
+      fill();
+      onChange();
+    }));
+    fill();
+    return fill;
+  }
+  // Close an open list when you click anywhere else or press Escape.
+  const closeFilterMenus = (except) => document.querySelectorAll('.filter-list[open]').forEach((d) => { if (d !== except) d.open = false; });
+  document.addEventListener('click', (e) => closeFilterMenus(e.target.closest('.filter-list')));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeFilterMenus(); });
+
   // ---- MPA page ----
   // Formulas from the owner. Sizes are in tiles ("6x5" = 6 wide, 5 long) and conveyor
   // speed is in studs per second; one tile is 3 studs.
@@ -900,18 +949,11 @@
   // The tick-box lists: key, text when everything is ticked, [value, label] choices. Ticked = shown.
   const MPA_MULTI = [
     ['offType', 'All types', [['upgraders', 'Upgraders'], ['furnaces', 'Furnaces'], ['droppers', 'Droppers']]],
-    ['offTier', 'All tiers', TIERS.map((t) => [t, t])],
-    ['offGet', 'Any way to get', [['seasonal', 'Seasonal'], ['p2w', 'P2W'], ['buy', 'Bought with cash or crystals'], ['other', 'Everything else (rebirth, crafting...)']]],
+    TIER_FILTER,
+    GET_FILTER,
   ];
-  // P2W items: every item a purchase in data/p2w.js gives.
-  const P2W_ITEMS = new Set((window.P2W_PRODUCTS || []).flatMap((p) => p.gives.map((g) => (typeof g === 'string' ? g : g.item))).filter(Boolean));
   const mpaState = Object.assign({}, MPA_DEFAULTS, loadSaved('mpa-filters', {}));
-  // Every item is in exactly one of these groups.
-  const mpaGroup = (it) => it.seasonal ? 'seasonal' : P2W_ITEMS.has(it.name) ? 'p2w' : it.buyable ? 'buy' : 'other';
-  const mpaGone = (it) => !!(it.legacy || it.unobtainable || /^From the old /.test(it.obtain || ''));
-  // 'gone' (no longer obtainable) is its own switch: it applies on top of the groups.
-  const mpaItemMatches = (it) => !mpaState.offTier.includes(it.rarity) && !mpaState.offGet.includes(mpaGroup(it)) &&
-    !(mpaState.offGet.includes('gone') && mpaGone(it));
+  const mpaItemMatches = (it) => filterMatches(mpaState, it);
   function mpaFilterRows(rows) {
     const q = mpaState.q.trim().toLowerCase();
     const maxTiles = parseInt(mpaState.tiles, 10);
@@ -981,11 +1023,6 @@
     return draw;
   }
 
-  // Close an open filter list when you click anywhere else or press Escape.
-  const closeMpaMenus = (except) => document.querySelectorAll('.mpa-multi[open]').forEach((d) => { if (d !== except) d.open = false; });
-  document.addEventListener('click', (e) => closeMpaMenus(e.target.closest('.mpa-multi')));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMpaMenus(); });
-
   function renderMpaPage(body) {
     body.innerHTML = `
       <p>For late-game base building, when you are trying to fit in as much as you can. These numbers show how much multiplier each upgrader or furnace gives for the space or time it takes up, and how much cash each dropper makes. <strong>Higher is better.</strong></p>
@@ -1008,11 +1045,7 @@
       </div>
       <div class="idx-toolbar mpa-filters">
         <input type="search" data-f="q" placeholder="Search, like Hacksaw or Fire..." aria-label="Search the tables" />
-        ${MPA_MULTI.map(([key, , options]) => `
-        <details class="mpa-multi" data-multi="${key}">
-          <summary></summary>
-          <div class="mpa-menu"><label class="cr-check mpa-all"><input type="checkbox" value="all" /> Show all</label>${options.map(([v, label]) => `<label class="cr-check"><input type="checkbox" value="${v}" /> ${label}</label>`).join('')}${key === 'offGet' ? '<label class="cr-check mpa-gone"><input type="checkbox" value="gone" /> No longer obtainable</label>' : ''}</div>
-        </details>`).join('')}
+        ${filterMenus(MPA_MULTI)}
         <label class="mpa-tiles">Max tiles <input type="number" data-f="tiles" min="1" step="1" inputmode="numeric" placeholder="Any" /></label>
         <label class="cr-check idx-ingame"><input type="checkbox" data-f="best" /> Best row only</label>
         <button type="button" class="idx-reset">Reset</button>
@@ -1045,15 +1078,6 @@
       if (el.type === 'checkbox') el.checked = !!mpaState[el.dataset.f];
       else el.value = mpaState[el.dataset.f];
     });
-    const fillMulti = () => MPA_MULTI.forEach(([key, none, options]) => {
-      const box = body.querySelector(`[data-multi="${key}"]`);
-      const off = mpaState[key];
-      const on = options.filter(([v]) => !off.includes(v)).map(([, label]) => label);
-      box.querySelector('summary').textContent = (on.length === options.length ? none : !on.length ? 'None ticked' : on.length < 3 ? on.join(' + ') : `${on.length} of ${options.length}`)
-        + (off.includes('gone') ? ' (still obtainable)' : '');
-      box.classList.toggle('is-on', off.length > 0);
-      box.querySelectorAll('input').forEach((i) => { i.checked = i.value === 'all' ? !off.length : !off.includes(i.value); });
-    });
     // Unticking a type hides its table and jump button.
     const showParts = () => {
       body.querySelectorAll('[data-part]').forEach((s) => { s.hidden = mpaState.offType.includes(s.dataset.part); });
@@ -1070,15 +1094,7 @@
       mpaState[el.dataset.f] = el.type === 'checkbox' ? el.checked : el.value;
       filtersChanged();
     }));
-    body.querySelectorAll('.mpa-multi').forEach((box) => box.addEventListener('change', (e) => {
-      const key = box.dataset.multi, v = e.target.value;
-      const rest = mpaState[key].filter((x) => x !== v);
-      // Show all: ticks everything, or (when everything is ticked) unticks every choice except "No longer obtainable".
-      if (v === 'all') mpaState[key] = e.target.checked ? [] : MPA_MULTI.find(([k]) => k === key)[2].map(([x]) => x);
-      else mpaState[key] = e.target.checked ? rest : [...rest, v];
-      fillMulti();
-      filtersChanged();
-    }));
+    const fillMulti = wireFilterMenus(body.querySelector('.mpa-filters'), MPA_MULTI, mpaState, filtersChanged);
     body.querySelector('.mpa-filters .idx-reset').addEventListener('click', () => {
       Object.assign(mpaState, MPA_DEFAULTS);
       fillControls();
@@ -1086,7 +1102,6 @@
       filtersChanged();
     });
     fillControls();
-    fillMulti();
     showParts();
     loadItems().then(() => {
       redraws = wraps.map((wrap) => renderMpaTable(wrap, MPA_TABLES[wrap.dataset.table]));
@@ -1302,7 +1317,8 @@
 
   // ---- Index page ----
   // ingame: true = only the items the game's own Index counts, laid out like it (off by default).
-  const INDEX_DEFAULTS = { q: '', type: '', tier: '', buy: '', legacy: '', sort: 'game', ingame: false };
+  const INDEX_DEFAULTS = { q: '', offType: [], offTier: [], offGet: [], sort: 'game', ingame: false };
+  const INDEX_LISTS = [['offType', 'All types', ITEM_TYPES.map((t) => [t, `${t}s`])], TIER_FILTER, GET_FILTER];
   // The game's Index counts every Shop, Rebirth and Craftable dropper, upgrader and furnace, plus
   // these Secret and Premium items (from the owner, v2.1.7: 113 items in total).
   const INGAME_INDEX_TIERS = ['Shop', 'Rebirth', 'Craftable'];
@@ -1333,26 +1349,7 @@
       </details>
       <div class="idx-toolbar">
         <input type="search" class="idx-search" placeholder="Search items..." aria-label="Search items" value="${escapeHtml(indexState.q)}" />
-        <select class="idx-type" aria-label="Type">
-          <option value="">All types</option>
-          ${ITEM_TYPES.map((t) => `<option value="${t}"${indexState.type === t ? ' selected' : ''}>${t}s</option>`).join('')}
-        </select>
-        <select class="idx-tier" aria-label="Tier">
-          <option value="">All tiers</option>
-          ${TIERS.map((t) => `<option value="${t}"${indexState.tier === t ? ' selected' : ''}>${t}</option>`).join('')}
-        </select>
-        <select class="idx-buy" aria-label="Can be bought">
-          <option value="">Bought or not</option>
-          <option value="yes"${indexState.buy === 'yes' ? ' selected' : ''}>Can be bought</option>
-          <option value="no"${indexState.buy === 'no' ? ' selected' : ''}>Can't be bought</option>
-        </select>
-        <select class="idx-legacy" aria-label="Legacy and seasonal items">
-          <option value="">Legacy &amp; seasonal</option>
-          <option value="hide"${indexState.legacy === 'hide' ? ' selected' : ''}>Hide legacy items</option>
-          <option value="only"${indexState.legacy === 'only' ? ' selected' : ''}>Only legacy items</option>
-          <option value="seasonal-hide"${indexState.legacy === 'seasonal-hide' ? ' selected' : ''}>Hide seasonal items</option>
-          <option value="seasonal-only"${indexState.legacy === 'seasonal-only' ? ' selected' : ''}>Only seasonal items</option>
-        </select>
+        ${filterMenus(INDEX_LISTS)}
         <select class="idx-sort" aria-label="Sort">
           <option value="game"${indexState.sort === 'game' ? ' selected' : ''}>Game order</option>
           <option value="az"${indexState.sort === 'az' ? ' selected' : ''}>A-Z</option>
@@ -1362,44 +1359,21 @@
         <button type="button" class="idx-reset">Reset</button>
         <span class="idx-count"></span>
       </div>
+      <p class="muted">In the lists, ticked means shown. To see just a few, untick <strong>Show all</strong> and tick the ones you want.</p>
       <div class="idx-grid"><p class="muted">Loading items...</p></div>`;
 
     const grid = body.querySelector('.idx-grid');
     const count = body.querySelector('.idx-count');
     const ingame = body.querySelector('.idx-ingame input');
     const controls = {
-      q: body.querySelector('.idx-search'), type: body.querySelector('.idx-type'),
-      tier: body.querySelector('.idx-tier'), buy: body.querySelector('.idx-buy'), legacy: body.querySelector('.idx-legacy'), sort: body.querySelector('.idx-sort'),
+      q: body.querySelector('.idx-search'), sort: body.querySelector('.idx-sort'),
     };
-
-    // Only offer tiers that the chosen type actually has items in.
-    function fillTiers() {
-      const available = ITEMS.length
-        ? TIERS.filter((t) => ITEMS.some((it) => it.rarity === t && (!indexState.type || it.type === indexState.type)))
-        : TIERS;
-      if (!available.includes(indexState.tier)) indexState.tier = '';
-      controls.tier.innerHTML = `<option value="">All tiers</option>` +
-        available.map((t) => `<option value="${t}"${indexState.tier === t ? ' selected' : ''}>${t}</option>`).join('');
-    }
-
-    function labelMatches(it) {
-      switch (indexState.legacy) {
-        case 'hide': return !it.legacy;
-        case 'only': return !!it.legacy;
-        case 'seasonal-hide': return !it.seasonal;
-        case 'seasonal-only': return !!it.seasonal;
-        default: return true;
-      }
-    }
 
     function drawGrid() {
       const q = indexState.q.trim().toLowerCase();
       const all = indexState.ingame ? ITEMS.filter(inGameIndex) : ITEMS;
       let list = all.filter((it) =>
-        (!indexState.type || it.type === indexState.type) &&
-        (!indexState.tier || it.rarity === indexState.tier) &&
-        (!indexState.buy || (indexState.buy === 'yes') === !!it.buyable) &&
-        labelMatches(it) &&
+        !indexState.offType.includes(it.type) && filterMatches(indexState, it) &&
         (!q || `${it.name} ${it.type} ${it.rarity}`.toLowerCase().includes(q)));
       if (indexState.sort === 'az') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
       if (indexState.sort === 'za') list = [...list].sort((a, b) => b.name.localeCompare(a.name));
@@ -1427,11 +1401,14 @@
     for (const [key, el] of Object.entries(controls)) {
       el.addEventListener(key === 'q' ? 'input' : 'change', () => {
         indexState[key] = el.value;
-        if (key === 'type') fillTiers();
         saveValue('index-filters', indexState);
         drawGrid();
       });
     }
+    const fillLists = wireFilterMenus(body.querySelector('.idx-toolbar'), INDEX_LISTS, indexState, () => {
+      saveValue('index-filters', indexState);
+      drawGrid();
+    });
     ingame.addEventListener('change', () => {
       indexState.ingame = ingame.checked;
       saveValue('index-filters', indexState);
@@ -1440,14 +1417,13 @@
     body.querySelector('.idx-reset').addEventListener('click', () => {
       Object.assign(indexState, INDEX_DEFAULTS);
       saveValue('index-filters', indexState);
-      controls.q.value = ''; controls.type.value = ''; controls.buy.value = ''; controls.legacy.value = ''; controls.sort.value = 'game'; ingame.checked = false;
-      fillTiers();
+      controls.q.value = ''; controls.sort.value = 'game'; ingame.checked = false;
+      fillLists();
       drawGrid();
     });
     wireCardGrid(grid, 'index', () => { indexScrollY = window.scrollY; });
 
     loadItems().then(() => {
-      fillTiers();
       drawGrid();
       body.querySelector('.idx-total').innerHTML = ` There are <strong>${ITEMS.filter(inGameIndex).length} items</strong> in it right now.`;
       if (indexScrollY) { window.scrollTo(0, indexScrollY); indexScrollY = 0; }
