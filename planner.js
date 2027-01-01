@@ -590,7 +590,7 @@
       // The belt and upgrade beams of an upgrader, where they really are (data/positions.js).
       // Called with the middle of the item as (0, 0).
       function drawParts(c, p, s) {
-        const { belt: lane, beltWidth, beams, looks, walls } = placeOf(p.slug);
+        const { belt: lane, beltWidth, beams, looks, walls, round } = placeOf(p.slug);
         if (!lane && !beams && !walls) return;
         const [iw, il] = dims(p.slug, 0);
         const turn = p.r * Math.PI / 2;
@@ -612,13 +612,11 @@
           path(beltWidth - 0.14, '#12344c');
           // Arrows along the belt.
           const wing = beltWidth > 1 ? 0.5 : 0.28;
-          for (let k = 1; k < lane.length; k++) {
+          for (let k = 1; k < lane.length && lane.length === 2; k++) {
             const [[x0, y0], [x1, y1]] = [lane[k - 1], lane[k]];
             const long = Math.hypot(x1 - x0, y1 - y0);
             const [dx, dy] = [(x1 - x0) / long, (y1 - y0) / long];
             for (let at = 0.35; at < long; at += 1) {
-              if (k < lane.length - 1 && at > long - 1) break;      // leave the corner free
-              if (k > 1 && at < 1) continue;
               const [cx, cy] = [x0 + dx * at, y0 + dy * at];
               const h = wing * 0.42;
               c.beginPath();
@@ -650,10 +648,13 @@
           } else if (Array.isArray(b[0])) line(b[0], b[1]);
           else {
             c.fillStyle = 'rgba(255,106,213,.5)';
-            c.fillRect(...b);
+            c.beginPath();
+            if (round) c.ellipse(b[0] + b[2] / 2, b[1] + b[3] / 2, b[2] / 2, b[3] / 2, 0, 0, Math.PI * 2);
+            else c.rect(...b);
+            c.fill();
             c.lineWidth = 0.07;
             c.strokeStyle = '#ff9ae4';
-            c.strokeRect(...b);
+            c.stroke();
           }
         }
         for (const wall of walls || []) {
@@ -663,6 +664,39 @@
             c.lineWidth = width;
             c.strokeStyle = color;
             c.stroke();
+          }
+        }
+        // A belt that turns gets one big bent arrow from IN to OUT, on top of everything.
+        const turns = lane && lane.length > 2;
+        const ends = [];
+        if (turns) {
+          const toward = ([x0, y0], [x1, y1], d) => {
+            const long = Math.hypot(x1 - x0, y1 - y0);
+            return [x0 + (x1 - x0) * d / long, y0 + (y1 - y0) * d / long];
+          };
+          const last = lane.length - 1;
+          ends.push(toward(lane[0], lane[1], 0.42), toward(lane[last], lane[last - 1], 0.55));
+          const from = toward(lane[0], lane[1], 0.85);
+          const neck = toward(lane[last], lane[last - 1], 1.7);
+          const tip = toward(lane[last], lane[last - 1], 1.05);
+          const [nx, ny] = [(tip[1] - neck[1]) * 0.75, (neck[0] - tip[0]) * 0.75];
+          for (const [grow, color] of [[0.16, 'rgba(8,16,23,.95)'], [0, '#fff']]) {
+            c.beginPath();
+            c.moveTo(...from);
+            for (let k = 1; k < last; k++) c.arcTo(...lane[k], ...(k + 1 < last ? lane[k + 1] : neck), 0.6);
+            c.lineTo(...neck);
+            c.lineWidth = 0.3 + grow;
+            c.strokeStyle = color;
+            c.stroke();
+            c.beginPath();
+            c.moveTo(neck[0] + nx, neck[1] + ny);
+            c.lineTo(...tip);
+            c.lineTo(neck[0] - nx, neck[1] - ny);
+            c.closePath();
+            c.lineWidth = grow || 0.01;
+            c.stroke();
+            c.fillStyle = color;
+            c.fill();
           }
         }
         // Number the beams when there are several, in the order ore reaches them.
@@ -684,6 +718,7 @@
           c.restore();
         };
         if (size >= 8) {
+          ends.forEach(([x, y], k) => label(k ? 'OUT' : 'IN', x, y, '#fff'));
           if (spots.length > 1) spots.forEach(([x, y], k) => label(String(k + 1), x, y, '#ffb0ea'));
         }
         c.restore();

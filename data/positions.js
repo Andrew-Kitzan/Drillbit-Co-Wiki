@@ -17,6 +17,7 @@
 //   sweep: { speed, reach, size } the beam moves from side to side along the area in beams:
 //                                 studs from the middle of the belt = reach x sin(speed x seconds), and the beam is
 //                                 size x size studs. The hit formula is in docs/base-planner-plan.md
+//   round: true                   the area in beams is a circle, not a box
 //   looks: [...]                  beams that are only for looks and don't upgrade (same format as beams)
 //   fuel: [x, y, width, length]   where the ore that powers it goes (Coal or Firecrystal)
 //   walls: [[[x, y], [x, y]], ...]  walls on the belt: slanted ones push ore along, side ones keep it out
@@ -71,13 +72,13 @@ window.ITEM_POSITIONS = {
   'lambda-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1, 0.7, 2, 1.45]], fits: 1.75, check: 'The green fills the tunnel from one end to the other, but the exact spot where the ore gets upgraded is hidden by the roof. It upgrades each ore once.' },
   'fine-point-upgrader': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1.75, 0.75, 0.5, 1.3]], note: 'The beam is a slope: it comes down from the arch and touches the conveyor past the middle. All of it upgrades ore. It is thin, so it can miss ore near the sides.' },
   'x-ray-refiner': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1.8, 0.75, 0.4, 0.3]], note: 'The beam is thin and in the middle, so it can miss ore near the sides.' },
-  'enforced-upgrader': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [0.85, 1.45, 2.05], check: 'Maybe only one of the 3 beams upgrades the ore.' },
-  'pinpoint-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1.75, 0.8, 0.5, 0.4]], check: 'A small beam in the middle, hidden under the arch.' },
-  'powered-upgrader': { belt: [[1, 0], [1, 2]], beltWidth: 2, fuel: [3, 0, 2, 2], beams: [1.5], check: 'The beam was off in the pictures, so this is from its icon.' },
-  'raised-powered-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, raised: true, fuel: [1, 0, 2, 2], beams: [0.9], check: 'The beam was off in the pictures, so this is from its icon.' },
-  'plasma-junction': { belt: [[3, 0], [3, 3], [6, 3]], beltWidth: 2, beams: [[[3.8, 2.3], [2.8, 3.3]]], check: 'The beam comes down at an angle on the corner.' },
+  'enforced-upgrader': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [0.85], looks: [1.45, 2.05] },
+  'pinpoint-upgrader': { belt: [[2, 0], [2, 2]], beltWidth: 2, beams: [[1.7, 0.62, 0.6, 0.6]], round: true, note: 'The beam is a small ball in the middle, under the arch, so it can miss ore near the sides.' },
+  'powered-upgrader': { belt: [[1, 0], [1, 2]], beltWidth: 2, fuel: [3, 0, 2, 2], beams: [1.45] },
+  'raised-powered-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, raised: true, fuel: [1, 0, 2, 2], beams: [1.15] },
+  'plasma-junction': { belt: [[3, 0], [3, 3], [6, 3]], beltWidth: 2, beams: [[[3.9, 2.1], [2.1, 3.9]]], note: 'The conveyor turns left: ore goes in at IN and comes out at OUT. The beam crosses the corner at an angle. It touches the conveyor at the inside of the turn and rises toward the outside.' },
   'helio-device': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [1.5], check: '' },
-  'satellite-enhancer': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1.35, 1.3, 1.3, 1.3]], check: 'The beam is a round spot.' },
+  'satellite-enhancer': { belt: [[2, 0], [2, 3]], beltWidth: 2, beams: [[1.3, 1.25, 1.4, 1.4]], round: true },
 
   // Conveyors, measured 2027-01-01 from one picture facing north. Plain ones (normal, Half, Quarter,
   // Supercharged) fill their whole size and have no walls, so they need no entry. Walls are from close-up pictures.
