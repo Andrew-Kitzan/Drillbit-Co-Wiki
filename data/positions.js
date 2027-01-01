@@ -146,8 +146,8 @@ window.ITEM_POSITIONS = {
 
   // Limited upgraders, measured 2027-01-01 from pictures facing north. Dojo Training Ground: the owner's purple mark.
   'tiki-evaluator': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [[[1, 0.6], [3, 1.1], [3, 2.9], [1, 2.4]]], fits: 1.6, note: 'The gold light fills the temple and is slanted like it. The temple hides it from above, so its exact spot is an estimate.' },
-  'dog-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, beams: [[-0.1, 0.8, 1.2, 1.2]], round: true, note: 'The upgrade part is the head. It is a bit wider than the conveyor. Its exact spot is an estimate.' },
-  'cat-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, beams: [[-0.1, 0.8, 1.2, 1.2]], round: true, note: 'The upgrade part is the head. It is a bit wider than the conveyor. Its exact spot is an estimate.' },
+  'dog-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, beams: [[0, 0.95, 1, 1]], note: 'The upgrade part is the head.' },
+  'cat-upgrader': { belt: [[0.5, 0], [0.5, 2]], beltWidth: 1, beams: [[0, 0.95, 1, 1]], note: 'The upgrade part is the head.' },
   'sword-heights': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [1.5] },
   'autumn-purifier': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [2] },
   'autumn-twister': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.3, 1.3, 1.4, 1.4]], round: true, note: 'The beam is the tornado. It covers most of the conveyor, but not the very edges.' },
