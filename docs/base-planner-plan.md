@@ -79,3 +79,26 @@ Each batch is sent as straight-down screenshots with the game's "show other item
 ## Open questions
 
 - Layout codes: one example code is needed to see whether the layout is inside it or it is only an ID that the game looks up.
+
+## Precision Ore Scanner: how its beam moves
+
+Measured 2027-01-01 from the owner's video (3 seconds, frame by frame). The beam follows a sine wave: fitted 1.03 swings per second, the same as the 1.0345 in the owner's Tycoon Sim formula, which is exactly 6.5 radians per second. All distances are in studs, 0 = middle of the belt, and the belt is 6 wide.
+
+    beam position = 2.5 x sin(6.5 x seconds)      one full swing = 0.967 seconds, top speed 16.25 studs per second
+    beam size     = 0.5 x 0.5                     so it stays 0.25 away from each edge of the belt
+    belt speed    = 4.2
+
+Chance that a scanner hits an ore (lane = how far the ore is from the middle of the belt):
+
+    reach  = (ore size + 0.5) / 2
+    turn   = 6.5 x (ore size + 0.5) / 4.2         how far the swing gets while the ore passes the beam
+    hi, lo = (lane + reach) / 2.5, (lane - reach) / 2.5, kept between -1 and 1
+    miss   = max(0, pi - 2 asin(hi) - turn) + max(0, pi + 2 asin(lo) - turn)
+    hit chance = 1 - miss / (2 pi)
+
+This is exact for that movement (checked against a simulation). In the middle of the belt: size 0.6 = 68%, 0.8 = 81%, 0.9 = 87%, 1 = 93%, 1.2 and up = 100%.
+Ore right at the edge of the belt: size 0.6 = 44%, 1 = 62%, 1.4 = 79%, 2.2 = 100%.
+
+Tycoon Sim's numbers don't carry over: its formula is for a 12 studs per second belt. This one is 4.2, so the ore is under the beam for much longer.
+
+Not confirmed: that ore size is in studs, the 2.5 and 0.5 (read from the video, about 0.1 off at most), and that all scanners swing together.

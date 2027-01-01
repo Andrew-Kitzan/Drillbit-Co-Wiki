@@ -9,6 +9,7 @@
 
   const DIRS = [[0, 1], [-1, 0], [0, -1], [1, 0]];   // down, left, up, right
   const TYPES = [['Dropper', 'Droppers'], ['Upgrader', 'Upgraders'], ['Furnace', 'Furnaces'], ['Conveyor', 'Conveyors'], ['Decoration', 'Decor']];
+  const TYPE_KEYS = 4;                // the first 4 open with the keys 1 to 4
   const TYPE_COLORS = { Dropper: '#5fb4ff', Upgrader: '#b98cff', Furnace: '#ff8a5f', Conveyor: '#8fa6b3', Decoration: '#6fcf8a' };
   // Conveyors look alike in the game, so each kind gets its own colour and short name on the plot.
   const CONVEYOR_LOOKS = {
@@ -149,7 +150,7 @@
           <div class="bp-items-top">
             <div class="bp-search"><input type="search" placeholder="Search all items..." aria-label="Search items" autocomplete="off" />
               <button type="button" class="bp-btn bp-sheet-close" data-do="close-sheets" title="Close">${svg('close')}</button></div>
-            <div class="bp-tabs" role="group" aria-label="Item type">${TYPES.map(([t, label]) => `<button type="button" data-type="${t}">${label}</button>`).join('')}</div>
+            <div class="bp-tabs" role="group" aria-label="Item type">${TYPES.map(([t, label], k) => `<button type="button" data-type="${t}">${k < TYPE_KEYS ? `<kbd>${k + 1}</kbd>` : ''}${label}</button>`).join('')}</div>
             <select class="bp-tier" aria-label="Tier"><option value="">All tiers</option>${wiki.tiers.map((t) => `<option>${t}</option>`).join('')}</select>
           </div>
           <div class="bp-list"></div>
@@ -980,6 +981,7 @@
         else if (key === 'q' || key === 'escape') { if (carry) cancel(); else { selected.clear(); closeSheets(); refresh(); } }
         else if (key === 'm') lift([...selected]);
         else if (key === 'f') fit();
+        else if (key >= '1' && key <= String(TYPE_KEYS) && !e.altKey) showType(TYPES[key - 1][0]);
         else if (key === ' ' && !e.target.matches('button')) spaceDown = true;
         else if (key.startsWith('arrow') && selected.size) nudge((key === 'arrowright') - (key === 'arrowleft'), (key === 'arrowdown') - (key === 'arrowup'));
         else used = false;
@@ -1006,15 +1008,18 @@
           ${list.length ? `<div class="bp-grid">${list.map(card).join('')}</div>` : '<p class="muted">No items match.</p>'}`;
         box.scrollTop = top;
       }
+      function showType(type) {
+        panel.type = type;
+        panel.q = '';
+        $('.bp-search input').value = '';
+        drawList();
+        $('.bp-list').scrollTop = 0;
+      }
       on($('.bp-items'), 'click', (e) => {
         const tab = e.target.closest('[data-type]');
         const card = e.target.closest('[data-slug]');
         if (tab) {
-          panel.type = tab.dataset.type;
-          panel.q = '';
-          $('.bp-search input').value = '';
-          drawList();
-          $('.bp-list').scrollTop = 0;
+          showType(tab.dataset.type);
         } else if (card) {
           if (carry && carry.single === card.dataset.slug && !carry.move) cancel();
           else pick(card.dataset.slug);
@@ -1087,8 +1092,8 @@
         refresh();
       });
 
-      // Bottom right on PC: the controls that work right now. Each list has 8 rows so the box keeps its size.
-      const VIEW_KEYS = [['Scroll', 'Zoom'], ['Right drag', 'Move the view']];
+      // Bottom right on PC: the controls that work right now. Each list has 9 rows so the box keeps its size.
+      const VIEW_KEYS = [['1 - 4', 'Change item type'], ['Scroll', 'Zoom'], ['Right drag', 'Move the view']];
       function keysHtml() {
         const [title, keys] = carry ? ['Placing', [['Click', carry.move ? 'Put it down' : 'Place'], carry.single ? ['Drag', 'Place a row'] : ['Delete', carry.move ? 'Delete' : ''], ['R', 'Rotate'], ['Q', carry.move ? 'Put it back' : 'Stop placing'], ['Ctrl + Z', 'Undo'], ['F', 'Fit the plot']].filter(([, v]) => v)]
           : selected.size ? ['Selected', [['R', 'Rotate'], ['Drag', 'Move'], ['Arrows', 'Move 1 tile'], ['Ctrl + C', 'Copy'], ['Delete', 'Delete'], ['Q', 'Unselect']]]
@@ -1242,7 +1247,7 @@
           <li><strong>Select:</strong> click an item, or drag a box over several. Hold <kbd>Shift</kbd> to add more.</li>
           <li><strong>Move:</strong> drag what you selected, or nudge it with the arrow keys.</li>
           <li><strong>Look around:</strong> scroll to zoom. Drag with the right or middle mouse button to move the view.</li></ul>
-          <table><tbody>${[['R', 'Rotate'], ['Delete', 'Delete'], ['M', 'Pick up and move'], ['Ctrl + C', 'Copy'], ['Ctrl + V', 'Paste'], ['Ctrl + Z', 'Undo'], ['Ctrl + Y', 'Redo'], ['Ctrl + A', 'Select everything'], ['F', 'Fit the whole plot'], ['Q', 'Stop placing']].map(([k, v]) => `<tr><td><kbd>${k}</kbd></td><td>${v}</td></tr>`).join('')}</tbody></table></div>
+          <table><tbody>${[['R', 'Rotate'], ['Delete', 'Delete'], ['M', 'Pick up and move'], ['Ctrl + C', 'Copy'], ['Ctrl + V', 'Paste'], ['Ctrl + Z', 'Undo'], ['Ctrl + Y', 'Redo'], ['Ctrl + A', 'Select everything'], ['1 - 4', 'Droppers, Upgraders, Furnaces, Conveyors'], ['F', 'Fit the whole plot'], ['Q', 'Stop placing']].map(([k, v]) => `<tr><td><kbd>${k}</kbd></td><td>${v}</td></tr>`).join('')}</tbody></table></div>
         <div class="bp-finger"><ul>
           <li><strong>Place:</strong> press Items, pick one, then tap a tile. With a belt, drag your finger to draw a row.</li>
           <li><strong>Select:</strong> tap an item. The buttons at the bottom rotate, move, copy or delete it.</li>

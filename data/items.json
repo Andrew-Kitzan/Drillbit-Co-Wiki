@@ -1474,6 +1474,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 4.2,
       "extraInfo": {
+        "How it works": "Its beam swings from side to side about once every second, so it can miss ore, mostly small ore.",
         "Placement Limit": "6",
         "Created by": "@auxiliary_cord"
       },

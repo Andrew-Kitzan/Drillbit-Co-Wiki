@@ -54,6 +54,7 @@ html.planner-open .tool-nav-toggle-label { left: 54px; }
 .bp-search input { flex: 1; min-width: 0; }
 .bp-tabs { display: flex; flex-wrap: wrap; gap: 5px; }
 .bp-tabs button { flex: 1 1 auto; min-height: 32px; padding: 0 9px; border: 1px solid var(--line); border-radius: 7px; background: #13212d; color: var(--muted); font-size: .76rem; font-weight: 800; cursor: pointer; }
+.bp-tabs kbd { margin-right: 5px; padding: 0 4px; font-size: .68rem; }
 .bp-tabs button:hover, .bp-tabs button:focus-visible { border-color: var(--accent); outline: none; }
 .bp-tabs button[aria-pressed="true"] { border-color: #a9822f; background: #3a2f18; color: var(--accent); }
 .bp-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 12px; }
@@ -98,7 +99,7 @@ html.planner-open .tool-nav-toggle-label { left: 54px; }
 .bp-soon { margin-top: 14px !important; color: var(--muted); font-size: .76rem; }
 
 /* ---- Key binds (PC only) ---- */
-.bp-keys { grid-area: keys; min-height: 262px; padding: 10px 14px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); background: #13212d; }
+.bp-keys { grid-area: keys; min-height: 288px; padding: 10px 14px; border-top: 1px solid var(--line); border-left: 1px solid var(--line); background: #13212d; }
 .bp-keys h3 { margin: 0 0 7px; }
 .bp-keys dl { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; margin: 0; }
 .bp-keys dd { margin: 0; }
@@ -139,7 +140,7 @@ html.planner-open .tool-nav-toggle-label { left: 54px; }
   html.planner-open .tool-nav-toggle { top: 7px; width: 40px; height: 40px; }
   .bp-bar { gap: 6px; padding: 0 8px 0 62px; }
   .bp-name-text { max-width: 34vw; }
-  .bp-saved, .bp-keys { display: none; }
+  .bp-saved, .bp-keys, .bp-tabs kbd { display: none; }
   .bp-btn { min-width: 42px; min-height: 42px; }
   .bp-bar .bp-btn > span { display: none; }
   .bp-more-btn, .bp-sheet-close { display: inline-flex !important; }
@@ -170,7 +171,7 @@ html.planner-open .tool-nav-toggle-label { left: 54px; }
   .bp-dock .bp-btn { flex-direction: row; min-height: 40px; gap: 7px; }
 }
 @media (hover: none) {
-  .bp-mouse, .bp-keys { display: none; }
+  .bp-mouse, .bp-keys, .bp-tabs kbd { display: none; }
   .bp-finger { display: block !important; }
   .bp-hint .bp-finger { display: inline !important; }
 }
