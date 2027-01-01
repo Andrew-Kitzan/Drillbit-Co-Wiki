@@ -826,19 +826,18 @@
   // P2W items: every item a purchase in data/p2w.js gives.
   const P2W_ITEMS = new Set((window.P2W_PRODUCTS || []).flatMap((p) => p.gives.map((g) => (typeof g === 'string' ? g : g.item))).filter(Boolean));
   const TIER_FILTER = ['offTier', 'All tiers', TIERS.map((t) => [t, t])];
-  const GET_FILTER = ['offGet', 'Any way to get', [['seasonal', 'Seasonal'], ['p2w', 'P2W'], ['buy', 'Bought with cash or crystals'], ['other', 'Everything else (rebirth, crafting...)']]];
-  // Every item is in exactly one of the GET_FILTER groups.
-  const itemGroup = (it) => it.seasonal ? 'seasonal' : P2W_ITEMS.has(it.name) ? 'p2w' : it.buyable ? 'buy' : 'other';
+  const GET_FILTER = ['offGet', 'Any way to get', [['seasonal', 'Seasonal'], ['p2w', 'P2W'], ['buy', 'Bought with cash or crystals'], ['other', 'Everything else (rebirth, crafting...)'], ['gone', 'No longer obtainable']]];
+  // Every item is in exactly one of the GET_FILTER groups. Anything you can't get any more is in 'gone',
+  // even if it was seasonal or P2W.
   const itemGone = (it) => !!(it.legacy || it.unobtainable || /^From the old /.test(it.obtain || ''));
-  // 'gone' (no longer obtainable) is its own switch: it applies on top of the groups.
-  const filterMatches = (state, it) => !state.offTier.includes(it.rarity) && !state.offGet.includes(itemGroup(it)) &&
-    !(state.offGet.includes('gone') && itemGone(it));
+  const itemGroup = (it) => itemGone(it) ? 'gone' : it.seasonal ? 'seasonal' : P2W_ITEMS.has(it.name) ? 'p2w' : it.buyable ? 'buy' : 'other';
+  const filterMatches = (state, it) => !state.offTier.includes(it.rarity) && !state.offGet.includes(itemGroup(it));
 
   const filterBox = (value, label, cls = '') => `<label class="cr-check${cls}"><input type="checkbox" value="${value}" /> ${label}</label>`;
   const filterMenus = (lists) => lists.map(([key, , options]) => `
         <details class="filter-list" data-list="${key}">
           <summary></summary>
-          <div class="filter-menu">${filterBox('all', 'Show all', ' filter-all')}${options.map(([v, label]) => filterBox(v, label)).join('')}${key === 'offGet' ? filterBox('gone', 'No longer obtainable', ' filter-gone') : ''}</div>
+          <div class="filter-menu">${filterBox('all', 'Show all', ' filter-all')}${options.map(([v, label]) => filterBox(v, label)).join('')}</div>
         </details>`).join('');
 
   // Makes the lists inside root work. Returns a function that redraws the ticks (after a Reset).
@@ -847,15 +846,14 @@
       const box = root.querySelector(`[data-list="${key}"]`);
       const off = state[key];
       const on = options.filter(([v]) => !off.includes(v)).map(([, label]) => label);
-      box.querySelector('summary').textContent = (on.length === options.length ? none : !on.length ? 'None ticked' : on.length < 3 ? on.join(' + ') : `${on.length} of ${options.length}`)
-        + (off.includes('gone') ? ' (still obtainable)' : '');
+      box.querySelector('summary').textContent = on.length === options.length ? none : !on.length ? 'None ticked' : on.length < 3 ? on.join(' + ') : `${on.length} of ${options.length}`;
       box.classList.toggle('is-on', off.length > 0);
       box.querySelectorAll('input').forEach((i) => { i.checked = i.value === 'all' ? !off.length : !off.includes(i.value); });
     });
     lists.forEach(([key, , options]) => root.querySelector(`[data-list="${key}"]`).addEventListener('change', (e) => {
       const v = e.target.value;
       const rest = state[key].filter((x) => x !== v);
-      // Show all: ticks everything, or (when everything is ticked) unticks every choice except "No longer obtainable".
+      // Show all: ticks everything, or (when everything is ticked) unticks everything.
       if (v === 'all') state[key] = e.target.checked ? [] : options.map(([x]) => x);
       else state[key] = e.target.checked ? rest : [...rest, v];
       fill();
