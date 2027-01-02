@@ -3379,6 +3379,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 36,
       "extraInfo": {
+        "Max Ore Size": "1.8",
         "Created by": "@C0nitex",
         "Rebirth Life": "400+"
       },

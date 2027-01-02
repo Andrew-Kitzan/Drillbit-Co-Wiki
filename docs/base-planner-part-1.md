@@ -74,12 +74,12 @@ All of the owner's results together (2027-01-01, same turn, no wall). The speed 
 | 1 | stays | stays | stays | falls | falls |
 | 1.5 | stays | stays, close to the edge | falls | falls (unless it bumps into Space Monolith's model on the way, which slows it) | not tested |
 | 1.8 | not tested | stays, close to the edge | stays | stays | falls |
-| 2 | not tested | not tested | stays, on the edge | stays, just barely | stays most of the time, sometimes falls |
+| 2 | not tested | not tested | stays, on the edge | doesn't fit in Space Monolith | stays most of the time, sometimes falls |
 | 2.2 | stays | stays | MIXED: fell 3 of 3 in the video, fine in the owner's later test | doesn't fit in Space Monolith | falls |
 
 - There is no clean rule by size: 1.5 falls at 24 but 1.8 stays. Many results are right on the edge, and the same setup can go both ways. The owner thinks bigger ore may stay on because it is heavier (not proven).
 - So the planner should not promise an exact result. Plan: three answers, "safe", "risky" and "falls off", and suggest a wall for the last two. Safe is only what was clearly safe: speed 12 for every size, size 1 up to 24.
-- OPEN: the biggest ore that fits in Space Monolith. The owner said ore over 1.8 doesn't fit, but also tested size 2 at 36, and one of the pictures shows size 2 ore (Unobtainium) on both sides of it. 2.2 doesn't fit. Ask before adding "Max Ore Size" to the item.
+- Biggest ore that fits in Space Monolith: 1.8. Size 2 does NOT fit (owner, 2027-01-01). So don't use the size 2 result at 36: one picture shows size 2 ore past it, but the owner says it doesn't fit.
 
 Still to test: raised to ground turns, 2 wide turns, Colossal Stone at 24 or more with a wall. Don't guess these.
 
