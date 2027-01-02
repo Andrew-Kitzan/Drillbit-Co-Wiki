@@ -551,16 +551,16 @@
     loadItems().then(() => {
       const byName = new Map(ITEMS.map((it) => [it.name, it]));
       const fits = ITEMS.filter((it) => it.type === 'Upgrader' && it.extraInfo && it.extraInfo['Max Ore Size'])
-        .map((it) => ({ name: it.name, fits: Number(it.extraInfo['Max Ore Size']) }))
+        .map((it) => ({ name: it.name, fits: Number(it.extraInfo['Max Ore Size']), straight: it.maxSizeStraight }))
         .sort((a, b) => a.fits - b.fits || a.name.localeCompare(b.name));
       const droppers = ITEMS.filter((it) => it.type === 'Dropper' && it.oreSize);
       const changers = ORE_SIZE_RULES.filter((r) => r.sets);
       const sizes = [...new Set([...droppers.map((it) => Number(it.oreSize)), ...changers.map((r) => r.sets)])].sort((a, b) => a - b);
-      const chip = (name) => {
+      const chip = (name, turned) => {
         const it = byName.get(name);
-        return `<a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}"><img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="36" height="36" style="${tierStyle(it.rarity)}" /><span>${escapeHtml(name)}</span></a>`;
+        return `<a class="p2w-give" href="#/item/${it.slug}" data-slug="${it.slug}"><img src="${escapeHtml(it.icon)}" alt="" loading="lazy" width="36" height="36" style="${tierStyle(it.rarity)}" /><span>${escapeHtml(name)}${turned ? ' <span class="muted">(if turned)</span>' : ''}</span></a>`;
       };
-      const chips = (names, none) => names.length ? `<div class="p2w-gives">${names.map(chip).join('')}</div>` : `<span class="muted">${none}</span>`;
+      const chips = (names, none, turned = []) => names.length ? `<div class="p2w-gives">${names.map((n) => chip(n, turned.includes(n))).join('')}</div>` : `<span class="muted">${none}</span>`;
       const row = (r, range, sets, note) => {
         const it = byName.get(r.name);
         return `<tr><td><a class="item-link" href="#/item/${it.slug}" data-slug="${it.slug}">
@@ -575,7 +575,7 @@
         <table class="item-table stack-table">
           <thead><tr><th>Upgrader</th><th>Ore size needed</th><th>Size after</th><th>Notes</th></tr></thead>
           <tbody>${ORE_SIZE_RULES.map((r) => row(r, sizeRange(r), r.sets, r.note)).join('')}
-          ${fits.map((r) => row(r, `${r.fits} or smaller`, null, 'Bigger ore doesn\'t fit through.')).join('')}</tbody>
+          ${fits.map((r) => row(r, `${r.fits} or smaller`, null, r.straight ? `Ore up to size ${r.straight} only fits if it isn't turned. Bigger ore doesn't fit through.` : 'Bigger ore doesn\'t fit through.')).join('')}</tbody>
         </table>
         <p class="muted">The other upgraders have no size limit that we know of.</p>
         <h3 class="wiki-section-heading">Using the Expander and the Shrinker together</h3>
@@ -593,7 +593,7 @@
             return `<tr><td><strong class="size-num">${s}</strong></td>
               <td><div>${made.length ? chips(made) : ''}${made.length ? from : from.replace('Also any', 'No dropper. Any')}</div></td>
               <td>${chips(ORE_SIZE_RULES.filter((r) => sizeWorks(r, s)).map((r) => r.name), 'None')}</td>
-              <td>${chips(fits.filter((r) => s > r.fits).map((r) => r.name), 'Fits everywhere')}</td></tr>`;
+              <td>${chips(fits.filter((r) => s > r.fits).map((r) => r.name), 'Fits everywhere', fits.filter((r) => s <= r.straight).map((r) => r.name))}</td></tr>`;
           }).join('')}</tbody>
         </table>`;
       body.querySelectorAll('table').forEach((t) => wireCardGrid(t, 'ore-sizes'));
