@@ -473,6 +473,23 @@
       "obtain": "Bought for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux). Also a rare drop from crates."
     },
     {
+      "name": "Relic Platinum Dropper",
+      "type": "Dropper",
+      "rarity": "Limited",
+      "size": "4x4",
+      "description": "This model is from the original Drillbit and Co. (2022).",
+      "icon": "icons/items/relic-platinum-dropper.png",
+      "oreValue": 1000000000000000000,
+      "dropSpeed": 3,
+      "oreSize": 2.5,
+      "extraInfo": {
+        "Created by": "@derpmonster83"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Bought for 499 Robux (P2W), or with the Relic Furnace pack (999 Robux)."
+    },
+    {
       "name": "Crystalline Dropper",
       "type": "Dropper",
       "rarity": "Secret",
@@ -2336,6 +2353,26 @@
       "obtain": "Opens from the Gift of Limited Items."
     },
     {
+      "name": "Relic Solar Upgrader",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "4x3",
+      "description": "This model is from the original Drillbit and Co. (2022).",
+      "icon": "icons/items/relic-solar-upgrader.png",
+      "multi": 2.5,
+      "additive": null,
+      "maxUpgrades": 2,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@derpmonster83"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Bought for 499 Robux (P2W), or with the Relic Furnace pack (999 Robux)."
+    },
+    {
       "name": "Derp Blaster",
       "type": "Upgrader",
       "rarity": "Secret",
@@ -3915,6 +3952,21 @@
           "when": "With Fire"
         }
       ]
+    },
+    {
+      "name": "Relic Proficient Furnace",
+      "type": "Furnace",
+      "rarity": "Limited",
+      "size": "4x4",
+      "description": "This model is from the original Drillbit and Co. (2022).",
+      "icon": "icons/items/relic-proficient-furnace.png",
+      "multi": 150,
+      "extraInfo": {
+        "Created by": "@derpmonster83"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Comes with the Relic Furnace pack (999 Robux, P2W)."
     },
     {
       "name": "EPIKTRON-9001",
