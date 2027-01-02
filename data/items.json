@@ -38,7 +38,7 @@
         "minOreValue": "number",
         "maxOreValue": "number",
         "conveyorSpeed": "number",
-        "multiCases": "Optional. For upgraders and furnaces whose multiplier depends on something: every multiplier from the description, as [{ \"multi\": number, \"when\": \"condition\" }] (no \"when\" = the normal multiplier). Used by the MPA page; without it the page uses \"multi\". \"lucky\": true marks a row that ignores ore the item destroys by chance; add another row with the average, counting destroyed ore as 0 (see Dragon's Breath). \"after\": seconds until this case destroys the ore. \"outside\": true if the boosted ore doesn't go through the item (Gift Factory), so it has no MPU or MPS. \"needsSize\": optional size of another item it needs to work, e.g. \"2x2\"; its tiles are added to the area. \"use\": 1, 2, 3... instead of \"when\" if the multiplier changes each time an ore uses one; give the multiplier of that use alone, and the page counts that many placed and totals them. For an upgrader with random outcomes, use one case with the average multiplier and explain it in \"tips\" (see Alien Invasion)."
+        "multiCases": "Optional. For upgraders and furnaces whose multiplier depends on something: every multiplier from the description, as [{ \"multi\": number, \"when\": \"condition\" }] (no \"when\" = the normal multiplier). Used by the MPA page; without it the page uses \"multi\". \"lucky\": true marks a row that ignores ore the item destroys by chance; add another row with the average, counting destroyed ore as 0 (see Dragon's Breath). \"after\": seconds until this case destroys the ore. \"needsSize\": size of anything else it needs, added to its area for MPA (\"3x2 + 2x2\" for two things). \"outside\": true if the boosted ore doesn't go through the item (Gift Factory), so it has no MPU or MPS. \"needsSize\": optional size of another item it needs to work, e.g. \"2x2\"; its tiles are added to the area. \"use\": 1, 2, 3... instead of \"when\" if the multiplier changes each time an ore uses one; give the multiplier of that use alone, and the page counts that many placed and totals them. For an upgrader with random outcomes, use one case with the average multiplier and explain it in \"tips\" (see Alien Invasion)."
       },
       "Furnace": {
         "multi": "number from \"Process Multiplier\", e.g. 1 for x1"
@@ -3705,12 +3705,14 @@
       "multiCases": [
         {
           "multi": 3.375,
-          "when": "Main ore that touches 3 gifts (1.5 x 1.5 x 1.5). Ore that goes through the factory itself is destroyed",
+          "when": "Main ore that touches 3 gifts (1.5 x 1.5 x 1.5). Needs its own 3 x 2 dropper and a 2 x 2 teleport sender",
+          "needsSize": "3x2 + 2x2",
           "outside": true
         },
         {
           "multi": 1.5,
-          "when": "Main ore that touches 1 gift",
+          "when": "Main ore that touches 1 gift. Needs its own 3 x 2 dropper and a 2 x 2 teleport sender",
+          "needsSize": "3x2 + 2x2",
           "outside": true
         }
       ],
@@ -3728,7 +3730,7 @@
           "title": "Best way to use it",
           "text": [
             "1. Don't send your main ore through it, because it would be destroyed. Feed it with a second, cheap dropper. The ore's value doesn't matter, but it has to be size 1.8 or smaller to fit.",
-            "2. Put the factory on its own side track, and join that track onto the start of your main one. The gifts then appear right where your main ore travels.",
+            "2. Keep the factory off your main track, and use a teleporter to send the tagged ore to the start of it. The gifts then appear right where your main ore travels. With a 3 x 2 dropper and the 2 x 2 teleport sender, the whole setup takes 12 + 6 + 4 = 22 tiles.",
             "3. Leave 30 seconds of conveyor between the factory and the furnace, so every tagged ore has time to become a gift.",
             "4. You only need 1 tagged ore every 5 seconds. Your main ore then touches 3 gifts, which is the most it can use. A faster dropper only fills up your ore limit."
           ]

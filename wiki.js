@@ -971,7 +971,7 @@
         const steps = c.use ? cases.filter((o) => o.use && o.use <= c.use).map((o) => o.multi) : [c.multi];
         const multi = steps.reduce((a, b) => a * b, 1);
         const totalLength = length * placed;
-        const area = width * length * placed + (c.needsSize ? tiles(c.needsSize) : 0);
+        const area = width * length * placed + (c.needsSize ? c.needsSize.split('+').reduce((sum, s) => sum + tiles(s), 0) : 0);
         const seconds = it.conveyorSpeed && !c.outside ? (length * passes * STUDS_PER_TILE) / it.conveyorSpeed : null;
         return {
           it, when: c.looped ? `1 placed, looped (ore goes through ${passes} times)` : c.use ? `${placed} placed` : c.when || '', needsSize: c.needsSize, name: it.name, multi, steps, placed, lucky: c.lucky, after: c.after || it.destroysAfter,
@@ -1063,7 +1063,7 @@
                   <img src="${escapeHtml(r.it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(r.it.rarity)}" />
                   <span>${escapeHtml(r.name)}</span></a>${r.when ? `<div class="mpa-when">${escapeHtml(r.when)}</div>` : ''}${r.after ? `<div class="mpa-when is-danger">Destroys the ore ${r.after} second${r.after === 1 ? '' : 's'} later</div>` : ''}</td>`,
       multi: (r) => `<td>x${Number(r.multi.toFixed(3))}${r.steps.length > 1 ? `<div class="mpa-extra">${r.steps.join(' x ')}</div>` : ''}</td>`,
-      length: (r) => `<td>${r.it.size.replace('x', ' x ')}${r.placed > 1 ? `<div class="mpa-extra">${r.placed} of them</div>` : ''}${r.needsSize ? `<div class="mpa-extra">+ ${r.needsSize.replace('x', ' x ')}</div>` : ''}</td>`,
+      length: (r) => `<td>${r.it.size.replace('x', ' x ')}${r.placed > 1 ? `<div class="mpa-extra">${r.placed} of them</div>` : ''}${r.needsSize ? `<div class="mpa-extra">+ ${r.needsSize.replace(/x/g, ' x ')}</div>` : ''}</td>`,
       size: (r) => `<td>${r.it.size.replace('x', ' x ')}</td>`,
       area: (r) => `<td>${r.area}</td>`,
       oreValue: (r) => `<td>${money(r.oreValue)}</td>`,
@@ -1142,7 +1142,7 @@
       <p class="mpa-none" hidden>No types are ticked, so there is nothing to show.</p>
       <section data-part="upgraders">
       <h3 class="wiki-section-heading" data-section="upgraders">Upgraders</h3>
-      <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. If the multi changes with each use (Incremental Upgrader), the "placed" rows count that many in a row, with their total multi, length, area and time. The "looped" rows send the ore through the same one again, so they only use the space of one. The conveyors you need to loop the ore back are not counted. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA.</p>
+      <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. If the multi changes with each use (Incremental Upgrader), the "placed" rows count that many in a row, with their total multi, length, area and time. The "looped" rows send the ore through the same one again, so they only use the space of one. The conveyors you need to loop the ore back are not counted. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA. Gift Factory counts its own dropper and a teleport sender the same way.</p>
       <p class="muted"><strong>Upgraders that destroy ore:</strong> if it happens by chance (Dragon's Breath, Lambda, Abominable, Alien Invasion), the "average" row counts every lost ore as 0, so that is the fair one to compare. If it happens on a timer, the multi is for ore that gets sold or has the effect washed off in time. Those rows show the timer in red.</p>
       <div class="mpa-list" data-table="upgraders"><p class="muted">Loading upgraders...</p></div>
       </section>
