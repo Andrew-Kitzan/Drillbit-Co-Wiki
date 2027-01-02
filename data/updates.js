@@ -211,7 +211,7 @@ window.WIKI_UPDATES = [
       'The presents are open! New pages for the 8 items inside them: Elf Upgrader, Gift Factory, Abominable Upgrader, Portable Spinner, Overseer Growth, Bux Vault, EPIKTRON-9001 and Sparkletime Showtime. They are on the Index, Effects and MPA pages too',
       'P2W page: three new packs, Relic Furnace (999 Robux), Relic Upgrader (499 Robux) and Relic Dropper (499 Robux). New pages for the items in them: Relic Proficient Furnace, Relic Solar Upgrader and Relic Platinum Dropper',
       'P2W page: Santa\'s Sleigh, Globe Dropper and the Gift of Limited Items pack are now marked as unobtainable. They no longer drop from crates either: the three Relic items do now',
-      'New Limited item from crates: Relic Enforced Upgrader (4x)',
+      'New items from crates: Relic Enforced Upgrader (Limited, 4x) and Ore Cannon (Collectible decoration)',
       'New Rebirth item: Relic Factory Upgrader (Life 250+). It is in the rebirth item chances too',
       'The Winter Event page no longer has a button. You can still find it with the search bar',
       'MPA page: upgraders that destroy ore by chance (Dragon\'s Breath, Lambda, Abominable) now have an average row that counts the lost ore, and the ones with a destruction timer show it',

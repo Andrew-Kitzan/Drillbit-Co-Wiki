@@ -5457,6 +5457,20 @@
       "legacy": false,
       "seasonal": true,
       "obtain": "Advent calendar, Day 7 quest: rebirth 50 times. Or skip it / buy it later for 1699 Robux."
+    },
+    {
+      "name": "Ore Cannon",
+      "type": "Decoration",
+      "rarity": "Collectible",
+      "size": "2x3",
+      "description": "You said you wanted an ore cannon.",
+      "icon": "icons/items/ore-cannon.png",
+      "extraInfo": {
+        "Created by": "@berezaa"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "From crates."
     }
   ]
 }
