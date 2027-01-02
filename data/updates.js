@@ -218,6 +218,7 @@ window.WIKI_UPDATES = [
       'Conveyor Ramp, Reversible Conveyor and teleporter pages: how they work',
       'Lambda Upgrader page: only ore of size 1.75 or smaller fits through it. Its outcomes and odds are now in tables',
       'Cupcake-inator, Tiki Evaluator, Hoarded Treasure and Fall Manor pages: only ore of size 1.6 or smaller fits through them. For Santa\'s Sleigh it is 1.75, and for Space Monolith it is 1.8 (size 2 only fits if the ore isn\'t turned)',
+      'Ore Shrinker, Ore Expander and Ore Sizes pages: ore between size 1 and 1.7 still shrinks or grows, it just doesn\'t get the 2x',
       'Precision Ore Scanner page: how its moving beam works, with a hit chance calculator',
       'New "Portable Feedbacking" section on the Portable Upgrader, Dragon\'s Breath and Necrotic Breath pages: how to hit an ore 2 times with one portable',
       'Base Planner: all upgraders now show their conveyor and where their beam is',

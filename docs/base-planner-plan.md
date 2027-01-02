@@ -58,7 +58,7 @@ Each batch is sent as straight-down screenshots with the game's "show other item
 
 - Furnaces take ore from any direction. It sells if it touches the selling cell before it touches the plot's floor.
 - The biggest ore size is 2.2.
-- Only two Shop items can block ore because of its size (owner): Lambda lets through ore up to 1.75, and Selective's slanted wall lets ore up to 1.2 go under it. Every other Shop item lets any size through (Ore Expander, Ore Shrinker and Big Ore only use the size to decide if they upgrade).
+- Only two Shop items can block ore because of its size (owner): Lambda lets through ore up to 1.75, and Selective's slanted wall lets ore up to 1.2 go under it. Every other Shop item lets any size through (Ore Expander, Ore Shrinker and Big Ore only use the size to decide if they upgrade). Ore between 1 and 1.7 still shrinks to 0.9 in Ore Shrinker and grows to 1.75 in Ore Expander, just without the 2x (owner, 2027-01-01).
 - Ore that stops moving gets destroyed for inactivity (owner). On upgraders with a slanted or zigzag conveyor, ore can drag on a wall and stop: the left wall on Fossil Enhancer and Dojo Training Ground, the right wall on Venomous Fang (`drags` in positions.js). It only happens sometimes.
 - Ore that hits the red point in the middle of Hot Rod slides to one side and takes slightly longer to get through, which matters for destruction timers (owner).
 - Ore that hits the slanted corners at the entrance of Crimsonsteel Causeway (where it narrows from 2 to 1.4 wide) stalls there, and ore behind it piles up (owner).

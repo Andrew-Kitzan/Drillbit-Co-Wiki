@@ -1148,6 +1148,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "Ore between size 1 and 1.7 grows too, but it doesn't get the 2x.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,
@@ -1310,6 +1311,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "How it works": "Ore between size 1 and 1.7 shrinks too, but it doesn't get the 2x.",
         "Created by": "@auxiliary_cord"
       },
       "buyable": true,

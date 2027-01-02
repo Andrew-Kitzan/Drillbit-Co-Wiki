@@ -537,8 +537,8 @@
   // Upgraders that big ore can't fit through aren't listed here: they come from "Max Ore Size" in data/items.json.
   // Dropper sizes come from "oreSize" there.
   const ORE_SIZE_RULES = [
-    { name: 'Ore Expander', max: 1, sets: 1.75, note: 'Gives 2x and makes the ore bigger.' },
-    { name: 'Ore Shrinker', min: 1.7, sets: 0.9, note: 'Gives 2x and makes the ore smaller.' },
+    { name: 'Ore Expander', max: 1, sets: 1.75, note: 'Gives 2x and makes the ore bigger. Ore between 1 and 1.7 grows too, but gets no boost.' },
+    { name: 'Ore Shrinker', min: 1.7, sets: 0.9, note: 'Gives 2x and makes the ore smaller. Ore between 1 and 1.7 shrinks too, but gets no boost.' },
     { name: 'Big Ore Upgrader', min: 1.75, note: 'Gives 1.6x. The ore also has to be worth $10K to $1M.' },
     { name: 'Selective Upgrader', note: 'Ore up to size 1.2 fits under its slanted wall. Bigger ore slides along the wall to the side.' },
     { name: 'Precision Ore Scanner', note: 'Its beam moves, so small ore is easier to miss. Its page has the hit chance for each size.' },
@@ -582,7 +582,7 @@
         <ul>
           <li><strong>Ore of size 1 or smaller:</strong> Ore Expander first. The ore becomes 1.75, which is big enough for the Ore Shrinker.</li>
           <li><strong>Ore of size 1.7 or bigger:</strong> Ore Shrinker first. The ore becomes 0.9, which is small enough for the Ore Expander.</li>
-          <li><strong>Ore in between:</strong> neither one gives it a boost.</li>
+          <li><strong>Ore in between:</strong> the first one gives no boost, but it still changes the size, so the second one gives its 2x. This works in either order.</li>
         </ul>
         <h3 class="wiki-section-heading">Ore size of every dropper</h3>
         <table class="item-table stack-table size-table">
