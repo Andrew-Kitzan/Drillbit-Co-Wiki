@@ -214,6 +214,7 @@ window.WIKI_UPDATES = [
       'New Rebirth item: Relic Factory Upgrader (Life 250+). It is in the rebirth item chances too',
       'The Winter Event page no longer has a button. You can still find it with the search bar',
       'MPA page: upgraders that destroy ore by chance (Dragon\'s Breath, Lambda, Abominable) now have an average row that counts the lost ore, and the ones with a destruction timer show it',
+      'Base Planner: Portable Spinner shows its range, 1 tile past every side',
       'Gift Factory page: how it works, the best way to use it, and how fast its dropper should be',
       'Every present now links to the item it opens into, and the other way round. The Winter Event page shows them side by side',
       'New Ore Sizes button: the ore size of every dropper, which upgraders need a certain size, what the Ore Shrinker and Ore Expander do to it, and where big ore doesn\'t fit',

@@ -206,6 +206,7 @@ window.ITEM_POSITIONS = {
   'autumn-twister': { belt: [[3, 0], [3, 4]], beltWidth: 2, beams: [[2.3, 1.3, 1.4, 1.4]], round: true, note: 'The beam is the tornado. It covers most of the conveyor, but not the very edges.' },
   'dojo-training-ground': { belt: [[3, 0], [3, 1.1], [1, 2.9], [1, 4]], beltWidth: 2, lanes: [[[3, 0], [3, 1.1], [1, 2.9], [1, 4]]], outline: [[2, 0], [2, 0.7], [0, 2.5], [0, 4], [2, 4], [2, 3.3], [4, 1.5], [4, 0]], beams: [[[1.72, 0.95], [3.05, 2.35], [2.53, 2.82], [1.22, 1.4]]], drags: 'left', note: 'The upgrade part is the area where the swords are. It goes straight across the slanted part.' },
   'fall-manor': { belt: [[3, 0], [3, 3]], beltWidth: 2, beams: [[2, 0.7, 2, 1.2]], fits: 1.6, note: 'The beam is the gold light inside the house. The house hides it from above, so its exact spot is an estimate.' },
+  'portable-spinner': { beams: [[-1, -1, 4, 4]], round: true, note: 'The blades reach 1 tile past every side, so it can upgrade ore on a ring of Quarter Conveyors all the way around it.' },   // owner's picture, 2027-01-01
   'roflcopter': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [[1, 2.6, 2, 0.7]], note: 'The beam is the white light under the front window, near the exit. Its exact spot is an estimate.' },
   'santas-sleigh': { belt: [[2, 0], [2, 4]], beltWidth: 2, beams: [[1, 0.5, 2, 0.95]], fits: 1.75, note: 'The beam is the gold light under the seat. The seat hides it from above, so its exact spot is an estimate.' },
 
