@@ -32,9 +32,9 @@ window.P2W_PRODUCTS = [
   { name: 'Relic Furnace',  robux: 999, obtainable: true, gives: ['Relic Proficient Furnace', 'Relic Solar Upgrader', 'Relic Platinum Dropper'], notes: null },
   { name: 'Relic Upgrader', robux: 499, obtainable: true, gives: ['Relic Solar Upgrader'],   notes: null },
   { name: 'Relic Dropper',  robux: 499, obtainable: true, gives: ['Relic Platinum Dropper'], notes: null },
-  { name: "Santa's Sleigh", robux: 499, obtainable: true, gives: ["Santa's Sleigh"], notes: 'Also a rare drop from crates.' },
-  { name: 'Globe Dropper',  robux: 499, obtainable: true, gives: ['Globe Dropper'],  notes: 'Also a rare drop from crates.' },
-  { name: 'Gift of Limited Items', robux: 999, obtainable: true, gives: ['Gift of Limited Items', "Santa's Sleigh", 'Globe Dropper'], notes: 'The gift opens into the Sparkletime Showtime. All three items are also rare drops from crates.' },
+  { name: "Santa's Sleigh", robux: 499, obtainable: false, gives: ["Santa's Sleigh"], notes: 'Sold at this price until January 1st, 2027. Also a rare drop from crates.' },
+  { name: 'Globe Dropper',  robux: 499, obtainable: false, gives: ['Globe Dropper'],  notes: 'Sold at this price until January 1st, 2027. Also a rare drop from crates.' },
+  { name: 'Gift of Limited Items', robux: 999, obtainable: false, gives: ['Gift of Limited Items', "Santa's Sleigh", 'Globe Dropper'], notes: 'Sold at this price until January 1st, 2027. The gift opens into the Sparkletime Showtime. All three items are also rare drops from crates.' },
   // Game passes (shown in their own section above the items)
   { gamepass: true, name: 'MVP Game Pass',     robux: 999, obtainable: true, notes: null, gives: [
     'MVP Upgrader', { amount: '[MVP]', text: 'Chat tag' }, { amount: '1.5x', text: 'Crystal multi', icon: 'icons/wiki/crystal-icon.png' }, { amount: '+8', text: 'Walkspeed' }] },

@@ -470,7 +470,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Bought for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux). Also a rare drop from crates."
+      "obtain": "A rare drop from crates. It was also sold for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux), but not any more."
     },
     {
       "name": "Relic Platinum Dropper",
@@ -2330,7 +2330,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "Bought for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux). Also a rare drop from crates."
+      "obtain": "A rare drop from crates. It was also sold for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux), but not any more."
     },
     {
       "name": "Sparkletime Showtime",
@@ -4978,7 +4978,7 @@
       },
       "buyable": false,
       "legacy": false,
-      "obtain": "A rare drop from crates, or comes with the Gift of Limited Items pack (999 Robux, P2W)."
+      "obtain": "A rare drop from crates. It also came with the Gift of Limited Items pack (999 Robux, P2W), which is no longer sold."
     },
     {
       "name": "Fireworks",

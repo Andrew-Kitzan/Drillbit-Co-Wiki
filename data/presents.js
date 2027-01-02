@@ -34,7 +34,7 @@ window.PRESENTS = [
     } },
   { name: 'Day 6', day: 6, quest: 'Rebirth with over $1de.', skip: 799, from: 'Dec 23', until: 'Dec 31', item: 'Gift of Money Bags', opens: 'Bux Vault' },
   { name: 'Day 7', day: 7, quest: 'Rebirth 50 times.', skip: 1699, from: 'Dec 24', until: 'Dec 31', item: 'Gift of Epic Grind', opens: 'EPIKTRON-9001' },
-  { name: 'Limited Present', how: 'A rare drop from crates. It also comes with the Gift of Limited Items pack.', page: 'p2w', item: 'Gift of Limited Items', opens: 'Sparkletime Showtime' },
+  { name: 'Limited Present', how: 'A rare drop from crates. It also came with the Gift of Limited Items pack, which is no longer sold.', page: 'p2w', item: 'Gift of Limited Items', opens: 'Sparkletime Showtime' },
 ];
 
 // Winter item hunt (shown under the presents), most common first. Names from data/items.json;
