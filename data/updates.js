@@ -213,6 +213,8 @@ window.WIKI_UPDATES = [
       'P2W page: Santa\'s Sleigh, Globe Dropper and the Gift of Limited Items pack are now marked as unobtainable. They no longer drop from crates either: the three Relic items do now',
       'New Rebirth item: Relic Factory Upgrader (Life 250+). It is in the rebirth item chances too',
       'The Winter Event page no longer has a button. You can still find it with the search bar',
+      'MPA page: upgraders that destroy ore by chance (Dragon\'s Breath, Lambda, Abominable) now have an average row that counts the lost ore, and the ones with a destruction timer show it',
+      'Gift Factory page: how it works, the best way to use it, and how fast its dropper should be',
       'Every present now links to the item it opens into, and the other way round. The Winter Event page shows them side by side',
       'New Ore Sizes button: the ore size of every dropper, which upgraders need a certain size, what the Ore Shrinker and Ore Expander do to it, and where big ore doesn\'t fit',
       'Selective Upgrader page: how its slanted wall works. Ore bigger than size 1.2 slides along it to the side',

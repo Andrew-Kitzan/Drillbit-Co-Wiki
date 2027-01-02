@@ -19,6 +19,7 @@
       "cost": "Only Shop and Premium items can be bought. { \"currency\": \"cash\" | \"gems\", \"amount\": full number, \"display\": price exactly as shown on the inventory tile, e.g. \"$1.5M\" or \"200c\" }. Left out when the item cannot be bought or is free.",
       "recipe": "Only Craftable items. { \"crystals\": crafting cost in crystals (null = not known yet), \"needs\": [{ \"item\": exact item name, \"count\": number }] }. Shown on the Crafting page and the item's page.",
       "tips": "Optional. An advice section on the item's page: { \"title\": heading, \"lead\": short answer in bold, \"text\": [paragraphs], \"table\": { \"head\": [column names], \"rows\": [[cells]], \"best\": number of the row to highlight, counting from 0 } }. \"note\" is small grey text under it. \"table\" and \"note\" are optional.",
+      "destroysAfter": "Optional. Seconds until this upgrader destroys the ore it upgraded (Nuclear, Corroded, Fire...). Shown on the MPA page.",
       "feedback": "Optional. Only for portables that can upgrade an ore more than once: adds the \"Portable Feedbacking\" section. {} or { \"survive\": chance that the ore survives one hit (0.6 = 60%), \"beamWide\": beam width in tiles if measured, \"note\": an extra line }.",
       "tables": "Optional. More tables for the item's page, shown last: a list with the same format as \"tips\" (\"lead\" and \"text\" are optional). \"marks\" in a table colours its rows: one of \"good\" (green), \"middle\" (orange), \"bad\" (red) or \"\" for each row.",
       "noTeleported": "Optional. true for an upgrader that does nothing to ore that has been teleported. Left out of the Colossal Stone Dropper tutorial's boosts, because that ore is looped with teleporters.",
@@ -37,7 +38,7 @@
         "minOreValue": "number",
         "maxOreValue": "number",
         "conveyorSpeed": "number",
-        "multiCases": "Optional. For upgraders and furnaces whose multiplier depends on something: every multiplier from the description, as [{ \"multi\": number, \"when\": \"condition\" }] (no \"when\" = the normal multiplier). Used by the MPA page; without it the page uses \"multi\". \"needsSize\": optional size of another item it needs to work, e.g. \"2x2\"; its tiles are added to the area. \"use\": 1, 2, 3... instead of \"when\" if the multiplier changes each time an ore uses one; give the multiplier of that use alone, and the page counts that many placed and totals them. For an upgrader with random outcomes, use one case with the average multiplier and explain it in \"tips\" (see Alien Invasion)."
+        "multiCases": "Optional. For upgraders and furnaces whose multiplier depends on something: every multiplier from the description, as [{ \"multi\": number, \"when\": \"condition\" }] (no \"when\" = the normal multiplier). Used by the MPA page; without it the page uses \"multi\". \"lucky\": true marks a row that ignores ore the item destroys by chance; add another row with the average, counting destroyed ore as 0 (see Dragon's Breath). \"after\": seconds until this case destroys the ore. \"outside\": true if the boosted ore doesn't go through the item (Gift Factory), so it has no MPU or MPS. \"needsSize\": optional size of another item it needs to work, e.g. \"2x2\"; its tiles are added to the area. \"use\": 1, 2, 3... instead of \"when\" if the multiplier changes each time an ore uses one; give the multiplier of that use alone, and the page counts that many placed and totals them. For an upgrader with random outcomes, use one case with the average multiplier and explain it in \"tips\" (see Alien Invasion)."
       },
       "Furnace": {
         "multi": "number from \"Process Multiplier\", e.g. 1 for x1"
@@ -1288,7 +1289,8 @@
         "currency": "cash",
         "amount": 10000000,
         "display": "$10M"
-      }
+      },
+      "destroysAfter": 4
     },
     {
       "name": "Ore Wash",
@@ -1446,7 +1448,8 @@
         "currency": "cash",
         "amount": 200000000000,
         "display": "$200B"
-      }
+      },
+      "destroysAfter": 3
     },
     {
       "name": "Ore Slump",
@@ -1480,7 +1483,8 @@
         },
         {
           "multi": 1.5,
-          "when": "Otherwise"
+          "when": "Otherwise",
+          "after": 4
         }
       ]
     },
@@ -1539,7 +1543,20 @@
       "multiCases": [
         {
           "multi": 2.2,
-          "when": "Most common outcome"
+          "when": "Most common outcome",
+          "lucky": true
+        },
+        {
+          "multi": 2.042,
+          "when": "1st Lambda on average, counting ore it destroys, flings off or sets to $1"
+        },
+        {
+          "multi": 1.532,
+          "when": "2nd Lambda on average (25% chance to destroy the ore first)"
+        },
+        {
+          "multi": 1.021,
+          "when": "3rd Lambda on average (50% chance to destroy the ore first)"
         }
       ],
       "tables": [
@@ -2489,7 +2506,8 @@
             "count": 3
           }
         ]
-      }
+      },
+      "destroysAfter": 5
     },
     {
       "name": "Hot Rod",
@@ -2872,7 +2890,10 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
-      "feedback": {"beamWide": 1, "note": "On Quarter Conveyors the second hit comes 0.75 seconds after the first. Ore is destroyed 2 seconds after the first hit, so put a furnace close to the end."},
+      "feedback": {
+        "beamWide": 1,
+        "note": "On Quarter Conveyors the second hit comes 0.75 seconds after the first. Ore is destroyed 2 seconds after the first hit, so put a furnace close to the end."
+      },
       "extraInfo": {
         "Created by": "@taptap71"
       },
@@ -2891,7 +2912,8 @@
             "count": 40
           }
         ]
-      }
+      },
+      "destroysAfter": 2
     },
     {
       "name": "Tri-Prism Enhancer",
@@ -3056,7 +3078,8 @@
           "multi": 2.5,
           "when": "With Corroded"
         }
-      ]
+      ],
+      "destroysAfter": 1
     },
     {
       "name": "Crimsonsteel Archway",
@@ -3390,7 +3413,11 @@
       "minOreValue": null,
       "maxOreValue": null,
       "conveyorSpeed": null,
-      "feedback": {"survive": 0.6, "beamWide": 1, "note": "On Quarter Conveyors the second hit comes 0.75 seconds after the first. Ore is destroyed after 4 seconds, so put a furnace close to the end."},
+      "feedback": {
+        "survive": 0.6,
+        "beamWide": 1,
+        "note": "On Quarter Conveyors the second hit comes 0.75 seconds after the first. Ore is destroyed after 4 seconds, so put a furnace close to the end."
+      },
       "extraInfo": {
         "Rebirth Life": "500+",
         "Ore Timer": "Destroys ore after 4 seconds",
@@ -3402,9 +3429,15 @@
       "multiCases": [
         {
           "multi": 3,
-          "when": "If the ore survives (40% chance to destroy it each time)"
+          "when": "If the ore survives (40% chance to destroy it each time)",
+          "lucky": true
+        },
+        {
+          "multi": 1.8,
+          "when": "On average, counting the 40% of ore it destroys (3 x 0.6)"
         }
-      ]
+      ],
+      "destroysAfter": 4
     },
     {
       "name": "Electric Overdrive",
@@ -3459,7 +3492,8 @@
         },
         {
           "multi": 6,
-          "when": "After 50 or more different upgraders (its maximum, gives Fire)"
+          "when": "After 50 or more different upgraders (its maximum, gives Fire)",
+          "after": 3
         }
       ]
     },
@@ -3670,12 +3704,115 @@
       "obtain": "Opens from the Gift of Mechanical Ascension.",
       "multiCases": [
         {
-          "multi": 1.5,
-          "when": "Ore that touches 1 gift"
+          "multi": 3.375,
+          "when": "Main ore that touches 3 gifts (1.5 x 1.5 x 1.5). Ore that goes through the factory itself is destroyed",
+          "outside": true
         },
         {
-          "multi": 3.375,
-          "when": "Ore that touches 3 gifts, its maximum (1.5 x 1.5 x 1.5)"
+          "multi": 1.5,
+          "when": "Main ore that touches 1 gift",
+          "outside": true
+        }
+      ],
+      "tips": {
+        "title": "How it works",
+        "lead": "It doesn't upgrade the ore that goes through it. It turns that ore into gifts for your other ore.",
+        "text": [
+          "Ore that goes through the factory gets tagged. After a random 5 to 30 seconds, the tagged ore is destroyed and leaves a gift in that spot for 15 seconds.",
+          "Any ore that touches a gift gets 1.5x. An ore can only get this 3 times, so the most is 1.5 x 1.5 x 1.5 = 3.375x.",
+          "If a tagged ore reaches the furnace before its time is up, it is sold as normal and leaves no gift."
+        ]
+      },
+      "tables": [
+        {
+          "title": "Best way to use it",
+          "text": [
+            "1. Don't send your main ore through it, because it would be destroyed. Feed it with a second, cheap dropper. The ore's value doesn't matter, but it has to be size 1.8 or smaller to fit.",
+            "2. Put the factory on its own side track, and join that track onto the start of your main one. The gifts then appear right where your main ore travels.",
+            "3. Leave 30 seconds of conveyor between the factory and the furnace, so every tagged ore has time to become a gift.",
+            "4. You only need 1 tagged ore every 5 seconds. Your main ore then touches 3 gifts, which is the most it can use. A faster dropper only fills up your ore limit."
+          ]
+        },
+        {
+          "title": "How fast the second dropper should be",
+          "table": {
+            "head": [
+              "It drops 1 ore every",
+              "Gifts your main ore touches",
+              "Boost",
+              "Ore limit it uses"
+            ],
+            "rows": [
+              [
+                "7.5 seconds",
+                "2",
+                "2.25x",
+                "About 2"
+              ],
+              [
+                "5 seconds",
+                "3",
+                "3.375x (max)",
+                "About 4"
+              ],
+              [
+                "3 seconds",
+                "5 (only 3 count)",
+                "3.375x (max)",
+                "About 6"
+              ],
+              [
+                "1.5 seconds",
+                "10 (only 3 count)",
+                "3.375x (max)",
+                "About 12"
+              ],
+              [
+                "1 second",
+                "15 (only 3 count)",
+                "3.375x (max)",
+                "About 18"
+              ]
+            ],
+            "best": 1
+          }
+        },
+        {
+          "title": "How much track it needs",
+          "table": {
+            "head": [
+              "Seconds from the factory to the furnace",
+              "Tagged ore that become gifts"
+            ],
+            "rows": [
+              [
+                "5 or less",
+                "0%"
+              ],
+              [
+                "10",
+                "20%"
+              ],
+              [
+                "15",
+                "40%"
+              ],
+              [
+                "20",
+                "60%"
+              ],
+              [
+                "25",
+                "80%"
+              ],
+              [
+                "30 or more",
+                "100%"
+              ]
+            ],
+            "best": 5
+          },
+          "note": "Share that become gifts = (seconds - 5) / 25. These tables are worked out from the description, and from Crimson Pillars in Tycoon Simulator, which works the same way. They assume both kinds of ore use the same track at the same speed, and have not been tested in the game yet."
         }
       ]
     },
@@ -3702,7 +3839,8 @@
       "multiCases": [
         {
           "multi": 3,
-          "when": "If the ore survives (20% chance to destroy it)"
+          "when": "If the ore survives (20% chance to destroy it)",
+          "lucky": true
         },
         {
           "multi": 2.4,

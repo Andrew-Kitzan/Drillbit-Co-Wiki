@@ -753,7 +753,7 @@
   // The text of an item that search looks through (not its name or creator).
   const itemText = (it) => [it.description, it.obtain,
     ...Object.entries(it.extraInfo || {}).filter(([k]) => k !== 'Created by').map(([, v]) => v),
-    ...(it.tables || []).flatMap((t) => t.table.rows.flat())]
+    ...(it.tables || []).flatMap((t) => (t.table ? t.table.rows.flat() : []))]
     .filter(Boolean).join(' ').toLowerCase();
   const wordRegex = (w) => new RegExp(`(^|[^a-z0-9])${w.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`);
   // Effects (type 'Effect') that an item's text mentions, in the order of data/search-terms.js.
@@ -972,11 +972,11 @@
         const multi = steps.reduce((a, b) => a * b, 1);
         const totalLength = length * placed;
         const area = width * length * placed + (c.needsSize ? tiles(c.needsSize) : 0);
-        const seconds = it.conveyorSpeed ? (length * passes * STUDS_PER_TILE) / it.conveyorSpeed : null;
+        const seconds = it.conveyorSpeed && !c.outside ? (length * passes * STUDS_PER_TILE) / it.conveyorSpeed : null;
         return {
-          it, when: c.looped ? `1 placed, looped (ore goes through ${passes} times)` : c.use ? `${placed} placed` : c.when || '', needsSize: c.needsSize, name: it.name, multi, steps, placed,
-          length: totalLength, area, speed: it.conveyorSpeed || null, seconds,
-          mpu: multi ** (1 / totalLength),
+          it, when: c.looped ? `1 placed, looped (ore goes through ${passes} times)` : c.use ? `${placed} placed` : c.when || '', needsSize: c.needsSize, name: it.name, multi, steps, placed, lucky: c.lucky, after: c.after || it.destroysAfter,
+          length: totalLength, area, speed: (!c.outside && it.conveyorSpeed) || null, seconds,
+          mpu: c.outside ? null : multi ** (1 / totalLength),
           mpa: multi ** (1 / area),
           mps: seconds ? multi ** (1 / seconds) : null,
         };
@@ -1045,7 +1045,8 @@
       (!q || `${r.name} ${r.when}`.toLowerCase().includes(q)));
     if (!mpaState.best) return list;
     const best = new Map();
-    for (const r of list) if (!best.has(r.it) || r.mpa > best.get(r.it).mpa) best.set(r.it, r);
+    // "lucky" rows leave out the ore an item destroys, so they never count as its best row.
+    for (const r of list) if (!r.lucky && (!best.has(r.it) || r.mpa > best.get(r.it).mpa)) best.set(r.it, r);
     return [...best.values()];
   }
 
@@ -1060,7 +1061,7 @@
     const cell = {
       name: (r) => `<td><a class="item-link" href="#/item/${r.it.slug}" data-slug="${r.it.slug}">
                   <img src="${escapeHtml(r.it.icon)}" alt="" loading="lazy" width="40" height="40" style="${tierStyle(r.it.rarity)}" />
-                  <span>${escapeHtml(r.name)}</span></a>${r.when ? `<div class="mpa-when">${escapeHtml(r.when)}</div>` : ''}</td>`,
+                  <span>${escapeHtml(r.name)}</span></a>${r.when ? `<div class="mpa-when">${escapeHtml(r.when)}</div>` : ''}${r.after ? `<div class="mpa-when is-danger">Destroys the ore ${r.after} second${r.after === 1 ? '' : 's'} later</div>` : ''}</td>`,
       multi: (r) => `<td>x${Number(r.multi.toFixed(3))}${r.steps.length > 1 ? `<div class="mpa-extra">${r.steps.join(' x ')}</div>` : ''}</td>`,
       length: (r) => `<td>${r.it.size.replace('x', ' x ')}${r.placed > 1 ? `<div class="mpa-extra">${r.placed} of them</div>` : ''}${r.needsSize ? `<div class="mpa-extra">+ ${r.needsSize.replace('x', ' x ')}</div>` : ''}</td>`,
       size: (r) => `<td>${r.it.size.replace('x', ' x ')}</td>`,
@@ -1137,11 +1138,12 @@
         <label class="cr-check idx-ingame"><input type="checkbox" data-f="best" /> Best row only</label>
         <button type="button" class="idx-reset">Reset</button>
       </div>
-      <p class="muted"><strong>Max tiles</strong> is the most area an item can take up, like 30 for a 6 x 5. <strong>Best row only</strong> shows each item once, with its highest MPA. In the lists, ticked means shown. To see just a few, untick <strong>Show all</strong> and tick the ones you want.</p>
+      <p class="muted"><strong>Max tiles</strong> is the most area an item can take up, like 30 for a 6 x 5. <strong>Best row only</strong> shows each item once, with its highest MPA (after counting ore it destroys by chance). In the lists, ticked means shown. To see just a few, untick <strong>Show all</strong> and tick the ones you want.</p>
       <p class="mpa-none" hidden>No types are ticked, so there is nothing to show.</p>
       <section data-part="upgraders">
       <h3 class="wiki-section-heading" data-section="upgraders">Upgraders</h3>
       <p class="muted">Seconds = Length x ${STUDS_PER_TILE} / Conveyor Speed (one tile is ${STUDS_PER_TILE} studs). Upgraders with no conveyor have a NULL MPS. Multi is for one pass through the upgrader. Upgraders with more than one multi get a row for each. If the multi changes with each use (Incremental Upgrader), the "placed" rows count that many in a row, with their total multi, length, area and time. The "looped" rows send the ore through the same one again, so they only use the space of one. The conveyors you need to loop the ore back are not counted. The Powered Upgraders need a dropper to power them, so one dropper's tiles are added to their area for MPA.</p>
+      <p class="muted"><strong>Upgraders that destroy ore:</strong> if it happens by chance (Dragon's Breath, Lambda, Abominable, Alien Invasion), the "average" row counts every lost ore as 0, so that is the fair one to compare. If it happens on a timer, the multi is for ore that gets sold or has the effect washed off in time. Those rows show the timer in red.</p>
       <div class="mpa-list" data-table="upgraders"><p class="muted">Loading upgraders...</p></div>
       </section>
       <section data-part="furnaces">
