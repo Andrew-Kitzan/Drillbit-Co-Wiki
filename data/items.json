@@ -3613,7 +3613,7 @@
       "type": "Upgrader",
       "rarity": "Collectible",
       "size": "4x3",
-      "description": "Tags ore to become a stationary gift upgrader after 5–30 seconds. Gifts last 3 seconds and multiply touching ore value by 1.5x, up to 3 times per ore. This item came out of the Gift of Mechanical Ascension!",
+      "description": "Tags ore to become a stationary gift upgrader after 5–30 seconds. Gifts last 15 seconds and multiply touching ore value by 1.5x, up to 3 times per ore. This item came out of the Gift of Mechanical Ascension!",
       "icon": "icons/items/gift-factory.png",
       "multi": null,
       "additive": null,
