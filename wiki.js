@@ -72,7 +72,7 @@
       image: 'icons/wiki/mpa-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%' },
     { key: 'plot-sizes',   title: 'Plot Sizes',   accent: '#5a9e3f', accentHover: '#b6f08f', keywords: 'plot size upgrade upgrades level levels base land space tiles bigger expand cost', image: 'icons/wiki/plot-sizes-bg.jpg', imageFit: 'label-bottom', imagePosition: 'center 88%' },
     { key: 'ore-sizes',    title: 'Ore Sizes',    accent: '#4a86b8', accentHover: '#a9dcff', keywords: 'ore size sizes big small bigger smaller fit fits dropper droppers upgrader shrinker expander shrink expand max limit require',
-      image: 'icons/wiki/ore-sizes-bg.svg', imageFit: 'label-bottom', imagePosition: 'center' },
+      image: 'icons/wiki/ore-sizes-bg.svg', imageFit: 'label-bottom', imagePosition: 'center top' },
     { key: 'effects',      title: 'Effects',      accent: '#d65a2f', accentHover: '#ffb08f',
       keywords: 'effect ore effects status fire frost corroded nuclear golden sparkles rainbow derpy',
       image: 'icons/wiki/effects-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 45%' },
