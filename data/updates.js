@@ -206,8 +206,10 @@ window.GAME_UPDATES = [
 window.WIKI_UPDATES = [
   {
     date: '2027-01-01',
-    title: 'Ore Sizes page, and how upgraders and conveyors work',
+    title: 'Presents opened, Ore Sizes page, and how upgraders and conveyors work',
     highlights: [
+      'The presents are open! New pages for the 8 items inside them: Elf Upgrader, Gift Factory, Abominable Upgrader, Portable Spinner, Overseer Growth, Bux Vault, EPIKTRON-9001 and Sparkletime Showtime. They are on the Index, Effects and MPA pages too',
+      'Every present now links to the item it opens into, and the other way round. The Winter Event page shows them side by side',
       'New Ore Sizes button: the ore size of every dropper, which upgraders need a certain size, what the Ore Shrinker and Ore Expander do to it, and where big ore doesn\'t fit',
       'Selective Upgrader page: how its slanted wall works. Ore bigger than size 1.2 slides along it to the side',
       'Rock Bottom, Ore Slump and Snow Cap pages: they bring ore from the raised level down to the ground',

@@ -1240,6 +1240,12 @@
         ? `<a class="present-name" href="#/item/${it.slug}" data-slug="${it.slug}"><img class="present-icon" style="${tierStyle(it.rarity)}" src="${escapeHtml(it.icon)}" alt="" width="64" height="64" /><span><strong>${escapeHtml(p.name)}</strong><br>${escapeHtml(it.name)}</span></a>`
         : `<div class="present-name">${p.image ? `<img class="present-icon" style="${tierStyle('Collectible')}" src="${escapeHtml(p.image)}" alt="" width="64" height="64" />` : '<span class="present-icon is-unknown" aria-hidden="true">?</span>'}<span><strong>${escapeHtml(p.name)}</strong>${p.item ? `<br>${escapeHtml(p.item)}` : ''}</span></div>`;
     };
+    const opensCell = (p) => {
+      const it = p.opens && (ITEMS || []).find((i) => i.name === p.opens);
+      return it
+        ? `<a class="present-name" href="#/item/${it.slug}" data-slug="${it.slug}"><img class="present-icon" style="${tierStyle(it.rarity)}" src="${escapeHtml(it.icon)}" alt="" width="64" height="64" /><span><strong>${escapeHtml(it.name)}</strong></span></a>`
+        : p.opens ? escapeHtml(p.opens) : '<span class="muted">Not known yet</span>';
+    };
     const quest = (p) => p.how
       ? `${escapeHtml(p.how)}${p.page ? ` See the <a class="term-page-link" href="#/${p.page}">${escapeHtml(pageByKey.get(p.page).title)} page</a>.` : ''}`
       : (p.quest ? `<strong>${escapeHtml(p.quest)}</strong>` : '<span class="muted">Quest not known yet</span>')
@@ -1248,13 +1254,13 @@
       <h3 class="wiki-section-heading">Presents</h3>
       <p>For one week, the winter update has an <strong>advent calendar</strong>. Finish each day's quest to get that day's present.</p>
       <ul class="crate-list">
-        <li>Each quest is available for <strong>48 hours</strong>, except Day 6 and Day 7, which stay open until presents open on January 1st.</li>
+        <li>Each quest is available for <strong>48 hours</strong>, except Day 6 and Day 7, which stayed open until presents opened on January 1st.</li>
         <li>You can also <strong>pay Robux to skip a quest</strong>, or to <strong>buy its present later</strong> if you missed it.</li>
-        <li>Presents can't be opened yet. On <strong>January 1st, 2027</strong> they open into items you can use.</li>
+        <li>Since <strong>January 1st, 2027</strong>, each present opens into an item you can use.</li>
       </ul>
       <div class="item-table-wrap">
         <table class="item-table present-table stack-table">
-          <thead><tr><th>Present</th><th>How to get it</th><th>Available</th></tr></thead>
+          <thead><tr><th>Present</th><th>Opens into</th><th>How to get it</th><th>Available</th></tr></thead>
           <tbody></tbody>
         </table>
       </div>
@@ -1271,6 +1277,7 @@
       tbody.innerHTML = (window.PRESENTS || []).map((p) => `
         <tr>
           <td>${nameCell(p)}</td>
+          <td>${opensCell(p)}</td>
           <td>${quest(p)}</td>
           <td>${p.from ? `${escapeHtml(p.from)} to ${escapeHtml(p.until)}` : DASH}</td>
         </tr>`).join('');
@@ -1896,6 +1903,21 @@ hit chance    = 1 - miss / (2 x &pi;)</pre>
       </table>`;
   }
 
+  // Presents and the items inside them link to each other ("opens" in data/presents.js):
+  // a present's page says what it opens into, and the item's page shows the present under How to get.
+  function presentLinks(it) {
+    const list = window.PRESENTS || [];
+    const gift = list.find((p) => p.opens && p.item === it.name);
+    const inside = list.find((p) => p.opens === it.name);
+    if (!gift && !inside) return '';
+    const other = guideItem(gift ? gift.opens : inside.item);
+    if (!other) return '';
+    return `<h3 class="wiki-section-heading">${gift ? 'Opens into' : 'How to get'}</h3>
+      <a class="present-name present-link" href="#/item/${other.slug}" data-slug="${other.slug}">
+        <img class="present-icon" style="${tierStyle(other.rarity)}" src="${escapeHtml(other.icon)}" alt="" width="64" height="64" />
+        <span><strong>${escapeHtml(other.name)}</strong><br>${inside ? `Open this present (${escapeHtml(inside.name)})` : escapeHtml(other.type)}</span></a>`;
+  }
+
   // "How to do Day N" on a present's page: its quest guide from data/presents.js.
   function presentGuide(it) {
     const p = (window.PRESENTS || []).find((x) => x.item === it.name && x.guide);
@@ -1954,7 +1976,8 @@ hit chance    = 1 - miss / (2 x &pi;)</pre>
             </div>
           </div>
         </div>
-        ${it.obtain ? `<h3 class="wiki-section-heading">How to get</h3><p class="item-desc">${escapeHtml(it.obtain)}</p>` : ''}
+        ${it.obtain && !(window.PRESENTS || []).some((p) => p.opens === it.name) ? `<h3 class="wiki-section-heading">How to get</h3><p class="item-desc">${escapeHtml(it.obtain)}</p>` : ''}
+        ${presentLinks(it)}
         ${it.recipe ? `<h3 class="wiki-section-heading">Recipe</h3><div class="item-recipe">${craftNeeds(it.recipe)}<p>Crafting cost: ${craftCost(it.recipe)}</p>${craftScratch(it.recipe)}</div>` : ''}
         ${it.description ? `<h3 class="wiki-section-heading">Description</h3><p class="item-desc">${escapeHtml(it.description)}</p>` : ''}
         ${(() => {

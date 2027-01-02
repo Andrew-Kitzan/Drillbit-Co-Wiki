@@ -40,6 +40,7 @@ window.EFFECTS_PAGE = {
         ['Aerosol Dropper', 'Its ore starts with Frost, so adding Fire makes it explode'],
         ['Snow Cap', 'Gives Frost: Fire and Frost together make the ore explode'],
         ['Plasma Turbine', 'Gives Frost: Fire and Frost together make the ore explode'],
+        ['Abominable Upgrader', 'Gives Frost: Fire and Frost together make the ore explode'],
         ['Enchanted Glade', 'Its random effect can be Frost, which makes the ore explode'],
       ],
       removes: [
@@ -58,6 +59,7 @@ window.EFFECTS_PAGE = {
         ['Aerosol Dropper', 'Ore starts with Frost'],
         ['Snow Cap', 'Always'],
         ['Plasma Turbine', 'Always'],
+        ['Abominable Upgrader', 'Always'],
         ['Enchanted Glade', 'Random: it can give any effect'],
       ],
       wants: [
@@ -139,6 +141,7 @@ window.EFFECTS_PAGE = {
     { effect: 'Sparkles',
       gives: [
         ['Enchanted Falls', 'Always'],
+        ['Sparkletime Showtime', 'Always'],
         ['Mystical Falls', '15% chance'],
         ['Lambda Upgrader', 'Sometimes: 1 of its 19 random outcomes'],
         ['Alien Invasion', 'Only the next ore after it abducts one (20% chance to abduct)'],
@@ -184,6 +187,8 @@ window.EFFECTS_PAGE = {
     ['Electric Overdrive', 'Repeats everything the previous upgrader did, so it gives the same effect again. That changes nothing, because the ore already has it'],
     ['Plasma Overdrive', 'The same as Electric Overdrive, but twice'],
     ['Hot Rod', 'Stops the ore\'s effects from being washed away'],
+    ['Overseer Growth', 'After it, the ore needs 3 new, different effects within 3 seconds, or it explodes'],
+    ['EPIKTRON-9001', 'The opposite: 165x if the ore has no effects (50x with any)'],
     ['Fossil Enhancer', 'The opposite: 4x if the ore has no effects (2x with any)'],
   ],
 };

@@ -6,15 +6,16 @@
 //   how:   how to get it, for presents without a daily quest
 //   from, until: the day the quest starts and the day it ends (48 hours later; Days 6 and 7 were extended to the end of the year in v2.1.7)
 //   item:  the present's name in data/items.json, once it's in there (gives it its picture and link)
+//   opens:  the item it opens into (name in data/items.json). Links the two on both items' pages and in the page's table
 //   image: picture to show while the present's name isn't known yet (not needed once item is set)
 //   guide: optional "how to do it" section on the present's own item page (not on the Winter Event page): steps (numbered) and notes.
 //          [[Item Name]] shows that item's icon and links to its page.
 window.PRESENTS = [
-  { name: 'Day 1', day: 1, quest: 'Place an item on your plot.', skip: 19, from: 'Dec 18', until: 'Dec 20', item: 'Gift of Daily Placement' },
-  { name: 'Day 2', day: 2, quest: 'Rebirth.', skip: 39, from: 'Dec 19', until: 'Dec 21', item: 'Gift of Mechanical Ascension' },
-  { name: 'Day 3', day: 3, quest: "Visit ten different players' bases.", skip: 79, from: 'Dec 20', until: 'Dec 22', item: 'Gift of Slight Annoyance' },
-  { name: 'Day 4', day: 4, quest: 'Upgrade a single ore 500 times with a Basic Upgrader.', skip: 199, from: 'Dec 21', until: 'Dec 23', item: 'Gift of Looping' },
-  { name: 'Day 5', day: 5, quest: 'Use a Toxic Wasteland furnace to process an ore with 6+ different effects.', skip: 399, from: 'Dec 22', until: 'Dec 24', item: 'Gift of Abysmal Creation',
+  { name: 'Day 1', day: 1, quest: 'Place an item on your plot.', skip: 19, from: 'Dec 18', until: 'Dec 20', item: 'Gift of Daily Placement', opens: 'Elf Upgrader' },
+  { name: 'Day 2', day: 2, quest: 'Rebirth.', skip: 39, from: 'Dec 19', until: 'Dec 21', item: 'Gift of Mechanical Ascension', opens: 'Gift Factory' },
+  { name: 'Day 3', day: 3, quest: "Visit ten different players' bases.", skip: 79, from: 'Dec 20', until: 'Dec 22', item: 'Gift of Slight Annoyance', opens: 'Abominable Upgrader' },
+  { name: 'Day 4', day: 4, quest: 'Upgrade a single ore 500 times with a Basic Upgrader.', skip: 199, from: 'Dec 21', until: 'Dec 23', item: 'Gift of Looping', opens: 'Portable Spinner' },
+  { name: 'Day 5', day: 5, quest: 'Use a Toxic Wasteland furnace to process an ore with 6+ different effects.', skip: 399, from: 'Dec 22', until: 'Dec 24', item: 'Gift of Abysmal Creation', opens: 'Overseer Growth',
     guide: {
       intro: 'You need 6 different effects on one ore. Build one line, in this order:',
       steps: [
@@ -31,9 +32,9 @@ window.PRESENTS = [
         'No [[Meltdown Dropper]]? An [[Acid Plant]] gives Corroded and a [[Nuclear Upgrader]] gives Nuclear (only on ore under $1T). Those destroy the ore after 3 to 4 seconds, so put them at the end, next to the Flamethrower.',
       ],
     } },
-  { name: 'Day 6', day: 6, quest: 'Rebirth with over $1de.', skip: 799, from: 'Dec 23', until: 'Dec 31', item: 'Gift of Money Bags' },
-  { name: 'Day 7', day: 7, quest: 'Rebirth 50 times.', skip: 1699, from: 'Dec 24', until: 'Dec 31', item: 'Gift of Epic Grind' },
-  { name: 'Limited Present', how: 'A rare drop from crates. It also comes with the Gift of Limited Items pack.', page: 'p2w', item: 'Gift of Limited Items' },
+  { name: 'Day 6', day: 6, quest: 'Rebirth with over $1de.', skip: 799, from: 'Dec 23', until: 'Dec 31', item: 'Gift of Money Bags', opens: 'Bux Vault' },
+  { name: 'Day 7', day: 7, quest: 'Rebirth 50 times.', skip: 1699, from: 'Dec 24', until: 'Dec 31', item: 'Gift of Epic Grind', opens: 'EPIKTRON-9001' },
+  { name: 'Limited Present', how: 'A rare drop from crates. It also comes with the Gift of Limited Items pack.', page: 'p2w', item: 'Gift of Limited Items', opens: 'Sparkletime Showtime' },
 ];
 
 // Winter item hunt (shown under the presents), most common first. Names from data/items.json;

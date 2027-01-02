@@ -2316,6 +2316,26 @@
       "obtain": "Bought for 499 Robux (P2W), or with the Gift of Limited Items pack (999 Robux). Also a rare drop from crates."
     },
     {
+      "name": "Sparkletime Showtime",
+      "type": "Upgrader",
+      "rarity": "Limited",
+      "size": "6x3",
+      "description": "Multiplies ore value by 3x once and always applies the Sparkles effect. This item came out of the Gift of Limited Items!",
+      "icon": "icons/items/sparkletime-showtime.png",
+      "multi": 3,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@ivadsiuls"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Opens from the Gift of Limited Items."
+    },
+    {
       "name": "Derp Blaster",
       "type": "Upgrader",
       "rarity": "Secret",
@@ -3531,6 +3551,132 @@
       "obtain": "Winter item hunt: find it on the map (10% chance to spawn)."
     },
     {
+      "name": "Elf Upgrader",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "2x1",
+      "description": "Adds $500 million to ore value once. This item came out of the Gift of Daily Placement!",
+      "icon": "icons/items/elf-upgrader.png",
+      "multi": null,
+      "additive": 500000000,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@crusanfrye"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Opens from the Gift of Daily Placement."
+    },
+    {
+      "name": "Gift Factory",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "4x3",
+      "description": "Tags ore to become a stationary gift upgrader after 5–30 seconds. Gifts last 3 seconds and multiply touching ore value by 1.5x, up to 3 times per ore. This item came out of the Gift of Mechanical Ascension!",
+      "icon": "icons/items/gift-factory.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@taptap71"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Opens from the Gift of Mechanical Ascension."
+    },
+    {
+      "name": "Abominable Upgrader",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "5x5",
+      "description": "Multiplies ore value by 3x once and applies Frost. Has a 20% chance to fling ore upward and away, making it unprocessable before it explodes after 0.5 seconds. This item came out of the Gift of Slight Annoyance!",
+      "icon": "icons/items/abominable-upgrader.png",
+      "multi": 3,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@crusanfrye"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Opens from the Gift of Slight Annoyance."
+    },
+    {
+      "name": "Portable Spinner",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "2x2",
+      "description": "Multiplies ore value by 2x once. This item came out of the Gift of Looping!",
+      "icon": "icons/items/portable-spinner.png",
+      "multi": 2,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": null,
+      "extraInfo": {
+        "Created by": "@auxiliary_cord"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Opens from the Gift of Looping."
+    },
+    {
+      "name": "Overseer Growth",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "4x4",
+      "description": "Multiplies ore value by 3x once. Add 3 new, different effects within 3 seconds afterward or the ore explodes and is destroyed. This item came out of the Gift of Abysmal Creation!",
+      "icon": "icons/items/overseer-growth.png",
+      "multi": 3,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@crusanfrye"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Opens from the Gift of Abysmal Creation."
+    },
+    {
+      "name": "Bux Vault",
+      "type": "Upgrader",
+      "rarity": "Collectible",
+      "size": "5x3",
+      "description": "Adds $1 quadrillion to ore value once. This item came out of the Gift of Money Bags!",
+      "icon": "icons/items/bux-vault.png",
+      "multi": null,
+      "additive": 1000000000000000,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 12,
+      "extraInfo": {
+        "Created by": "@stepicekcz12"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Opens from the Gift of Money Bags."
+    },
+    {
       "name": "Basic Furnace",
       "type": "Furnace",
       "rarity": "Shop",
@@ -3767,6 +3913,32 @@
         {
           "multi": 100,
           "when": "With Fire"
+        }
+      ]
+    },
+    {
+      "name": "EPIKTRON-9001",
+      "type": "Furnace",
+      "rarity": "Collectible",
+      "size": "5x6",
+      "description": "Processes ore at 165x with no effects, or 50x with any effects. This item came out of the Gift of Epic Grind!",
+      "icon": "icons/items/epiktron-9001.png",
+      "multi": null,
+      "extraInfo": {
+        "Created by": "@stepicekcz12"
+      },
+      "buyable": false,
+      "legacy": false,
+      "seasonal": true,
+      "obtain": "Opens from the Gift of Epic Grind.",
+      "multiCases": [
+        {
+          "multi": 165,
+          "when": "Ore with no effects"
+        },
+        {
+          "multi": 50,
+          "when": "With any effect"
         }
       ]
     },
