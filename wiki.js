@@ -77,7 +77,7 @@
       keywords: 'effect ore effects status fire frost corroded nuclear golden sparkles rainbow derpy',
       image: 'icons/wiki/effects-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 45%' },
     { key: 'presents',     title: 'Winter Event', accent: '#c93a3a', accentHover: '#8ff0a4', keywords: 'presents present gift gifts advent calendar daily quest quests christmas winter event item hunt map spawn',
-      image: 'icons/wiki/winter-event-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%' },
+      image: 'icons/wiki/winter-event-bg.webp', imageFit: 'label-bottom', imagePosition: 'center 30%', searchOnly: true },
     // Plan: docs/base-planner-plan.md
     { key: 'base-planner', title: 'Base Planner', keywords: 'tool tools builder build layout layouts design designs simulator simulate optimizer optimize generate grid wip',
       searchOnly: true, tool: true },
@@ -344,6 +344,7 @@
     ['Winterheart', 50, 2], ['Golden Blessing', 50, 5], ['Painite Dropper', 50, 3],
     ['Aerosol Dropper', 75, 3], ['Electric Overdrive', 75, 3],
     ['Alien Invasion', 100, 4],
+    ['Relic Factory Upgrader', 250, 4],
     ['Space Monolith', 400, 4],
     ["Dragon's Breath", 500, 5],
   ].map(([name, life, tier]) => ({ name, life, tier }));

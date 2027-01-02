@@ -3429,6 +3429,41 @@
       "obtain": "Rebirthing, from Life 75 onward."
     },
     {
+      "name": "Relic Factory Upgrader",
+      "type": "Upgrader",
+      "rarity": "Rebirth",
+      "size": "6x4",
+      "description": "Multiplies ore value once by 1x + 0.1x per prior unique upgrade, up to 6x. Above 5x, applies Fire that destroys the ore after 3 seconds.",
+      "icon": "icons/items/relic-factory-upgrader.png",
+      "multi": null,
+      "additive": null,
+      "maxUpgrades": 1,
+      "minOreValue": null,
+      "maxOreValue": null,
+      "conveyorSpeed": 18,
+      "extraInfo": {
+        "Rebirth Life": "250+",
+        "Created by": "@auxiliary_cord"
+      },
+      "buyable": false,
+      "legacy": false,
+      "obtain": "Rebirthing, from Life 250 onward.",
+      "multiCases": [
+        {
+          "multi": 2,
+          "when": "After 10 different upgraders"
+        },
+        {
+          "multi": 5,
+          "when": "After 40 different upgraders (the most without Fire)"
+        },
+        {
+          "multi": 6,
+          "when": "After 50 or more different upgraders (its maximum, gives Fire)"
+        }
+      ]
+    },
+    {
       "name": "Space Monolith",
       "type": "Upgrader",
       "rarity": "Rebirth",
