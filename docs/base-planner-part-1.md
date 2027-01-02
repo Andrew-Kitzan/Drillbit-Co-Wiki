@@ -67,7 +67,21 @@ Setup: a 2 wide conveyor going into the side of a 1 wide row of Quarter Conveyor
 - Making a fast turn safe (owner, 2027-01-01, with a picture): put a Conveyor Wall on the far side of the turn, or a Large Conveyor Wall (the tall one) if the turn is raised. In the picture size 1 ore from Nuclear Upgrader (48) stays on with one Conveyor Wall. After the turn it stays close to the wall's side (roughly 0.2 from the far edge, read from one picture), not in the middle.
 - So the planner should warn about a fast turn with no wall, and suggest the wall.
 
-Still to test: whether a normal conveyor between a fast upgrader and the turn slows ore down enough (Nuclear Upgrader is the only item with 48; 36 is Space Monolith, and Accelerator Upgrader and Crimsonsteel Causeway, which are raised), sizes between 1 and 2.2 at 24, Colossal Stone at 12, 2 wide turns, raised to ground turns. Don't guess these.
+All of the owner's results together (2027-01-01, same turn, no wall). The speed is the last item before the turn: 24 = Noob Conveyor, 36 = Space Monolith, 48 = Nuclear Upgrader.
+
+| Ore size | 12 | 18 | 24 | 36 | 48 |
+|---|---|---|---|---|---|
+| 1 | stays | stays | stays | falls | falls |
+| 1.5 | stays | stays, close to the edge | falls | falls (unless it bumps into Space Monolith's model on the way, which slows it) | not tested |
+| 1.8 | not tested | stays, close to the edge | stays | stays | falls |
+| 2 | not tested | not tested | stays, on the edge | stays, just barely | stays most of the time, sometimes falls |
+| 2.2 | stays | stays | MIXED: fell 3 of 3 in the video, fine in the owner's later test | doesn't fit in Space Monolith | falls |
+
+- There is no clean rule by size: 1.5 falls at 24 but 1.8 stays. Many results are right on the edge, and the same setup can go both ways. The owner thinks bigger ore may stay on because it is heavier (not proven).
+- So the planner should not promise an exact result. Plan: three answers, "safe", "risky" and "falls off", and suggest a wall for the last two. Safe is only what was clearly safe: speed 12 for every size, size 1 up to 24.
+- OPEN: the biggest ore that fits in Space Monolith. The owner said ore over 1.8 doesn't fit, but also tested size 2 at 36, and one of the pictures shows size 2 ore (Unobtainium) on both sides of it. 2.2 doesn't fit. Ask before adding "Max Ore Size" to the item.
+
+Still to test: raised to ground turns, 2 wide turns, Colossal Stone at 24 or more with a wall. Don't guess these.
 
 ## Before taking pictures
 
