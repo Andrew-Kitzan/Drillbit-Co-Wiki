@@ -3592,6 +3592,7 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "Max Ore Size": "1.2",
         "Most You Can Have": "4",
         "Created by": "@C0nitex",
         "Where It Spawns": "The center of the map, by the live event board"
@@ -3660,12 +3661,23 @@
       "maxOreValue": null,
       "conveyorSpeed": 12,
       "extraInfo": {
+        "Max Ore Size": "1.8",
         "Created by": "@taptap71"
       },
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "Opens from the Gift of Mechanical Ascension."
+      "obtain": "Opens from the Gift of Mechanical Ascension.",
+      "multiCases": [
+        {
+          "multi": 1.5,
+          "when": "Ore that touches 1 gift"
+        },
+        {
+          "multi": 3.375,
+          "when": "Ore that touches 3 gifts, its maximum (1.5 x 1.5 x 1.5)"
+        }
+      ]
     },
     {
       "name": "Abominable Upgrader",
@@ -3686,7 +3698,13 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "Opens from the Gift of Slight Annoyance."
+      "obtain": "Opens from the Gift of Slight Annoyance.",
+      "multiCases": [
+        {
+          "multi": 3,
+          "when": "If the ore survives (20% chance to fling it away)"
+        }
+      ]
     },
     {
       "name": "Portable Spinner",
@@ -3728,7 +3746,13 @@
       "buyable": false,
       "legacy": false,
       "seasonal": true,
-      "obtain": "Opens from the Gift of Abysmal Creation."
+      "obtain": "Opens from the Gift of Abysmal Creation.",
+      "multiCases": [
+        {
+          "multi": 3,
+          "when": "If the ore gets 3 new effects within 3 seconds, or it explodes"
+        }
+      ]
     },
     {
       "name": "Bux Vault",
